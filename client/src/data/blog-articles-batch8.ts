@@ -81,15 +81,15 @@ export const blogArticlesBatch8: BlogPost[] = [
   {
     slug: "loanpal-solar-loan-complaints",
     title:
-      "Loanpal Solar Loan Complaints: Hidden Fees, Dealer Markups, and Cancellation Rights",
+      "Loanpal Solar Loan Complaints: Now GoodLeap, and What That Changes",
     metaTitle:
-      "Loanpal Solar Loan Complaints: Hidden Fees and Cancellation Rights",
-    metaDescription: `Loanpal solar loan complaints often involve hidden dealer fees, tax credit payment traps, and unaffordable balances. Learn your cancellation rights.`,
+      "Loanpal Solar Loan Complaints: Now GoodLeap, What Changes",
+    metaDescription: `Loanpal is GoodLeap's former name, so the account is live. The three complaint patterns, both attorney general cases, and what to request in writing.`,
     category: "Solar Loans",
-    readTime: "8 min read",
+    readTime: "6 min read",
     publishDate: "March 2026",
     excerpt:
-      "Loanpal, now known as GoodLeap, financed thousands of residential solar systems. Many complaints trace back to hidden dealer fees, misleading tax credit assumptions, and contracts homeowners did not fully understand.",
+      "Loanpal rebranded to GoodLeap in June 2021, so a Loanpal loan is a live GoodLeap account. Here are the three complaint patterns that show up most, both attorney general cases, and what to request in writing.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",
@@ -100,24 +100,70 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "Loanpal solar loan complaints usually start with a payment that looked affordable during the sales presentation and then became far more expensive after the paperwork settled. Homeowners often report that the cash price, financed price, dealer fee, and expected tax credit payment were never explained in plain English.",
-      },
-      { type: "h2", content: "Common Loanpal Complaint Patterns" },
-      {
-        type: "p",
-        content:
-          "The biggest red flags include hidden dealer fees added to the principal, promises that the federal tax credit would automatically reduce the balance, payment increases after the re-amortization deadline, and installer promises that do not match the finance agreement. If those facts are present, consumer protection laws and lending disclosure rules may create leverage.",
-      },
-      { type: "h2", content: "Documents to Review Before You Pay More" },
-      {
-        type: "p",
-        content:
-          "Gather the sales proposal, Loanpal or GoodLeap loan agreement, tax credit disclosures, completion certificate, utility bills, and any text messages from the salesperson. Those documents help determine whether the loan terms were disclosed properly and whether cancellation, balance reduction, or a lender dispute is realistic.",
+          "Loanpal does not exist as a separate lender any more, and that single fact changes what a Loanpal complaint is. Loanpal rebranded to GoodLeap in June 2021. The company now signs as GoodLeap, LLC, operates under NMLS #30336, and lists its former name as Loanpal on its own materials. If your paperwork says Loanpal, you are a GoodLeap borrower, the account is live, and the current terms, contact details and payoff process are GoodLeap's.",
       },
       {
         type: "callout",
         content:
-          "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review.",
+          "If your agreement says Loanpal, you are not dealing with a defunct company. You are dealing with GoodLeap under its former name, and nothing about the rebrand cancelled or reset the loan.",
+      },
+      { type: "h2", content: "Why the name matters for your complaint" },
+      {
+        type: "p",
+        content:
+          "Homeowners search for Loanpal because that is the name on the document in the drawer. The company answers to GoodLeap, and the details that actually decide a complaint - the re-amortization schedule, the payoff process, the account line - are published under the current name. Starting from the old name is how people end up on pages describing a different product and drawing the wrong conclusion about their own account.",
+      },
+      { type: "h2", content: "The three complaint patterns that show up most" },
+      {
+        type: "list",
+        items: [
+          "A payment that rose after the first 18 months. GoodLeap's own FAQ says many of its solar loans have lower payments for an initial period and then re-amortize based on how much was paid down.",
+          "A financed amount well above the cash price. That gap is where lender fees, usually called dealer fees, sit.",
+          "A tax credit that was described as a payment reduction. If the credit never went to the loan, the balance does not fall, and the re-amortization reflects that.",
+        ],
+      },
+      { type: "h2", content: "What the public record shows" },
+      {
+        type: "p",
+        content:
+          "Two state attorneys general have sued GoodLeap, and both cases concern the fees described above. On 8 March 2024, Minnesota Attorney General Keith Ellison sued GoodLeap, Sunlight Financial, Solar Mosaic and Dividend Solar Finance. The complaint alleges 35 million dollars in hidden fees on nearly 5,000 Minnesota loans since 2017, that most of those fees raised what borrowers paid by 15 to 30 percent, and that some borrowers paid up to 54 percent more than if they had paid cash. The claims are deceptive trade practices, deceptive lending and illegally high rates of interest. The case is State of Minnesota v. GoodLeap LLC et al, 0:2024cv01181, in the District of Minnesota.",
+      },
+      {
+        type: "p",
+        content:
+          "Virginia filed against GoodLeap and others on 3 February 2026. That complaint alleges hidden loan fees of 5 to 33 percent on more than 200 million dollars in loans to over 4,000 Virginia consumers, and names GoodLeap against 1,682 Virginia loans made between 2018 and 2022. It seeks rescission or reformation of the contracts, restitution and civil penalties.",
+      },
+      {
+        type: "callout",
+        content:
+          "A lawsuit is not a finding, and a regulator suing a lender is not relief for you. Neither case creates a claim form, a deadline or a payout for an individual borrower. What a filed case gives you is an official description of the fee practice, which is useful when you raise the same issue about your own account.",
+      },
+      {
+        type: "p",
+        content:
+          "GoodLeap is not bankrupt. It closed a 389 million dollar securitization on 2 October 2026, its 26th, and continues to originate and service loans. A lender being sued is not a lender in bankruptcy, and a lender in bankruptcy would not automatically cancel your loan either.",
+      },
+      { type: "h2", content: "What to do this week" },
+      {
+        type: "list",
+        items: [
+          "Get a written payoff quote and ask what date it is valid through. GoodLeap's FAQ states it charges no prepayment fee or penalty, so the number costs you nothing to request.",
+          "Compare the cash price on your proposal with the amount financed on your loan papers. The difference is where dealer fees sit.",
+          "Put the original disclosure beside your current statement and mark exactly when the payment changed.",
+          "Write down what you were told about the tax credit, by whom and when, and keep the texts and emails.",
+          "Keep paying while you review.",
+        ],
+      },
+      {
+        type: "warning",
+        content:
+          "Do not stop paying before you know your options. A dispute does not pause the obligation, and a default gives the lender a remedy that is unrelated to the merits of your complaint.",
+      },
+      { type: "h2", content: "Where the full account detail lives" },
+      {
+        type: "p",
+        content:
+          "The Loanpal name is a starting point rather than a destination. The account-specific detail - the re-amortization mechanics, the payoff process, the current contact line and both attorney general cases in more depth - is kept on the GoodLeap page linked below, because GoodLeap is the entity you are actually dealing with.",
       },
     ],
     faq: [
@@ -126,9 +172,9 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `Can Loanpal place a lien or foreclose on my Florida home for delinquent solar loan payments?`, a: `Whether Loanpal can place a lien or foreclose depends on the loan documents (for example, whether the loan is secured by a mortgage or deed of trust) and Florida foreclosure laws. Review your promissory note and any security instrument, request payoff and lien-release information from Loanpal, and maintain records of payments and communications. A legal review can determine if you have state-specific defenses or options to stop or delay foreclosure proceedings.` },
         ],
     relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
+      "goodleap-solar-loan-cancellation-hidden-fees-2026",
       "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
+      "how-to-get-out-of-a-solar-contract",
     ],
   },
   {
@@ -601,15 +647,15 @@ export const blogArticlesBatch8: BlogPost[] = [
   {
     slug: "palmetto-solar-complaints",
     title:
-      "Palmetto Solar Complaints: Cancel Your Contract and Protect Your Home",
+      "Palmetto Solar Complaints: LightReach vs Financed Systems",
     metaTitle:
-      "Palmetto Solar Complaints: Cancel Your Contract and Protect Your Home",
-    metaDescription: `Struggling with Palmetto Solar complaints or a predatory contract? Learn your legal rights, your cancellation options, and what to check in your agreement.`,
+      "Palmetto Solar Complaints: LightReach vs Financed Systems",
+    metaDescription: `Palmetto Solar complaints: how LightReach subscriptions differ from financed systems, the 10-day window Palmetto states, and what to check in your agreement.`,
     category: "Company Complaints",
-    readTime: "12 min read",
+    readTime: "6 min read",
     publishDate: "March 2026",
     excerpt:
-      "Struggling with Palmetto Solar complaints or a predatory contract? Learn your legal rights, your cancellation options, what to check in your agreement, and how to handle roof damage or billing issues effectively.",
+      "Palmetto Solar complaints split into two different situations. LightReach subscriptions and financed purchases have different exit paths, and the 10-day cancellation window Palmetto states in writing is shorter than most homeowners assume.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",
@@ -620,16 +666,101 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "Palmetto Solar has positioned itself as a major player in the clean energy transition, but for many homeowners, the reality of their service has been far from the 'hassle-free' experience promised in sales pitches. Across the country, from South Carolina to California, a growing number of customers are reporting significant issues ranging from unaddressed roof leaks to predatory financing structures that leave them paying more for electricity than they did before going solar. If you find yourself trapped in a Palmetto Solar agreement that isn't delivering on its promises, you are not alone, and there are specific steps you can take to fight back.",
+          "Palmetto Solar complaints split into two very different situations, and which one you are in decides what you can actually do. Palmetto sells financed and cash systems, and it also sells a LightReach subscription in which Palmetto owns the equipment and you pay for the power it produces. A subscription is not a loan, and the exit path is not the same. Most of what is published about Palmetto online blurs the two together, which is why homeowners often take the wrong step first.",
       },
       {
-        type: "h2",
-        content: "Common Palmetto Solar Complaints: What Homeowners Are Facing",
+        type: "stat-block",
+        stats: [
+          { value: "363", label: "BBB complaints, last 3 years" },
+          { value: "171", label: "BBB complaints, last 12 months" },
+          { value: "10 days", label: "Cancellation window Palmetto states in writing" },
+        ],
+      },
+      {
+        type: "callout",
+        content:
+          "The single most useful thing you can do is find out which entity holds your agreement. If the paperwork says LightReach, you are in a subscription and Palmetto describes the panels as its own. If it names Palmetto Solar, LLC as the lender, or names a separate lender, you are in a purchase or a loan and the subscription terms do not apply to you.",
+      },
+      { type: "h2", content: "Which Palmetto agreement do you actually have?" },
+      {
+        type: "p",
+        content:
+          "Read the signature block and the first page of the agreement, not the sales proposal. Three things decide your options: who owns the equipment, who is owed the money, and whether a written cancellation window is still open.",
+      },
+      {
+        type: "list",
+        items: [
+          "LightReach subscription or lease - Palmetto or its financing partner owns the panels and you pay for production.",
+          "Financed purchase - a lender holds the debt, and that lender is often a different company from Palmetto.",
+          "Cash purchase - no lender is involved, so the dispute is with Palmetto alone.",
+          "Which entity signed. Palmetto Clean Technology Inc and Palmetto Solar, LLC are not automatically the same counterparty.",
+        ],
+      },
+      { type: "h2", content: "The 10-day window Palmetto states in writing" },
+      {
+        type: "p",
+        content:
+          "Palmetto's own help centre states that an agreement can be cancelled without penalty if a signed, dated written notice is received within 10 calendar days of signing. That is the company's stated position rather than a general legal right, and it is shorter than most homeowners assume. If you are inside that window, send the notice in a form that creates a record and keep proof of when it arrived. If you are outside it, that route is closed and the remaining options are the ones described below.",
+      },
+      {
+        type: "callout",
+        content:
+          "Send notice in writing even if you also call. A phone call does not create a record of what was said or when, and the date the notice was received is usually the fact that decides the argument.",
+      },
+      { type: "h2", content: "What Palmetto's own lease-end page says about leaving early" },
+      {
+        type: "p",
+        content:
+          "Palmetto's published guide to the end of a solar lease, last edited 17 August 2026, describes four end-of-term options: removal, a short renewal, a full renewal with new equipment, and a buyout at the system's fair market value. On leaving early, the same page is direct. Ending a lease before the term ends may carry an early termination fee, and even where there is no fee you may be responsible for the cost of removing the panels. At the scheduled end of the term, removal is described as costing nothing.",
       },
       {
         type: "p",
         content:
-          "The most frequent complaints against Palmetto Solar often center on the gap between what was promised during the sales process and what was actually delivered. Many homeowners report that sales representatives used high-pressure tactics, promising 'zero-dollar' electric bills and massive tax credits that never materialized. In reality, many customers find themselves with 'double bills'--one from their utility company and another from Palmetto or their financing partner, LightReach. This financial strain is often compounded by systems that underperform, sometimes producing only 50-60% of the energy guaranteed in the initial contract.",
+          "That asymmetry is the negotiation. The buyout figure is tied to fair market value rather than to the sum of the remaining payments, so it is worth requesting in writing with a stated expiry date, and worth comparing against what the system is actually producing.",
+      },
+      { type: "h2", content: "What the public complaint record actually shows" },
+      {
+        type: "p",
+        content:
+          "Palmetto's Better Business Bureau profile, read on 2 December 2026, showed 363 complaints filed in the previous three years and 171 in the previous twelve months. Complaint volume on its own does not establish that any individual sale was improper, and a company having complaints is not evidence about your contract. What the record is useful for is pattern. Read the complaints that describe your situation and note how the company responded, because that response is a reasonable preview of how it will handle yours.",
+      },
+      {
+        type: "p",
+        content:
+          "On litigation the position as of late 2026 is narrow and should not be overstated. There is no certified class action against Palmetto, no settlement fund and no claim form. Individual suits exist, including Edmonds v. Palmetto Solar, LLC in the Eastern District of California. Florida's Attorney General has taken action against other solar companies over deceptive practices, but those actions do not name Palmetto. If someone tells you that you are covered by a Palmetto class action settlement, that is not accurate as of this writing.",
+      },
+      { type: "h2", content: "What to do this week" },
+      {
+        type: "list",
+        items: [
+          "Pull the signed agreement, every addendum, the LightReach terms if they apply, and any Notice of Cancellation.",
+          "Find the notice clause and note the exact address, email address and delivery method it requires.",
+          "Download your production data and put it beside the savings figures in the proposal, using the same months and the same units.",
+          "Photograph any roof damage, water intrusion or equipment fault, with dates.",
+          "Put every request to Palmetto in writing and keep the delivery record.",
+        ],
+      },
+      {
+        type: "warning",
+        content:
+          "Do not stop paying while you dispute. A dispute does not pause a payment obligation, and a missed payment gives the other side a remedy that has nothing to do with whether your complaint is valid. Keep paying and keep the record.",
+      },
+      { type: "h2", content: "Where to file if Palmetto will not resolve it" },
+      {
+        type: "list",
+        items: [
+          "Your state Attorney General's consumer protection division.",
+          "The state contractor licensing board that licensed the installer.",
+          "The Better Business Bureau, which creates a record rather than an enforcement action.",
+          "The Consumer Financial Protection Bureau, if a lender or servicer is involved.",
+          "Your state consumer affairs department. In Palmetto's home state that is the South Carolina Department of Consumer Affairs.",
+        ],
+      },
+      { type: "h2", content: "The honest bottom line" },
+      {
+        type: "p",
+        content:
+          "Palmetto complaints are winnable in some situations and not others, and the difference is almost always documentary. If a written sales representation does not match what was installed or what you were billed, that gap is the case. If the agreement simply costs more than you expected and everything in it was disclosed, there may be no case at all, and the useful work is a buyout quote and a transfer plan rather than a dispute.",
       },
     ],
     faq: [
@@ -638,9 +769,9 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `How can I dispute Palmetto Solar’s claimed energy savings or production shortfalls in California?`, a: `Download production data from your inverter or monitoring portal, gather the signed proposal and savings projections, and contact Palmetto Solar’s support to request troubleshooting and revised production estimates. If Palmetto does not resolve the issue, file complaints with the Contractors State License Board, the California Public Utilities Commission consumer affairs branch, and the Attorney General, and consider alternative dispute options in your contract. You may have grounds for a consumer protection or warranty claim, and a legal review can determine whether small claims, arbitration, or other remedies are appropriate.` },
         ],
     relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
       "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
+      "how-to-get-out-of-a-solar-contract",
+      "solar-company-went-out-of-business",
     ],
   },
   {
@@ -1103,15 +1234,15 @@ export const blogArticlesBatch8: BlogPost[] = [
   },
   {
     slug: "freedom-forever-warranty-problems",
-    title: "Freedom Forever Warranty Problems: How to Escalate and Get Results",
+    title: "Freedom Forever Warranty Problems After Chapter 7: What Still Works",
     metaTitle:
-      "Freedom Forever Warranty Problems: How to Escalate and Get Results",
-    metaDescription: `Dealing with Freedom Forever warranty issues? Learn how to navigate the 25-year production guarantee, escalate service delays, and document a claim.`,
+      "Freedom Forever Warranty After Chapter 7: What Still Works",
+    metaDescription: `Freedom Forever is in Chapter 7, so its 25-year warranty is a claim against an estate. What still works, what to ask the lender, and what to do this week.`,
     category: "Company Complaints",
-    readTime: "9 min read",
+    readTime: "5 min read",
     publishDate: "March 2026",
     excerpt:
-      "Dealing with Freedom Forever warranty issues? Learn how to navigate the 25-year production guarantee, escalate service delays, and document a claim., and escalate your claim to get your solar system back online.",
+      "Freedom Forever filed Chapter 11 on 15 April 2026 and converted to Chapter 7 on 7 August 2026. The 25-year production guarantee is now a claim against an estate, so here is what actually still works and what to ask the lender.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",
@@ -1122,13 +1253,69 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "Freedom Forever is one of the largest solar installers in the United States, often touted for its massive scale and its signature 25-year production guarantee. However, for many homeowners, the promise of \"worry-free power\" has turned into a bureaucratic nightmare of unanswered emails, missed service appointments, and systems that sit dormant for months. When your solar panels aren't producing the energy you were promised, you aren't just losing out on environmental benefits; you are actively losing money every single day as your utility bills skyrocket while your solar loan payment remains due.",
+          "A Freedom Forever warranty problem is no longer a customer service problem, and the advice written before August 2026 no longer works. The company filed for Chapter 11 on 15 April 2026, the sale process closed without a buyer, and on 7 August 2026 the court converted all three debtor cases to Chapter 7. There is no operating installer left to dispatch a technician, so escalation through the company is no longer a route that exists.",
       },
-      { type: "h2", content: "Common Freedom Forever Warranty Problems" },
+      {
+        type: "stat-block",
+        stats: [
+          { value: "15 Apr 2026", label: "Chapter 11 filed" },
+          { value: "7 Aug 2026", label: "Converted to Chapter 7" },
+          { value: "16 Oct 2026", label: "General claim bar date, now passed" },
+        ],
+      },
+      {
+        type: "callout",
+        content:
+          "The 25-year production guarantee was Freedom Forever's own promise. There is no operating company left to perform it. That does not mean nothing survives, but what survives is different from what most homeowners expect, and it is worth finding out before paying anyone to chase the warranty.",
+      },
+      { type: "h2", content: "What the 25-year production guarantee is worth now" },
       {
         type: "p",
         content:
-          'The most frequent complaint from Freedom Forever customers involves the "service loop"--a cycle where a homeowner reports a system failure, only to be told that a technician will be assigned in 7 to 14 business days. In reality, these timeframes often stretch into months. We have seen cases where homeowners are told they cannot use third-party repair services because it would "void the warranty," yet Freedom Forever fails to provide their own technicians in a reasonable timeframe. This leaves the homeowner "held hostage" by a non-functioning system and a contract that prevents them from seeking outside help.',
+          "Freedom Forever promoted a 25-year production guarantee and a workmanship warranty. Both were the company's own contractual promises, and a promise from a company in Chapter 7 is a claim against an estate rather than a service you can schedule. The general bar date for filing a claim was 16 October 2026. If you did not file by then, a homeowner claim now would ordinarily be late, and the secured lender's position is large enough that an unsecured claim was never likely to produce a repair.",
+      },
+      {
+        type: "p",
+        content:
+          "Two things do survive, and both are worth pursuing. Manufacturer warranties on panels and inverters are issued by the equipment maker rather than the installer, and those usually remain valid for equipment defects regardless of what happened to the installer. And where the system was financed, the lender may have its own interest in keeping the asset productive, because a non-producing system is poor collateral.",
+      },
+      { type: "h2", content: "What actually happens to a broken system" },
+      {
+        type: "list",
+        items: [
+          "Identify who holds the loan, lease or power purchase agreement. It is usually not Freedom Forever, and that entity is still operating.",
+          "Contact the manufacturer of the failed component directly. Panel and inverter warranties are typically issued by the maker, not the installer.",
+          "Ask the finance partner what it will do about a system it financed. A financing partner can use its own contract remedies without asking the bankruptcy court for permission.",
+          "Get any repair or takeover offer in writing, with the scope and the price, before you sign anything.",
+        ],
+      },
+      { type: "h2", content: "Do you still owe the money?" },
+      {
+        type: "p",
+        content:
+          "Usually yes, and this is the part that surprises homeowners most. If the system was financed, the debt is owed to a lender, and that lender did not file for bankruptcy. If it was leased or held under a power purchase agreement, the agreement is typically held by the entity that owns the equipment, which may be a fund or a finance partner rather than the installer. In either case the obligation survives the installer.",
+      },
+      {
+        type: "callout",
+        content:
+          "Do not stop paying as a negotiating tactic. A dispute does not pause the obligation, and a payment default gives the lender a remedy that has nothing to do with the installer's failure.",
+      },
+      { type: "h2", content: "What to do this week" },
+      {
+        type: "list",
+        items: [
+          "Pull the agreement, the warranty documents and the financing papers, and write down who each one names.",
+          "Record every failed component with dates, and photograph it or export the production data.",
+          "Request the manufacturer warranty terms for the failed equipment in writing.",
+          "Ask the lender or servicer, in writing, what it will do about a system it financed.",
+          "Keep paying while you work it out.",
+        ],
+      },
+      { type: "h2", content: "The wider lesson, because this will happen again" },
+      {
+        type: "p",
+        content:
+          "Freedom Forever is not the only installer to have failed, and the structure that leaves homeowners exposed is identical every time. The installer sells and installs, a separate lender holds the debt, and the two are legally distinct companies. When the installer disappears the debt does not. That is why the useful question is never whether the installer is gone, but which entity holds your agreement and what that entity is contractually obliged to do.",
       },
     ],
     faq: [
@@ -1137,9 +1324,9 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `What should Florida homeowners do when Freedom Forever’s inverter or panels fail and warranty repairs are delayed?`, a: `Immediately document the failure with timestamps, photos, system logs, and all communication with Freedom Forever, then submit a written repair request under the warranty and keep proof of delivery. If repairs are unreasonably delayed, escalate the issue by filing complaints with the Florida Department of Business and Professional Regulation (for contractor issues) and the Florida Attorney General’s consumer protection office, and consider contacting a consumer advocacy or referral service to explore repair, replacement, or other remedies. A focused review of your warranty and repair history will help determine the best next steps.` },
         ],
     relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
+      "freedom-forever-solar-bankruptcy-what-homeowners-can-do-2026",
       "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
+      "how-to-get-out-of-a-solar-contract",
     ],
   },
   {
