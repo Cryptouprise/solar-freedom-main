@@ -176,3 +176,58 @@ Shell now emits <figure><a href="video">label</a><figcaption> instead of droppin
 - Mosaic: Ch.11 plan effective 22 Sep 2025; servicing → Solar Servicing LLC (Forbright subsidiary).
 - Never claim ranking/traffic/appointment improvement before 5 Dec 2026. GHL attribution = "feed unavailable".
 - Google deprecated FAQ rich results May 2026; FAQPage JSON-LD still valid and useful for Bing/AI engines.
+
+## UPDATE — HEAD is now `e223291` (was 270dc4a at the top of this file)
+Commits this session: `ee509e3` (CTAs + letter reframe + social + CTR + video) and
+`e223291` (internal links + build drift). Two more defects found and fixed:
+
+### Defect 3 — half the article library linked to no conversion page
+Measured across the 45 indexable blog articles: only 23 linked to ANY of
+/free-cancellation-letter, /how-it-works, /calculator, /compare. Individually:
+letter 8, how-it-works 9, calculator 10, compare 8. **22 articles linked to none.**
+
+Root cause was NOT a missing candidate list — HUB_LINKS already had all four. The
+related-resources list is capped at 12 and the blog_post branch fills it with
+5 related + 2 cities + blog hub + 3 rotated hubs + home, so the four conversion
+pages competed with 12 other hub links for 3 slots and usually lost.
+
+Fix: new `conversionLinksBlock()` in p4 emits a dedicated "Next Steps" nav.
+Result: **45/45 on all four, zero articles with no conversion link.**
+Deliberately did NOT widen the 12-link cap — a longer block on every article is
+worse for a reader, and conversion links should not be a rotation lottery.
+Guard: `server/conversionLinks.test.ts` (4 tests, reads BUILT output, asserts the
+actual nav markup so a URL in JSON-LD cannot satisfy it). Proven by disabling the
+block: guard named every affected article; restore passed.
+
+### Defect 4 — THE BUILD WAS SET TO DELETE A MONTH OF SHELL WORK (biggest find)
+The four `scripts/prerender.p1-p4.txt` source parts were **355 lines behind**
+`prerender.assembled.mjs`, because recent sessions edited only the assembled file.
+`prerender.mjs` regenerates the assembled file from the parts whenever a part is
+newer, so the next build would have **silently deleted**: the city hero registry,
+the redirect-source guard, the FAQ parity reader, the image + video emitters, and
+the company status parser.
+
+**Measured, not assumed:** running the assembler with a part newer than the
+assembled file dropped SOCIAL_LINKS_BLOCK (2→0), the video emitter (2→0) and the
+letter-page framing (1→0), and **31 tests went red.** All recovered from git.
+
+Fixed: `scripts/reconstruct-prerender-parts.mjs` inverts the assembler, splits the
+result back into four parts, then re-runs the assembler and asserts the output is
+**byte-identical** before keeping anything. Parts grew 1576 → 1912 lines. Forced
+regeneration by touching a part now leaves the assembled file identical to HEAD.
+
+**STANDING RULE (supersedes the note in "Key repo facts" below):** editing
+`prerender.assembled.mjs` alone is a temporary convenience, not a change. Any such
+edit MUST be followed by `node scripts/reconstruct-prerender-parts.mjs`.
+
+### Also fixed a false positive in my own measurement script
+`scripts/audit/measure-internal-links.mjs` v1 read only the FIRST nav on the page
+and reported "no change" after a fix that had worked. Corrected to count every
+internal link. Same failure mode as the ctaAnchors guard that matched its own
+comment: **a scanner that reads a slice of a document and reports on the document.**
+
+### Validation at HEAD e223291
+TSC clean; **96 test files, 907 passed, 3 skipped**; trust governance passed;
+build 583 pages; 20/20 built-output checks; change log **57 entries** in lockstep.
+Live site confirmed serving the ee509e3 batch (letter title, social links, no
+2,400 claim, "What is free here" section). e223291 deploys on the next publish.
