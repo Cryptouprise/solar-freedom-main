@@ -121,6 +121,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       ] },
       { type: "p", content: "For each one, the first two questions are the same: does the agreement set a written window for cancellation or notice, and has that window already closed? If it has closed, the available routes are contractual or fact-specific rather than automatic." },
       { type: "p", content: "State law sets different windows and remedies. Start with your own state: see our state solar-contract law guides for the statutory notice periods and the regulator that takes complaints." },
+      { type: "image", src: "https://breakyoursolarcontract.com/manus-storage/public/exit-path-v2_ee1b8801.png", alt: "Infographic summarising how the available exit path changes with the contract type and whether a written cancellation window is still open", caption: "The path depends on two things: whether a written window is still open, and which agreement you hold. Work top to bottom." },
       { type: "h2", content: "Step 1: What type of solar agreement do you have?" },
       { type: "list", items: [
         "Loan: you generally own the equipment and owe a lender under separate financing documents.",

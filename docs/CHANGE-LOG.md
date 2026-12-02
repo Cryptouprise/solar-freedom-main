@@ -1,4 +1,22 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-02 — Built in-article infographics at display width so the text is actually readable
+
+**Class:** content  |  **Confidence:** measured
+
+**Changed:**
+- scripts/render-infographic.mjs — new, renders an HTML infographic to PNG at a 2x device scale and sizes the viewport to the measured document height so no dead band appears at the bottom
+- client/src/data/blog.ts — the exit-path infographic replaced the placeholder in how-to-get-out-of-a-solar-contract, the highest-impression article with zero body visuals
+- client/src/data/blog-articles-batch9.ts — a diagram added to cancel-sunrun-solar-contract-before-installation, the second-highest-impression article with zero body visuals
+- scripts/insert-diagrams-1202.py and scripts/swap-hub-diagram.py — idempotent inserters, each run twice to confirm a second run makes no change
+
+**Why:**
+Every image in the library was an Unsplash photo, which is the same photo any competitor can license, so nothing in the articles was visually owned by this site. A decision infographic built from the article's own reasoning is unique, it is the element a reader screenshots, and it is the element an answer engine quotes when it cites the page. The trap was scale, and it was invisible in the source: designing on a large canvas produces a crisp file that becomes unreadable once the 768px column downscales it. Designing at roughly the display width removes the downscale entirely. Mermaid was abandoned for this job after measuring it, because its exports are always wide, its background theme variable is ignored by the renderer, and label sizing is not controllable enough to survive downscaling. HTML rendered to PNG gives full control of type size and matches the site's dark palette.
+
+**Verified:**
+Measured 2 Dec 2026 by screenshotting the live article at a 1440px viewport and reading the rendered image. The article body column is 768px wide. A 3120px Mermaid export scales by 0.246, so its 46px node labels rendered at 11px on screen and were unreadable. An HTML infographic authored at 1600px scaled by 0.48 and its 19px body text rendered at 9px. The same design authored at 800px displays at 768px, a scale of 0.96, so its 13 to 14px text renders at 13px and is legible. The first version was rejected by looking at the screenshot, not by reading the design file. Live visual inventory afterwards: 2 of the 67 indexable articles now carry a body infographic, both at 2x device scale, and 0 broken images across the 67.
+
+**Prevents recurrence:** scripts/render-infographic.mjs always renders at a 2x device scale and sizes the viewport to content, and the working rule recorded here is to author at about 800px so the article column never downscales the type below legibility.
+
 ## 2026-12-02 — Stopped stale database rows from hiding current articles
 
 **Class:** defect  |  **Confidence:** measured
