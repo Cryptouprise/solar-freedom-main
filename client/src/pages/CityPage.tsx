@@ -34,6 +34,16 @@ import { isVegasCityPath } from "@shared/vegasCampaign";
 import { getPriorityCityContent } from "@shared/priorityCityContent";
 import { isCompetitiveTexasCity } from "@shared/texasElectricMarket";
 import { suppressUnverifiedFirstPartyClaims } from "@shared/contentGovernance";
+/*
+ * The same FAQ data and cap the pre-render shell reads. Both renderers reading
+ * one file is the whole point: before 26 Nov 2026 the shell took city FAQs from
+ * shared/priority-city-content.json and this component took them from each
+ * city's localFaq array, so the six indexable cities outside the priority set
+ * shipped FAQ text to a reader with JavaScript and no FAQ at all to a crawler.
+ * See docs/six-city-faq-audit-2026-11-26.md.
+ */
+import CITY_FAQS from "@shared/city-faq.json";
+import FAQ_POLICY from "@shared/faq-policy.json";
 
 const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663287718525/46qo2AwgwNWJ4wJwr8EnH8/hero-bg-FmKRyibRwC4JGhU5naV2R2.webp";
 
@@ -511,15 +521,30 @@ export default function CityPage() {
     q: suppressUnverifiedFirstPartyClaims(item.q).trim(),
     a: suppressUnverifiedFirstPartyClaims(item.a).trim(),
   }));
-  const faqItems = governedLocalFaq.length > 0 ? governedLocalFaq : [
+  /*
+   * The shared per-city list wins where one exists. Its answers were written to
+   * match what each page already covers, and they replace localFaq content that
+   * carried unsourced legal assertions: three claims about what courts have
+   * held, one outcome promise, one invented complaint league table and one
+   * statute applied outside its scope. Each removal is recorded with its reason
+   * in shared/city-faq.json _legalReview. Cities without a shared entry keep
+   * their existing behaviour.
+   */
+  const sharedCityFaq = (CITY_FAQS.cities as Record<string, { q: string; a: string }[] | undefined>)[slug]
+    ?.map(item => ({
+      q: suppressUnverifiedFirstPartyClaims(item.q).trim(),
+      a: suppressUnverifiedFirstPartyClaims(item.a).trim(),
+    })) ?? [];
+  const governedCityFaq = sharedCityFaq.length > 0 ? sharedCityFaq : governedLocalFaq;
+  const faqItems = (governedCityFaq.length > 0 ? governedCityFaq : [
     { q: `What records should I gather for a solar contract review in ${city.name}, ${city.state}?`, a: 'Gather the signed agreement, loan or lease documents, disclosures, sales proposals, utility bills, installation records, and communications with the seller, installer, servicer, or lender.' },
     { q: `How long does a solar contract dispute take in ${city.state}?`, a: 'Timing varies with the agreement, facts, parties involved, selected process, and applicable law. No result or timeline can be determined before an individual review.' },
     { q: `Where can I verify solar-company complaint information for ${city.name}?`, a: `Check current records from the ${city.state} attorney general, the Consumer Financial Protection Bureau, the Federal Trade Commission, and other official regulators. Third-party ratings and complaint totals can change.` },
     ...(competitiveTexas
       ? [{ q: `What is the TDU delivery fee and why am I still paying it with solar?`, a: `In competitive Texas markets the Transmission and Distribution Utility (TDU) still delivers power to the home, and its delivery charge is not something solar panels remove. Ask the utility that delivers to your address for its current delivery tariff rather than relying on a quoted figure, because the charge varies by utility and by usage.` }]
       : []),
-    { q: `Can I sue my solar lender (GoodLeap, Mosaic) directly?`, a: `Under the FTC Holder Rule (16 CFR 433), you can assert claims against your lender for any violations committed by the solar dealer or installer. This includes TILA violations, misrepresentation, and fraud. The lender is liable up to the amount you have paid.` },
-  ];
+    { q: `Can I sue my solar lender (GoodLeap, Mosaic) directly?`, a: `Under the FTC Holder Rule (16 CFR 433), a lender can be answerable for violations committed by the dealer or installer that sold the agreement. Whether it applies to your agreement, and which claims it reaches, depends on the agreement and the facts. TILA governs credit transactions, so it does not reach a solar lease or a PPA.` },
+  ]).slice(0, FAQ_POLICY.maxRenderedItems);
 
   // Emit only page-verifiable navigation and FAQ data as structured data.
   const citySchemas: object[] = [

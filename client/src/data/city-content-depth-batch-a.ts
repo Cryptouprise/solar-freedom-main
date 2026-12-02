@@ -9,12 +9,12 @@ export const cityContentDepthBatchA: CityContentDepth[] = [
     localHook: "Austin's tech-savvy homeowner base was a prime target for solar sales companies between 2019 and 2023. The pitch was compelling: go green, save money, and lock in your energy costs. But Austin Energy's net metering program has limitations that were rarely disclosed, and many Austin homeowners are now paying more for solar than they paid for electricity. Texas law gives you real options.",
     marketStats: [
       { label: "Austin Solar Installs", value: "9,200+" },
-      { label: "Austin Energy Net Metering", value: "Limited capacity" },
+      { label: "Austin Energy Solar Credit", value: "Value of Solar" },
       { label: "Avg. Monthly Solar Payment", value: "$181" },
       { label: "TX AG Solar Complaints", value: "800+ statewide" },
     ],
     topComplaints: [
-      "Austin Energy's net metering program hit capacity — savings reduced",
+      "Savings projections assumed retail-rate export credits rather than Austin Energy's Value of Solar rate",
       "Payment higher than pre-solar Austin Energy bill",
       "Tax credit not applied as promised — loan balance increased in year two",
       "Dealer fees of 20–30% hidden in loan balance",
@@ -26,7 +26,7 @@ export const cityContentDepthBatchA: CityContentDepth[] = [
       { company: "Freedom Forever", issue: "Austin customers report dealer fees of 20–25% baked into loan balances without clear disclosure." },
       { company: "GoodLeap", issue: "Austin homeowners report GoodLeap loan structures where the tax credit balloon payment was not clearly explained." },
     ],
-    whyItHappens: "Austin's progressive, environmentally-conscious homeowner base made it an attractive market for solar sales companies. The combination of Austin Energy's net metering program and Texas's strong sunshine made the savings pitch compelling. But Austin Energy's net metering program has a capacity cap, and many homeowners were not told that the program could fill up or that their savings projections depended on it remaining available. Austin's significant tree canopy also creates shading issues that reduce solar production.",
+    whyItHappens: "Austin's progressive, environmentally-conscious homeowner base made it an attractive market for solar sales companies. The combination of Austin Energy's solar credit and Texas's strong sunshine made the savings pitch compelling. But Austin Energy applies a Value of Solar credit rather than simple net metering, and it is a municipal utility outside the competitive retail market, so a projection built on retail-rate export credits or on another Texas utility's rates would not describe an Austin account. Austin's significant tree canopy also creates shading issues that reduce solar production.",
     stateLawExpanded: "Austin homeowners are protected by the Texas Deceptive Trade Practices Act (DTPA), Texas Business & Commerce Code § 17.46. The DTPA prohibits false, misleading, or deceptive acts in connection with any consumer transaction. Remedies include actual damages, up to three times actual damages for knowing violations, and attorney's fees. The FTC Cooling-Off Rule also applies to contracts signed at your home.",
     localFaq: [
       { q: "Can I cancel a solar contract in Austin, Texas?", a: "Yes. Austin homeowners have several options depending on their contract type: legal cancellation based on misrepresentation or TILA violations, negotiated buyout, or transfer to a home buyer. A free case review identifies which options apply to your specific agreement." },

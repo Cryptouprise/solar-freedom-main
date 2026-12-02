@@ -273,3 +273,83 @@ already ship FAQPage schema with exact shell/rendered parity:
 Each page's single `application/ld+json` block carries `WebPage`,
 `BreadcrumbList`, `Article` and `FAQPage`. Nothing was missing. The only reason
 these four pages did not already have it is that none of them lacked it.
+
+---
+
+## Six indexable city pages — facts verified and assertions rejected (26 Nov 2026)
+
+### Facts that were verified and are now published
+
+**Austin Energy applies a Value of Solar credit to total generation, not only to
+exports.** The credit is applied to all electricity the system generates while
+consumption is billed at standard tiered rates. Source:
+`austinenergy.com/green-power/solar-solutions/value-of-solar-rate/FAQs`.
+
+**Austin Energy's 30 MW-ac limit belongs to the Solar Standard Offer Program,
+which requires the host to be a commercial customer.** It is a funding limit on
+a commercial incentive, not a cap on residential Value of Solar credits. Source:
+`austinenergy.com/green-power/solar-solutions/solar-standard-offer-program`.
+
+**Middle Tennessee Electric credits exported generation through a TVA contract
+at roughly 2 cents per kilowatt-hour, and the contract process can take two to
+three months.** Its own guidance also states that an average residential system
+in the Tennessee Valley is about 10 kW and may take at least 26 years to pay
+off, and that some members may not break even. Source:
+`mte.com/solar-frequently-asked-questions`.
+
+**Mosaic's Chapter 11 plan took effect 22 September 2025, and Forbright Bank's
+subsidiary Solar Servicing LLC acquired the loan-servicing operations with
+borrowers' payment terms and schedules unchanged.** Ownership of the servicer is
+not ownership of every loan, so the site no longer says the business is owned by
+Forbright. Sources: Kroll restructuring docket, Document 769; Forbright Bank
+newsroom, 22 September 2025.
+
+**The Ohio Attorney General filed an action against G3 Solar on 12 January
+2026** in Franklin County Common Pleas Court alleging violations of the Consumer
+Sales Practices Act and the Home Solicitation Sales Act over high-pressure sales
+and misleading savings claims. Source: `ohioattorneygeneral.gov`, news release,
+12 January 2026.
+
+**The federal residential clean energy credit is nonrefundable, unused credit
+may be carried forward, and the credit is not available for property placed in
+service after 31 December 2025.** Source:
+`irs.gov/credits-deductions/residential-clean-energy-credit`, page reviewed
+23 November 2026.
+
+**California's net billing tariff changed the credit for exported power, not the
+value of self-consumption.** Onsite generation is used to serve onsite load
+first, as under net metering. Source: `cpuc.ca.gov` net energy metering and net
+billing page.
+
+### Assertions that were rejected rather than published
+
+**No solar-specific fifth-working-day cancellation right exists in Civil Code
+section 1789.16.** That section governs credit services organisation contracts.
+A solar agreement does not fall within it merely because it concerns solar
+equipment or financing.
+
+**SB 784 was not enacted.** Its official history shows the latest action as
+13 August 2026, held in committee and under submission. No page on this site may
+rely on it.
+
+**The starting event for the section 1689.6 period is receipt of a signed and
+dated copy that complies with section 1689.7, not the act of signing**, for a
+covered home-solicitation home improvement contract. The applicable notice for
+those contracts is 12-point boldface under section 1689.7(a)(4); the 10-point
+statement and detachable form in section 1689.7(a)(1) and (c)(1) expressly
+except contracts written under Business and Professions Code sections 7151.2 and
+7159.10.
+
+**Business and Professions Code section 7031 is a compensation remedy, not
+automatic rescission.** Subsection (a) bars an unlicensed contractor from suing
+to collect; subsection (b) permits recovery of compensation paid to that
+contractor; subsection (e) allows substantial compliance only for a previously
+licensed contractor. It does not cancel a separate loan or guarantee a refund.
+
+**Civil Code section 1632 expressly excludes home improvement contracts** under
+section 1632(g)(2), so it does not reach the installation contract itself. A
+separate financing agreement may be covered, subject to its own disclosure rules
+and exceptions. Section 1632(k)(1) provides a rescission remedy for covered
+noncompliance rather than automatic voidness, and section 1689.7(a)(4)
+separately requires covered home-solicitation contracts to use the language of
+the oral sales presentation.

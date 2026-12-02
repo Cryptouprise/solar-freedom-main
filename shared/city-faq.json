@@ -1,0 +1,182 @@
+{
+  "_why": "Six indexable city pages shipped no FAQ anywhere: they are the only indexable cities outside the 21 priority guides, and scripts/prerender.assembled.mjs sources city FAQ content from shared/priority-city-content.json alone, so a crawler that does not run JavaScript saw no FAQ and no FAQPage JSON-LD on any of them. Verified 26 Nov 2026 in dist/public: all six reported shell-faq-section=0, h3=0, FAQPage=0, while the runtime React component rendered an FAQ from each city's localFaq array in its city-content-depth file. The two renderers read from different sources, which is why the gap existed.",
+  "_authority": "This file is the single authoritative source for the six cities below. Both the pre-render shell and the runtime client read it, so the two paths cannot disagree the way they did before. The equivalent localFaq arrays in the city-content-depth files are superseded for these six slugs and are left in place only so nothing is deleted; the renderers prefer this file.",
+  "_drafting_rules": "Every answer states what a document, a statute or a utility says, or what a reader should check. No answer promises an outcome, a timeline or a result, and no answer states what this site has done for anyone. Where a legal provision is named it is named as the provision usually raised and its application is left to an individual review. Verified facts and their sources are recorded in docs/six-city-faq-audit-2026-11-26.md and docs/sources-verified-2026-11-26.md.",
+  "_legalReview": [
+    {
+      "city": "san-francisco-ca",
+      "item": "Existing depth FAQ asserted that California courts have recognized failure of consideration as grounds to void a financing agreement. Removed from the shipped FAQ rather than rewritten, because the assertion cites no case and characterises the strength of a defence. Replaced with a statement about what the documents do and do not resolve.",
+      "status": "removed-from-faq"
+    },
+    {
+      "city": "youngstown-oh",
+      "item": "Existing depth FAQ asserted that Ohio courts have awarded rescission where production shortfalls were caused by inflated projections. Removed: it cites no case, and it treats the Consumer Sales Practices Act as a production-guarantee remedy, which it is not. Replaced with the two provisions actually raised in Ohio solar complaints plus the January 2026 Attorney General action.",
+      "status": "removed-from-faq"
+    },
+    {
+      "city": "santa-ana-ca",
+      "item": "The superseded depth FAQ promised that a reader may be entitled to full rescission and return of all payments, and stated that an unlicensed contractor cannot enforce the contract. Counsel review confirmed Business and Professions Code section 7031 bars an unlicensed contractor from suing to collect and permits recovery of compensation paid to that contractor, subject to statutory exceptions, and that it does not by itself cancel a separate solar loan or guarantee a refund.",
+      "status": "corrected-per-counsel-review"
+    },
+    {
+      "city": "san-jose-ca",
+      "item": "The superseded depth FAQ asserted a ranked list of the most-complained-about companies in San Jose attributed to CPUC, BBB and Santa Clara County DA data. No such comparative ranking is published by any of those bodies, and the page's own state-law paragraph repeated an unsourced count of complaints to the Santa Clara County district attorney. The ranking was replaced with a statement of where each record actually lives, and the unsourced count was removed.",
+      "status": "removed-and-reviewed"
+    },
+    {
+      "city": "austin-tx",
+      "item": "Existing depth FAQ named TILA violations as a cancellation route for a reader's contract type. TILA governs credit transactions, so it does not reach a solar lease or a PPA. The replacement no longer presents TILA as a general route.",
+      "status": "removed-from-faq"
+    },
+    {
+      "city": "murfreesboro-tn",
+      "item": "The page's own market statistics and complaint list state a Tennessee payback period of 10 to 15 years. Middle Tennessee Electric's published guidance states an average Tennessee Valley system may take at least 26 years to pay off and that some members may not break even. The FAQ uses the utility's figure. The page's other figures should be reconciled to the same source.",
+      "status": "page-copy-discrepancy"
+    },
+    {
+      "city": "santa-ana-ca",
+      "item": "The superseded depth FAQ stated that a reader who negotiated in Spanish has the right to rescind. Counsel review confirmed Civil Code section 1632 expressly excludes home improvement contracts, that a separate financing agreement may be covered subject to the statute's disclosure rules and exceptions, that section 1632(k)(1) provides a rescission remedy for covered noncompliance rather than automatic voidness, and that section 1689.7 separately requires covered home-solicitation contracts to use the language of the oral sales presentation.",
+      "status": "corrected-per-counsel-review"
+    },
+    {
+      "city": "san-francisco-ca",
+      "item": "California Civil Code section 1789.16 was checked and does not create a solar-specific fifth-working-day cancellation right; it governs credit services organisation contracts. SB 784 was not enacted; the official history's latest action is 13 August 2026, held in committee and under submission. The cancellation answer therefore states the section 1689.6 position and the section 1689.7(g) condition, and no answer on this site relies on SB 784.",
+      "status": "verified-negative"
+    },
+    {
+      "city": "youngstown-oh",
+      "item": "The federal residential clean energy credit is nonrefundable, unused credit may be carried forward, and the credit is not available for property placed in service after December 31, 2025. The FAQ states those limits rather than treating the credit as a payment toward a loan balance.",
+      "status": "verified"
+    }
+  ],
+  "cities": {
+    "austin-tx": [
+      {
+        "q": "Who supplies electricity in Austin, and does that change my solar agreement?",
+        "a": "Austin is served by Austin Energy, a municipally owned utility that did not opt into Texas retail competition. An Austin homeowner therefore cannot choose a competitive retail electric provider the way a customer in Dallas or Houston can. That matters to a savings projection because the rate structure, the credit for solar generation and the delivery charges are set by the municipal utility rather than by a competitive market."
+      },
+      {
+        "q": "How does Austin Energy credit my home's solar production?",
+        "a": "Austin Energy uses a Value of Solar bill credit rather than simple net metering. The credit applies to all the electricity your solar system generates, not only the power exported to the grid, while the electricity you use is billed at standard tiered rates. Compare the production and credit-rate assumptions in your proposal against your Austin Energy bills and the applicable rate. The separate Solar Standard Offer incentive's 30 MW-ac funding limit concerns commercial host projects, not a cap on residential Value of Solar credits."
+      },
+      {
+        "q": "My Austin system produces less than the proposal predicted. What should I check?",
+        "a": "Compare the written production estimate against actual monitoring data, then look at what the site assessment recorded about roof orientation, tree canopy and shading. Austin's tree cover is a common reason a system falls short of a projection, and the question is whether the assessment accounted for it. Gather the proposal, the monitoring history and any correspondence about the shortfall."
+      },
+      {
+        "q": "Can I cancel an Austin solar contract?",
+        "a": "Whether a cancellation right exists depends on the agreement type, the disclosures and the facts. Texas law does not provide a general cancellation right for a signed contract beyond any period the agreement itself states, and the state's Deceptive Trade Practices Act addresses deceptive acts rather than creating a cancellation right as such. A federal cooling-off rule can apply to a sale made at the home. The practical first step is to identify what was represented in writing and compare it with what the agreement says."
+      },
+      {
+        "q": "What records should I gather before requesting a review?",
+        "a": "The signed agreement and any financing documents, the sales proposal with its production estimate, Austin Energy bills and any interconnection or program paperwork, monitoring data, and emails or messages describing what was promised. A written timeline of the sale, installation and billing events is useful because the dates matter."
+      }
+    ],
+    "murfreesboro-tn": [
+      {
+        "q": "Who is my electric utility in Murfreesboro, and why does it matter?",
+        "a": "Most of Murfreesboro and Rutherford County is served by Middle Tennessee Electric, a member-owned cooperative, rather than directly by TVA. Its rates, its interconnection requirements and its treatment of exported solar power are set for its own service territory. A projection built on TVA-direct figures or on Nashville Electric Service rates would not describe an account served by Middle Tennessee Electric."
+      },
+      {
+        "q": "How does Middle Tennessee Electric credit the power my system sends back to the grid?",
+        "a": "Middle Tennessee Electric states that members may contract with TVA through the Dispersed Power Production program to sell excess generation for roughly 2 cents per kilowatt-hour, and that the contract process can take two to three months. That is not net metering at the retail rate. A proposal that valued exported power at or near the retail rate would overstate the benefit, and the difference grows with the share of production that is exported rather than used in the home."
+      },
+      {
+        "q": "How long does payback actually take in the Tennessee Valley?",
+        "a": "Middle Tennessee Electric's published guidance states that an average residential system in the Tennessee Valley is about 10 kW and may take at least 26 years to pay off, and that some members may not break even depending on energy use, system size and maintenance costs. Any proposal showing a materially shorter payback should be compared against that figure and against the assumptions behind it."
+      },
+      {
+        "q": "What is the lien my solar company filed against my home?",
+        "a": "A UCC-1 financing statement is a public filing that gives a lender a claim against the equipment or the proceeds of the agreement, and it commonly surfaces during a sale or a refinance. Ask the lender for the filing itself and read what collateral it names, then read what the financing agreement says about it. If the filing or its effect on a future sale was not explained before signing, that is a question worth putting in writing to the lender."
+      },
+      {
+        "q": "Can I cancel if the savings projections used the wrong utility's rates?",
+        "a": "Tennessee's Consumer Protection Act addresses deceptive acts or practices in consumer transactions, and a projection built on a different utility's rate data is a discrepancy you can document rather than merely assert. Whether it supports a claim depends on the agreement, the disclosures and the facts. Gather the original proposal, twelve months of Middle Tennessee Electric bills, and the sales communications."
+      }
+    ],
+    "san-francisco-ca": [
+      {
+        "q": "My SunPower system has been offline since the bankruptcy. Do I still have to pay?",
+        "a": "An obligation under a financing agreement is separate from the installer's or the manufacturer's warranty, so a bankruptcy does not end it automatically. What changes is the practical position: a system with no monitoring and no warranty service is not delivering what the agreement was written to pay for. Read what the financing agreement says about the equipment and about servicing, and keep a dated record of every service request that went unanswered."
+      },
+      {
+        "q": "Does California law give me a way out after the cancellation window has passed?",
+        "a": "Possibly. For a covered home-solicitation home improvement contract, Civil Code section 1689.6 generally allows cancellation until midnight of the third business day after you receive a signed and dated contract that complies with section 1689.7. For buyers age 65 or older, the period is five business days for contracts entered into on or after January 1, 2021. Section 1689.7(g) says the buyer may cancel until the seller complies with that section. Check the contract type, when you received the signed copy, and the required cancellation notice and sales-language requirements before assuming the window has closed."
+      },
+      {
+        "q": "Can I cancel if my system underperforms because of fog or shading?",
+        "a": "A projection that did not account for documented local shading or fog is a discrepancy you can measure, because the site assessment should have recorded those conditions. Whether the discrepancy supports a remedy depends on what the proposal promised, what the disclosures said and what the agreement provides. Compare the written production estimate against monitoring data and keep the assessment that was done."
+      },
+      {
+        "q": "What if HOA approval was never obtained for the installation?",
+        "a": "If the installation required approval from a homeowners association and none was obtained, that raises both a compliance question and a question about who was responsible for getting it. Check the agreement for who took on permitting and approvals, and check the association's own records for any application. An unapproved installation can also affect a later sale of the property."
+      },
+      {
+        "q": "What should I look at in a financing disbursement?",
+        "a": "Read the disbursement terms in the financing agreement and compare the dates against the installation record: when the system was installed, when it was commissioned and when it began producing. Whether a disbursement made before the system was operational is a violation depends on the agreement and the applicable law, so the useful step is to establish the dates from documents rather than from recollection."
+      }
+    ],
+    "san-jose-ca": [
+      {
+        "q": "My installer went out of business but the lender is still collecting. What are my options?",
+        "a": "The installation contract and the financing agreement are separate documents, so an installer's failure does not end the loan by itself. What matters is whether the system performs as the agreement promised and whether the disclosures and notices required in connection with the financing were delivered. The FTC Holder Rule, 16 CFR 433, is the provision most often raised when a lender is asked to answer for the dealer's conduct, and California's Consumer Legal Remedies Act is the state provision most often raised. Whether either applies to your agreement is a question for an individual review."
+      },
+      {
+        "q": "Mosaic went through Chapter 11. What happened to my loan?",
+        "a": "Mosaic Sustainable Finance Corporation and certain affiliates' Chapter 11 plan took effect on September 22, 2025. Forbright Bank announced that its wholly owned subsidiary, Solar Servicing LLC, acquired Mosaic's loan-servicing operations and that borrowers' payment terms and schedules remained unchanged. The bankruptcy filing did not automatically discharge your loan. Ask your current servicer for your account history and confirm the loan owner and the current payment instructions."
+      },
+      {
+        "q": "Where can I check a solar company's complaint record myself?",
+        "a": "Different records live in different places. The Contractors State License Board holds licence and disciplinary history, the California Public Utilities Commission holds utility-related complaints, the Consumer Financial Protection Bureau holds consumer complaint data on financial products, and the Better Business Bureau holds its own complaint files. None of them publishes a comparative ranking of solar companies, so check the specific company you are dealing with and note that complaint totals change over time."
+      },
+      {
+        "q": "What documents should I gather for a San Jose review?",
+        "a": "The signed installation agreement, the financing agreement together with its disclosures, any cancellation notice that was provided, the sales proposal with its production estimate, monitoring data, and correspondence about performance, service or billing. Where a required notice or disclosure is missing from the file, that absence is itself worth recording with the date you checked."
+      }
+    ],
+    "santa-ana-ca": [
+      {
+        "q": "How does NEM 3.0 affect my savings in Santa Ana?",
+        "a": "Southern California Edison moved to the net billing tariff under NEM 3.0, which changed how exported power is credited rather than changing the value of the power the home uses itself. A proposal built on earlier export-credit assumptions would overstate the value of exported power. Because self-consumption is unaffected, the size of any gap depends on how much of the projection relied on exports rather than on power used on site."
+      },
+      {
+        "q": "What are my rights if the installer was unlicensed?",
+        "a": "Business and Professions Code section 7031 generally bars a contractor who was not duly licensed throughout license-required work from suing to collect compensation. It also permits a person who used an unlicensed contractor to bring an action to recover compensation paid to that contractor, subject to the statute's exceptions. It does not by itself establish that a separate solar loan is canceled or that every payment will be refunded. Check the contractor entity's CSLB license history, the license classification and the dates of the work, and have the agreements and payment records reviewed."
+      },
+      {
+        "q": "The salesperson negotiated with me in Spanish but the contract was in English. Does that matter?",
+        "a": "Yes, the sales language matters, but the type of agreement matters too. Civil Code section 1632 requires advance translations for specified transactions negotiated primarily in Spanish, Chinese, Tagalog, Vietnamese or Korean, but it excludes home improvement contracts. A separate financing agreement may be covered, subject to the statute's disclosure rules and exceptions. Section 1689.7 separately requires covered home-solicitation contracts to use the language principally used in the oral sales presentation. Keep the installation contract, financing documents and records of the sales language for review; the documents and facts determine whether a rescission remedy is available."
+      },
+      {
+        "q": "My system underperforms and shading was never discussed. What should I check?",
+        "a": "Look at the site assessment for whether roof orientation, neighbouring buildings and trees were recorded, then compare the written production estimate against monitoring data. In a dense urban area, shading is a common reason actual output falls short of a projection, and the question is whether the assessment addressed the conditions that exist on the roof."
+      },
+      {
+        "q": "What if HOA approval was never obtained?",
+        "a": "Check the agreement for who was responsible for permits and approvals, and check the association's records for any application that was filed. If approval was required and never obtained, that raises a compliance question and can affect a later sale. It also bears on who is answerable for the position the installation is now in."
+      }
+    ],
+    "youngstown-oh": [
+      {
+        "q": "Is solar worth it in Youngstown given the weather?",
+        "a": "Youngstown's solar resource is below the national average, so a projection built on national figures rather than local production data would overstate output. The National Renewable Energy Laboratory's PVWatts tool produces an estimate for a specific address, system size, tilt and orientation, and running it for the same system the proposal describes is a reasonable check on the proposal's numbers."
+      },
+      {
+        "q": "I was told the system would pay for itself in 7 years. How do I check that?",
+        "a": "Rebuild the arithmetic from the documents: the monthly payment, the term, any annual escalator, the projected production, the rate the proposal assumed for grid electricity, and whether exported power was valued at the retail rate. Then compare the assumed rate against what you actually pay your utility. In a market with relatively low utility rates and below-average solar output, a short payback depends on assumptions that are easy to get wrong."
+      },
+      {
+        "q": "My solar company went out of business. What are my rights in Ohio?",
+        "a": "Ohio's Consumer Sales Practices Act addresses deceptive acts or practices in consumer transactions, and the Home Solicitation Sales Act governs sales made at the home and includes a right to cancel within three business days. Those are the two provisions most often raised in Ohio solar complaints. Where the system was financed, the FTC Holder Rule, 16 CFR 433, is the provision usually raised when a lender is asked to answer for the dealer's conduct. In January 2026 the Ohio Attorney General filed an action against a residential solar company alleging violations of both the Consumer Sales Practices Act and the Home Solicitation Sales Act."
+      },
+      {
+        "q": "The federal tax credit was applied to my loan balance but I did not owe enough tax to use it.",
+        "a": "The residential clean energy credit is nonrefundable, so it cannot reduce tax below zero or produce a refund larger than the tax owed for that year, and unused credit can be carried forward to later years. The credit is not available for property placed in service after December 31, 2025. If a proposal assumed the credit would pay down the loan balance, read what the financing agreement actually says about it. Whether a mismatch between the two was disclosed during the sale is a factual question about what was said and what the documents showed."
+      },
+      {
+        "q": "What should I do if my roof was damaged during installation?",
+        "a": "Photograph the damage with dates as soon as it is noticed, and put the claim in writing to the installer and, where the system was financed, to the lender as well. A workmanship problem is a contract matter. In a market where companies have exited or sold their contracts, a written record created early matters more than usual because it establishes the condition and the date before any question arises about who is responsible."
+      }
+    ]
+  }
+}

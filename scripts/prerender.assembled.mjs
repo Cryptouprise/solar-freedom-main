@@ -103,6 +103,45 @@ const HOME_FAQS = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/home-faq.json"), "utf-8")
 );
 /**
+ * FAQ content for the six indexable city pages that are not priority guides.
+ *
+ * Measured 26 Nov 2026 in dist/public: austin-tx, murfreesboro-tn,
+ * san-francisco-ca, san-jose-ca, santa-ana-ca and youngstown-oh each reported
+ * shell-faq-section=0, h3=0 and FAQPage=0. They were the only indexable cities
+ * outside the 21 priority guides, and this script sourced city FAQ content from
+ * shared/priority-city-content.json alone, so the 21 priority guides were
+ * exactly the 21 cities with an FAQ in the shell. The hydrated client rendered
+ * an FAQ on all six from a different file (the city's localFaq array in
+ * client/src/data/city-content-depth-*.ts), so the two renderers disagreed by
+ * construction: a non-JS crawler saw no FAQ, no FAQPage markup described one,
+ * and a reader with JavaScript saw one.
+ *
+ * This file is the single source both renderers now read, keyed by city slug.
+ * Plain JSON because this script parses source text rather than importing it.
+ * Every answer states what a document, statute or utility says; the legal
+ * assertions that could not be sourced were removed rather than softened, and
+ * the reasoning for each removal is recorded in the file's _legalReview block.
+ */
+const CITY_FAQS = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/city-faq.json"), "utf-8")
+);
+/**
+ * The FAQ a city page should publish. A priority guide's reviewed list wins
+ * because those 21 cities have sourced answers of their own; every other city
+ * falls back to the shared per-slug list and then to nothing. Returning
+ * undefined rather than an empty array keeps the FAQ section and the FAQPage
+ * block from being emitted at all, which is what the JSON-LD emitter tests for.
+ */
+function cityFaqFor(slug, guide) {
+  if (Array.isArray(guide?.faq) && guide.faq.length > 0) return guide.faq;
+  const rows = CITY_FAQS.cities?.[slug];
+  if (!Array.isArray(rows) || rows.length === 0) return undefined;
+  return rows.slice(0, MAX_FAQ_ITEMS).map(item => ({
+    q: item.q,
+    a: suppressUnverifiedFirstPartyClaims(item.a),
+  }));
+}
+/**
  * How many FAQ items a blog page may render and mark up. Read from the shared
  * policy file so the pre-render shell and the client cannot drift apart again.
  * On 26 Nov 2026 the shell was emitting up to 8 while the client rendered 5,
@@ -668,7 +707,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       geo: { city: city.name, region: city.stateCode || undefined },
       heroImage: cityHeroFor(city.slug),
       heroAlt: `Solar contract help for homeowners in ${cityLabel}`,
-      faq: guide?.faq,
+      faq: cityFaqFor(city.slug, guide),
       citations: guide?.sources.map(source => source.url),
       cityData: { state: city.state, stateCode: city.stateCode, stateLaw: city.stateLaw, population: city.population, solarActivity: city.solarActivity, companies: city.companies },
     };
@@ -1197,6 +1236,18 @@ function buildCityUniqueContent(meta, urlPath) {
     ? `<a href="/solar-contract-laws/${stateSlug}">${escapeHtml(stateName)} solar contract law resource</a>`
     : `dedicated ${escapeHtml(stateName)} law resource`;
 
+  /*
+   * FAQ markup for templated cities. Before 26 Nov 2026 this function returned
+   * no FAQ section at all, so every non-priority city page shipped without FAQ
+   * text and without FAQPage structured data even though the hydrated client
+   * rendered an FAQ on the same URL. The rows are capped at the shared policy
+   * number so the shell can never describe a question the client hides.
+   */
+  const faq = (meta.faq || [])
+    .slice(0, MAX_FAQ_ITEMS)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .join("");
+
   return `
       <h2>Solar contract questions in ${escapeHtml(cityName)}</h2>
       <p>${escapeHtml(cityName)} is a ${escapeHtml(solarActivity.toLowerCase())} solar market in ${escapeHtml(stateName)}, with an estimated ${escapeHtml(population)}. If a solar agreement, production promise, billing issue, or transfer requirement is causing concern, start with the signed documents and the facts specific to the installation rather than relying on a general online answer.</p>
@@ -1224,7 +1275,8 @@ function buildCityUniqueContent(meta, urlPath) {
       ${companies ? `<ul>${companies}</ul>` : ''}
 
       <h2>Practical next step</h2>
-      <p>Keep a written timeline of the sale, installation, billing, and service events. A fact-specific review can help identify which questions to raise, what documents are missing, and whether a local or state-level resource may be relevant.</p>`;
+      <p>Keep a written timeline of the sale, installation, billing, and service events. A fact-specific review can help identify which questions to raise, what documents are missing, and whether a local or state-level resource may be relevant.</p>
+      ${faq ? `<section class="faq-section"><h2>Frequently asked questions</h2>${faq}</section>` : ''}`;
 }
 
 function buildCompanyUniqueContent(meta) {

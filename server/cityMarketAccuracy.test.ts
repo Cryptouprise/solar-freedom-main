@@ -135,9 +135,16 @@ describe("city FAQ trust governance", () => {
     expect(source).toMatch(
       /const governedLocalFaq = \(depth\?\.localFaq \?\? \[\]\)\.map\(item => \(\{/,
     );
-    // Both halves of every pair pass through governance.
-    const governed = source.match(/suppressUnverifiedFirstPartyClaims\(item\.[qa]\)\.trim\(\)/g) ?? [];
-    expect(governed).toHaveLength(2);
+    // Check the actual localFaq mapping, not the whole file. A whole-file
+    // count failed when the shared source added a second governed mapping.
+    const localMapping = source.match(/const governedLocalFaq = ([\s\S]*?)\n  \}\)\);/)?.[1];
+    expect(localMapping).toBeDefined();
+    expect(localMapping).toContain('q: suppressUnverifiedFirstPartyClaims(item.q).trim()');
+    expect(localMapping).toContain('a: suppressUnverifiedFirstPartyClaims(item.a).trim()');
+    const sharedMapping = source.match(/const sharedCityFaq = ([\s\S]*?)\n  const governedCityFaq/)?.[1];
+    expect(sharedMapping).toBeDefined();
+    expect(sharedMapping).toContain('q: suppressUnverifiedFirstPartyClaims(item.q).trim()');
+    expect(sharedMapping).toContain('a: suppressUnverifiedFirstPartyClaims(item.a).trim()');
   });
 
   it("no depth file ships a first-party outcome claim", () => {

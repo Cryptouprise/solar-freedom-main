@@ -83,12 +83,12 @@ export const CITY_DEPTH_BATCH_E: CityDepthData[] = [
       "SunPower bankruptcy left SF homeowners with no warranty service and non-functional monitoring",
       "System produces far less than projected due to fog and shading — savings projections were fraudulent",
       "HOA approval was never obtained — installation may be legally unauthorized",
-      "GoodLeap loan disbursed before system was operational — TILA violation",
+      "GoodLeap loan disbursed before system was operational",
       "Sunrun escalator clause increased payments 2.9% annually — never disclosed at signing",
-      "Mosaic Solar Loans bankruptcy left SF borrowers with no servicer contact information",
+      "Mosaic loan servicing moved to Solar Servicing LLC after the Chapter 11 plan took effect in September 2025",
     ],
     stateLawExpanded:
-      "California's CLRA and UCL provide broad remedies for SF homeowners who were misled about solar savings, system performance, or financing terms. The Civil Code 1689.7(g) extension is particularly worth checking — if the cancellation notice was missing or defective, the right to cancel can survive long past the signing date. The California Solar Consumer Protection Guide (CPUC) also requires dealers to provide specific disclosures about shading, production estimates, and escalator clauses. Violations of these disclosure rules are actionable under the UCL.",
+      "California's CLRA and UCL provide broad remedies for SF homeowners who were misled about solar savings, system performance, or financing terms. The Civil Code 1689.7(g) condition is particularly worth checking — the buyer may cancel until the seller complies with that section. The CPUC publishes a California Solar Consumer Protection Guide that sets out the disclosures dealers are expected to make about shading, production estimates and escalator clauses. Whether a particular omission is actionable is a question for an individual review.",
     companyProblems: [
       {
         company: "SunPower (Bankrupt Aug 2024)",
@@ -134,20 +134,20 @@ export const CITY_DEPTH_BATCH_E: CityDepthData[] = [
     localHook:
       "San Jose sits at the heart of Silicon Valley's solar market — and at the center of some of its worst consumer fraud. Mosaic Solar Loans, which filed for Chapter 11 bankruptcy in June 2025, financed a disproportionate number of San Jose contracts through its tech-forward app-based approval process. GoodLeap, headquartered nearby in Roseville, processed thousands more. If your installer is gone and your lender is in bankruptcy, California law may give you a path to cancel your entire agreement.",
     topComplaints: [
-      "Mosaic Solar Loans bankruptcy (June 2025) left San Jose borrowers with no servicer",
-      "GoodLeap loan approved before installation was complete — TILA violation",
+      "Mosaic's Chapter 11 plan took effect in September 2025 and its loan servicing moved to Solar Servicing LLC",
+      "GoodLeap loan approved before installation was complete",
       "SunPower dealer network collapsed — San Jose homeowners have no warranty service",
       "Freedom Forever promised net-zero electric bill — homeowner paying $320/month combined",
       "Required cancellation notice and disclosure documents missing from multiple San Jose GoodLeap loans",
       "Sunrun door-to-door sales in Willow Glen used misleading government program language",
     ],
     stateLawExpanded:
-      "California's disclosure rules are particularly relevant in San Jose, where Mosaic and GoodLeap processed loans at high volume with minimal oversight. Civil Code 1689.7 requires a 10-point boldface cancellation statement at the signature space and an easily detachable Notice of Cancellation, and 1689.7(g) keeps the right to cancel alive until that is done — steps frequently skipped in the app-based approval rush. The CLRA and UCL provide additional remedies for misrepresentation of savings, system output, and tax credit eligibility. Santa Clara County's DA has received hundreds of solar fraud complaints from San Jose homeowners.",
+      "California's disclosure rules are particularly relevant in San Jose, where Mosaic and GoodLeap processed loans at high volume. Civil Code section 1689.6 generally allows cancellation until midnight of the third business day after receipt of a signed and dated copy that complies with section 1689.7, and section 1689.7(g) keeps the right to cancel alive until the seller complies with that section. For a covered home improvement contract the required notice is 12-point boldface, not 10-point. The CLRA and the UCL are the provisions most often raised for misrepresentation of savings, system output or tax credit eligibility. Keep the signed documents so the dates and the notices can be checked.",
     companyProblems: [
       {
-        company: "Mosaic Solar Loans (Bankrupt Jun 2025)",
+        company: "Mosaic Sustainable Finance Corporation (Chapter 11 plan effective Sep 2025)",
         issue:
-          "Mosaic's app-based loan approval was popular with San Jose tech-savvy homeowners. The June 2025 Chapter 11 filing left borrowers with no clear servicer, no warranty support, and active payment obligations. Many required cancellation notices and disclosure documents were never delivered.",
+          "Mosaic's app-based loan approval was popular with San Jose tech-savvy homeowners. The Chapter 11 plan took effect on September 22, 2025, and Forbright Bank announced that its subsidiary Solar Servicing LLC acquired Mosaic's loan-servicing operations, with borrowers' payment terms and schedules unchanged. Where a required cancellation notice or disclosure document is missing from a file, that absence is worth recording.",
       },
       {
         company: "GoodLeap",
