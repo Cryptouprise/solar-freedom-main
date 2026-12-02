@@ -32,7 +32,7 @@ export const batch19BlogPosts: BlogPost[] = [
     heroAlt: 'Sold sign in front of a suburban home with rooftop solar panels',
     ctaText: 'Find Out What Your Solar Agreement Does to a Sale',
     ctaSubtext: 'A no-obligation review checks the transfer, payoff and UCC terms before they become an escrow problem.',
-    relatedSlugs: ['nevada-solar-survey-price-increase-new-cancellation-window', 'solar-lien-removal', 'cancel-solar-contract-las-vegas-nv', 'selling-house-with-solar'],
+    relatedSlugs: ['nevada-solar-survey-price-increase-new-cancellation-window', 'las-vegas-solar-contract-trouble', 'cancel-solar-contract-las-vegas-nv', 'selling-home-with-solar-ppa-panels-transfer-or-cancel'],
     faq: [
       { q: 'Does solar make a Las Vegas home harder to sell?', a: 'Not by itself — the equipment is usually not the issue. The issue is an unresolved financial obligation attached to the property. If a buyer has to qualify for a transfer payment on top of their mortgage, that is a second underwriting hurdle, and Las Vegas agents have said publicly it can be the deciding factor in whether a buyer qualifies at all. A clean payoff or a pre-approved transfer removes that hurdle before it becomes a problem.' },
       { q: 'Where is a solar UCC filing actually recorded in Nevada?', a: 'With the Nevada Secretary of State, not with Clark County. This is the detail most national guides get wrong, because several states record fixture filings at the county level. Nevada administers UCC filings centrally through the Secretary of State, so a county search will not necessarily find it. The search mechanism is a UCC11 Information Request, which is available online.' },

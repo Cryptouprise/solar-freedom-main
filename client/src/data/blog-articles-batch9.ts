@@ -234,7 +234,7 @@ export const batch9BlogPosts: BlogPost[] = [
     heroAlt: "Homeowner comparing a GoodLeap solar loan agreement with account records",
     ctaText: "Book My Free Case Review",
     ctaSubtext: "15 minutes. Free. No obligation, just options.",
-    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "selling-house-with-solar-loan"],
+    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "selling-house-with-solar-loan", "goodleap-solar-loan-hidden-dealer-fees-2026"],
     faq: [
       { q: "Can I cancel a GoodLeap solar loan?", a: "Not with a simple cancel request once the loan is funded. Your options depend on what went wrong: a sales or disclosure problem, a fee dispute, an installer problem, or a home sale. A case review sorts out which one applies to you." },
       { q: "Why did my GoodLeap payment go up?", a: "GoodLeap's FAQ says many of its solar loans re-amortize after month 18 based on how much you paid down. If less was paid down, often because the tax credit never went to the loan, the payment can rise." },

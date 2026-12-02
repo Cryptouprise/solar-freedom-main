@@ -149,7 +149,7 @@ export const batch12BlogPosts: BlogPost[] = [
       { q: 'Can I get out of a solar lease if the system is underperforming?', a: 'Yes — if your system is producing significantly less than the written proposal projected, you may have grounds for cancellation based on breach of contract or misrepresentation. Document your actual production vs. the proposal and consult an attorney.' },
       { q: 'How long does it take to get out of a solar lease through legal channels?', a: 'Negotiated settlements typically take 30–90 days. Litigation takes longer. Cases with strong misrepresentation evidence often settle quickly because solar companies prefer to avoid public legal proceedings.' },
     ],
-    relatedSlugs: ['how-to-cancel-sunrun-contract-2026', 'solar-lien-removal', 'selling-house-with-solar'],
+    relatedSlugs: ['how-to-cancel-sunrun-contract-2026', 'selling-home-with-solar-ppa-panels-transfer-or-cancel', 'how-to-get-out-of-a-solar-contract'],
   },
 
   // ─── ARTICLE 3 ────────────────────────────────────────────────────────────────
@@ -275,7 +275,7 @@ export const batch12BlogPosts: BlogPost[] = [
       { q: 'Does GoodLeap have a cooling-off period?', a: 'Federal law (FTC Cooling-Off Rule) gives you 3 business days to cancel any contract signed at your home. If the installer did not give you a written Notice of Cancellation at signing, this window may not have started.' },
       { q: 'What is the FTC Holder Rule and how does it apply to GoodLeap?', a: 'The FTC Holder Rule makes lenders subject to all claims and defenses the borrower has against the seller. If your GoodLeap loan agreement includes the required Holder Notice, you can assert misrepresentation or other claims against GoodLeap directly — not just against the installer.' },
     ],
-    relatedSlugs: ['goodleap-solar-loan-cancellation-hidden-fees-2026', 'solar-loan-help', 'cancel-solar-panel-contract-complete-guide'],
+    relatedSlugs: ['goodleap-solar-loan-cancellation-hidden-fees-2026', 'solar-loan-document-checklist', 'cancel-solar-panel-contract-complete-guide'],
   },
 
   // ─── ARTICLE 5 ────────────────────────────────────────────────────────────────

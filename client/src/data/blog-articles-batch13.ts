@@ -83,7 +83,7 @@ export const batch13BlogPosts: BlogPost[] = [
       { q: 'What is TILA rescission and does it apply to my Mosaic loan?', a: 'TILA (Truth in Lending Act) rescission is a federal right that allows you to cancel a loan secured by your home if the lender failed to provide required disclosures. You normally have 3 business days after closing, but if the lender failed to provide accurate material disclosures, the rescission period extends to 3 years. Whether TILA rescission applies to your Mosaic loan depends on the specific disclosures you received at closing.' },
       { q: 'What happens to my solar panels if I cancel my Mosaic loan?', a: 'If you successfully rescind your Mosaic loan, the lender (Mosaic) would be required to release its security interest in your home and you would need to return the loan proceeds. In practice, this means the solar installer would need to be involved, as they received the loan proceeds. A solar contract attorney can advise you on the practical steps involved in a rescission.' }
     ],
-    relatedSlugs: ['goodleap-solar-loan-hidden-dealer-fees-2024', 'sunlight-financial-solar-loan-complaints', 'how-to-get-out-of-a-solar-contract']
+    relatedSlugs: ['goodleap-solar-loan-hidden-dealer-fees-2026', 'sunlight-financial-solar-loan-complaints', 'how-to-get-out-of-a-solar-contract']
   },
 
   // Article 3: Solar Lease vs Loan - Which Is Easier to Cancel
@@ -119,7 +119,7 @@ export const batch13BlogPosts: BlogPost[] = [
       { q: 'What is a UCC-1 fixture filing and why does it matter?', a: 'A UCC-1 fixture filing is a legal document that a solar lender files with your county recorder to establish a security interest in your solar system. It is similar to a mortgage lien but applies specifically to the solar equipment. When you sell or refinance your home, the lender must release this lien. If the lender fails to release it promptly, it can delay or derail your transaction.' },
       { q: 'Can I get out of my solar contract if the system is not producing enough electricity?', a: 'Yes, this is one of the strongest grounds for cancellation. Most solar contracts include production guarantees. If your system is consistently underperforming relative to the guaranteed output, the solar company may be in breach of contract. Document the underperformance with monthly production data and send written notices to the company. If they fail to remedy the issue, you may have grounds to cancel.' }
     ],
-    relatedSlugs: ['how-to-get-out-of-a-solar-contract', 'mosaic-solar-loan-cancellation-guide-2026', 'goodleap-solar-loan-hidden-dealer-fees-2024']
+    relatedSlugs: ['how-to-get-out-of-a-solar-contract', 'mosaic-solar-loan-cancellation-guide-2026', 'goodleap-solar-loan-hidden-dealer-fees-2026']
   },
 
   // Article 4: Solar Company Went Out of Business
@@ -153,7 +153,7 @@ export const batch13BlogPosts: BlogPost[] = [
       { q: 'How do I find out if my solar company is still in business?', a: 'Check the company\'s website, call their customer service number, check their BBB listing for recent complaints and status, search for news articles about the company, and check your state\'s contractor license board to see if their license is still active. If you have a lease or PPA, check whether your monitoring portal (if any) is still operational.' },
       { q: 'Can I remove the solar panels myself if the company is gone?', a: 'No. Removing solar panels is a complex electrical and roofing project that requires licensed contractors. Improper removal can void your roof warranty, damage your electrical system, and create safety hazards. If you need panels removed, hire a licensed solar contractor. If the original company was responsible for removal under your contract, consult an attorney about recovering those costs.' }
     ],
-    relatedSlugs: ['sunnova-bankruptcy-2026-what-homeowners-need-to-know', 'adt-solar-complaints-cancellation-guide', 'how-to-get-out-of-a-solar-contract']
+    relatedSlugs: ['sunnova-bankruptcy-2026-what-homeowners-need-to-know', 'adt-solar-complaints', 'how-to-get-out-of-a-solar-contract']
   },
 
   // Article 5: Solar Contract Statute of Limitations

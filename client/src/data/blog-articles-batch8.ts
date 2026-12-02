@@ -74,7 +74,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -127,7 +127,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -222,7 +222,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -280,7 +280,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -334,7 +334,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -447,7 +447,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -496,7 +496,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -546,7 +546,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -639,7 +639,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -709,7 +709,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -837,7 +837,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -921,7 +921,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -970,7 +970,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1044,7 +1044,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1097,7 +1097,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1138,7 +1138,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1193,7 +1193,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1254,7 +1254,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1317,7 +1317,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1365,7 +1365,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1431,7 +1431,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1483,7 +1483,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1541,7 +1541,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1597,7 +1597,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1660,7 +1660,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1702,7 +1702,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1770,7 +1770,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },
@@ -1874,7 +1874,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
-      "solar-contract-red-flags-and-scams",
+      "solar-contract-rescission-rights",
       "solar-company-went-bankrupt",
     ],
   },

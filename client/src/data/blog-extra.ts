@@ -202,7 +202,7 @@ export const extraBlogPosts: BlogPost[] = [
     heroAlt: 'solar panels on house roof with power purchase agreement documents',
     ctaText: 'Get Out of Your Solar PPA',
     ctaSubtext: 'Free legal review for PPA holders. Find out if you can cancel without a buyout fee.',
-    relatedSlugs: ['solar-lease-vs-loan-vs-ppa', 'cancel-solar-loan-or-lease-early', 'sell-house-with-solar-panels'],
+    relatedSlugs: ['selling-home-with-solar-ppa-panels-transfer-or-cancel', 'cancel-solar-loan-or-lease-early', 'sell-house-with-solar-panels'],
     faq: [
       { q: 'What is a solar PPA and why is it bad?', a: 'A solar PPA (Power Purchase Agreement) means you do not own the panels -- a solar company does. You pay for the electricity they produce at a rate that escalates 2-3% annually for 20-25 years. The escalator, home sale complications, and lien make it the most problematic solar contract type.' },
       { q: 'Can I get out of a solar PPA?', a: 'Yes, through buyout, transfer to a buyer, or legal cancellation. Legal cancellation is the best option if your solar company failed to disclose material terms or violated consumer protection laws.' },
