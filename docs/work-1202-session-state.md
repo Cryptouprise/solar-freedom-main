@@ -226,6 +226,47 @@ and reported "no change" after a fix that had worked. Corrected to count every
 internal link. Same failure mode as the ctaAnchors guard that matched its own
 comment: **a scanner that reads a slice of a document and reports on the document.**
 
+### UPDATE 2 — HEAD is now `4db5119` (three commits this session)
+Third batch added after re-reading the built output rather than the source:
+
+**Defect 5 — four article titles cut mid-clause by the 70-char fitter.**
+Built-site measurement: 4 of 45 indexable articles shipped a `<title>` that
+disagreed with the page's own H1, because the authored metaTitle exceeded the cap
+and `fitMetaTitle` chopped it. The existing `metaSnippet.test.ts` guard asserts
+only length <= 70 and no trailing ellipsis, and a chopped title satisfies both.
+Worst case: `/blog/solar-installer-out-of-business` shipped just
+"Solar Installer Went Out of Business?" against a 78-char H1.
+Fixed by shortening all four authored metaTitles so no cut is ever needed
+(56, 61, 61, 64 chars). The visible H1 was left exactly as authored.
+New guard `server/metaTitleTruncation.test.ts` (4 tests) proven by injection.
+
+**Defect 6 — a blog slug defined twice, the shadowed copy carrying a blanket claim.**
+`solar-contract-rescission-rights` exists in `blog-articles-batch6.ts:1336` and
+`blog-extra.ts:56`. `dedupeBlogPosts` keeps the FIRST, and `blog.ts` spreads
+`extraBlogPosts` before `batch6Articles`, so the blog-extra record ships.
+That record was deliberately rewritten to avoid a blanket statement; the shadowed
+one says "You have 3 days to cancel any solar contract". **Live exposure is zero**,
+but only because of spread order. Guard `server/blogSlugUniqueness.test.ts`
+(4 tests) pins the winner and asserts the shipped page uses its title.
+
+**Item: blog meta keywords.** Registry had 30 entries, all city/state, zero blog.
+Added 15, every keyword taken from a query the page already appears for in GSC.
+Registry now 45. `server/priorityCityContent.test.ts` extended to cover blog paths
+and to enforce the owner's stated 3-to-8 range instead of a hard-coded 5.
+
+**Validation at `4db5119`:** TSC clean; **98 test files, 930 passed, 3 skipped**;
+trust governance passed; build 583 pages; **22/22** built-output checks via
+`scripts/audit/verify-1202-batch.mjs` (checks 7 and 8 are new); change log
+**60 entries** in lockstep.
+
+**Lesson worth keeping (three heuristic failures in a row on the same check):**
+the first version of the title check required the title to be a prefix of the H1
+and missed the defect entirely when the H1 was the shorter string; the second used
+a "ends on a function word" list and flagged the perfectly correct "Nevada: How
+Much You Can Be Charged Before Solar Is Turned On". The third compares the shipped
+title to the authored metaTitle exactly. **A word list cannot tell a chopped
+clause from a phrasal verb. When an exact comparison is available, use it.**
+
 ### Validation at HEAD e223291
 TSC clean; **96 test files, 907 passed, 3 skipped**; trust governance passed;
 build 583 pages; 20/20 built-output checks; change log **57 entries** in lockstep.
