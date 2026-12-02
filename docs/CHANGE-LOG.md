@@ -1,4 +1,25 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-02 — Repairs the Titan national article so it can be indexed without a critical claim
+
+**Class:** content
+
+**Changed:**
+- `client/src/data/blog-articles-batch8.ts`: the `titan-solar-power-complaints` record only, 10 replacements
+- `shared/index-eligibility.json`: added `titan-solar-power-complaints` to `blogSlugs`, 45 to 46
+- `docs/titan-verified-facts-2026-12-02.md`: new source record for every fact used
+
+**Why:** The instruction authorised an indexability change and did not authorise shipping unsourced claims, so the repair had to come first. Indexing the page as written would have put a critical-class payment instruction in front of the exact audience most likely to act on it, and a critical claim on an indexable page is the class that produced the July 2026 spam-penalty recovery this governance exists to prevent. Every replacement is a dated fact from a primary or named source, or a removal, so no new claim was introduced. The 30,000 figure was not merely unsourced, it understated the harm several-fold, which made the page less persuasive as well as unsupportable. The three FAQ answers were rewritten because they addressed Titan as a trading company, instructing readers to send written notice to Titan and to notify Titan in writing, and Titan has no employees to receive it. One near miss was caught by the script refusing to run rather than by review: the `ctaSubtext` line is a template shared by 29 records, so an unscoped replacement would have rewritten 29 articles.
+
+**Evidence:** Measured before the change: the excerpt matched `FREE_EQUIPMENT_OR_PAYMENT_CLAIM` (critical), the article claimed an estimated 30,000 homeowners where Titan's own closure notice said more than 100,000 served and reporting puts affected households near 150,000, gave a $150 to $400 payment range with no source, asserted warranties became worthless and agreements were voided, named a `relatedSlug` that exists nowhere in the repository, and shipped a metaTitle of 82 characters against a 70 character cap. After the change the built page reports `index, follow` with a self canonical, all six unsourced strings are absent from the built HTML, and the dated facts 13 June 2024, 20 June 2024, 100,000, 150,000, 5,001 creditors and case 2:24-bk-05230 are present. The sitemap moved from 41 to 42 blog URLs with no URL removed.
+
+**Verified:** Built Titan page reports `index, follow` and a self canonical; all six unsourced strings absent from built HTML; all six dated facts present; claim scan on the corrected record returns zero critical hits and only dated bankruptcy statements at high; sitemap 41 to 42 blog URLs with none removed; TSC clean; 98 test files, 930 tests passed, 3 skipped; trust governance audit passed; build 583 pages; 22 of 22 built-output checks.
+
+**Confidence:** measured
+
+**Prevents recurrence:** `server/metaTitleTruncation.test.ts` already fails any indexable article whose authored metaTitle exceeds 70 characters or whose shipped title differs from the authored one, and it now covers this slug because the slug is indexable. The prefix and suffix byte comparison used here is the check that catches an edit escaping its owning record, which is the failure mode that produced 29 near-miss replacements in this same file.
+
+**Measure after:** 2026-12-05
+
 ## 2026-12-02 — Four article titles were being cut mid-clause by the 70-character fitter
 **Class:** SEO
 **Changed:**
