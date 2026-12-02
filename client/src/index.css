@@ -330,7 +330,24 @@
   font-size: 1.05rem;
   line-height: 1.9;
 }
-.article-reading-content p { margin: 1.1rem 0; }
+/* Paragraph rhythm raised 2 Dec 2026 from 1.1rem (17.6px) to 1.75rem (28px).
+
+   THIS rule governs article spacing, not the Tailwind classes in
+   ArticlePresentation.tsx. That was discovered by querying the live page's
+   computed styles and reading the number back -- the paragraphs reported
+   exactly 17.6px, which is 1.1rem, after the component had already been
+   edited to say my-5 then my-7. Editing the component changed nothing on
+   screen because the comment at the top of this block is correct: Tailwind
+   Typography is not enabled here, so prose-p:* compiles to nothing and this
+   plain-CSS rule is what the browser actually applies. Measure first, then
+   find the rule that produced the number.
+
+   Why it matters: at 17.6px between paragraphs with 32px line-height inside
+   them, the gap between IDEAS was smaller than the gap between LINES. That
+   inversion is what makes a long article read as a wall of text, which is the
+   owner's exact complaint. The gap is now larger than the line-height, so a
+   new paragraph reads as a new thought. */
+.article-reading-content p { margin: 1.75rem 0; }
 .article-reading-content :is(h1, h2, h3, h4) {
   color: #fafafa;
   font-weight: 800;

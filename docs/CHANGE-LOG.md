@@ -1,4 +1,20 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-02 — Raised article paragraph rhythm from 17.6px to 28px
+
+**Class:** conversion  |  **Confidence:** measured
+
+**Changed:**
+- client/src/index.css — changed the paragraph margin inside .article-reading-content from 1.1rem to 1.75rem, and documented why this rule and not the Tailwind classes is the one that governs article spacing
+- scripts/diag-para-gap.mjs — new, reads the live page's computed paragraph margins and the gap to the previous sibling, so the real rule can be identified by measurement instead of by reading components
+
+**Why:**
+The owner's complaint was that the first batch of articles looked crammed together, paragraphs on top of each other, and measurement confirmed it: 17.6px between paragraphs while line-height inside a paragraph was 32px. That inversion is the whole problem, because the gap between IDEAS was smaller than the gap between LINES, so a reader scanning the page sees one undifferentiated block rather than distinct thoughts. Raising the gap above the line-height fixes the inversion without touching the copy. The instructive part is how nearly this was missed: the first fix edited the Tailwind prose classes in ArticlePresentation.tsx, which looked like the obvious place, and the measurement did not move at all -- still exactly 17.6px. The component file even documents that Tailwind Typography is not enabled in this project, so every prose-p class compiles to nothing. Only querying the live computed style and working backwards from the number found the plain-CSS rule that actually applies. That edit was reverted rather than left in as dead code that would mislead the next person. This is the same discipline as the rest of the session: measure the rendered artifact, and when a change produces no movement, find out why before making a second change on top of it.
+
+**Verified:**
+Measured 2 Dec 2026 with scripts/shoot-articles.mjs before and after the change: you-did-nothing-wrong, what-happens-if-i-stop-paying-solar-loan, solar-contract-regret-what-to-do and momentum-solar-complaints all reported a median paragraph gap of 18px before and 28px after, with page height rising from 8971 to 9367, 9649 to 10055, 9242 to 9543 and unchanged paragraph counts. A computed-style query reported marginTop and marginBottom of exactly 17.6px before the change, which is 1.1rem, and 28px after. Validation: TypeScript clean, 99 test files and 933 passed, trust governance audit passed, production build 583 pages.
+
+**Prevents recurrence:** scripts/diag-para-gap.mjs reports the live computed margin and the gap to the previous sibling, so any future spacing change can be verified against the rendered page in one command instead of being assumed from the component source.
+
 ## 2026-12-02 — Indexed six articles covering the owner's priority companies
 
 **Class:** SEO  |  **Confidence:** measured
