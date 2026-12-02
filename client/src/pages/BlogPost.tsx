@@ -513,15 +513,27 @@ export default function BlogPost() {
   const staticPost = getBlogPost(slug);
   const related = getRelatedPosts(slug, 3);
 
-  // A published database post deliberately overrides its static predecessor.
-  // This lets an approved Blog Studio edit replace a static indexed article
-  // without changing the public URL or publishing agent work automatically.
+  // A database post may replace its static predecessor, so an approved Blog
+  // Studio edit can take over a static indexed article without changing the
+  // public URL. That must only happen for an APPROVED override. Twenty five
+  // blogPosts rows are a pre-rebuild import; eleven of them shadow an indexable
+  // article at 29-68% of its length, and letting them win showed the customer a
+  // shorter, older article than the one Google indexed. Measured 2 Dec 2026:
+  // blue-raven-solar-complaints rendered 0 of 8 headings live versus 8 of 8 in
+  // the built page. The rule lives in shared/articlePrecedence.ts.
   const { data: dbPostRaw, isLoading: dbLoading } = trpc.content.getPost.useQuery(
     { slug },
     { enabled: !!slug }
   );
 
-  const dbPost = dbPostRaw ? dbPostToBlogPost(dbPostRaw as Record<string, unknown>) : null;
+  const dbOverridesStatic = shouldUseDbPost({
+    slug,
+    hasStaticArticle: !!staticPost,
+    hasDbPost: !!dbPostRaw,
+  });
+  const dbPost = dbPostRaw && dbOverridesStatic
+    ? dbPostToBlogPost(dbPostRaw as Record<string, unknown>)
+    : null;
   const post = dbPost || staticPost;
 
   useSeoMeta({
@@ -1015,3 +1027,4 @@ export default function BlogPost() {
     </div>
   );
 }
+import { shouldUseDbPost } from '@shared/articlePrecedence';
