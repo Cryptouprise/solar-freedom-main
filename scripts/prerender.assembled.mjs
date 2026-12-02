@@ -802,6 +802,32 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/**
+ * Turn body-copy Markdown links into real anchors for the served shell.
+ *
+ * Called on text that has already been escaped and governance-filtered, so it
+ * returns markup rather than plain text. Without this the shell contains
+ * [label](/blog/slug) as literal characters and a crawler that does not execute
+ * JavaScript sees no internal link at all. Measured 2 Dec 2026: 17 of the 67
+ * indexable articles shipped raw markdown, 52 occurrences.
+ *
+ * A label that already contains an anchor is left untouched rather than nested,
+ * because an anchor inside an anchor is invalid and browsers silently break it.
+ */
+function linkifyMarkdownLinks(escaped) {
+  return String(escaped ?? "").replace(
+    /\[([^\]]+)\]\(([^)\s]+)\)/g,
+    (match, label, href) => {
+      if (/&lt;a\b/i.test(label)) return match;
+      if (!/^(\/|https?:\/\/)/i.test(href)) return match;
+      const safeHref = escapeHtml(href);
+      const external = /^https?:\/\//i.test(href);
+      const rel = external ? ' rel="noopener noreferrer"' : "";
+      return `<a href="${safeHref}"${rel}>${label}</a>`;
+    }
+  );
+}
+
 const unsupportedFirstPartyClaimPatterns = [
   /3,000\+/i, /Our attorneys/i, /Success Rate/i, /Homeowners (?:Helped|Freed)/i, /Avg\. Resolution Time/i,
   /Results in 30[–-]90 days/i, /within 24 hours/i, /licensed counsel/i, /nationwide coverage/i,
@@ -1060,6 +1086,19 @@ function buildInternalLinks(urlPath) {
     .join("\n");
 }
 
+/**
+ * Strip Markdown link syntax from a string destined for structured data.
+ *
+ * JSON-LD Answer.text is plain text and cannot carry an anchor, so a markdown
+ * link left in place reads as `[label](/blog/slug)` — the URL run into the
+ * sentence. The visible answer on the same page keeps the real anchor, so only
+ * the label belongs here. Measured 2 Dec 2026: this was the last place in the
+ * built output still shipping raw markdown link syntax.
+ */
+function plainTextAnswer(value) {
+  return String(value ?? "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}
+
 function buildSchemaBlocks(meta, urlPath, pageType) {
   const pageName = stripBrand(meta.title);
   const organizationId = `${BASE_URL}/#organization`;
@@ -1192,7 +1231,7 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         name: item.q,
         acceptedAnswer: {
           "@type": "Answer",
-          text: item.a,
+          text: plainTextAnswer(item.a),
         },
       })),
     });
@@ -1259,7 +1298,7 @@ function buildCityUniqueContent(meta, urlPath) {
    */
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
     .join("");
 
   return `
@@ -1345,10 +1384,10 @@ function renderContentSections(sections) {
         return `<blockquote cite="${escapeHtml(section.verification.sourceUrl)}"><p>${content}</p><cite>${escapeHtml(section.verification.sourceLabel)}</cite></blockquote>`;
       }
       if (["p", "callout", "warning"].includes(section.type) && content) {
-        return `<p${section.type !== "p" ? ` data-content-type="${section.type}"` : ""}>${content}</p>`;
+        return `<p${section.type !== "p" ? ` data-content-type="${section.type}"` : ""}>${linkifyMarkdownLinks(content)}</p>`;
       }
       if (section.type === "list" && section.items?.length) {
-        return `<ul>${section.items.map(item => `<li>${escapeHtml(suppressUnverifiedFirstPartyClaims(item))}</li>`).join("")}</ul>`;
+        return `<ul>${section.items.map(item => `<li>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item)))}</li>`).join("")}</ul>`;
       }
       if (section.type === "stat-block" && section.stats?.length) {
         return `<dl>${section.stats
@@ -1389,7 +1428,7 @@ function buildStateUniqueContent(meta) { if (meta?.stateData) meta = { ...meta, 
   const state = meta.stateData;
   if (!state) return "";
   const faq = (state.faq || [])
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
     .join("");
   return `
     ${state.heroHook ? `<p>${escapeHtml(suppressUnverifiedFirstPartyClaims(state.heroHook))}</p>` : ""}
@@ -1403,7 +1442,7 @@ function buildStateUniqueContent(meta) { if (meta?.stateData) meta = { ...meta, 
 
 function buildHomeUniqueContent() {
   const faq = HOME_FAQS
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(item.a))}</p>`)
     .join("");
   return `<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
 }
@@ -1414,7 +1453,7 @@ function buildBlogUniqueContent(meta) {
   // than the hydrated client renders. See shared/faq-policy.json.
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
     .join("");
   const sources = (meta.citations || [])
     .map(url => `<li><a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(url)}</a></li>`)

@@ -184,6 +184,19 @@ function buildInternalLinks(urlPath) {
     .join("\n");
 }
 
+/**
+ * Strip Markdown link syntax from a string destined for structured data.
+ *
+ * JSON-LD Answer.text is plain text and cannot carry an anchor, so a markdown
+ * link left in place reads as `[label](/blog/slug)` — the URL run into the
+ * sentence. The visible answer on the same page keeps the real anchor, so only
+ * the label belongs here. Measured 2 Dec 2026: this was the last place in the
+ * built output still shipping raw markdown link syntax.
+ */
+function plainTextAnswer(value) {
+  return String(value ?? "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}
+
 function buildSchemaBlocks(meta, urlPath, pageType) {
   const pageName = stripBrand(meta.title);
   const organizationId = `${BASE_URL}/#organization`;
@@ -316,7 +329,7 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         name: item.q,
         acceptedAnswer: {
           "@type": "Answer",
-          text: item.a,
+          text: plainTextAnswer(item.a),
         },
       })),
     });
@@ -383,7 +396,7 @@ function buildCityUniqueContent(meta, urlPath) {
    */
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
     .join("");
 
   return `

@@ -2223,6 +2223,11 @@ Take Back Your Command` },
       { type: "p", content: "After using the contractual and current support channels, an eligible financing complaint can be submitted to the [CFPB](https://www.consumerfinance.gov/complaint/). Suspected fraud can be reported to the [FTC](https://reportfraud.ftc.gov/), and state contractor boards or attorneys general accept complaints involving local work or sales. A complaint does not itself cancel an agreement." },
       { type: "h2", content: "Bottom line" },
       { type: "p", content: "Build a responsibility map showing the installer, lender, system owner, servicer, manufacturer, and each warranty provider. Route each documented issue to the party named in the controlling record, and obtain qualified review before any action that could affect payment, credit, title, or legal rights." },
+      {
+        type: "p",
+        content:
+          "Solaria is a different part of the same supply chain, and homeowners dealing with a failed inverter often find their warranty runs through the manufacturer rather than the installer: [Solaria complaints and what they mean for your warranty](/blog/complete-solaria-complaints) covers that path.",
+      },
     ],
     faq: [
       { q: "Is ADT Solar out of business?", a: "ADT officially announced in January 2024 that it was exiting residential solar. Customers should use ADT's current support center and their own contracts, warranties, lender statements, and equipment records to identify the party responsible for each issue." },
@@ -2303,6 +2308,12 @@ The Legal Shield: Consumer Protection Law and Your Rights` },
       { type: 'p', content: `Gather Your Documents: Find your original contract, any emails, and any notes you took during the sales pitch. Look for the "Notice of Cancellation" page.Audit Your Bills: Compare your current utility bills and solar loan payments to what you were paying before solar. If you are paying more now, document the difference.Check Your State Laws: Visit our state-specific law guides to see if your state offers extra protections beyond the federal 3-day rule.Send a Formal Dispute: Don't just call customer service. Send a certified letter to Momentum Solar outlining your complaints and your desire to cancel based on the misrepresentations made.Read Our Guide: For a step-by-step breakdown of the process, read our article on how to get out of a solar contract.
 
 You deserve to feel the peace of mind that solar was supposed to provide. You deserve a home that is a sanctuary, not a source of financial stress. At Break Your Solar Contract, we believe in the power of solar technology, but we believe even more in the rights of the people who use it. You have the power to fight back, and you have a community standing behind you. Visit https://breakyoursolarcontract.com today to learn more about your rights and how we can help you escape a predatory contract and reclaim your financial future.` },
+
+      {
+        type: "p",
+        content:
+          "Complaints and cancellation are two different jobs, and the second one has its own steps: [how to cancel a Momentum Solar contract](/blog/momentum-solar-cancel-contract) sets out the notice requirements and what to keep as proof.",
+      },
       { type: 'h3', content: `References` }
     ],
     faq: [

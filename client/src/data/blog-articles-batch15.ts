@@ -72,6 +72,11 @@ export const batch15BlogPosts: BlogPost[] = [
       { type: 'p', content: 'Titan Solar\'s collapse did not erase your financing obligation, and it did not automatically void your agreement. What it did do is remove the party that was supposed to stand behind the installation, and it created a documented public record — 70 counts, 29 homeowners, a $400,000 fine, a revoked licence — that is relevant if you need to argue about what you were sold.' },
       { type: 'p', content: 'The most useful thing you can do is establish, in writing, who holds your agreement now and whether the installer was properly licensed and within its limit when you signed. Those are checkable facts, and they are the facts that Nevada law treats as decisive.' },
       { type: 'video', src: 'https://www.youtube.com/watch?v=UweIi1-zBfw', caption: 'Watch: Titan sits in the same pattern as the other failed installers, and the surviving obligation is the loan rather than the installer.' },
+      {
+        type: "p",
+        content:
+          "For the national picture rather than the Nevada one, [Titan Solar Power complaints](/blog/titan-solar-power-complaints) collects the recurring patterns across the states Titan operated in, which is useful when your contract predates the Nevada closure.",
+      },
     ],
   },
 

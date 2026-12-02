@@ -24,10 +24,10 @@ function renderContentSections(sections) {
         return `<blockquote cite="${escapeHtml(section.verification.sourceUrl)}"><p>${content}</p><cite>${escapeHtml(section.verification.sourceLabel)}</cite></blockquote>`;
       }
       if (["p", "callout", "warning"].includes(section.type) && content) {
-        return `<p${section.type !== "p" ? ` data-content-type="${section.type}"` : ""}>${content}</p>`;
+        return `<p${section.type !== "p" ? ` data-content-type="${section.type}"` : ""}>${linkifyMarkdownLinks(content)}</p>`;
       }
       if (section.type === "list" && section.items?.length) {
-        return `<ul>${section.items.map(item => `<li>${escapeHtml(suppressUnverifiedFirstPartyClaims(item))}</li>`).join("")}</ul>`;
+        return `<ul>${section.items.map(item => `<li>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item)))}</li>`).join("")}</ul>`;
       }
       if (section.type === "stat-block" && section.stats?.length) {
         return `<dl>${section.stats
@@ -68,7 +68,7 @@ function buildStateUniqueContent(meta) {
   const state = meta.stateData;
   if (!state) return "";
   const faq = (state.faq || [])
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
     .join("");
   return `
     ${state.heroHook ? `<p>${escapeHtml(suppressUnverifiedFirstPartyClaims(state.heroHook))}</p>` : ""}
@@ -82,7 +82,7 @@ function buildStateUniqueContent(meta) {
 
 function buildHomeUniqueContent() {
   const faq = HOME_FAQS
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(item.a))}</p>`)
     .join("");
   return `<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
 }
@@ -93,7 +93,7 @@ function buildBlogUniqueContent(meta) {
   // than the hydrated client renders. See shared/faq-policy.json.
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
+    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
     .join("");
   const sources = (meta.citations || [])
     .map(url => `<li><a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(url)}</a></li>`)

@@ -1720,6 +1720,16 @@ export const blogArticlesBatch8: BlogPost[] = [
           "Most homeowners don't realize that their solar system is actually covered by two distinct types of warranties. The first is the manufacturer's warranty, which covers the physical equipment--the panels and the inverters--and typically lasts 20 to 25 years. The second is the workmanship warranty, which covers the actual installation labor and roof penetrations. When an installer goes out of business, your workmanship warranty usually dies with them, but your manufacturer's warranty remains valid as long as the equipment maker is still solvent.",
       },
       { type: 'video', src: 'https://www.youtube.com/watch?v=UweIi1-zBfw', caption: 'Watch: how the installer and the lender end up as two separate problems, and which one you can actually negotiate with.' },
+      {
+        type: "p",
+        content:
+          "If your installer was Blue Raven rather than one of the companies above, the pattern is close enough to be worth reading in its own right: [Blue Raven Solar complaints](/blog/blue-raven-solar-complaints) covers what homeowners report and what the finance agreement still requires of them.",
+      },
+      {
+        type: "p",
+        content:
+          "Verengo is the earlier version of the same story, and the lessons transferred cleanly to every installer that failed after it: [the Verengo solar bankruptcy](/blog/verengo-solar-bankruptcy) is worth reading if you want to see how these wind-downs actually go for homeowners.",
+      },
     ],
     faq: [
           { q: `If my solar installer (for example, SolarCo) went out of business in California, am I still covered under my system or equipment warranties?`, a: `Warranty coverage depends on whether your contract warranty was backed by the equipment manufacturer or by the installer. Check your written warranty and equipment serial numbers, then contact the panel/inverter manufacturer directly — many manufacturers honor product warranties even if the local installer closes. You may have grounds to pursue claims through the California Contractors State License Board or state consumer protection channels if the installer’s promised workmanship warranty is unfulfilled; consider getting an independent inspection to document issues.` },

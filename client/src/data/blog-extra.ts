@@ -149,6 +149,11 @@ export const extraBlogPosts: BlogPost[] = [
       { type: 'list', items: ['Warning Sign 5: They did not disclose the home sale complications. If no one told you that a lease or PPA would need to transfer to a buyer when you sell, that omission is a deceptive trade practice in most states.', 'Warning Sign 6: The system was installed but never passed inspection. Unpermitted or uninspected installations are a contractor violation that can void the contract.', 'Warning Sign 7: They misrepresented the tax credit. Telling you that you would receive the federal tax credit when you would not is fraud.', 'Warning Sign 8: The monitoring shows the system is not producing, but they will not fix it. Failure to perform warranty obligations is breach of contract.', 'Warning Sign 9: They added a lien to your home without your knowledge. Unauthorized liens are illegal in every state.'] },
       { type: 'image', src: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=80', alt: 'attorney reviewing solar contract fraud evidence with homeowner', caption: 'If you recognize any of these warning signs, a free contract review can determine whether you have legal grounds to cancel without paying a buyout fee.' },
       { type: 'callout', content: 'You do not need to prove all 9 warning signs -- just one legally actionable violation may be enough to cancel your contract. Our team identifies these violations in a free 15-minute contract review.' },
+      {
+        type: "p",
+        content:
+          "The same warning signs show up under different brand names, and the Tesla and SolarCity agreements have their own history: [Tesla Solar and SolarCity complaints](/blog/tesla-solar-solarcity-complaints-cancel-2026) covers what changed for those customers when the service model did.",
+      },
     ],
   },
 

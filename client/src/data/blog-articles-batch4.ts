@@ -136,6 +136,11 @@ export const blogArticlesBatch4: BlogPost[] = [
       { type: 'h2', content: 'What You Can Do' },
       { type: 'p', content: 'If the underperformance is due to equipment issues, you may have a warranty claim. If the projections were unrealistically optimistic, you may have a misrepresentation claim. If the contract includes a production guarantee that is not being met, you may have a breach of contract claim. A contract review can identify which of these applies to your situation.' },
       { type: 'warning', content: '⚠ Before pursuing any legal action, make sure you have documented the underperformance thoroughly. Courts and mediators will want to see production data, original projections, and a clear calculation of the gap.' },
+      {
+        type: "p",
+        content:
+          "Underperformance has more than one cause, and an undersized system behaves differently from a broken one: [undersized solar system legal options](/blog/undersized-solar-system-legal-options) covers the case where the design itself was too small for the usage it was sold against.",
+      },
     ],
   },
   {
@@ -169,6 +174,11 @@ export const blogArticlesBatch4: BlogPost[] = [
       { type: 'h2', content: 'What You Can Do' },
       { type: 'p', content: 'Document the gap between what was promised and what is actually happening. Pull out your original proposal and any written savings projections. Compare them to your actual bills. Calculate the total financial impact. Then get a contract review to determine whether the gap is large enough and the misrepresentation clear enough to support a legal claim.' },
       { type: 'warning', content: '⚠ Verbal promises are harder to prove than written ones. If your salesperson made specific savings claims verbally, try to find any written record -- emails, texts, or written proposals -- that corroborate what you were told.' },
+      {
+        type: "p",
+        content:
+          "If the gap between the promised figure and your actual bill is the part that stings most, that specific experience is covered here: [when the savings you were sold never appeared](/blog/solar-savings-were-a-lie) is written for the homeowner who was told one number and is paying another.",
+      },
     ],
   },
   {

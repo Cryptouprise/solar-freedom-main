@@ -85,6 +85,11 @@ export const batch9BlogPosts: BlogPost[] = [
             { type: "p", content: "Related pages on this site: the [free cancellation letter](/free-cancellation-letter), the [payment calculator](/calculator), [compare exit options](/compare), and the [Texas](/solar-contract-laws/texas), [California](/solar-contract-laws/california), and [Arizona](/solar-contract-laws/arizona) contract-law pages. For a financed system, see [how to cancel a GoodLeap solar loan](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026)." },
       { type: "h2", content: "Bottom line" },
       { type: "p", content: "For the fastest accurate answer, assemble the agreement, cancellation notice, proposal, communications, bills, production data, and service record. Then compare the written options with current information from Sunrun and obtain qualified review for any disputed legal or credit issue." },
+      {
+        type: "p",
+        content:
+          "Sunnova agreements follow a similar structure with different notice requirements, and homeowners often hold one of each: [how to cancel a Sunnova solar contract](/blog/how-to-cancel-sunnova-solar-contract-2026) walks through the same document-first approach for that agreement.",
+      },
     ],
   },
 
@@ -218,6 +223,11 @@ export const batch9BlogPosts: BlogPost[] = [
       { type: 'video', src: '/manus-storage/ff-breaking-solar-contracts-video_aed64619.mp4', caption: 'Watch: how the installer and the lender end up as two separate problems, and which one you can actually negotiate with.' },
       { type: 'callout', content: 'Bring the agreement, the loan documents and the service history to a free review. The goal of that call is to establish which entity holds which obligation and whether there is a fact-specific path forward. It is a 15 to 20 minute conversation with no obligation.' },
       { type: 'video', src: 'https://www.youtube.com/watch?v=UweIi1-zBfw', caption: 'Watch: what actually happens to a homeowner when the installer fails and the financing survives.' },
+      {
+        type: "p",
+        content:
+          "The warranty side of this is a separate question from the bankruptcy itself, and it is worth understanding before you pay anyone to chase a guarantee that no longer has an operating company behind it: [what still works on a Freedom Forever warranty](/blog/freedom-forever-warranty-problems) sets out which obligations survived the Chapter 7 conversion and which did not.",
+      },
     ],
   },
 
@@ -423,6 +433,11 @@ export const batch9BlogPosts: BlogPost[] = [
       { type: 'p', content: 'Many homeowners find success by highlighting violations of state consumer protection laws. If the company engaged in deceptive practices, you may have grounds to declare the contract void or demand renegotiation. In some cases, if the company is facing financial difficulties, like [Freedom Forever solar bankruptcy](/blog/freedom-forever-solar-bankruptcy-what-homeowners-can-do-2026), it might open up new avenues for cancellation. However, navigating these legal complexities without expert guidance is challenging. A consumer protection attorney specializing in solar contracts can evaluate your specific situation and advise on the best course of action, whether it\'s negotiation, litigation, or reporting to the Attorney General.' },
       { type: 'h2', content: 'Preventing Future Issues: What to Look for Before Signing a Solar Contract' },
       { type: 'p', content: 'To avoid falling victim to a predatory escalator clause, always exercise extreme caution before signing any solar contract. Insist on a fixed-rate PPA or lease if possible, or ensure any escalator clause is capped at a very low, reasonable percentage (e.g., 0-1%). Always read the entire contract, not just the summary. If a sales representative pressures you to sign immediately, that is a major [solar fraud warning sign](/blog/solar-fraud-warning-signs). Take the contract home, review it thoroughly, and consider having an independent legal expert examine it. Compare the proposed solar payments, including escalators, to your current and projected utility costs. If the numbers don\'t add up, or if anything seems too good to be true, it likely is.' },
+      {
+        type: "p",
+        content:
+          "If you want the shorter version first, the [plain explanation of an escalator clause](/blog/solar-escalator-clause-what-it-is-how-to-fight) covers what the clause is and how homeowners have pushed back on it, before you work through the detailed approach above.",
+      },
     ],
   },
 

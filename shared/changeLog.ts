@@ -1451,6 +1451,48 @@ export const CHANGE_LOG: ChangeEntry[] = [
 "Every claim in the three rewritten articles carries a source and a date in the body text, so a future author expanding a company page starts from the dated public record rather than from the previous article's assumptions, which is how the Freedom Forever page came to describe a company that had already stopped operating."
 ,
   },
+  {
+    date: "2026-12-02",
+    title: "Linked 12 orphaned articles into the internal graph, taking orphans from 36 to 24 of 67",
+    class: "SEO",
+    changed: [
+      "client/src/data/blog.ts, blog-articles-batch4.ts, blog-articles-batch6.ts, blog-articles-batch8.ts, blog-articles-batch9.ts, blog-articles-batch15.ts and blog-extra.ts - one contextual inline sentence added to the end of the content array of each of 12 source articles, each carrying a markdown link to an article that previously had no inbound internal link from anywhere on the site",
+      "scripts/add-orphan-inbound-links.py - the script that applies the 12 links, rewritten after three failures so that it normalises a missing comma before the array close and places the new paragraph above a trailing heading instead of underneath it, then proves the modules still import and rolls the whole run back if they do not",
+      "scripts/verify-parse.mjs - new, bundles the data modules and fails if they no longer parse, so any future rewrite of client/src/data cannot be committed without proof that the library still loads",
+      "server/internalLinks.test.ts - new guard with 4 tests and a ratchet ceiling of 24 orphans, injection-proven: 2 of the 4 tests fail against the pre-fix data and all 4 pass after",
+    ],
+    evidence:
+"Measured 2 Dec 2026 from the parsed article objects via scripts/load-articles.mjs, not from source text. Before: 36 of the 67 indexable articles were orphans with no inbound related link and no inbound inline link, the median inbound link count was 0, 60 of 67 had no inline outbound link at all, and how-to-get-out-of-a-solar-contract alone held 41 inbound links while solar-contract-rescission-rights held 32. After adding the 12 links: orphans 36 to 24, median inbound links 0 to 1, articles with no inline outbound link 60 to 51. The script is idempotent, verified by a second run reporting 0 additions across 7 files. Data diff is 61 insertions and 0 deletions. tsc clean, parsed OK posts=196.",
+    reasoning:
+"The owner has asked repeatedly why the site keeps surfacing the same four or five pages, and the internal link graph is the measurable mechanism: eight articles held almost every internal link while 36 held none, so an orphan had no internal link equity, no reader path in from a sibling article, and far less recrawling regardless of how good its copy was. The fix had to be inline links rather than relatedSlugs because getRelatedPosts is called with count 3 and slices the resolved array, so only the first three relatedSlugs of any article are ever rendered and a fourth entry changes nothing on screen. Three earlier attempts at this rewrite corrupted data files and were reverted, and the cause was not bracket counting in general but one specific detail: several records end their content array with a bare heading that carries no trailing comma, so inserting before the array close produced a closing brace immediately followed by an opening brace. The script now normalises that comma, places the paragraph above the trailing heading so the article does not end on a dangling References heading, and refuses to keep its own work unless the modules still import. The fix is deliberately partial rather than complete, because most of the 24 remaining orphans are thin city and state pages that need substantive content work before a link into them is worth a reader's click.",
+    confidence: "measured",
+    verifiedBy:
+"scripts/audit-internal-links.mjs reporting orphans 36 before and 24 after and median inbound links 0 before and 1 after; scripts/verify-parse.mjs reporting parsed OK posts=196; npx tsc --noEmit clean; npx vitest run server/internalLinks.test.ts passing 4 of 4 after a deliberate injection of the pre-fix data failed 2 of 4",
+    preventsRecurrence:
+"A ratchet test records the orphan ceiling and fails the build if the count ever rises, so a newly published article cannot join the indexable set without an inbound link, and the high-authority articles that hold the link equity are individually required to link out rather than hoard it.",
+    measureAfter: "2027-01-02",
+  },
+  {
+    date: "2026-12-02",
+    title: "Stopped shipping raw Markdown to crawlers, which hid 47 internal links from anything that does not run JavaScript",
+    class: "defect",
+    changed: [
+      "scripts/prerender.p2.txt, p3.txt and p4.txt — added linkifyMarkdownLinks and plainTextAnswer helpers and applied them to the three places the shell emits authored copy: article paragraphs and callouts, list items, and FAQ answers; the assembled file was regenerated from the parts with node scripts/prerender.mjs, not edited directly",
+      "scripts/fix-prerender-markdown-links.py and scripts/fix-prerender-faq-links.py and scripts/fix-prerender-faq-jsonld.py — the three idempotent scripts that apply the change, each asserting an exact occurrence count so a future fifth emit site fails loudly instead of silently shipping raw markdown",
+      "scripts/audit/audit-raw-markdown-links.mjs — new, measures raw markdown surviving into built HTML against the count authored in source",
+      "scripts/verify-jsonld-faq.mjs and scripts/verify-parse.mjs — new, confirm FAQPage JSON-LD still parses and its answers carry no markdown syntax, and that the article data modules still import",
+    ],
+    evidence:
+"Measured 2 Dec 2026 against the built HTML in dist/public. Before: 17 of the 67 indexable articles shipped raw markdown in the body, 52 occurrences against 47 authored in source, and real anchors inside article bodies totalled 242. After: 0 articles ship raw markdown, 0 occurrences remain in visible HTML or in JSON-LD, and anchors inside article bodies rose from 242 to 292. The single worst page, how-to-file-a-complaint-against-solar-company-attorney-general, went from 13 raw occurrences to 0 and from 5 anchors to 16. Verified on the rendered page: the literal string [how to cancel a Momentum Solar contract](/blog/momentum-solar-cancel-contract) is now <a href='/blog/momentum-solar-cancel-contract'>how to cancel a Momentum Solar contract</a>. Full gate: tsc clean, 583 pages pre-rendered, 102 test files with 949 tests passed and 3 skipped, trust governance audit passed.",
+    reasoning:
+"This is the same class of defect as the dead relatedSlug fix, one layer deeper, and it is the one that most directly undermines the AEO and GEO goal the owner set. Article copy is authored in Markdown and converted on the client by normalizeArticleMarkup, which runs marked.parse. The pre-rendered shell emitted section.content straight into a paragraph tag with escapeHtml and no conversion, so the served HTML contained the source characters instead of an anchor. A reader who runs JavaScript saw a working link and never noticed; a crawler that does not run JavaScript saw square brackets and a URL in parentheses. That matters because the major answer engines largely do not execute JavaScript, so 47 internal links the library was carefully written to carry were invisible to exactly the audience this content is built to win. It also means the whole internal-link campaign measured earlier today would have produced no crawlable benefit for non-JS engines. The fix is applied after escapeHtml and after the governance filter on purpose, so the filter still sees the original Markdown and a claim cannot be hidden inside link text, and the URL is escaped separately so it cannot inject attributes. Only paragraphs, list items and FAQ answers carry markdown links in this library, measured before the change, so the surface is narrow and each site is counted rather than assumed.",
+    confidence: "measured",
+    verifiedBy:
+"scripts/audit/audit-raw-markdown-links.mjs reporting 17 articles and 52 raw occurrences before and 0 after, with body anchors 242 before and 292 after; scripts/verify-jsonld-faq.mjs reporting FAQPage JSON-LD parses with 0 answers containing markdown; scripts/verify-parse.mjs reporting parsed OK posts=196; npx tsc --noEmit clean; 102 test files and 949 tests passing; trust governance audit passed",
+    preventsRecurrence:
+"The audit script compares raw markdown surviving into built HTML against the count authored in source, so any new emit path that forgets to convert shows up as a nonzero gap rather than as square brackets on a live page, and each fix script asserts an exact occurrence count so an added fifth site aborts the script instead of passing quietly.",
+    measureAfter: "2027-01-02",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */

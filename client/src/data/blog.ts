@@ -163,6 +163,11 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       { type: "p", content: "Seek qualified review when a deadline is close, installation or funding status is unclear, the contract and sales presentation conflict, a payoff or transfer blocks a home sale, a creditor threatens collection, a lien or fixture filing affects closing, or you are considering withholding payment or asserting a legal claim." },
       { type: "h2", content: "Bottom line" },
       { type: "p", content: "The fastest reliable path is document-first: identify the agreement and parties, preserve the timeline and evidence, obtain current written procedures or quotes, and choose only the option supported by the specific documents and applicable law." },
+      {
+        type: "p",
+        content:
+          "One structural detail changes the exit path for a large number of homeowners, and it is worth checking before you follow any of the steps above: [Palmetto Solar complaints](/blog/palmetto-solar-complaints) explains how a LightReach subscription differs from a financed purchase and why the two are not interchangeable.",
+      },
     ],
   },
 
