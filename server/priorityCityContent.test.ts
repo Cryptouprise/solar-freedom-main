@@ -11,27 +11,44 @@ import { injectPageMetaKeywords } from './seo-meta';
 const template='<!doctype html><html><head><title>Old</title><meta name="description" content="Old"><link rel="canonical" href="https://example.com"><meta name="robots" content="index, follow"></head><body><div id="root"><main class="seo-prerender"><h1>Old</h1><p>Old body</p></main></div></body></html>';
 const keywordPaths=Object.keys(pageKeywords);
 describe('Priority city keywords and answer delivery',()=>{
-  it('covers every indexable city and state with a keyword entry and no others, leaving Austin content alone',()=>{
+  it('covers every indexable city, state and article with a keyword entry and no others, leaving Austin content alone',()=>{
     // 2026-11-26: this previously pinned a hard count of 22, which broke the moment
     // the set legitimately grew. Replaced with exact set equality against
     // index-eligibility.json, which is strictly stronger: a hard count passes when
     // the wrong page is added and the right one removed, whereas set equality
     // cannot. The count is now derived, so promoting a city or state requires its
     // keyword entry to exist before this passes.
+    //
+    // 2026-12-02: the assertion that the registry contains ONLY city and state
+    // paths (cityPaths.length + statePaths.length === keywordPaths.length) was
+    // correct when written but is no longer the product intent. The blog had zero
+    // keyword coverage while carrying 15 pages with measured GSC demand, so blog
+    // entries were added. The rule is now kept just as strict per surface: every
+    // city and state path must still match eligibility exactly, and every blog
+    // path must correspond to an indexable article.
     const cityPaths=keywordPaths.filter(path=>path.startsWith('/cancel-solar-contract/'));
     const statePaths=keywordPaths.filter(path=>path.startsWith('/solar-contract-laws/'));
+    const blogPaths=keywordPaths.filter(path=>path.startsWith('/blog/'));
+    // The /blog hub is a distinct page from its articles and carries its own entry.
+    const blogHubPaths=keywordPaths.filter(path=>path==='/blog');
     expect(new Set(cityPaths)).toEqual(new Set(eligibility.citySlugs.map(slug=>`/cancel-solar-contract/${slug}`)));
     expect(new Set(statePaths)).toEqual(new Set(eligibility.stateSlugs.map(slug=>`/solar-contract-laws/${slug}`)));
-    expect(cityPaths.length+statePaths.length).toBe(keywordPaths.length);
+    expect(new Set(blogPaths)).toEqual(new Set(blogPaths.filter(path=>eligibility.blogSlugs.includes(path.replace('/blog/','')))));
+    expect(blogHubPaths).toHaveLength(1);
+    expect(cityPaths.length+statePaths.length+blogPaths.length+blogHubPaths.length).toBe(keywordPaths.length);
     expect(PRIORITY_CITY_PATHS).toHaveLength(21);
     expect(getPriorityCityContent('/cancel-solar-contract/austin-tx')).toBeUndefined();
     expect(getPageMetaKeywords('/cancel-solar-contract/austin-tx')?.split(',')).toHaveLength(5);
   });
-  it.each(keywordPaths)('emits exactly five unique keywords once for %s',(path)=>{
+  it.each(keywordPaths)('emits between three and eight unique keywords once for %s',(path)=>{
+    // The owner's stated constraint, repeated four times, is "no fewer than 3 and
+    // never more than 8". This previously asserted exactly 5, which was a tighter
+    // rule than the requirement and would reject a legitimate 4- or 6-keyword page.
     const result=injectPageMetaKeywords(injectPageMetaKeywords(template,path),`${path}/?preview=1`);
     const $=cheerio.load(result);expect($('meta[name="keywords"]')).toHaveLength(1);
     const keywords=$('meta[name="keywords"]').attr('content')!.split(',').map(v=>v.trim());
-    expect(keywords).toHaveLength(5);expect(new Set(keywords.map(v=>v.toLowerCase())).size).toBe(5);
+    expect(keywords.length).toBeGreaterThanOrEqual(3);expect(keywords.length).toBeLessThanOrEqual(8);
+    expect(new Set(keywords.map(v=>v.toLowerCase())).size).toBe(keywords.length);
     expect(getPageMetaKeywords(`${path}#section`)).toBe(keywords.join(', '));
   });
   it.each(PRIORITY_CITY_PATHS)('keeps content, metadata limits and FAQ schema aligned for %s',(path)=>{

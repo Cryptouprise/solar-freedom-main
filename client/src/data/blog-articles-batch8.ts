@@ -786,7 +786,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Complete Solaria Complaints: What Homeowners Need to Know Before Signing",
     metaTitle:
-      "Complete Solaria Complaints: What Homeowners Need to Know Before Signing",
+      "Complete Solaria Complaints: What to Know Before Signing",
     metaDescription: `Complete Solaria complaints piling up? Fight back against predatory sales & delays. Learn 3 legal ways to cancel your contract. Free case review.`,
     category: "Company Complaints",
     readTime: "18 min read",
@@ -1492,7 +1492,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Solar Installer Went Out of Business? Here is Your Step-by-Step Recovery Guide",
     metaTitle:
-      "Solar Installer Went Out of Business? Here is Your Step-by-Step Recovery Guide",
+      "Solar Installer Went Out of Business? Here is What to Do Next",
     metaDescription: `Discover exactly what to do if your solar installer goes out of business. Learn how to protect your warranties, manage your loan, and keep your system running.`,
     category: "Legal Rights",
     readTime: "10 min read",

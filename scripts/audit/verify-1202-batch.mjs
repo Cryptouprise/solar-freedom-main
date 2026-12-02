@@ -138,6 +138,84 @@ for (const p of PAGES) {
 check("no first-party result promise on any indexable page", promiseHits.length === 0,
   promiseHits.length ? `${promiseHits.length} page(s): ${promiseHits.slice(0, 5).join(", ")}` : "0 pages");
 
+// -- 7. No shipped title disagrees with the authored metaTitle ----------------
+// Added 2 Dec 2026 after four articles shipped a <title> the 70-char fitter had
+// cut mid-clause, so the search snippet stopped short of the heading the reader
+// sees. Two heuristic versions of this check were tried and both were wrong:
+// requiring the title to be a prefix of the H1 missed the defect entirely when
+// the H1 was the shorter string, and a "title ends on a function word" list
+// flagged the perfectly correct "Nevada: How Much You Can Be Charged Before
+// Solar Is Turned On". A word list cannot tell a chopped clause from a phrasal
+// verb, so this check does the exact comparison instead: the shipped title must
+// equal the authored metaTitle character for character. Zero ambiguity, zero
+// false positives, and it catches any future fitter change that starts trimming.
+const ELIGIBILITY = JSON.parse(readFileSync(resolve("shared/index-eligibility.json"), "utf8"));
+const DATA_DIR = resolve("client/src/data");
+function stripComments(src) {
+  return src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+}
+const authoredTitles = new Map();
+for (const f of readdirSync(DATA_DIR)) {
+  if (!f.startsWith("blog") || !f.endsWith(".ts")) continue;
+  const src = stripComments(readFileSync(join(DATA_DIR, f), "utf8"));
+  const hits = [...src.matchAll(/\bslug:\s*["'`]([a-z0-9-]+)["'`]/g)];
+  for (let i = 0; i < hits.length; i += 1) {
+    const from = hits[i].index ?? 0;
+    const to = i + 1 < hits.length ? (hits[i + 1].index ?? src.length) : src.length;
+    const m = src.slice(from, to).match(/\bmetaTitle:\s*["'`]([\s\S]+?)["'`]\s*,/);
+    if (!m) continue;
+    const value = m[1].replace(/\s+/g, " ").trim();
+    // A slug can legitimately be defined twice (solar-contract-rescission-rights
+    // is, in blog-articles-batch6.ts and blog-extra.ts), and only one of those
+    // records ships. Collect every authored value for the slug rather than the
+    // first, so this check tests the truncation invariant without having to
+    // reimplement the dedupe order. server/blogSlugUniqueness.test.ts pins which
+    // record wins.
+    const list = authoredTitles.get(hits[i][1]) ?? [];
+    if (!list.includes(value)) list.push(value);
+    authoredTitles.set(hits[i][1], list);
+  }
+}
+const titleProblems = [];
+let titleChecked = 0;
+for (const slug of ELIGIBILITY.blogSlugs) {
+  const authored = authoredTitles.get(slug);
+  if (!authored || authored.length === 0) continue;
+  const p = join(DIST, "blog", slug, "index.html");
+  if (!existsSync(p)) continue;
+  titleChecked++;
+  const m = html(p).match(/<title>(.*?)<\/title>/s);
+  if (!m) { titleProblems.push(`${slug} :: no title`); continue; }
+  const shipped = m[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ").trim().replace(/\s+\|\s+Solar Freedom$/, "");
+  if (!authored.includes(shipped)) {
+    titleProblems.push(`${slug} :: shipped "${shipped}" matches no authored metaTitle (${authored.length} candidate(s))`);
+  }
+}
+check("every article title ships its authored metaTitle unchanged", titleProblems.length === 0,
+  titleProblems.length ? titleProblems.slice(0, 3).join(" | ") : `${titleChecked} articles`);
+
+// -- 8. Blog keyword tags present and within the 3-to-8 rule -----------------
+// The owner's stated constraint is no fewer than 3 and never more than 8.
+const KEYWORDS = JSON.parse(readFileSync(resolve("shared/page-meta-keywords.json"), "utf8"));
+const kwProblems = [];
+let kwBlogChecked = 0;
+for (const [kwPath, expected] of Object.entries(KEYWORDS)) {
+  if (!kwPath.startsWith("/blog")) continue;
+  kwBlogChecked++;
+  const p = join(DIST, kwPath.slice(1), "index.html");
+  if (!existsSync(p)) { kwProblems.push(`${kwPath} :: page missing`); continue; }
+  const m = html(p).match(/<meta name="keywords" content="([^"]*)"/);
+  if (!m) { kwProblems.push(`${kwPath} :: no keywords tag`); continue; }
+  const got = m[1].split(",").map((v) => v.trim()).filter(Boolean);
+  if (got.length < 3 || got.length > 8) kwProblems.push(`${kwPath} :: ${got.length} keywords`);
+  else if (new Set(got.map((v) => v.toLowerCase())).size !== got.length) kwProblems.push(`${kwPath} :: duplicates`);
+  else if (got.join(", ") !== expected.join(", ")) kwProblems.push(`${kwPath} :: does not match registry`);
+}
+check("every blog keyword entry ships a valid 3-to-8 keyword tag", kwProblems.length === 0,
+  kwProblems.length ? kwProblems.slice(0, 4).join(" | ") : `${kwBlogChecked} blog pages`);
+
+
 // ── report ──────────────────────────────────────────────────────────────────
 console.log("\n=== 2 DEC 2026 BATCH — BUILT OUTPUT VERIFICATION ===\n");
 let failed = 0;

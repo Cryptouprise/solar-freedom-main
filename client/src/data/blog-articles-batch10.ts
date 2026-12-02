@@ -79,7 +79,7 @@ export const batch10BlogPosts: BlogPost[] = [
   {
     slug: 'solar-escalator-clause-what-it-is-how-to-fight',
     title: 'Solar Escalator Clause: What It Is and How to Fight It',
-    metaTitle: 'Solar Escalator Clause Explained — How to Fight Annual Payment Increases',
+    metaTitle: 'Solar Escalator Clause: How to Fight Annual Payment Increases',
     // This description was copy-pasted from a Sunrun cancellation article and
     // described a completely different topic, so the snippet never matched the
     // escalator queries this page ranks for. Rewritten to describe this page.
