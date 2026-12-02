@@ -1727,9 +1727,53 @@ function buildSemanticShellContent(meta, urlPath) { meta = qualifyTrustTree(meta
           ${buildInternalLinks(urlPath)}
         </ul>
       </nav>
+      ${conversionLinksBlock(urlPath)}
       ${SOCIAL_LINKS_BLOCK}
     </main>
   </div>`;
+}
+// 2 Dec 2026 — the owner asked for a systematic internal-link pass covering
+// article-to-article links and links from articles to the four conversion pages.
+//
+// Measured before this existed, across the 45 indexable blog articles: only 23
+// had a link to any of the four, and each individual page was reachable from
+// roughly a fifth of the library — /free-cancellation-letter 8, /how-it-works 9,
+// /calculator 10, /compare 8. Twenty-two articles had zero.
+//
+// The cause was not a missing candidate list. HUB_LINKS already contained all
+// four conversion pages. The cause was that the related-resources list is capped
+// at 12 and the blog_post branch fills it in a fixed order: 5 related articles,
+// 2 cities, the blog hub, 3 rotated hubs, home. The hub rotation therefore
+// decides which hub links an article ever sees, and the four conversion pages
+// were competing with the other twelve for three slots.
+//
+// Rather than widen the cap, which would lengthen every article's link block and
+// make it noisier, the conversion links get their own small block. They are the
+// pages that turn a reader into a lead, so they should not be subject to a
+// rotation lottery. The block is emitted after the editorial one so related
+// reading is still what a visitor sees first.
+const CONVERSION_LINKS = [
+  ["/free-cancellation-letter", "Solar contract cancellation letter templates"],
+  ["/calculator", "Cancellation cost calculator"],
+  ["/compare", "Compare solar company issues"],
+  ["/how-it-works", "How the review process works"],
+];
+function conversionLinksBlock(urlPath) {
+  // The blog hub already lists every article and every hub link, and it is the
+  // crawl entry point rather than a reader destination, so it is left alone.
+  if (urlPath === "/blog") return "";
+  const items = CONVERSION_LINKS
+    .filter(([href]) => href !== urlPath)
+    .filter(([href]) => isLinkableTarget(href))
+    .map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
+    .join("\n          ");
+  if (!items) return "";
+  return `<nav aria-label="Next steps with Solar Freedom">
+        <h2>Next Steps</h2>
+        <ul>
+          ${items}
+        </ul>
+      </nav>`;
 }
 // 2 Dec 2026 — owner directive: "links everywhere". These are the two verified
 // owned profiles. Emitted on every pre-rendered page so a crawler that only reads

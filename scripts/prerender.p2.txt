@@ -54,6 +54,10 @@ function loadBlogData() {
         dateModified: toIsoDate(updatedDate) || toIsoDate(publishDate),
         citations: parseExternalCitations(chunk),
         relatedSlugs: parseRelatedSlugs(chunk),
+        // Carried so the shell can emit a real hero <img>; without it a crawler
+        // saw no images at all on article pages.
+        heroImage: findStringProp(chunk, "heroImage")?.value || "",
+        heroAlt: findStringProp(chunk, "heroAlt")?.value || "",
       };
     }
   }
@@ -77,6 +81,8 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     description: "Stuck in a solar lease, loan, or PPA? See which records to gather and what options may apply. Individual review. Solar Freedom is not a law firm.",
     canonical: `${BASE_URL}/`,
     faq: HOME_FAQS,
+    heroImage: cityHeroes.generic,
+    heroAlt: "Homeowners reviewing a solar contract with a specialist",
   };
   for (const city of cityEntries) {
     const urlPath = `/cancel-solar-contract/${city.slug}`;
@@ -88,19 +94,29 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       canonical: `${BASE_URL}${urlPath}`,
       noindex: !INDEXED_CITY_SLUGS.has(city.slug),
       geo: { city: city.name, region: city.stateCode || undefined },
-      faq: guide?.faq,
+      heroImage: cityHeroFor(city.slug),
+      heroAlt: `Solar contract help for homeowners in ${cityLabel}`,
+      faq: cityFaqFor(city.slug, guide),
       citations: guide?.sources.map(source => source.url),
       cityData: { state: city.state, stateCode: city.stateCode, stateLaw: city.stateLaw, population: city.population, solarActivity: city.solarActivity, companies: city.companies },
     };
   }
   for (const company of companyEntries) {
     const urlPath = `/cancel-${company.slug}-solar-contract`;
+    // Six company names already end in "Solar" (Vivint Solar, ADT Solar,
+    // Momentum Solar, Palmetto Solar, EverBright Solar, Blue Raven Solar), which
+    // produced "Cancel ADT Solar Solar Contract" in titles and "ADT Solar solar
+    // contract" in descriptions. Drop the trailing word when the name already
+    // carries it, and use one label so title and description cannot drift apart.
+    const companyLabel = /\bsolar$/i.test(company.name.trim())
+      ? company.name.trim()
+      : `${company.name.trim()} Solar`;
     map[urlPath] = {
-      title: `Cancel ${company.name} Solar Contract | Solar Freedom`,
-      description: `Review ${company.name} solar contract terms, complaint resources, and records to gather before requesting an individual case review.`,
+      title: `Cancel ${companyLabel} Contract | Solar Freedom`,
+      description: `Review ${companyLabel} contract terms, complaint resources, and records to gather before requesting an individual case review.`,
       canonical: `${BASE_URL}${urlPath}`,
       noindex: !INDEXED_COMPANY_SLUGS.has(company.slug),
-      companyData: { status: company.status, complaintCount: company.complaintCount, bbRating: company.bbRating, summary: company.summary, topComplaints: company.topComplaints, cancellationGrounds: company.cancellationGrounds, knownIssues: company.knownIssues, lawsuits: company.lawsuits },
+      companyData: { status: company.status, statusNote: company.statusNote, statusSource: company.statusSource, complaintCount: company.complaintCount, bbRating: company.bbRating, summary: company.summary, topComplaints: company.topComplaints, cancellationGrounds: company.cancellationGrounds, knownIssues: company.knownIssues, lawsuits: company.lawsuits },
     };
   }
   for (const state of stateEntries) {
@@ -123,7 +139,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       title: data.title,
       description: suppressUnverifiedFirstPartyClaims(data.description),
       canonical: `${BASE_URL}${urlPath}`,
-      noindex: !INDEXED_BLOG_SLUGS.has(slug),
+      noindex: !INDEXED_BLOG_SLUGS.has(slug) || isRedirectedPath(urlPath),
       faq: data.faq?.map(item => ({ ...item, a: suppressUnverifiedFirstPartyClaims(item.a) })),
       datePublished: data.datePublished,
       dateModified: data.dateModified,
@@ -131,21 +147,27 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       contentSections: data.contentSections,
       excerpt: suppressUnverifiedFirstPartyClaims(data.excerpt),
       category: data.category,
+      heroImage: data.heroImage,
+      heroAlt: data.heroAlt,
     };
   }
   const staticPages = [
-    { path: "/blog", title: "Solar Contract Guides: Cancel, Dispute, Sell | Solar Freedom", desc: "Expert articles on how to cancel solar contracts, fight solar fraud, and understand your legal rights as a homeowner." },
+    { path: "/blog", title: "All Solar Contract Guides & Articles | Solar Freedom", desc: "Browse every Solar Freedom guide by topic: cancellation, financing, complaints, liens, and selling a home with solar." },
     { path: "/how-it-works", title: "How Solar Contract Cancellation Works | Solar Freedom", desc: "See how Solar Freedom reviews solar contracts, gathers records, and prepares an individual case review. Not a law firm. Outcomes depend on the documents and facts." },
     { path: "/solar-contract-help", title: "Solar Contract Help | Legal Options to Cancel | Solar Freedom", desc: "Review solar contract terms, rescission information, financing disputes, UCC filings, and records to gather before requesting an individual review." },
     { path: "/solar-panel-scam", title: "Solar Panel Scam Warning Signs | Solar Freedom", desc: "Learn common solar-sales warning signs and which records to keep." },
-    { path: "/solar-companies", title: "Solar Company Complaints & Cancellation Guide | Solar Freedom", desc: "Compare complaints and cancellation options for Sunrun, Sunnova, GoodLeap, SunPower, Freedom Forever, Tesla Solar, and more." },
+    { path: "/solar-companies", title: "Worst Solar Companies & Complaints List (2026) | Solar Freedom", desc: "Which solar companies failed, which are in bankruptcy, and where to check complaints. Sourced status for Sunrun, Sunnova, Freedom Forever, Titan and Mosaic." },
     { path: "/solar-lien-removal", title: "Solar Lien Removal | Remove a UCC-1 Solar Lien | Solar Freedom", desc: "Learn how a UCC-1 fixture filing may affect a home sale or refinance and which records to gather before requesting an individual review." },
     { path: "/solar-loan-help", title: "Solar Loan Help | Fight Predatory Solar Loans | Solar Freedom", desc: "Review solar loan terms, disclosures, dealer fees, and consumer resources. Available options depend on the documents and applicable law." },
     { path: "/selling-house-with-solar", title: "Selling a House With Solar Panels & a Loan | Solar Freedom", desc: "Review transfer, payoff, financing, and UCC-filing questions that may arise when selling a home with solar equipment." },
     { path: "/solar-exit-options", title: "Solar Exit Options | How to Get Out of a Solar Contract", desc: "Compare possible solar-contract paths and the documents, limits, and risks to review before deciding what to do next." },
     { path: "/solar-contract-laws", title: "Solar Contract Laws by State | Your Legal Rights | Solar Freedom", desc: "Every state has different solar contract laws. Find your state's cooling-off period, consumer protection statutes, and cancellation rights." },
     { path: "/sitemap", title: "Site Directory | Solar Freedom", desc: "Browse Solar Freedom resources by topic, solar company, and location.", noindex: true },
-    { path: "/free-cancellation-letter", title: "Free Solar Contract Cancellation Letter | Solar Freedom", desc: "Download solar contract cancellation letter templates for cooling-off, pre-installation, and post-installation situations. Review your documents before sending anything." },
+    // 2 Dec 2026 — owner directive: "we don't give out free cancellation letters."
+    // The templates are free starting points; done-for-you letters are attorney-
+    // prepared inside the paid service. Title and description now say that, so the
+    // served snippet no longer promises a letter Solar Freedom does not send.
+    { path: "/free-cancellation-letter", title: "Solar Cancellation Letter Templates & Options | Solar Freedom", desc: "Free cancellation letter templates for cooling-off, pre-installation, and post-installation situations. See how done-for-you letters work." },
     { path: "/calculator", title: "Solar Contract Cancellation Calculator | Solar Freedom", desc: "Estimate remaining payments, escalator growth, and buyout questions on a solar lease, PPA, or loan. Results are informational, not a quote or legal advice." },
     { path: "/compare", title: "Compare Solar Company Contract Issues | Solar Freedom", desc: "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review." },
   ];
@@ -164,6 +186,22 @@ const unsupportedFirstPartyClaimPatterns = [
   /Results in 30[–-]90 days/i, /within 24 hours/i, /licensed counsel/i, /nationwide coverage/i,
   /limited number of new cases/i, /Contract cancelled\. No more payments/i,
   /(?:Solar Freedom|\bwe\b|\bour (?:team|attorneys)\b)[^.!?]{0,160}(?:no upfront cost|contingency basis|all 50 states)/i,
+  // Outcome and timeline promises. Measured 26 Nov 2026: four articles published
+  // a stat reading "30-90 Days to resolution with legal help" and every one passed
+  // this filter, because the only timeline pattern required the exact phrase
+  // "Results in 30-90 days". Broadened to the "resolution time" and
+  // "with legal help" forms that the defect actually used.
+  //
+  // Deliberately NOT broadened to every "<number>% of <group>" shape: a sweep of
+  // client/src/data on 26 Nov 2026 showed that would suppress 87 legitimate lines,
+  // including city-page stats already approved and published, and correct
+  // explanations of the 30% federal tax credit. Runtime suppression deletes
+  // content, so it must stay narrow. The wider class of unsourced claim is guarded
+  // by server/unsourcedClaims.test.ts, which fails the build instead of silently
+  // removing published copy.
+  /\b\d{1,3}\s*[–-]\s*\d{1,3}\s*(?:days?|weeks?|months?)\b[^.!?]{0,30}\b(?:to resolution|with legal help|with our team|with an attorney)\b/i,
+  /\b(?:typical\s+)?resolution\s+time\b[^.!?]{0,40}\b\d{1,3}\s*[–-]\s*\d{1,3}\s*(?:days?|weeks?|months?)\b/i,
+  /\b\d{1,3}%\s+(?:of\s+)?(?:homeowners|Americans)\s+(?:report|say|see|experience|face|struggle)\b/i,
 ];
 
 function suppressUnverifiedFirstPartyClaims(input) {
@@ -183,7 +221,7 @@ function fitMetaTitle(title) {
   if (withoutBrand.length <= 70) return withoutBrand;
   const tightened = withoutBrand.replace(/\s+\((?:2026|2026 Guide|Complete Guide)\)/gi, "").replace(/\s+[–—-]\s+(?:Free Case Review|Legal Help|Solar Freedom).*$/i, "").replace(/\s+&(?:amp;)?\s+Your\s+Legal.*$/i, "").replace(/:\s+[A-Z][^,]+,\s+[A-Z][^&]+&.*$/, "").trim();
   if (tightened.length <= 70) return tightened;
-  return `${tightened.slice(0, 67).replace(/\s+\S*$/, "")}...`;
+  return fitSnippet(tightened, 70);
 }
 
 function classifyPath(urlPath) {

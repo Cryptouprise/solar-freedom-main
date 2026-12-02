@@ -45,6 +45,36 @@ const pageMetaKeywords = JSON.parse(
 const priorityCityContent = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/priority-city-content.json"), "utf-8")
 );
+// Approved per-city hero images live in a TS module used by the client. Parse the
+// literal map so the pre-rendered shell can emit the same hero the hydrated page
+// renders. Without this a crawler saw text-only city pages, which is the "wall of
+// text" problem the owner reported.
+const cityHeroes = (() => {
+  const heroes = {};
+  const generic = { value: "" };
+  try {
+    const source = fs.readFileSync(
+      path.resolve(ROOT, "client/src/data/city-heroes.ts"),
+      "utf-8"
+    );
+    const mapBody = source.match(/CITY_HEROES[^=]*=\s*\{([\s\S]*?)\n\};/);
+    if (mapBody) {
+      for (const m of mapBody[1].matchAll(/"([a-z0-9-]+)"\s*:\s*"([^"]+)"/g)) {
+        heroes[m[1]] = m[2];
+      }
+    }
+    const genericMatch = source.match(
+      /GENERIC_CITY_HERO\s*=\s*\n?\s*"([^"]+)"/
+    );
+    if (genericMatch) generic.value = genericMatch[1];
+  } catch {
+    // Fall through: pages simply ship without a hero rather than failing the build.
+  }
+  return { heroes, generic: generic.value };
+})();
+function cityHeroFor(slug) {
+  return cityHeroes.heroes[slug] || cityHeroes.generic || "";
+}
 const INDEXED_CITY_SLUGS = new Set(indexEligibility.citySlugs);
 const INDEXED_STATE_SLUGS = new Set(indexEligibility.stateSlugs);
 const INDEXED_COMPANY_SLUGS = new Set(indexEligibility.companySlugs);
@@ -57,9 +87,71 @@ const REDIRECT_SOURCE_PATHS = new Set([
   ...Object.keys(redirectLedger.public),
   ...Object.keys(redirectLedger.blog),
 ]);
+/**
+ * A path listed in shared/seo-redirects.json is served as a 301 by the app, so it
+ * must never also be emitted as an indexable page. Declaring it indexable while the
+ * server redirects it is a contradiction: the sitemap omits it, the served HTML says
+ * "index, follow", and the canonical points at the URL that redirects. Measured
+ * 26 Nov 2026 on four slugs, all four live 301s still carrying self-canonical
+ * indexable copies in dist/public.
+ */
+function isRedirectedPath(urlPath) {
+  return REDIRECT_SOURCE_PATHS.has(urlPath);
+}
+
 const HOME_FAQS = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/home-faq.json"), "utf-8")
 );
+/**
+ * FAQ content for the six indexable city pages that are not priority guides.
+ *
+ * Measured 26 Nov 2026 in dist/public: austin-tx, murfreesboro-tn,
+ * san-francisco-ca, san-jose-ca, santa-ana-ca and youngstown-oh each reported
+ * shell-faq-section=0, h3=0 and FAQPage=0. They were the only indexable cities
+ * outside the 21 priority guides, and this script sourced city FAQ content from
+ * shared/priority-city-content.json alone, so the 21 priority guides were
+ * exactly the 21 cities with an FAQ in the shell. The hydrated client rendered
+ * an FAQ on all six from a different file (the city's localFaq array in
+ * client/src/data/city-content-depth-*.ts), so the two renderers disagreed by
+ * construction: a non-JS crawler saw no FAQ, no FAQPage markup described one,
+ * and a reader with JavaScript saw one.
+ *
+ * This file is the single source both renderers now read, keyed by city slug.
+ * Plain JSON because this script parses source text rather than importing it.
+ * Every answer states what a document, statute or utility says; the legal
+ * assertions that could not be sourced were removed rather than softened, and
+ * the reasoning for each removal is recorded in the file's _legalReview block.
+ */
+const CITY_FAQS = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/city-faq.json"), "utf-8")
+);
+/**
+ * The FAQ a city page should publish. A priority guide's reviewed list wins
+ * because those 21 cities have sourced answers of their own; every other city
+ * falls back to the shared per-slug list and then to nothing. Returning
+ * undefined rather than an empty array keeps the FAQ section and the FAQPage
+ * block from being emitted at all, which is what the JSON-LD emitter tests for.
+ */
+function cityFaqFor(slug, guide) {
+  if (Array.isArray(guide?.faq) && guide.faq.length > 0) return guide.faq;
+  const rows = CITY_FAQS.cities?.[slug];
+  if (!Array.isArray(rows) || rows.length === 0) return undefined;
+  return rows.slice(0, MAX_FAQ_ITEMS).map(item => ({
+    q: item.q,
+    a: suppressUnverifiedFirstPartyClaims(item.a),
+  }));
+}
+/**
+ * How many FAQ items a blog page may render and mark up. Read from the shared
+ * policy file so the pre-render shell and the client cannot drift apart again.
+ * On 26 Nov 2026 the shell was emitting up to 8 while the client rendered 5,
+ * which put FAQPage structured data for 38 questions on 23 pages that never
+ * displayed them. Google requires FAQ markup to describe visible content.
+ */
+const FAQ_POLICY = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/faq-policy.json"), "utf-8")
+);
+const MAX_FAQ_ITEMS = FAQ_POLICY.maxRenderedItems;
 
 // ─── Load city/company/state data ────────────────────────────────────────────
 async function loadData() {
@@ -137,6 +229,11 @@ async function loadData() {
     const complaintCount = findStringProp(chunk, "complaintCount")?.value;
     const bbRating = findStringProp(chunk, "bbRating")?.value;
     const summary = findStringProp(chunk, "summary")?.value;
+    // statusNote / statusSource carry the evidence for a corrected company status.
+    // Emitted into the shell so crawlers and readers see why the status is what it
+    // is, and can check the primary source rather than taking our word for it.
+    const statusNote = findStringProp(chunk, "statusNote")?.value;
+    const statusSource = findStringProp(chunk, "statusSource")?.value;
     const topComplaints = parseStringArray(chunk, "topComplaints");
     const cancellationGrounds = parseStringArray(chunk, "cancellationGrounds");
     const knownIssues = parseStringArray(chunk, "knownIssues");
@@ -146,6 +243,8 @@ async function loadData() {
       slug: slugM2[1],
       name: nameM[1],
       status: status || 'Active',
+      statusNote: statusNote || '',
+      statusSource: statusSource || '',
       complaintCount: complaintCount || '',
       bbRating: bbRating || '',
       summary: summary || '',
@@ -172,6 +271,7 @@ async function loadData() {
     }))
     .filter((entry) => entry.slug && entry.state);
 
+  registerStateLawSlugs(stateEntries);
   return { cityEntries, companyEntries, stateEntries };
 }
 
@@ -327,8 +427,13 @@ function parseContentSections(content) {
         value: findStringProp(stat, "value")?.value || "",
         label: findStringProp(stat, "label")?.value || "",
       })),
+      // Media blocks were being dropped entirely, so a crawler saw text only and
+      // the served HTML contained no <img> at all. Capture them so they can render.
+      src: findStringProp(object, "src")?.value || "",
+      alt: findStringProp(object, "alt")?.value || "",
+      caption: findStringProp(object, "caption")?.value || "",
     }))
-    .filter(section => section.content || section.items.length || section.stats.length);
+    .filter(section => section.content || section.items.length || section.stats.length || section.src);
 }
 
 // ─── FAQ + date extraction for richer structured data ────────────────────────
@@ -450,12 +555,57 @@ function cleanBlogDescription(slug, description, title) {
   return fitMetaDescription(expanded);
 }
 
-function fitMetaDescription(description) {
-  const normalized = String(description ?? "")
-    .replace(/\s+/g, " ")
+/**
+ * Fits text into `limit` characters WITHOUT leaving a dangling ellipsis or a
+ * half-finished clause. A search snippet that visibly stops mid-thought reads as
+ * broken and suppresses clicks, so every cut lands on a real boundary instead:
+ * a sentence end, a strong clause mark, a coordinating conjunction, or a whole
+ * word with any trailing function word removed. Each candidate boundary must sit
+ * at or past half the limit so a snippet is never cut to something uselessly short.
+ */
+function fitSnippet(text, limit) {
+  const normalized = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (normalized.length <= limit) return normalized;
+
+  const window = normalized.slice(0, limit + 1);
+  const floor = Math.floor(limit * 0.5);
+
+  // 1. A complete sentence is the cleanest possible ending.
+  const sentence = Math.max(
+    window.lastIndexOf(". "),
+    window.lastIndexOf("! "),
+    window.lastIndexOf("? ")
+  );
+  if (sentence >= floor) return window.slice(0, sentence + 1).trim();
+
+  // 2. Then any strong clause mark, cut before the mark itself.
+  for (const mark of ["; ", ": ", " \u2014 ", " \u2013 ", ", "]) {
+    const at = window.lastIndexOf(mark);
+    if (at >= floor) {
+      return window.slice(0, at).replace(/[\s,;:\u2013\u2014&|-]+$/, "").trim();
+    }
+  }
+
+  // 3. Then a coordinating conjunction, cut before it so no clause is left hanging.
+  for (const word of [" and ", " or ", " but ", " so ", " & ", " | "]) {
+    const at = window.lastIndexOf(word);
+    if (at >= floor) return window.slice(0, at).trim();
+  }
+
+  // 4. Finally a plain word boundary, dropping a dangling function word.
+  return window
+    .slice(0, limit)
+    .replace(/\s+\S*$/, "")
+    .replace(/[\s,;:\u2013\u2014&|-]+$/, "")
+    .replace(
+      /\s+(?:and|or|the|a|an|of|to|for|with|in|on|at|by|from|as|that|which|your|you|is|are|be|it|its|their|this|these|those|how|what|when|why)$/i,
+      ""
+    )
     .trim();
-  if (normalized.length <= 165) return normalized;
-  return `${normalized.slice(0, 162).replace(/\s+\S*$/, "")}...`;
+}
+
+function fitMetaDescription(description) {
+  return fitSnippet(description, 160);
 }
 
 /** Hand-curated editorial relatedness already present in the article data. */

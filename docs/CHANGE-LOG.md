@@ -1,4 +1,29 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-02 — Half the article library linked to no conversion page, and the build was set to delete a month of shell work
+
+**Class:** SEO
+
+**Changed:**
+- `scripts/prerender.p4.txt` — new `conversionLinksBlock()` emits a Next Steps nav on every pre-rendered page with links to `/free-cancellation-letter`, `/calculator`, `/compare` and `/how-it-works`, filtered so a page never links to itself and the blog hub is left alone
+- `scripts/prerender.p1-p4.txt` — reconstructed from `prerender.assembled.mjs` so the four source parts reproduce the assembled file byte for byte
+- `scripts/reconstruct-prerender-parts.mjs` — new tool that inverts the assembler, splits the result back into the four parts, then re-runs the assembler and asserts the output is byte-identical before keeping the change
+- `server/conversionLinks.test.ts` — new guard with 4 tests reading the built output, failing the build if any indexable article does not link to all four conversion pages
+- `scripts/audit/measure-internal-links.mjs` — new measurement tool for conversion-page coverage across the indexable article set
+
+**Why:**
+Measured 2 Dec 2026 in `dist/public` across the 45 indexable blog articles: only 23 linked to any of the four conversion pages, and each page individually was reachable from roughly a fifth of the library — `/free-cancellation-letter` 8, `/how-it-works` 9, `/calculator` 10, `/compare` 8 — with 22 articles linking to none of them. After the fix all four report 45 of 45, and articles with zero conversion links went from 22 to 0. The cause was not a missing candidate list: `HUB_LINKS` already contained all four. The related-resources list is capped at 12 and the `blog_post` branch fills it with 5 related articles, 2 cities, the blog hub, 3 rotated hubs and home, so the four conversion pages competed with twelve other hub links for three slots. The second finding was larger than the first. The four `p1-p4.txt` source parts were 355 lines behind `prerender.assembled.mjs`, because every recent session edited only the assembled file. Running the assembler with a part newer than the assembled file was measured to drop `SOCIAL_LINKS_BLOCK`, the video emitter and the letter-page framing from 2, 2 and 1 occurrences to zero, and 31 tests went red. The parts were reconstructed and verified, growing from 1576 to 1912 lines, and the assembler now reproduces the committed file byte for byte.
+
+**How the conclusion was reached:**
+Both findings are the same mistake at different layers: a check that reads one surface while the work happens on another. The link coverage was invisible because the shell did render a related-links block on every article, so a spot check found links and stopped; only counting the four specific destinations across the whole indexable set showed that half the library reached none of them. The build drift was invisible because the assembled file is what actually runs, so the site was correct and the source was stale, which is the inverse of the usual direction and therefore the harder one to notice. Neither could be found by reading the code, and the drift in particular would have been discovered only after a build silently reverted a month of work with every test still green on the pre-build tree. The fix for the links deliberately does not widen the 12-link cap, because a longer block on every article is a worse outcome for a reader than a small dedicated block, and conversion links should not be subject to a rotation lottery in the first place.
+
+**Verified:**
+`server/conversionLinks.test.ts` (4 tests, proven by disabling the block and confirming the guard named each affected article, then restoring); `scripts/audit/measure-internal-links.mjs`; `scripts/reconstruct-prerender-parts.mjs` asserts byte-identical regeneration; forced regeneration by touching a part leaves the assembled file identical to HEAD; 96 test files, 907 tests passed; build 583 pages.
+
+**Prevents recurrence:**
+The link guard reads the built output rather than the source, because the source scan would have passed while the served HTML stayed wrong, and it asserts the actual nav markup rather than the mere presence of a path so a URL in JSON-LD cannot satisfy it. The build-drift guard is the reconstruction tool itself: it refuses to keep a change unless the assembler reproduces the file byte for byte, so the parts cannot silently fall behind again without that check failing. The standing rule is that editing `prerender.assembled.mjs` alone is a temporary convenience, not a change, and any such edit must be followed by `reconstruct-prerender-parts.mjs` before the work is considered done. A second rule comes from the first measurement attempt: the coverage script read only the first nav on the page, reported no change after a fix that had worked, and was corrected to count every internal link, because a scanner that reads a slice of a document and reports on the document is the failure mode this project keeps meeting.
+
+**Measure after:** 2026-12-05
+
 ## 2026-12-02 — Thirteen calls to action pointed at anchors that never existed, and the two that did exist still did not scroll
 
 **Class:** defect

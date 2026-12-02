@@ -35,6 +35,30 @@ function renderContentSections(sections) {
           .map(stat => `<dt>${escapeHtml(stat.value)}</dt><dd>${escapeHtml(stat.label)}</dd>`)
           .join("")}</dl>`;
       }
+      // Emit real <img> markup for image blocks. Previously these were dropped,
+      // so the served HTML had zero images on every page even though the article
+      // data contained them. Only http(s) URLs are emitted.
+      if (section.type === "image" && section.src && /^https?:\/\//i.test(section.src)) {
+        const alt = escapeHtml(section.alt || section.caption || "Solar Freedom article illustration");
+        const caption = section.caption
+          ? `<figcaption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</figcaption>`
+          : "";
+        return `<figure><img src="${escapeHtml(section.src)}" alt="${alt}" loading="lazy" decoding="async">${caption}</figure>`;
+      }
+      // Video blocks were dropped entirely, so an embedded video existed in the
+      // React tree and nowhere in the served HTML. Emit a link plus the caption
+      // rather than an iframe: an iframe on every pre-rendered page would add a
+      // third-party request to page load for a feature most readers never use.
+      // A link gives a crawler the page-video association and a reader the option.
+      if (section.type === "video" && section.src && /^https?:\/\//i.test(section.src)) {
+        const caption = section.caption
+          ? `<figcaption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</figcaption>`
+          : "";
+        const label = section.caption
+          ? suppressUnverifiedFirstPartyClaims(section.caption).replace(/^Watch:\s*/i, "").slice(0, 90)
+          : "Solar Freedom video";
+        return `<figure><a href="${escapeHtml(section.src)}">${escapeHtml(label)}</a>${caption}</figure>`;
+      }
       return "";
     })
     .join("\n");
@@ -65,14 +89,23 @@ function buildHomeUniqueContent() {
 
 function buildBlogUniqueContent(meta) {
   const sections = renderContentSections(meta.contentSections);
+  // Cap at the shared policy number so the shell never marks up more questions
+  // than the hydrated client renders. See shared/faq-policy.json.
   const faq = (meta.faq || [])
+    .slice(0, MAX_FAQ_ITEMS)
     .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(suppressUnverifiedFirstPartyClaims(item.a))}</p>`)
     .join("");
   const sources = (meta.citations || [])
     .map(url => `<li><a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(url)}</a></li>`)
     .join("");
+  // Lead the article with its hero image so crawlers and readers get a visual
+  // immediately instead of a wall of text. Only http(s) URLs are emitted.
+  const hero = meta.heroImage && /^https?:\/\//i.test(meta.heroImage)
+    ? `<figure><img src="${escapeHtml(meta.heroImage)}" alt="${escapeHtml(meta.heroAlt || meta.title || "Solar Freedom article illustration")}" loading="eager" decoding="async"></figure>`
+    : "";
   return `
     ${meta.category ? `<p>${escapeHtml(meta.category)}</p>` : ""}
+    ${hero}
     ${meta.excerpt ? `<p>${escapeHtml(meta.excerpt)}</p>` : ""}
     ${sections}
     ${sources ? `<section class="article-sources"><h2>Primary sources and official procedures</h2><ul>${sources}</ul></section>` : ""}
@@ -212,7 +245,31 @@ function buildServiceUniqueContent(urlPath) {
 
       <h2>Official sources beat summaries</h2>
       <p>When you use a published Texas, California, or Arizona page on this site, treat it as a map to statutes, agencies, and document lists. Verify the current official text before relying on any summary, including ours. For states that are not published here, use the state attorney general consumer page, contractor licensing lookup, and the federal cooling-off materials if the sale channel might be covered. Do not invent a Florida or Nevada law URL, and do not treat a Miami or Las Vegas city page as a stand-in for a quarantined state-law article. Request an individual review if you want help lining your documents up with the published pages that actually exist.</p>`,
-    "/solar-companies": `      <h2>Company research lives on the blogs, not on hub URLs</h2>
+    "/solar-companies": `      <h2>Which solar companies have failed?</h2>
+      <p>There is no single official ranking of the worst solar companies, and any list that claims to be one should be treated with suspicion. What can be checked is status: which companies have ceased operations, filed bankruptcy, or been acquired, and on what date. That is the question most people are actually asking when they search for the worst solar companies, because a company that no longer exists cannot honour a workmanship warranty or service a system.</p>
+      <p>The table below lists the status changes that matter most to homeowners, each with the event that caused it. Everything here is a matter of public record and can be verified independently.</p>
+      <h2>Solar company failures and status changes</h2>
+      <ul>
+        <li><strong>Pink Energy</strong> (formerly Power Home Solar) — bankrupt. Failed in 2022, leaving thousands of homeowners with unfinished or faulty systems.</li>
+        <li><strong>SunPower</strong> — bankrupt. Filed Chapter 11 on 5 August 2024 and wound down operations; selected assets including Blue Raven Solar were bought by Complete Solaria.</li>
+        <li><strong>ADT Solar</strong> (formerly Sunpro Solar) — exited residential solar. ADT's board voted on 19 January 2024 to leave the business and operations had ceased by 30 June 2024.</li>
+        <li><strong>Titan Solar Power</strong> — bankrupt. Ceased operations 13 June 2024 and filed Chapter 7; the Nevada State Contractors Board suspended its licence on 18 June 2024 and later revoked it.</li>
+        <li><strong>Sunnova</strong> — bankrupt. Filed Chapter 11 on 8 June 2025 and sold substantially all assets; Sunnova has ceased independent operations and SunStrong Management services most in-service systems.</li>
+        <li><strong>Mosaic</strong> — bankrupt. Mosaic Sustainable Finance filed Chapter 11 on 6 June 2025; the plan took effect 22 September 2025 and loan servicing moved to a Forbright Bank unit.</li>
+        <li><strong>Freedom Forever</strong> — bankrupt. Filed Chapter 11 on 15 April 2026 and converted to Chapter 7 liquidation on 7 August 2026 after its sale fell through.</li>
+        <li><strong>Sungevity</strong> — bankrupt. Filed in 2017; assets were acquired and eventually became part of Complete Solaria.</li>
+        <li><strong>Sunlight Financial</strong> — restructured, still operating. Completed a prepackaged Chapter 11 in December 2023, emerged under new ownership, and still services the loans.</li>
+      </ul>
+      <p>Two distinctions decide most of these files. First, an installer failing does not cancel a loan or lease held by a separate lender, and that lender is usually still collecting. Second, a company that changed hands is not the same as one that failed, which is why Sunlight Financial appears above as restructured rather than bankrupt.</p>
+      <h2>How to check a solar company yourself</h2>
+      <ul>
+        <li>Search the state contractor licensing board for the licence number and its monetary limit, and whether the licence is current, suspended or revoked.</li>
+        <li>Check the Better Business Bureau profile for the complaint count and whether complaints are answered.</li>
+        <li>Search the Consumer Financial Protection Bureau complaint database for the lender, not the installer.</li>
+        <li>Look for a bankruptcy docket, which is a court record rather than a news summary.</li>
+        <li>Read the legal names on your own documents, because the salesperson's brand, the installer, the system owner and the lender are frequently four different companies.</li>
+      </ul>
+      <h2>Company research lives on the blogs, not on hub URLs</h2>
       <p>Homeowners often type a brand plus "cancel" and land on a generated company path. On this site, those company hubs 301 to existing blogs. Use the blog guides for Sunrun, GoodLeap, Sunnova, Freedom Forever, ADT, and Tesla rather than /cancel-*-solar-contract URLs. The blogs are where complaint themes, acquisition timelines, and document checklists are maintained. Solar Freedom is not a law firm, and a brand page is not a finding that any company broke the law in your case.</p>
       <p>Status changes (bankruptcy, acquisition, rebrand) are especially easy to mix up. ADT exiting residential solar, Tesla servicing SolarCity-era accounts, or a lender remaining after an installer closes are separate facts. The signed names still control who bills you and who answers warranty tickets. Compare the blog for that brand with your own papers before assuming the public story matches your account.</p>
       <h2>Records that identify the real parties</h2>
@@ -231,6 +288,19 @@ function buildServiceUniqueContent(urlPath) {
     "/blog": `      <h2>How to use the solar contract guides</h2>
       <p>The blog is the long-form library: cancellation procedures, company complaint files, document checklists, and consumer-agency walkthroughs. It is not a substitute for reading your own agreement. Articles are educational. Solar Freedom is not a law firm, and a guide that describes a process used in some files does not mean the same process applies to yours. Start with the article that matches the brand or the problem, then gather the records that article lists before requesting an individual review.</p>
       <p>Guides are grouped loosely around getting out of a contract, disputing sales or billing issues, and selling or refinancing with solar still attached. Company pieces (Sunrun, GoodLeap, Sunnova, Freedom Forever, ADT, Tesla, Blue Raven, Complete Solaria) sit beside issue pieces (rescission, installer out of business, attorney-general complaints). City allowlist pages and the Texas, California, and Arizona law pages are linked from relevant posts when those locations are in scope. Thin city URLs and quarantined state-law pages are not restored here.</p>
+      <h2>Which guide answers which question</h2>
+      <p>This page is the index, not the answer. Search Console for 1 September to 22 November 2026 shows this hub appearing for 149 questions and earning 2 clicks, while the guides below it hold the actual procedures. If you arrived here from a search, the table below routes the most common questions to the guide that answers them. The impression figure beside each question is how many times that exact search reached this site in that window, so the list is ordered by real demand rather than by preference.</p>
+      <ul>
+        <li><strong>Can you cancel a solar panel contract before installation?</strong> (154 impressions) — <a href="/blog/how-to-get-out-of-a-solar-contract">how to get out of a solar contract</a> and <a href="/blog/cancel-sunrun-solar-contract-before-installation">cancelling before installation</a>.</li>
+        <li><strong>How do I cancel a solar contract?</strong> (91 impressions) — <a href="/blog/how-to-get-out-of-a-solar-contract">the general cancellation walkthrough</a>.</li>
+        <li><strong>How do I cancel a Sunrun contract?</strong> (60 impressions) — <a href="/blog/sunrun-solar-contract-cancellation-2026">the Sunrun cancellation guide</a>.</li>
+        <li><strong>How do I get out of a GoodLeap solar loan?</strong> — <a href="/blog/goodleap-solar-loan-cancellation-hidden-fees-2026">the GoodLeap guide</a>.</li>
+        <li><strong>How do I cancel a Sunnova contract?</strong> — <a href="/blog/how-to-cancel-sunnova-solar-contract-2026">the Sunnova guide</a>.</li>
+        <li><strong>My installer went out of business. Now what?</strong> — <a href="/blog/solar-installer-out-of-business">the installer failure guide</a>.</li>
+        <li><strong>What are my cancellation rights in the first days?</strong> — <a href="/blog/solar-contract-rescission-rights">rescission and the three-day rule</a>.</li>
+        <li><strong>How do I sell a house with solar attached?</strong> — <a href="/blog/selling-house-with-solar-loan">selling with a loan</a>, <a href="/blog/selling-home-with-solar-ppa-panels-transfer-or-cancel">selling with a PPA</a>, and <a href="/blog/sell-house-with-solar-panels">selling with owned panels</a>.</li>
+      </ul>
+      <p>Each guide is written to be read against your own agreement: it names the documents to pull, the notice clause to find, and the official channel to use. Start with the question that matches your situation, then gather the records before requesting an individual review.</p>
       <h2>Records that make a guide usable</h2>
       <ul>
         <li>The contract type and the legal names, so you open the matching company guide.</li>
@@ -246,6 +316,8 @@ function buildServiceUniqueContent(urlPath) {
       <p>Posts are checked for source accuracy, for a line between general information and individual advice, and for unsupported first-party claims. If a description was withheld, it is because automated trust filters caught language this site is not allowed to publish without evidence. Prefer articles that list documents and official procedures over articles that sound like a certain outcome. When you finish a guide, the next step is still your file: names, dates, and notices. Request an individual review from the article that most closely matches that file. The library will keep growing, but thin city revival and unpublished state-law pages are not part of that growth.</p>`,
     "/free-cancellation-letter": `      <h2>Templates are starting points, not magic words</h2>
       <p>A cancellation letter is a record of what you asked, when you asked, and which contract you pointed to. It is not a court order and it is not a guarantee that the named company will agree. Solar Freedom offers templates for cooling-off, pre-installation, and post-installation situations so you can see the kinds of facts a letter usually includes. You still have to match the template to the actual notice requirements in your agreement and, if a federal or state cooling-off rule might apply, to that rule's delivery instructions.</p>
+      <h2>What is free here, and what is not</h2>
+      <p>The templates on this page are free to download and are meant as educational starting points you fill in yourself. Solar Freedom does not send cancellation letters for free, and downloading a template does not start a service. If you want a letter prepared for your own file rather than a fill-in template, that work is done by attorneys as part of the paid service, after an individual review of your agreement and records. Requesting a free case review costs nothing and does not commit you to the paid service.</p>
       <p>Sending the wrong letter, to the wrong address, without the contract number or without proof of delivery, is a common stall. Filling a template with claims the documents do not support can also create problems later. Solar Freedom is not a law firm. Review the documents before you send anything, and do not treat a downloaded paragraph as legal advice.</p>
       <h2>Records to attach or quote</h2>
       <ul>
@@ -306,6 +378,13 @@ function buildSemanticShellContent(meta, urlPath) {
   const sourceDescription = ["city_page", "company_page"].includes(pageType)
     ? ""
     : `<p>${escapeHtml(meta.description)}</p>`;
+  // Emit the page hero as real <img> markup. Accepts both absolute CDN URLs and
+  // site-relative /manus-storage paths, which resolve against the canonical origin.
+  const heroSrc = meta.heroImage || "";
+  const heroIsSafe = /^https?:\/\//i.test(heroSrc) || /^\/[a-z0-9/_.-]+$/i.test(heroSrc);
+  const heroFigure = heroIsSafe
+    ? `<figure><img src="${escapeHtml(heroIsSafe && /^https?:\/\//i.test(heroSrc) ? heroSrc : `${BASE_URL}${heroSrc}`)}" alt="${escapeHtml(meta.heroAlt || h1)}" loading="eager" decoding="async"></figure>`
+    : "";
 
   // Build page-type-specific unique body content
   let uniqueBody = '';
@@ -328,6 +407,7 @@ function buildSemanticShellContent(meta, urlPath) {
     <main class="seo-prerender" data-page-type="${pageType}" style="font-family: Arial, sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 32px 20px; color: #111827;">
       <p style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #f97316; font-weight: 700;">Solar Freedom ${escapeHtml(contextLabel)}</p>
       <h1>${escapeHtml(h1)}</h1>
+      ${heroFigure}
       ${sourceDescription}
       ${uniqueBody}
       <nav aria-label="Related Solar Freedom resources">
@@ -336,9 +416,67 @@ function buildSemanticShellContent(meta, urlPath) {
           ${buildInternalLinks(urlPath)}
         </ul>
       </nav>
+      ${conversionLinksBlock(urlPath)}
+      ${SOCIAL_LINKS_BLOCK}
     </main>
   </div>`;
 }
+// 2 Dec 2026 — the owner asked for a systematic internal-link pass covering
+// article-to-article links and links from articles to the four conversion pages.
+//
+// Measured before this existed, across the 45 indexable blog articles: only 23
+// had a link to any of the four, and each individual page was reachable from
+// roughly a fifth of the library — /free-cancellation-letter 8, /how-it-works 9,
+// /calculator 10, /compare 8. Twenty-two articles had zero.
+//
+// The cause was not a missing candidate list. HUB_LINKS already contained all
+// four conversion pages. The cause was that the related-resources list is capped
+// at 12 and the blog_post branch fills it in a fixed order: 5 related articles,
+// 2 cities, the blog hub, 3 rotated hubs, home. The hub rotation therefore
+// decides which hub links an article ever sees, and the four conversion pages
+// were competing with the other twelve for three slots.
+//
+// Rather than widen the cap, which would lengthen every article's link block and
+// make it noisier, the conversion links get their own small block. They are the
+// pages that turn a reader into a lead, so they should not be subject to a
+// rotation lottery. The block is emitted after the editorial one so related
+// reading is still what a visitor sees first.
+const CONVERSION_LINKS = [
+  ["/free-cancellation-letter", "Solar contract cancellation letter templates"],
+  ["/calculator", "Cancellation cost calculator"],
+  ["/compare", "Compare solar company issues"],
+  ["/how-it-works", "How the review process works"],
+];
+function conversionLinksBlock(urlPath) {
+  // The blog hub already lists every article and every hub link, and it is the
+  // crawl entry point rather than a reader destination, so it is left alone.
+  if (urlPath === "/blog") return "";
+  const items = CONVERSION_LINKS
+    .filter(([href]) => href !== urlPath)
+    .filter(([href]) => isLinkableTarget(href))
+    .map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
+    .join("\n          ");
+  if (!items) return "";
+  return `<nav aria-label="Next steps with Solar Freedom">
+        <h2>Next Steps</h2>
+        <ul>
+          ${items}
+        </ul>
+      </nav>`;
+}
+// 2 Dec 2026 — owner directive: "links everywhere". These are the two verified
+// owned profiles. Emitted on every pre-rendered page so a crawler that only reads
+// the served HTML still finds the same outbound identity links the React footer
+// shows, and so the two surfaces cannot drift. rel="me" is the standard signal
+// for a profile the site itself controls. No nofollow: these are our own accounts,
+// not paid or exchanged links.
+const SOCIAL_LINKS_BLOCK = `<nav aria-label="Solar Freedom on social media">
+        <h2>Follow Solar Freedom</h2>
+        <ul>
+          <li><a href="https://www.youtube.com/@breakyoursolarcontract" rel="me">YouTube: Break Your Solar Contract</a></li>
+          <li><a href="https://www.facebook.com/135182103005083" rel="me">Facebook: Elite Recovery</a></li>
+        </ul>
+      </nav>`;
 
 // The chat and voice AI widget lives in index.html. Shell pages are generated
 // from scratch, so carry the same loader into them or guide pages ship without it.
