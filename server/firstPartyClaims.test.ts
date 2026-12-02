@@ -40,6 +40,24 @@ const FIRST_PARTY_CLAIM_PATTERNS: Array<[RegExp, string]> = [
   [/\b\d{1,3}%\s+success\s+rate\b/i, "<n>% success rate"],
   [/\bwon\s+\d{2,}\s+cases\b/i, "won <n> cases"],
   [/\bmoney[- ]back\s+guarantee\b/i, "money-back guarantee"],
+  // Added 2 Dec 2026. The eight patterns above all require a DIGIT, so every
+  // unquantified form of the same claim walked straight past this guard:
+  // "We have helped countless people", "We've helped thousands of homeowners".
+  // One of them was serving on an INDEXABLE page the whole time and only came
+  // to light when that article was indexed and the batch audit started
+  // checking it -- a noindex page was hiding a live defect, the same shape as
+  // the city-page resolution-time strings.
+  //
+  // Anchored on a FIRST-PERSON SUBJECT deliberately. "Thousands of homeowners
+  // across the country are in the same boat" is a statement about the market
+  // and appears in dozens of articles legitimately; it must not trip this.
+  // "We have helped thousands of homeowners" is a claim about US, with no
+  // source anywhere in the repo, and it must. The discriminator is the
+  // first-person subject plus a helping verb, not the volume word.
+  [
+    /\b(?:we(?:'ve)?|our\s+(?:firm|team|company)(?:'s)?)\s+(?:have|has)?\s*(?:helped|assisted|guided|represented|walked)\s+(?:(?:\d|countless|thousands|hundreds|many|numerous|dozens|so\s+many)|(?:homeowners|families|clients|people|customers|readers|callers)\b)/i,
+    "first-person track record with no source",
+  ],
 ];
 
 /** Files where the pattern is legitimate because it is the subject, not a promise. */

@@ -183,6 +183,72 @@ function SourceList({ citations }: { citations: string[] }) {
   );
 }
 
+/**
+ * "Listen to this article" narration player.
+ *
+ * Renders nothing at all when no audio URL is present, so adding audio to one
+ * article cannot affect any other article. Uses a native <audio controls>
+ * element rather than a custom player on purpose: it is keyboard accessible,
+ * works on every mobile browser, and costs nothing in bundle size. A bespoke
+ * player would add JavaScript that can fail, and the failure mode of a broken
+ * custom player on a page whose whole job is to build trust is worse than a
+ * plain one that always works.
+ *
+ * `preload="none"` matters: it means the audio file is not fetched until the
+ * visitor presses play, so a long narration does not slow the page or count
+ * against the reader's data unless they actually want it.
+ */
+function ArticleAudioPlayer({ url, title, duration }: { url?: string | null; title?: string | null; duration?: number | null }) {
+  if (!url || !/^https?:\/\//i.test(url)) return null;
+  const label = title?.trim() || "Listen to this article";
+  const hasDuration = typeof duration === "number" && Number.isFinite(duration) && duration > 0;
+  const durationLabel = hasDuration
+    ? `${Math.floor(duration / 60)}:${String(Math.round(duration % 60)).padStart(2, "0")}`
+    : null;
+  return (
+    <section
+      data-article-audio
+      className="my-8 overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-zinc-900 to-zinc-800/60"
+      aria-label={label}
+    >
+      <div className="flex items-start gap-4 p-5 sm:p-6">
+        <div
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/15"
+          aria-hidden="true"
+        >
+          <svg className="h-5 w-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-mono text-xs uppercase tracking-wider text-amber-400">
+              {label}
+            </span>
+            {durationLabel && (
+              <span className="font-mono text-xs text-zinc-500">{durationLabel}</span>
+            )}
+          </div>
+          <p className="mb-3 text-sm leading-relaxed text-zinc-400">
+            Prefer to listen? This is a reading of the article below.
+          </p>
+          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+          <audio
+            controls
+            preload="none"
+            src={url}
+            className="w-full"
+            style={{ colorScheme: "dark" }}
+          >
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ArticleVideoAttachment({ url, title, description, thumbnail }: { url?: string | null; title?: string | null; description?: string | null; thumbnail?: string | null }) {
   if (!url || !/^https?:\/\//i.test(url)) return null;
   let parsed: URL;
@@ -389,7 +455,17 @@ function InlineCTA({ text, subtext }: { text: string; subtext: string }) {
           Call {phoneDisplay}
         </a>
       </div>
-      <p className="text-zinc-400 text-xs mt-3 font-mono">Request a review. Options depend on your agreement, facts, and jurisdiction.</p>
+      {/*
+        This line used to read "Request a review. Options depend on your
+        agreement, facts, and jurisdiction." — the same sentence already shown
+        as {subtext} directly above the buttons, because every caller passes
+        that identical string. A CTA box that prints the same sentence twice
+        reads as machine-generated, which is the opposite of the "these people
+        are legitimate" impression the block exists to create. Found by
+        screenshotting the rendered page, not by reading the source: both
+        copies are legitimate in isolation and only collide at render time.
+      */}
+      <p className="text-zinc-400 text-xs mt-3 font-mono">No cost, no obligation. We will tell you if we cannot help.</p>
     </div>
   );
 }
@@ -607,6 +683,15 @@ export default function BlogPost() {
                   {suppressUnverifiedFirstPartyClaims(dbPost.excerpt)}
                 </motion.p>
               )}
+
+              {/* Audio narration sits above the video: a reader who wants to
+                  listen can start immediately, and the player is a thin bar so
+                  it does not push the first paragraph off the fold. */}
+              <ArticleAudioPlayer
+                url={(dbPost as any).audioUrl ?? (post as any)?.audioUrl}
+                title={(dbPost as any).audioTitle ?? (post as any)?.audioTitle}
+                duration={(dbPost as any).audioDuration ?? (post as any)?.audioDuration}
+              />
 
               <ArticleVideoAttachment
                 url={(dbPost as any).videoUrl}
@@ -827,6 +912,17 @@ export default function BlogPost() {
           >
             {suppressUnverifiedFirstPartyClaims(post.excerpt)}
           </motion.p>
+
+          {/* Audio narration. This is the SECOND render path — the static-fallback
+              branch for articles that have no database override. The audio player
+              was first added only to the database branch, so the article that has
+              narration was the one article that could not show it. Both branches
+              need the player; a reader cannot tell which branch served the page. */}
+          <ArticleAudioPlayer
+            url={(post as any)?.audioUrl}
+            title={(post as any)?.audioTitle}
+            duration={(post as any)?.audioDuration}
+          />
 
           <ArticleOutline headings={post.content.filter(section => section.type === 'h2').map(section => suppressUnverifiedFirstPartyClaims(section.content ?? ''))} />
 

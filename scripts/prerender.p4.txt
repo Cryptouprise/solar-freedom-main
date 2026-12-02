@@ -103,10 +103,17 @@ function buildBlogUniqueContent(meta) {
   const hero = meta.heroImage && /^https?:\/\//i.test(meta.heroImage)
     ? `<figure><img src="${escapeHtml(meta.heroImage)}" alt="${escapeHtml(meta.heroAlt || meta.title || "Solar Freedom article illustration")}" loading="eager" decoding="async"></figure>`
     : "";
+  // Narration player, emitted only when the article actually has audio, so this
+  // is inert for every article that does not. preload="none" keeps the audio
+  // file off the critical path: nothing is fetched until the reader presses play.
+  const audio = meta.audioUrl && /^https?:\/\//i.test(meta.audioUrl)
+    ? `<section class="article-audio" aria-label="${escapeHtml(meta.audioTitle || "Listen to this article")}"><p><strong>${escapeHtml(meta.audioTitle || "Listen to this article")}</strong> &mdash; prefer to listen? This is a reading of the article below.</p><audio controls preload="none" src="${escapeHtml(meta.audioUrl)}"></audio></section>`
+    : "";
   return `
     ${meta.category ? `<p>${escapeHtml(meta.category)}</p>` : ""}
     ${hero}
     ${meta.excerpt ? `<p>${escapeHtml(meta.excerpt)}</p>` : ""}
+    ${audio}
     ${sections}
     ${sources ? `<section class="article-sources"><h2>Primary sources and official procedures</h2><ul>${sources}</ul></section>` : ""}
     ${faq ? `<section class="faq-section"><h2>Frequently asked questions</h2>${faq}</section>` : ""}

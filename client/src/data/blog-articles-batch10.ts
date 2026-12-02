@@ -17,7 +17,7 @@ export const batch10BlogPosts: BlogPost[] = [
     heroImage: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80',
     heroAlt: 'Solar panels on residential roof with storm clouds approaching',
     ctaText: 'TRAPPED IN A VIVINT SOLAR CONTRACT?',
-    ctaSubtext: 'We have helped thousands of Vivint homeowners cancel their contracts. Get your free case review today.',
+    ctaSubtext: 'Our free guides cover what Vivint contract holders are facing and what options exist. Get your free case review today.',
     content: [
       { type: 'h2', content: 'The Vivint Solar to Sunrun Merger: What It Means for Your Contract' },
       { type: 'p', content: 'In October 2020, Sunrun completed its $3.2 billion acquisition of Vivint Solar. For homeowners, this merger created a nightmare of confusion. Your original Vivint Solar contract is now serviced by Sunrun, but the terms, the problems, and the frustrations remain. Many homeowners report that the transition made everything worse — customer service became even more unresponsive, warranty claims went unanswered, and the company that sold you the system no longer exists in any meaningful way.' },

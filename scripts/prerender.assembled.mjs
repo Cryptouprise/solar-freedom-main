@@ -669,6 +669,10 @@ function loadBlogData() {
         // saw no images at all on article pages.
         heroImage: findStringProp(chunk, "heroImage")?.value || "",
         heroAlt: findStringProp(chunk, "heroAlt")?.value || "",
+        // Narration audio, when the article defines it. Absent on every article
+        // today, so the shell emits nothing until audio is actually attached.
+        audioUrl: findStringProp(chunk, "audioUrl")?.value || "",
+        audioTitle: findStringProp(chunk, "audioTitle")?.value || "",
       };
     }
   }
@@ -760,6 +764,12 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       category: data.category,
       heroImage: data.heroImage,
       heroAlt: data.heroAlt,
+      // Carried through or the shell silently drops them: loadBlogData reads
+      // audioUrl from the article source, but buildBlogUniqueContent only ever
+      // sees this map. Omitting it here was the reason the first audio build
+      // emitted no <audio> tag at all despite the data being present.
+      audioUrl: data.audioUrl,
+      audioTitle: data.audioTitle,
     };
   }
   const staticPages = [
@@ -1414,10 +1424,17 @@ function buildBlogUniqueContent(meta) {
   const hero = meta.heroImage && /^https?:\/\//i.test(meta.heroImage)
     ? `<figure><img src="${escapeHtml(meta.heroImage)}" alt="${escapeHtml(meta.heroAlt || meta.title || "Solar Freedom article illustration")}" loading="eager" decoding="async"></figure>`
     : "";
+  // Narration player, emitted only when the article actually has audio, so this
+  // is inert for every article that does not. preload="none" keeps the audio
+  // file off the critical path: nothing is fetched until the reader presses play.
+  const audio = meta.audioUrl && /^https?:\/\//i.test(meta.audioUrl)
+    ? `<section class="article-audio" aria-label="${escapeHtml(meta.audioTitle || "Listen to this article")}"><p><strong>${escapeHtml(meta.audioTitle || "Listen to this article")}</strong> &mdash; prefer to listen? This is a reading of the article below.</p><audio controls preload="none" src="${escapeHtml(meta.audioUrl)}"></audio></section>`
+    : "";
   return `
     ${meta.category ? `<p>${escapeHtml(meta.category)}</p>` : ""}
     ${hero}
     ${meta.excerpt ? `<p>${escapeHtml(meta.excerpt)}</p>` : ""}
+    ${audio}
     ${sections}
     ${sources ? `<section class="article-sources"><h2>Primary sources and official procedures</h2><ul>${sources}</ul></section>` : ""}
     ${faq ? `<section class="faq-section"><h2>Frequently asked questions</h2>${faq}</section>` : ""}

@@ -140,3 +140,6 @@ docs/*.xlsx
 docs/*.xls
 *.ppm
 .project-config.json
+
+# Local media working files (uploaded to CDN, never commit)
+audio-samples/

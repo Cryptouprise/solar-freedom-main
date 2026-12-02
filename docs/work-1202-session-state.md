@@ -272,3 +272,108 @@ TSC clean; **96 test files, 907 passed, 3 skipped**; trust governance passed;
 build 583 pages; 20/20 built-output checks; change log **57 entries** in lockstep.
 Live site confirmed serving the ee509e3 batch (letter title, social links, no
 2,400 claim, "What is free here" section). e223291 deploys on the next publish.
+
+---
+
+## UPDATE 3 — 2 Dec 2026, second half of session
+
+### Commits
+- `cde8033` — session-state doc
+- `e184ec3` — Titan repair + indexability + `docs/article-standard.md` + `docs/titan-verified-facts-2026-12-02.md`
+
+### The Titan instruction, resolved
+Owner: "Remove the noindex from the Titan national article." Measured first: it could not
+be indexed safely.
+
+- Excerpt read "use the FTC Holder Rule to cancel your contract and **stop payments**" →
+  `FREE_EQUIPMENT_OR_PAYMENT_CLAIM`, severity **critical**. Owner confirmed: *"We do not
+  say stop payments. That's retarded. If that's in there, get that shit out of there."*
+- "an estimated **30,000 homeowners**" — no source. Titan's own closure notice said
+  "more than 100,000"; reporting says ~150,000 affected households.
+- "$150 to over $400" payment range — no source.
+- "warranties became worthless, service agreements were voided" — legal conclusions.
+- `metaTitle` 82 chars vs a 70-char cap.
+- `relatedSlugs` named `solar-contract-red-flags-and-scams` — **does not exist anywhere**.
+- 3 FAQ answers addressed Titan as a trading company ("send written notice to Titan").
+
+Fixed with 10 record-scoped replacements, then added the slug to `blogSlugs` (45 → 46).
+Built page verified `index, follow`, self canonical, 6 unsourced strings gone, 6 dated
+facts present. Sitemap 41 → 42 blog URLs, none removed.
+
+**CRITICAL PROCESS FINDING:** the `ctaSubtext` line is a template **shared by 29 records**.
+An unscoped replace would have rewritten 29 articles. The script refused to run (found 29
+occurrences) rather than corrupting them. **Always slice the file between consecutive
+`slug:` literals and edit only the owning chunk**, then assert the prefix and suffix around
+the record are byte-identical to HEAD.
+
+### The big one: 141 finished articles nobody could find
+- 196 built blog pages: **45 indexable, 10 quarantined on purpose, 141 never assessed**.
+- Of the 141, **88 pass the claim scan with zero critical findings**.
+- **Indexed 15** (ledger 46 → 61; sitemap 86 → 101 URLs; blog 42 → 57):
+  `las-vegas-solar-contract-trouble`, `henderson-nevada-solar-complaints`,
+  `you-did-nothing-wrong`, `solar-contract-regret-what-to-do`, `solar-savings-were-a-lie`,
+  `orlando-solar-regret`, `miami-solar-problems-help`, `momentum-solar-complaints`,
+  `momentum-solar-cancel-contract`, `lumio-chapter-11-homeowner-options`,
+  `verengo-solar-bankruptcy`, `service-finance-solar-loan-problems`,
+  `dividend-finance-solar-loan-problems`, `what-happens-if-i-stop-paying-solar-loan`,
+  `solar-system-underperforming`.
+- **Held back (clean but thin):** `palmetto-solar-complaints` (207w),
+  `freedom-forever-warranty-problems` (201w), `loanpal-solar-loan-complaints` (172w).
+  Indexed articles have p25 = 368w, median = 848w.
+- **Blocked:** `solar-credit-score-fears` (1 critical finding).
+- **Excluded:** `goodleap-cancel-solar-loan-2026` is a **redirect source** pointing at
+  `goodleap-solar-loan-cancellation-hidden-fees-2026` (already indexable); 7 GoodLeap
+  aliases consolidate there. A page cannot be both a redirect and indexable.
+
+### Defects the guards caught the moment these pages became indexable
+1. **4 chopped metaTitles** (`dividend-finance` 74, `momentum-solar-cancel-contract` 76,
+   `service-finance` 71, `verengo` 82) — caught by `metaTitleTruncation.test.ts`.
+2. **5 chopped metaDescriptions** — caught by `firstPartyClaims.test.ts`. Three were
+   hard-cut at exactly 160 chars **mid-word**: `solar-savings-were-a-lie` shipped
+   "...solar contract cancella"; `momentum-solar-complaints` and
+   `solar-contract-regret-what-to-do` ended with no period.
+3. **A chopped title both guards had passed:**
+   `what-happens-if-i-stop-paying-solar-loan` shipped
+   "What Happens If I Stop Paying My Solar Loan? | Risks & Solut" — cut at 66 chars
+   mid-word. Under 70, no ellipsis, so both guards passed it.
+4. **2 real instances of stop-payment advice**, found by READING not scanning:
+   - `solar-panels-not-working-legal-options`: "the FTC Holder Rule, which allows you to
+     stop paying a predatory lender" → rewritten to say the Rule preserves claims, not a
+     licence to withhold payment.
+   - `solar-company-went-out-of-business`: "they may be required to stop payments" →
+     rewritten as a negotiated outcome you must ask for.
+
+### Duplication audit — the July-penalty question, answered
+`scripts/audit/duplication-audit.py` over **194 articles**:
+**0 body-copy blockers** (5-gram Jaccard ≥ 0.30), **0 shared-opening leads** (≥ 0.35),
+**zero pairs needing review at all.** There are no copies of anything.
+
+### Article standard
+`docs/article-standard.md` — journey rule (DIY answer FIRST, then offer help), sales-asset
+rule (opening paragraph must stand alone: it is the text-message preview), visual variety
+rule, internal-linking rule, and the follow-up cadence the owner described (text 15 min
+before the promised call → call → no answer → email with one booking button and one
+article link).
+
+**Measured defect it records: 272 paragraph sections against 0 images and 0 videos**, though
+the renderer supports `image`, `video` and `stat-block`. 43 of 61 indexable articles have
+zero body visual breaks.
+
+### The recurring failure mode of this session
+**Six parser/scanner bugs, every one producing a confident false result.** Worst:
+`[a-z-]+` cannot match `h2` because of the digit, so the first assessment reported **all 20
+candidates as having zero h2 sections** — a whole library read as one wall of text. Others:
+regex group 2 (quote char) instead of group 3 (content) for word counts; `[^"']` breaking on
+the apostrophe in "Homeowner's"; a confinement check comparing against HEAD when three
+records had already changed earlier in the same session; a constant placed after `main()`.
+
+**Rule: when a scan reports something surprising about the whole library, suspect the scan
+before believing the finding. Open one instance and read it.**
+
+### Still open
+- Rebuild + full test suite after the 5 description fixes.
+- Change log entry for the indexing batch + the description/title fixes (61 entries now).
+- Screenshots of the new articles (`scripts/shoot-articles.mjs` → `/home/ubuntu/shots`).
+- Visual breaks added to only 1 of 43 articles (`scripts/add-visual-breaks-1202.py`;
+  the other 3 anchors were corrected to `blog-articles-batch6.ts` and still need running).
+- 73 remaining clean never-assessed pages.

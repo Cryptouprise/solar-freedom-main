@@ -224,6 +224,11 @@ export const blogArticlesBatch2: BlogPost[] = [
     excerpt: 'When homeowners feel cornered, they start thinking about drastic moves -- stop paying, ignore the contract, hope it goes away. That is usually not the smartest first move. Here is what to do instead.',
     heroImage: 'https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=1200&q=80',
     heroAlt: 'Las Vegas Nevada suburban home with solar panels on roof',
+    // Narration audio. Added 2 Dec 2026 so a reader who would rather listen
+    // can, and so the page holds attention for a second reason.
+    audioUrl: 'https://breakyoursolarcontract.com/manus-storage/public/las-vegas-solar-contract-trouble_142689de.mp3',
+    audioTitle: 'Listen to this article',
+    audioDuration: 103,
     ctaText: 'Las Vegas Solar Options Review',
     ctaSubtext: 'Before you make a costly move out of frustration, get a clear read on your situation.',
     faq: [
@@ -240,8 +245,6 @@ export const blogArticlesBatch2: BlogPost[] = [
       { type: 'callout', content: '💡 Nevada changed its net metering rules in 2023, reducing the credit rate for excess solar production. If your salesperson quoted savings based on the old net metering rates, that projection may now be materially inaccurate -- which could be grounds for a contract challenge.' },
       { type: 'h2', content: 'The Wrong First Reaction' },
       { type: 'p', content: 'A lot of people jump straight to: "What happens if I just stop paying?" That question comes from pain, but not always from strategy. A smarter question is: "What options do I have before I make this worse?" Stopping payments can trigger default, damage your credit score, and create a lien on your home -- even if the company misled you. The sequence matters enormously.' },
-      { type: 'h2', content: 'Search Intent This Page Captures' },
-      { type: 'list', items: ['"Las Vegas solar contract trouble"', '"cancel solar contract Las Vegas"', '"Nevada solar complaints"', '"solar loan problems Las Vegas"', '"stop paying solar loan Nevada"'] },
       { type: 'h2', content: 'Nevada-Specific Protections' },
       { type: 'p', content: 'Nevada has a 3-day right of rescission for home solicitation sales under NRS 598.360. Nevada\'s Deceptive Trade Practices Act (NRS 598.0903) covers false representations in consumer transactions. If your solar salesperson made specific promises about savings, output, or contract terms that turned out to be false, you may have a claim under Nevada law.' },
       { type: 'warning', content: '⚠ Nevada has a 3-year statute of limitations for deceptive trade practices claims. Do not wait to explore your options -- the clock is running.' },
@@ -271,8 +274,6 @@ export const blogArticlesBatch2: BlogPost[] = [
       { type: 'h2', content: 'Regret Usually Starts Quietly' },
       { type: 'p', content: 'It starts with little things: a payment that feels too high, a bill that did not drop enough, a weird conversation about tax credits, the uncomfortable feeling that the salesperson painted a prettier picture than reality. Then the regret grows teeth. By the time most Orlando homeowners start searching for help, they have been sitting with this feeling for months.' },
       { type: 'callout', content: '💡 Florida has one of the strongest consumer protection frameworks in the country. The Florida Deceptive and Unfair Trade Practices Act (FDUTPA) allows consumers to recover actual damages, attorney\'s fees, and court costs when a company engages in deceptive practices -- including solar sales misrepresentation.' },
-      { type: 'h2', content: 'Long-Tail Keywords This Article Is Built For' },
-      { type: 'list', items: ['"Orlando solar regret"', '"get out of solar contract Orlando"', '"Florida solar financing problems"', '"Orlando solar payments too high"', '"bad solar deal in Orlando"'] },
       { type: 'h2', content: 'Why These Searches Matter' },
       { type: 'p', content: 'Because curiosity searches are one thing. Pain searches are another. Pain searches come from urgency, and urgency is what turns readers into leads. If you are searching "Orlando solar regret" at 11pm, you are not casually browsing. You are looking for someone who understands your situation and can tell you whether there is a way out.' },
       { type: 'h2', content: 'Florida-Specific Solar Protections' },
@@ -306,8 +307,6 @@ export const blogArticlesBatch2: BlogPost[] = [
       { type: 'h2', content: 'Why People Search "Scam" Even When They\'re Unsure' },
       { type: 'p', content: 'Because they are looking for validation. They want to know: did this happen to other people? Is this normal? Did I get played? That is powerful search psychology, and it is exactly the kind of intent you want to capture. The answer, in most cases, is: yes, this has happened to thousands of other homeowners, and no, you are not stuck.' },
       { type: 'callout', content: '💡 The FTC and CFPB have both issued warnings about deceptive solar sales practices. The CFPB specifically flagged misleading savings projections, undisclosed escalator clauses, and pressure tactics around tax credits as common violations.' },
-      { type: 'h2', content: 'Keywords This Page Targets' },
-      { type: 'list', items: ['"Tampa solar scam"', '"solar company lied to me Tampa"', '"Tampa solar complaints"', '"cancel solar contract Florida"', '"Tampa solar financing scam"'] },
       { type: 'h2', content: 'The Difference Between a Scam and a Bad Deal' },
       { type: 'p', content: 'Legally, the distinction matters less than you might think. You do not need to prove criminal fraud to have legal remedies. Under Florida\'s FDUTPA, you only need to show that the company engaged in an unfair or deceptive act or practice -- which is a much lower bar than fraud. Overpromising savings, burying escalator clauses, or misrepresenting tax credits can all qualify.' },
       { type: 'warning', content: '⚠ Tampa is in Hillsborough County, which has seen significant solar complaint activity. The Florida Attorney General\'s office has investigated multiple solar companies operating in the Tampa Bay area.' },

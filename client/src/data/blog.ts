@@ -53,6 +53,25 @@ export interface BlogPost {
   faq: { q: string; a: string }[];
   relatedSlugs: string[];
   canonicalUrl?: string; // Override canonical — use when this post duplicates a city/company page
+  /**
+   * Narration audio for the "Listen to this article" player rendered at the top
+   * of the page, above the body copy. Absolute https URL to a hosted audio file.
+   * Optional: an article without it simply does not render the player, so audio
+   * can be added one article at a time with no effect on the rest.
+   */
+  audioUrl?: string;
+  /** Optional label override for the audio player. */
+  audioTitle?: string;
+  /** Optional pre-measured duration in seconds; otherwise read from the file. */
+  audioDuration?: number;
+  /**
+   * Optional per-article video, rendered by ArticleVideoAttachment. Accepts a
+   * YouTube or Vimeo URL, or a direct video file URL.
+   */
+  videoUrl?: string;
+  videoTitle?: string;
+  videoDescription?: string;
+  videoThumbnail?: string;
 }
 
 function dedupeBlogPosts(posts: BlogPost[]): BlogPost[] {

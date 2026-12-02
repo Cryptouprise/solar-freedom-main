@@ -58,6 +58,10 @@ function loadBlogData() {
         // saw no images at all on article pages.
         heroImage: findStringProp(chunk, "heroImage")?.value || "",
         heroAlt: findStringProp(chunk, "heroAlt")?.value || "",
+        // Narration audio, when the article defines it. Absent on every article
+        // today, so the shell emits nothing until audio is actually attached.
+        audioUrl: findStringProp(chunk, "audioUrl")?.value || "",
+        audioTitle: findStringProp(chunk, "audioTitle")?.value || "",
       };
     }
   }
@@ -149,6 +153,12 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       category: data.category,
       heroImage: data.heroImage,
       heroAlt: data.heroAlt,
+      // Carried through or the shell silently drops them: loadBlogData reads
+      // audioUrl from the article source, but buildBlogUniqueContent only ever
+      // sees this map. Omitting it here was the reason the first audio build
+      // emitted no <audio> tag at all despite the data being present.
+      audioUrl: data.audioUrl,
+      audioTitle: data.audioTitle,
     };
   }
   const staticPages = [

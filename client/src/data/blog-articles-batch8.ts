@@ -136,7 +136,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Service Finance Solar Loan Problems: A Homeowner's Guide to Getting Out",
     metaTitle:
-      "Service Finance Solar Loan Problems: A Homeowner's Guide to Getting Out",
+      "Service Finance Solar Loan Problems: A Homeowner's Guide",
     metaDescription: `Trapped in a 20-year solar contract? 5 legal ways to get out: rescission, fraud claims, TILA violations, bankruptcy protections & more. Free case review.`,
     category: "Loan Problems",
     readTime: "12 min read",
@@ -289,8 +289,8 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Dividend Finance Solar Loan Problems: What Homeowners Can Do to Break Free",
     metaTitle:
-      "Dividend Finance Solar Loan Problems: What Homeowners Can Do to Break Free",
-    metaDescription: `Struggling with a Dividend Finance solar loan? Learn about the common complaints, legal challenges`,
+      "Dividend Finance Solar Loan Problems: How Homeowners Can Break Free",
+    metaDescription: `Struggling with a Dividend Finance solar loan? Learn the common complaints, the legal issues, and what to check before you sign anything else.`,
     category: "Loan Problems",
     readTime: "12 min read",
     publishDate: "March 2026",
@@ -930,7 +930,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Verengo Solar Bankruptcy: What Homeowners Need to Know to Protect Their Investment",
     metaTitle:
-      "Verengo Solar Bankruptcy: What Homeowners Need to Know to Protect Their Investment",
+      "Verengo Solar Bankruptcy: What Homeowners Need to Know",
     metaDescription: `If you are one of the 20,000 homeowners affected by the Verengo Solar bankruptcy, your warranty and contract rights may be at risk.`,
     category: "Bankruptcy",
     readTime: "10 min read",
@@ -1326,8 +1326,8 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Momentum Solar Complaints: How to Cancel Your Contract and Protect Your Home",
     metaTitle:
-      "Momentum Solar Complaints: How to Cancel Your Contract and Protect Your Home",
-    metaDescription: `Dealing with Momentum Solar complaints or a predatory contract? Learn how to navigate the cancellation process, understand your legal rights`,
+      "Momentum Solar Complaints: How to Cancel Your Contract",
+    metaDescription: `Dealing with Momentum Solar complaints or a predatory contract? Learn how to navigate the cancellation process, understand your legal rights.`,
     category: "Company Complaints",
     readTime: "12 min read",
     publishDate: "March 2026",

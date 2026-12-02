@@ -57,7 +57,7 @@ export const blogArticlesBatch3: BlogPost[] = [
     relatedSlugs: ['orlando-solar-regret', 'tampa-solar-scam-questions', 'get-out-of-solar-contract-by-state'],
     content: [
       { type: 'p', content: 'Miami homeowners expected relief. Lower bills. Cleaner energy. A smarter financial move. Instead, some are dealing with confusion, stress, and regret. The searches coming out of Miami tell the story: "Miami solar complaints," "bad solar company Florida," "solar financing problems Miami," "can I cancel solar contract Florida." These searches do not come from curiosity. They come from frustration.' },
-      { type: 'h2', content: 'The Real Miami Search Intent' },
+      { type: 'h2', content: 'Why Miami Solar Problems Are So Common' },
       { type: 'p', content: 'Miami is one of the most aggressively targeted solar markets in Florida. High electricity rates, abundant sunshine, and a large homeowner population make it a prime target for solar sales teams. That same combination also means that when deals go wrong, they go wrong at scale. The Miami-Dade area has seen some of the highest concentrations of solar complaints in the state.' },
       { type: 'callout', content: '💡 FPL did not change its net metering policy -- HB 741 was vetoed on April 27, 2022, and retail-rate net metering remains in effect. So if your salesperson quoted savings you never received, the projection was wrong on its own terms, which can constitute a material misrepresentation under FDUTPA.' },
       { type: 'h2', content: 'Why It Feels Worse Than It Should' },
@@ -185,7 +185,7 @@ export const blogArticlesBatch3: BlogPost[] = [
       { type: 'p', content: 'For some Bakersfield homeowners, solar is starting to feel like exactly the wrong decision. Not because solar is inherently bad -- but because the deal they were sold does not match the reality they are living. The numbers did not work out. The system did not deliver. The financing hit harder than expected.' },
       { type: 'h2', content: 'Why Expectations Break Down' },
       { type: 'list', items: ['Numbers did not match -- actual savings are far below what was projected', 'System did not deliver -- production is lower than the proposal showed', 'Financing hit harder than expected -- the loan payment exceeds the electric bill savings', 'NEM 3.0 impact -- export credits are dramatically lower than what was quoted', 'Tax credit complications -- the ITC did not work as simply as the salesperson implied'] },
-      { type: 'h2', content: 'Search Intent Gold' },
+      { type: 'h2', content: 'What Homeowners Searching This Are Really Facing' },
       { type: 'p', content: 'When someone searches "Bakersfield solar not worth it" or "solar regret California" or "bad solar deal Bakersfield," they are not casually browsing. They are in pain and looking for someone who understands their situation and can tell them whether there is a way out. That is exactly what a contract review provides.' },
       { type: 'callout', content: '💡 Bakersfield is served by PG&E (Pacific Gas and Electric). PG&E\'s NEM 3.0 rates, which took effect in 2023, dramatically reduced the credit for excess solar production. If your salesperson quoted savings based on NEM 2.0 rates, those projections are now significantly overstated.' },
       { type: 'h2', content: 'California Protections for Bakersfield Homeowners' },
