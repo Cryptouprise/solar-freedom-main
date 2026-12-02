@@ -601,15 +601,15 @@ export const blogArticlesBatch8: BlogPost[] = [
   {
     slug: "palmetto-solar-complaints",
     title:
-      "Palmetto Solar Complaints: How to Cancel Your Contract and Protect Your Home",
+      "Palmetto Solar Complaints: Cancel Your Contract and Protect Your Home",
     metaTitle:
-      "Palmetto Solar Complaints: How to Cancel Your Contract and Protect Your Home",
-    metaDescription: `Struggling with Palmetto Solar complaints or a predatory contract? Learn your legal rights for cancellation`,
+      "Palmetto Solar Complaints: Cancel Your Contract and Protect Your Home",
+    metaDescription: `Struggling with Palmetto Solar complaints or a predatory contract? Learn your legal rights, your cancellation options, and what to check in your agreement.`,
     category: "Company Complaints",
     readTime: "12 min read",
     publishDate: "March 2026",
     excerpt:
-      "Struggling with Palmetto Solar complaints or a predatory contract? Learn your legal rights for cancellation and how to handle roof damage or billing issues effectively.",
+      "Struggling with Palmetto Solar complaints or a predatory contract? Learn your legal rights, your cancellation options, what to check in your agreement, and how to handle roof damage or billing issues effectively.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",
@@ -1106,12 +1106,12 @@ export const blogArticlesBatch8: BlogPost[] = [
     title: "Freedom Forever Warranty Problems: How to Escalate and Get Results",
     metaTitle:
       "Freedom Forever Warranty Problems: How to Escalate and Get Results",
-    metaDescription: `Dealing with Freedom Forever warranty issues? Learn how to navigate their 25-year production guarantee, handle service delays`,
+    metaDescription: `Dealing with Freedom Forever warranty issues? Learn how to navigate the 25-year production guarantee, escalate service delays, and document a claim.`,
     category: "Company Complaints",
     readTime: "9 min read",
     publishDate: "March 2026",
     excerpt:
-      "Dealing with Freedom Forever warranty issues? Learn how to navigate their 25-year production guarantee, handle service delays, and escalate your claim to get your solar system back online.",
+      "Dealing with Freedom Forever warranty issues? Learn how to navigate the 25-year production guarantee, escalate service delays, and document a claim., and escalate your claim to get your solar system back online.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",

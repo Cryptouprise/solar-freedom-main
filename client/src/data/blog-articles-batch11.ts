@@ -390,7 +390,7 @@ export const batch11BlogPosts: BlogPost[] = [
   {
     slug: `pink-energy-bankruptcy-what-customers-can-do`,
     title: `Pink Energy Went Bankrupt: Here's What Their Customers Can Do Now`,
-    metaTitle: `Pink Energy Went Bankrupt: Here's What Their Customers Can Do Now | Solar Freedom`,
+    metaTitle: `Pink Energy Went Bankrupt: What Their Customers Can Do Now`,
     metaDescription: `Pink Energy Went Bankrupt: Here's What Their Customers Can Do Now — Understand your rights and get a free case review from a consumer protection attorney.`,
     category: 'Company Guide',
     readTime: '8 min read',
