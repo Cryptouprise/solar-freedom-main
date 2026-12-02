@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { AlertTriangle, CheckCircle, XCircle, Phone, ArrowRight, Shield, FileText, DollarSign, Home, Zap } from "lucide-react";
 import DoIQualifyQuiz from "@/components/DoIQualifyQuiz";
 import StickyMobileBar from "@/components/StickyMobileBar";
+import SocialLinks from "@/components/SocialLinks";
 
 const SCAM_TACTICS = [
   {
@@ -397,6 +398,10 @@ export default function SolarPanelScam() {
             Consumer information only; not legal advice. Submitting information does not create an attorney-client relationship or guarantee representation, a result, or a timeline. © {new Date().getFullYear()} Solar Freedom. All rights reserved.
           </p>
         </div>
+      {/* SOCIAL */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+        <SocialLinks />
+      </div>
       </footer>
     </div>
   );

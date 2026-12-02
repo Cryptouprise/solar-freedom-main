@@ -19,6 +19,7 @@ import { hasVerifiedQuoteEvidence, suppressUnverifiedFirstPartyClaims, suppressU
 import { ArticleContent, ArticleOutline } from '@/components/ArticlePresentation';
 import ArticleHero from '@/components/ArticleHero';
 import FAQ_POLICY from '@shared/faq-policy.json';
+import SocialLinks from "@/components/SocialLinks";
 const SITE_URL = 'https://breakyoursolarcontract.com';
 const ORGANIZATION_ENTITY = {
   '@type': 'Organization',
@@ -700,6 +701,10 @@ export default function BlogPost() {
               <a href="#case-review"><span className="text-zinc-500 hover:text-white text-sm transition-colors cursor-pointer">Case Review</span></a>
             </div>
           </div>
+        {/* SOCIAL */}
+        <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+          <SocialLinks />
+        </div>
         </footer>
       </div>
     );
@@ -906,6 +911,10 @@ export default function BlogPost() {
             <a href="#case-review"><span className="text-zinc-500 hover:text-white text-sm transition-colors cursor-pointer">Case Review</span></a>
           </div>
         </div>
+      {/* SOCIAL */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+        <SocialLinks />
+      </div>
       </footer>
     </div>
   );

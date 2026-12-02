@@ -774,7 +774,11 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     { path: "/solar-exit-options", title: "Solar Exit Options | How to Get Out of a Solar Contract", desc: "Compare possible solar-contract paths and the documents, limits, and risks to review before deciding what to do next." },
     { path: "/solar-contract-laws", title: "Solar Contract Laws by State | Your Legal Rights | Solar Freedom", desc: "Every state has different solar contract laws. Find your state's cooling-off period, consumer protection statutes, and cancellation rights." },
     { path: "/sitemap", title: "Site Directory | Solar Freedom", desc: "Browse Solar Freedom resources by topic, solar company, and location.", noindex: true },
-    { path: "/free-cancellation-letter", title: "Free Solar Contract Cancellation Letter | Solar Freedom", desc: "Download solar contract cancellation letter templates for cooling-off, pre-installation, and post-installation situations. Review your documents before sending anything." },
+    // 2 Dec 2026 — owner directive: "we don't give out free cancellation letters."
+    // The templates are free starting points; done-for-you letters are attorney-
+    // prepared inside the paid service. Title and description now say that, so the
+    // served snippet no longer promises a letter Solar Freedom does not send.
+    { path: "/free-cancellation-letter", title: "Solar Cancellation Letter Templates & Options | Solar Freedom", desc: "Free cancellation letter templates for cooling-off, pre-installation, and post-installation situations. See how done-for-you letters work." },
     { path: "/calculator", title: "Solar Contract Cancellation Calculator | Solar Freedom", desc: "Estimate remaining payments, escalator growth, and buyout questions on a solar lease, PPA, or loan. Results are informational, not a quote or legal advice." },
     { path: "/compare", title: "Compare Solar Company Contract Issues | Solar Freedom", desc: "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review." },
   ];
@@ -1352,6 +1356,20 @@ function renderContentSections(sections) {
           : "";
         return `<figure><img src="${escapeHtml(section.src)}" alt="${alt}" loading="lazy" decoding="async">${caption}</figure>`;
       }
+      // Video blocks were dropped entirely, so an embedded video existed in the
+      // React tree and nowhere in the served HTML. Emit a link plus the caption
+      // rather than an iframe: an iframe on every pre-rendered page would add a
+      // third-party request to page load for a feature most readers never use.
+      // A link gives a crawler the page-video association and a reader the option.
+      if (section.type === "video" && section.src && /^https?:\/\//i.test(section.src)) {
+        const caption = section.caption
+          ? `<figcaption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</figcaption>`
+          : "";
+        const label = section.caption
+          ? suppressUnverifiedFirstPartyClaims(section.caption).replace(/^Watch:\s*/i, "").slice(0, 90)
+          : "Solar Freedom video";
+        return `<figure><a href="${escapeHtml(section.src)}">${escapeHtml(label)}</a>${caption}</figure>`;
+      }
       return "";
     })
     .join("\n");
@@ -1609,6 +1627,8 @@ function buildServiceUniqueContent(urlPath) {
       <p>Posts are checked for source accuracy, for a line between general information and individual advice, and for unsupported first-party claims. If a description was withheld, it is because automated trust filters caught language this site is not allowed to publish without evidence. Prefer articles that list documents and official procedures over articles that sound like a certain outcome. When you finish a guide, the next step is still your file: names, dates, and notices. Request an individual review from the article that most closely matches that file. The library will keep growing, but thin city revival and unpublished state-law pages are not part of that growth.</p>`,
     "/free-cancellation-letter": `      <h2>Templates are starting points, not magic words</h2>
       <p>A cancellation letter is a record of what you asked, when you asked, and which contract you pointed to. It is not a court order and it is not a guarantee that the named company will agree. Solar Freedom offers templates for cooling-off, pre-installation, and post-installation situations so you can see the kinds of facts a letter usually includes. You still have to match the template to the actual notice requirements in your agreement and, if a federal or state cooling-off rule might apply, to that rule's delivery instructions.</p>
+      <h2>What is free here, and what is not</h2>
+      <p>The templates on this page are free to download and are meant as educational starting points you fill in yourself. Solar Freedom does not send cancellation letters for free, and downloading a template does not start a service. If you want a letter prepared for your own file rather than a fill-in template, that work is done by attorneys as part of the paid service, after an individual review of your agreement and records. Requesting a free case review costs nothing and does not commit you to the paid service.</p>
       <p>Sending the wrong letter, to the wrong address, without the contract number or without proof of delivery, is a common stall. Filling a template with claims the documents do not support can also create problems later. Solar Freedom is not a law firm. Review the documents before you send anything, and do not treat a downloaded paragraph as legal advice.</p>
       <h2>Records to attach or quote</h2>
       <ul>
@@ -1707,9 +1727,23 @@ function buildSemanticShellContent(meta, urlPath) { meta = qualifyTrustTree(meta
           ${buildInternalLinks(urlPath)}
         </ul>
       </nav>
+      ${SOCIAL_LINKS_BLOCK}
     </main>
   </div>`;
 }
+// 2 Dec 2026 — owner directive: "links everywhere". These are the two verified
+// owned profiles. Emitted on every pre-rendered page so a crawler that only reads
+// the served HTML still finds the same outbound identity links the React footer
+// shows, and so the two surfaces cannot drift. rel="me" is the standard signal
+// for a profile the site itself controls. No nofollow: these are our own accounts,
+// not paid or exchanged links.
+const SOCIAL_LINKS_BLOCK = `<nav aria-label="Solar Freedom on social media">
+        <h2>Follow Solar Freedom</h2>
+        <ul>
+          <li><a href="https://www.youtube.com/@breakyoursolarcontract" rel="me">YouTube: Break Your Solar Contract</a></li>
+          <li><a href="https://www.facebook.com/135182103005083" rel="me">Facebook: Elite Recovery</a></li>
+        </ul>
+      </nav>`;
 
 // The chat and voice AI widget lives in index.html. Shell pages are generated
 // from scratch, so carry the same loader into them or guide pages ship without it.

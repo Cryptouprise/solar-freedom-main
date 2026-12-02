@@ -1,4 +1,29 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-02 — Thirteen calls to action pointed at anchors that never existed, and the two that did exist still did not scroll
+
+**Class:** defect
+
+**Changed:**
+- `client/src/pages/HowItWorks.tsx`, `LeadMagnet.tsx`, `SolarContractHelp.tsx`, `SolarExitOptions.tsx`, `StateLawPage.tsx`, `StateLawsIndex.tsx` — 13 dead fragment links repointed to `/#form`, and one button label changed from "Get a Free Attorney Case Review" to "Get a Free Case Review"
+- `client/src/components/HashScroll.tsx` — new global handler that scrolls to the fragment on mount, on route change and on hashchange, because wouter `Link` navigation bypasses the browser scroll
+- `client/src/App.tsx` — `HashScroll` mounted inside the router
+- `server/ctaAnchors.test.ts` — new guard with 6 tests that fails the build on any fragment link with no matching id and on any regression of the handler
+- `scripts/audit/prove-hash-scroll.mjs` — the Playwright proof, kept so the behaviour can be re-measured in a real browser rather than asserted against a stub
+
+**Why:**
+Measured 2 Dec 2026. The homepage defines exactly three section ids: `faq`, `form` and `how-it-works`. The source carried 11 links to `/#contact` and 2 to `/#qualify`, and the app registered no `hashchange` listener and no `getElementById` fallback, so all 13 clicks landed at the top of the homepage instead of the intake form. The letter page, which is the best-converting page on the site at 6.5% CTR and average position 4.5, carried two of them including the button directly under the download action. After repointing all 13 at `/#form`, a Playwright check at a 390×844 mobile viewport showed the fix was still incomplete: a cold load of `/#form` left the form 1402px below the fold, and a `Link` click from `/how-it-works` left it 1197px below, while a plain anchor to the same fragment scrolled correctly to 0. Cause read from the wouter source at version 3.7.1: its `Link` calls `preventDefault` and then `history.pushState`, and `pushState` does not perform the fragment scroll that a real navigation performs. With `HashScroll` mounted, all three scenarios now land with the form flush at 0. Guard proven by injection: baseline 6 passed, injecting the exact pre-fix string `/#contact` into `SolarExitOptions.tsx` failed the guard on that file by name, restoring the file returned 6 passed. Build 583 pages.
+
+**How the conclusion was reached:**
+Two independent defects were stacked on the same conversion path, and fixing the first one made the second invisible. A dead anchor and a correct anchor that does not scroll look identical to a visitor: both leave them at the top of the homepage. That is why the dead anchors were findable by grepping for the string while the scroll failure needed a browser and a reading of the routing library. The second defect is also the more dangerous of the two, because it would have been introduced by any future edit that added a correct anchor. The label change is a separate accuracy fix found on the same button: the site said "Get a Free Attorney Case Review" on a page whose own `/how-it-works` text states in its first sentence that Solar Freedom is not a law firm, so it contradicted itself at the point of highest trust. The guard deliberately tests only that every fragment resolves and that the handler stays mounted, and does not attempt to prove the scroll happens, because a scroll assertion against a DOM stub passes even when the real browser never moves, which is exactly the false confidence that let this defect survive the fix for the first one.
+
+**Verified:**
+`server/ctaAnchors.test.ts` (6 tests); `scripts/audit/prove-hash-scroll.mjs` in Chromium at 390×844; 0 dead anchors remain across `client/src`; build 583 pages; TypeScript clean.
+
+**Prevents recurrence:**
+A fragment link is a promise that an element with that id exists, and nothing in the build checked that promise, so `ctaAnchors.test.ts` now resolves every in-app fragment against every declared id and fails on an orphan. The scroll half cannot be caught statically at all, so the Playwright script is kept in `scripts/audit` rather than discarded, and the standing rule is that a fragment call to action is only considered working after it has been clicked in a real browser at a mobile viewport. A second rule comes from this guard failing on its first run: it asserted that the component does not contain `scrollTo(0,0)` and matched the component comment that says "Never calls scrollTo(0,0)", so the guard now strips comments before asserting and reads code rather than the prose describing it.
+
+**Measure after:** 2026-12-05
+
 ## 2026-11-26 — Six indexable city pages shipped no FAQ at all, and four legal assertions on them were removed rather than softened
 **Class:** defect
 **Changed:**

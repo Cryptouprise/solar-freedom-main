@@ -21,6 +21,7 @@ import { SchemaInjector } from "@/components/SchemaInjector";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import OutcomesSection from "@/components/OutcomesSection";
 import homeFaqs from "@shared/home-faq.json";
+import SocialLinks from "@/components/SocialLinks";
 
 // ─── Image CDN URLs ────────────────────────────────────────────────────────────
 const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663287718525/46qo2AwgwNWJ4wJwr8EnH8/hero-bg-FmKRyibRwC4JGhU5naV2R2.webp";
@@ -1641,6 +1642,10 @@ export default function Home() {
             </p>
           </div>
         </div>
+      {/* SOCIAL */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+        <SocialLinks />
+      </div>
       </footer>
 
       {/* GHL chat widget loaded via index.html script tag */}

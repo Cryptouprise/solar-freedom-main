@@ -1,0 +1,178 @@
+# Working state — 2 Dec 2026 work order (Chase-approved)
+
+Save this because context is compacting. Read this before continuing.
+
+## The work order (2 Dec 2026, from Chase via research task fXdJxKBJW45xciXwmuo45y)
+
+Owner approved: "as many positive things today without creating any weird domino effects."
+Interpretation: additive and surgical only — no slug changes, no redirects, no indexability
+changes without flagging. Priorities:
+1. CTR refresh on money pages (approved, incl. Sunrun review-intent title; verify claims first)
+2. Cross-linking (article-to-article, articles→/free-cancellation-letter, /how-it-works,
+   /calculator, /compare) + site-side video integration
+3. Heavy targeting: Titan, Lumio, Pink Energy, SunPower, Freedom Forever, GoodLeap,
+   Sunlight, Mosaic, emotional-intent pages
+4. /free-cancellation-letter experiment (Play 1 from 30 Nov briefing)
+
+## Owner directives received mid-session (2 Dec, second relay)
+
+1. LETTER PAGE: "we don't give out free cancellation letters." Reframe /free-cancellation-letter.
+   Keep URL/slug. Suggested: "Solar Contract Cancellation Letter — templates and options".
+   Templates stay free/educational; done-for-you letters are attorney-prepared in paid service.
+   Keep/strengthen free case-review CTA. Report before/after copy. → DONE (see below)
+2. VIDEOS NOW ALL PUBLIC — 21 flipped from unlisted/private; 29 live videos. Proceed with full set.
+3. SOCIAL LINKS — sitewide footer links to Facebook https://www.facebook.com/135182103005083
+   and YouTube https://www.youtube.com/@breakyoursolarcontract. Additive only. → DONE
+4. PROCESS — every new article gets a companion YouTube video + cross-links. Reply with article
+   URL when publishing. Standing rule: deliverables/content-crosspost-playbook.md
+
+## Fresh GSC measurements (pulled 2 Dec 2026, data through 1 Dec, 28 days = 4 Nov–1 Dec)
+
+28-day totals: 69 clicks / 10,528 impressions / 0.7% CTR / avg pos 12.9
+Property: https://breakyoursolarcontract.com/ (also sc-domain: and www. variants exist)
+
+### Per-query CTR shortfall test — scripts/ctr-shortfall-by-query.py
+
+Method: each (query,page) row uses its OWN position band × its own impressions, summed.
+NOT the page average — CTR is non-linear in position. One-tailed Poisson shortfall.
+CTR bands (site's own 90-day curve, same as scripts/ctr-significance.py):
+(1,3)=0.110, (3,5)=0.070, (5,8)=0.025, (8,12)=0.010, (12,20)=0.004, (20,1000)=0.001
+
+Results (28-day window, min 100 impressions):
+| page | clicks | impr | expClk | shortfall | p | verdict |
+|---|---|---|---|---|---|---|
+| /blog/sunrun-solar-contract-cancellation-2026 | 2 | 600 | 13.2 | 11.2 | 0.000 | REAL |
+| /blog/blue-raven-solar-complaints | 2 | 409 | 12.4 | 10.4 | 0.000 | REAL |
+| /blog/goodleap-solar-loan-cancellation-hidden-fees-2026 | 3 | 452 | 9.9 | 6.9 | 0.011 | REAL |
+| /blog | 0 | 928 | 2.8 | 2.8 | 0.061 | weak |
+| /blog/adt-solar-complaints | 0 | 322 | 1.9 | 1.9 | 0.144 | weak |
+
+NOTE: the work order named the blog hub (997/0), adt-solar (512/0) and
+how-to-get-out-of-a-solar-contract (925/2 @ p27.3). The significance test shows the hub and
+ADT are weak, not significant, and how-to-get-out is noise (p 0.53). The REAL defects are
+Sunrun, Blue Raven and GoodLeap. Blue Raven was NOT in the work order's list — found by
+running the test on all pages rather than the named ones.
+
+### The queries carrying each shortfall (scripts/ctr-shortfall-locate.py)
+
+SUNRUN: "how to get out of sunrun contract" 85 impr @10.4; "how to cancel sunrun contract"
+62 @11.6; "how to cancel sunrun contract before installation" 58 @10.4; "sunrun cancellation"
+43 @10.1. Page sits 10-12 for the phrasing people type; title led with "Appointment, Email & Fees".
+Cannibalization checked: no other URL competes for this cluster.
+
+BLUE RAVEN: "blue raven solar" 107 impr @5.3 ZERO clicks; "is blue raven solar still in
+business" 57 @3.4; "blue raven solar out of business" 22 @2.3. Ranks 2-5 for brand name, earns 0.
+
+GOODLEAP: "goodleap cancel loan reviews" 74 @8.5; "how do i get out of my goodleap contract"
+31 @6.9; "goodleap solar loan cancellation" 24 @7.0.
+
+ADT: "adt solar reviews" 106 @15.7; "adt solar customer service" 43 @11.1; "is sunpro solar
+legit" 29 @12.0.
+
+## Changes made this session (all committed to working tree, not yet committed to git)
+
+### 1. scripts/fix-1202-broken-cta-anchors.py → RAN
+13 CTAs pointed at anchors that do not exist. Homepage defines only: faq, form, how-it-works.
+- 11× href="/#contact" → href="/#form"
+- 2× href="/#qualify" → href="/#form"
+- 1× "Get a Free Attorney Case Review" → "Get a Free Case Review" (site says it is not a law firm)
+Files: HowItWorks, LeadMagnet, SolarContractHelp, SolarExitOptions, StateLawPage, StateLawsIndex.
+No hashchange handler and no getElementById fallback existed for either dead anchor.
+/free-cancellation-letter is the best-converting page (6.5% CTR @ pos 4.5) and carried 2 of them.
+
+### 2. scripts/fix-1202-letter-page-framing.py → RAN
+Owner directive 1. Before → after:
+- badge "Free Download — No Spam" → "Free Template Download"
+- H1 "SOLAR CONTRACT CANCELLATION LETTER TEMPLATE" → "...LETTER TEMPLATES & OPTIONS"
+- lead "3 attorney-drafted letter templates ... Fill in the blanks and send." → "Three free
+  templates ... These are educational starting points you fill in yourself. If you want a letter
+  prepared for your file, that is done by attorneys as part of the paid service, not from this download."
+- card "Attorney-Drafted / Legal language" → "Fill-In Format / Plain-language"
+- REMOVED "Used by 2,400+ homeowners" (unsourced; no count exists anywhere in the repo)
+- REMOVED the 5-star row that propped it up
+- CTA copy now: "Need a letter prepared for your file? Done-for-you letters are attorney-prepared
+  as part of the paid service. Start with a free case review."
+- dropped now-unused Star import
+Shell also updated: title → "Solar Cancellation Letter Templates & Options | Solar Freedom",
+desc updated, and a new body section "What is free here, and what is not".
+
+### 3. scripts/fix-1202-add-social-links.py → RAN (13 footers in 12 files)
+### 4. scripts/fix-1202-add-social-strip.py → RAN (9 footerless user-facing pages)
+### 5. client/src/components/SocialLinks.tsx → NEW (shared component, rel="me")
+Shell SOCIAL_LINKS_BLOCK in prerender.assembled.mjs covers all 583 pages.
+Facebook: https://www.facebook.com/135182103005083
+YouTube: https://www.youtube.com/@breakyoursolarcontract
+
+### 6. scripts/fix-1202-ctr-metadata.py → RAN (4 titles/descriptions)
+| page | new title (chars) |
+|---|---|
+| sunrun | "How to Get Out of a Sunrun Contract: Notice & Exit Options" (58) |
+| blue-raven | "Blue Raven Solar: Who Owns It Now & What to Do (2026)" (53) |
+| goodleap | "Cancel a GoodLeap Solar Loan: Payoff Quote & Fee Disputes" (57) |
+| adt | "ADT Solar: Out of Business, Who Services It Now (2026)" (54) |
+All ≤70 so fitMetaTitle keeps them intact; descriptions <160 so fitMetaDescription does not cut.
+
+### 7. scripts/fix-1202-video-crosslinks.py → RAN (4 articles)
+YouTube video sections added to: solar-installer-out-of-before(8), blue-raven-solar-complaints(8),
+titan-solar-nevada-out-of-business-contract-help(15), freedom-forever...(9).
+Video UweIi1-zBfw used 3×; ylMgTjqv2ac for Blue Raven.
+Shell now emits <figure><a href="video">label</a><figcaption> instead of dropping video.
+
+## Verification status at time of saving
+- TSC: clean (exit 0) after fixing 2 misplaced imports (StateLawPage.tsx, StateLawsIndex.tsx)
+- difflib check vs `git show HEAD:<path>`: all 4 data-file edits correctly scoped, no collateral
+- NOT YET RUN: npx vitest run, trust-governance-audit, pnpm build, dist verification, commit, push
+
+## Remaining work in this order
+1. Run npx vitest run — expect some tests may reference the OLD titles/descriptions
+2. Run node scripts/trust-governance-audit.mjs
+3. Run pnpm build (583 pages expected)
+4. Verify dist/public: new titles, no dead anchors, video links present, social links present
+5. Add a guard test for the new invariants (dead-anchor ban, social links present, letter framing)
+6. Update shared/changeLog.ts (55 entries, newest at END, closes \n];\n, evidence needs a number
+   AND a date, content values must contain no bare double-quotes) + docs/CHANGE-LOG.md (newest FIRST,
+   insert before first ^## 20, exact title match) + drift check /tmp/drift.ts
+7. Commit + push user_github/main, then webdev_save_checkpoint
+
+## Still queued / NOT done (report honestly)
+- Item 3 heavy targeting: Titan national article (titan-solar-power-complaints) is NOINDEX.
+  Titan has only 1 impression in 90 days. Emotional-intent ("wish I never went solar",
+  "solar was a mistake", "regret going solar") has ZERO GSC impressions in 90 days.
+  Do NOT create pages for zero measured demand — flag to Chase instead.
+- Item 4 letter-page experiment (Play 1 scope block): the variant copy from the 30 Nov briefing
+  is APPROVED to add, but the briefing says verify the scheduler first. FINDING: no scheduler
+  exists — /free-cancellation-letter links to /#contact which was BROKEN (now /#form).
+  No Calendly/booking URL anywhere in the built output. Only widgets.leadconnectorhq.com chat.
+  So the experiment's KPI ("CRM-qualified, calendar-confirmed appointments") cannot be measured
+  until a real scheduler exists. FLAG to Chase.
+- Article-to-article cross-linking pass: only partially done (videos + the state-law link pass
+  from 26 Nov). A systematic pass over the money pages is still open.
+- Facebook/YouTube posting: owned by the research task per playbook, not this task.
+- Emotional hook in titles: owner asked for it; demand data does not support it yet. Flag.
+
+## Key repo facts to remember
+- Remotes: origin = s3:// (git fetch fails). USE user_github = https://github.com/Cryptouprise/solar-freedom-main.git
+- Build: pnpm build = generate-sitemap && generate-llms && vite build && esbuild && prerender
+- Prerender source of truth: scripts/prerender.assembled.mjs, assembled by scripts/prerender.mjs
+  from scripts/prerender.p1-p4.txt + injected helpers. Editing assembled directly works if mtime
+  is newer; mirror into .txt parts to be safe.
+- Validation order: pnpm check → npx vitest run → node scripts/trust-governance-audit.mjs →
+  pnpm build → verify dist/public → commit/push user_github/main → webdev_save_checkpoint
+- Indexable: 27 citySlugs, 3 stateSlugs, 45 blogSlugs, 20 trustQuarantine, 85 indexable / 498 noindex / 583 built
+- GSC key: /home/ubuntu/skills/gsc-ga4/references/gsc-key.json
+  venv at /home/ubuntu/gscvenv (pip install google-auth google-api-python-client requests)
+- Bands for CTR: (1,3)=0.110 (3,5)=0.070 (5,8)=0.025 (8,12)=0.010 (12,20)=0.004 (20,1000)=0.001
+- Blue Raven verified facts (docs/sources-verified-2026-11-26.md): SunPower acquired Oct 2021
+  ($165M); SunPower Ch.11 5 Aug 2024 (D.Del 1:24-bk-11660); Blue Raven assets → Complete Solaria
+  approved 23 Sep 2024, closed 30 Sep 2024, $45M; buyer assumed only defined liabilities so
+  systems on/before 30 Sep 2024 are the stranded ones. NO class action, NO settlement, NO fund,
+  NO claim form. Phone (800) 377-4480. BBB file 0593-90340295, 555 complaints/3yr, now under SunPower.
+- ADT verified (docs/company-status-verified-2026-11-26.md): ADT board voted 19 Jan 2024 to exit
+  residential solar; operations ceased by 30 Jun 2024; 404 BBB complaints/3yrs, 29/12mo, no rating.
+  Sunpro Solar = separate BBB profile 0734-1000027796 (St Louis MO), 425 complaints/3yr, accredited
+  since 1 Jul 2021. ADT acquired Sunpro 2021 for ~$825M incl debt (WSJ 9 Nov 2021).
+- GoodLeap: 1-800-345-9372, customerservice@goodleapsupport.com, NMLS #30336, formerly Loanpal.
+  Minnesota AG sued 8 Mar 2024; Virginia case 3:26-cv-00039-REP at allegation stage. NOT bankrupt.
+- Mosaic: Ch.11 plan effective 22 Sep 2025; servicing → Solar Servicing LLC (Forbright subsidiary).
+- Never claim ranking/traffic/appointment improvement before 5 Dec 2026. GHL attribution = "feed unavailable".
+- Google deprecated FAQ rich results May 2026; FAQPage JSON-LD still valid and useful for Bing/AI engines.

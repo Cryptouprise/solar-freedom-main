@@ -6,6 +6,7 @@ import { companies } from '@/data/companies';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
 import { SchemaInjector } from '@/components/SchemaInjector';
 import { AlertTriangle, ExternalLink, TrendingDown, Shield } from 'lucide-react';
+import SocialLinks from "@/components/SocialLinks";
 
 function getStatusColor(status: string) {
   if (status === 'Bankrupt') return 'text-red-400 bg-red-500/10 border-red-500/30';
@@ -227,6 +228,10 @@ export default function SolarCompanyHub() {
             <Link href="/#form"><span className="text-zinc-500 hover:text-white text-sm transition-colors cursor-pointer">Free Review</span></Link>
           </div>
         </div>
+      {/* SOCIAL */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+        <SocialLinks />
+      </div>
       </footer>
     </div>
   );

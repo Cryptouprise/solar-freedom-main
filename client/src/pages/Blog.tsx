@@ -9,6 +9,7 @@ import { trpc } from '@/lib/trpc';
 import { Clock, ArrowRight, BookOpen, TrendingUp, Search, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useMemo } from 'react';
+import SocialLinks from "@/components/SocialLinks";
 
 const PRIORITY_SLUGS = [
   'sunrun-solar-contract-cancellation-2026',
@@ -363,6 +364,10 @@ export default function Blog() {
             <Link href="/#form"><span className="text-zinc-500 hover:text-white text-sm transition-colors cursor-pointer">Contract Review</span></Link>
           </div>
         </div>
+      {/* SOCIAL */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+        <SocialLinks />
+      </div>
       </footer>
     </div>
   );

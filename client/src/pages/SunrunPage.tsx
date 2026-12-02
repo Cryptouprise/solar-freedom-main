@@ -13,6 +13,7 @@ import { useContactInfo } from "@/hooks/useContactInfo";
 import { trpc } from "@/lib/trpc";
 import { recordLeadSubmission, trackPhoneClick } from "@/lib/analytics";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
+import SocialLinks from "@/components/SocialLinks";
 
 // ─── Scroll Reveal ─────────────────────────────────────────────────────────────
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -518,6 +519,10 @@ export default function SunrunPage() {
             <a href="/cancel-sunrun-solar-contract" className="hover:text-amber-400 transition-colors">Sunrun Complaints</a>
           </div>
         </div>
+      {/* SOCIAL */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
+        <SocialLinks />
+      </div>
       </footer>
     </div>
   );

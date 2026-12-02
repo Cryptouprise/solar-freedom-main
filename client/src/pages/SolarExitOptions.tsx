@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle, Shield, Scale, FileText, DollarSign, Home, Ale
 import { useEffect } from "react";
 import StickyMobileBar from "@/components/StickyMobileBar";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
+import SocialLinks from "@/components/SocialLinks";
 
 const steps = [
   {
@@ -98,7 +99,7 @@ export default function SolarExitOptions() {
             SOLAR<span className="text-amber-400">FREEDOM</span>
           </span>
         </Link>
-        <Link href="/#contact">
+        <Link href="/#form">
           <button className="text-sm font-semibold px-4 py-2 rounded-lg text-black" style={{ background: "oklch(0.78 0.18 85)" }}>
             Free Case Review
           </button>
@@ -116,7 +117,7 @@ export default function SolarExitOptions() {
         <p className="text-xl text-gray-300 max-w-3xl mb-8 leading-relaxed">
           There is no single exit from a solar contract. The right path depends on your contract type, how long ago you signed, and the specific facts of your situation. This page maps every option available to homeowners.
         </p>
-        <Link href="/#contact">
+        <Link href="/#form">
           <button className="flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-black" style={{ background: "oklch(0.78 0.18 85)" }}>
             Find My Exit Path <ArrowRight className="w-4 h-4" />
           </button>
@@ -226,13 +227,17 @@ export default function SolarExitOptions() {
           <p className="text-gray-400 mb-8 leading-relaxed">
             Request an individual review of the agreement and supporting records. Options, availability, fees, and timing depend on the facts and any written engagement terms.
           </p>
-          <Link href="/#contact">
+          <Link href="/#form">
             <button className="flex items-center gap-2 px-8 py-4 rounded-lg font-bold text-black text-lg mx-auto" style={{ background: "oklch(0.78 0.18 85)" }}>
               <CheckCircle className="w-5 h-5" /> Get Free Case Review
             </button>
           </Link>
         </div>
       </section>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
+      </div>
     </div>
   );
 }

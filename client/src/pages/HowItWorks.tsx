@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import StickyMobileBar from "@/components/StickyMobileBar";
+import SocialLinks from "@/components/SocialLinks";
 
 const processSteps = [
   {
@@ -181,7 +182,7 @@ export default function HowItWorks() {
                 support.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/#contact">
+                <Link href="/#form">
                   <button className="flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 font-bold text-black transition-transform hover:scale-[1.02]">
                     Start Free Review <ArrowRight className="h-4 w-4" />
                   </button>
@@ -341,7 +342,7 @@ export default function HowItWorks() {
               Send the facts once. We will help you understand whether your
               solar agreement has a legal pressure point.
             </p>
-            <Link href="/#contact">
+            <Link href="/#form">
               <button className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 font-bold text-black transition-transform hover:scale-[1.02]">
                 Get My Free Review <ArrowRight className="h-4 w-4" />
               </button>
@@ -349,6 +350,10 @@ export default function HowItWorks() {
           </div>
         </section>
       </main>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
+      </div>
     </div>
   );
 }

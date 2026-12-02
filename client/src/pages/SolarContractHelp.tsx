@@ -9,6 +9,7 @@ import { blogPosts } from "@/data/blog";
 import StickyMobileBar from "@/components/StickyMobileBar";
 import { useEffect } from "react";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
+import SocialLinks from "@/components/SocialLinks";
 
 const exitOptions = [
   {
@@ -91,7 +92,7 @@ export default function SolarContractHelp() {
             SOLAR<span className="text-amber-400">FREEDOM</span>
           </span>
         </Link>
-        <Link href="/#contact">
+        <Link href="/#form">
           <button className="text-sm font-semibold px-4 py-2 rounded-lg text-black" style={{ background: "oklch(0.78 0.18 85)" }}>
             Contract Review
           </button>
@@ -110,7 +111,7 @@ export default function SolarContractHelp() {
           Use this page to identify the agreement, parties, written cancellation terms, financing records, service history, company status, and home-sale requirements before choosing a financial or legal next step.
         </p>
         <div className="flex flex-wrap gap-4">
-          <Link href="/#contact">
+          <Link href="/#form">
             <button className="flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-black" style={{ background: "oklch(0.78 0.18 85)" }}>
               Request Contract Review <ArrowRight className="w-4 h-4" />
             </button>
@@ -225,7 +226,7 @@ export default function SolarContractHelp() {
             Every solar contract situation is different. Gather the agreement and supporting records for an individual review before choosing a path. No result, fee arrangement, or timeline is guaranteed.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#contact">
+            <Link href="/#form">
               <button className="flex items-center gap-2 px-8 py-4 rounded-lg font-bold text-black text-lg" style={{ background: "oklch(0.78 0.18 85)" }}>
                 <CheckCircle className="w-5 h-5" /> Get Free Case Review
               </button>
@@ -234,6 +235,10 @@ export default function SolarContractHelp() {
           <p className="text-gray-600 text-xs mt-4">Availability, fees, and response time require individual confirmation.</p>
         </div>
       </section>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
+      </div>
     </div>
   );
 }

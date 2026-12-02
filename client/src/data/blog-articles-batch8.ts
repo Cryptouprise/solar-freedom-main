@@ -716,8 +716,8 @@ export const blogArticlesBatch8: BlogPost[] = [
   {
     slug: "blue-raven-solar-complaints",
     title: "Blue Raven Solar Complaints: Status, Support and Contract Help",
-    metaTitle: "Blue Raven Solar: Still in Business? Phone & Reviews (2026)",
-    metaDescription: "Blue Raven Solar reviews, complaints and customer service: the (800) 377-4480 support line, who services your system now, and your options if it fails.",
+    metaTitle: "Blue Raven Solar: Who Owns It Now & What to Do (2026)",
+    metaDescription: "Blue Raven Solar after the SunPower sale: who services your system now, what changed for pre-2024 systems, and your contract options.",
     category: "Company Guide",
     readTime: "8 min read",
     publishDate: "August 16, 2026",
@@ -767,6 +767,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       { type: "p", content: "Send a concise written timeline and requested resolution to the party identified in the agreement or official support route. For an eligible financing issue, use the [CFPB complaint portal](https://www.consumerfinance.gov/complaint/). Suspected fraud can be reported at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/), and state attorneys general accept consumer complaints. A complaint creates a record but does not itself cancel a contract." },
       { type: "h2", content: "Bottom line" },
       { type: "p", content: "The fastest useful path is to identify the completion date, contract parties, financing owner, warranty provider, and exact unresolved obligation. Then contact the correct party in writing and preserve the complete response before choosing a financial or legal next step." },
+      { type: 'video', src: 'https://www.youtube.com/watch?v=ylMgTjqv2ac', caption: 'Watch: why the buyer of the Blue Raven business took the contracts but not the liabilities, and what that means for a system installed before October 2024.' },
     ],
     faq: [
       { q: "Is there a Blue Raven Solar class action or settlement?", a: "No. As of 26 November 2026 no class has been certified and there is no settlement fund, claim form or deadline for Blue Raven customers. The active case, Seeley v. Blue Raven Solar LLC, No. 3:25-cv-06032 (W.D. Wash.), is one couple's individual suit. If a class settlement is ever reached, a court-appointed administrator notifies class members directly, and you would not need to pay anyone to join it." },
@@ -1531,6 +1532,7 @@ export const blogArticlesBatch8: BlogPost[] = [
         content:
           "Most homeowners don't realize that their solar system is actually covered by two distinct types of warranties. The first is the manufacturer's warranty, which covers the physical equipment--the panels and the inverters--and typically lasts 20 to 25 years. The second is the workmanship warranty, which covers the actual installation labor and roof penetrations. When an installer goes out of business, your workmanship warranty usually dies with them, but your manufacturer's warranty remains valid as long as the equipment maker is still solvent.",
       },
+      { type: 'video', src: 'https://www.youtube.com/watch?v=UweIi1-zBfw', caption: 'Watch: how the installer and the lender end up as two separate problems, and which one you can actually negotiate with.' },
     ],
     faq: [
           { q: `If my solar installer (for example, SolarCo) went out of business in California, am I still covered under my system or equipment warranties?`, a: `Warranty coverage depends on whether your contract warranty was backed by the equipment manufacturer or by the installer. Check your written warranty and equipment serial numbers, then contact the panel/inverter manufacturer directly — many manufacturers honor product warranties even if the local installer closes. You may have grounds to pursue claims through the California Contractors State License Board or state consumer protection channels if the installer’s promised workmanship warranty is unfulfilled; consider getting an independent inspection to document issues.` },

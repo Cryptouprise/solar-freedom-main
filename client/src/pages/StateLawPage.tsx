@@ -33,6 +33,7 @@ import {
   FileText,
   HelpCircle,
 } from 'lucide-react';
+import SocialLinks from "@/components/SocialLinks";
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80&auto=format&fit=crop';
@@ -323,7 +324,7 @@ export default function StateLawPage() {
               <p className="text-amber-100 text-sm mb-4 leading-relaxed">
                 Find out in 60 seconds if your {law.state} solar contract has grounds for cancellation.
               </p>
-              <Link href="/#qualify">
+              <Link href="/#form">
                 <Button className="w-full bg-white text-orange-600 hover:bg-amber-50 font-bold">
                   Check My Contract
                   <ArrowRight size={16} className="ml-2" />
@@ -373,7 +374,7 @@ export default function StateLawPage() {
               <p className="text-slate-300 text-sm mb-4 leading-relaxed">
                 Request an individual review of your {law.state} agreement and supporting records. No result or response time is guaranteed.
               </p>
-              <Link href="/#contact">
+              <Link href="/#form">
                 <Button variant="outline" className="w-full border-amber-400/50 text-amber-400 hover:bg-amber-400/10">
                   Contact Us
                 </Button>
@@ -391,6 +392,10 @@ export default function StateLawPage() {
             </div>
           </div>
         </div>
+      </div>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
       </div>
     </div>
   );

@@ -7,8 +7,8 @@ export const batch9BlogPosts: BlogPost[] = [
   {
     slug: "sunrun-solar-contract-cancellation-2026",
     title: "How to Cancel a Sunrun Contract: Before or After Installation",
-    metaTitle: "Sunrun Contract Cancellation: Appointment, Email & Fees (2026)",
-    metaDescription: "Cancel a Sunrun appointment or get out of a Sunrun contract: exit fees, the cancellation window, and why there is no public cancellation email. Free review.",
+    metaTitle: "How to Get Out of a Sunrun Contract: Notice & Exit Options",
+    metaDescription: "How to get out of a Sunrun contract, cancel an appointment, or send written notice: what to check in your agreement first. Free review.",
     category: "Contract Help",
     readTime: "9 min read",
     publishDate: "August 16, 2026",
@@ -216,14 +216,15 @@ export const batch9BlogPosts: BlogPost[] = [
       { type: 'p', content: 'The pattern is consistent: the installer fails, the financing survives, and the homeowner is left holding an obligation attached to equipment nobody is maintaining. That is why the useful work in these cases is identifying which entity holds which obligation, and then asking the right question of the right company.' },
       { type: 'video', src: '/manus-storage/ff-breaking-solar-contracts-video_aed64619.mp4', caption: 'Watch: how the installer and the lender end up as two separate problems, and which one you can actually negotiate with.' },
       { type: 'callout', content: 'Bring the agreement, the loan documents and the service history to a free review. The goal of that call is to establish which entity holds which obligation and whether there is a fact-specific path forward. It is a 15 to 20 minute conversation with no obligation.' },
+      { type: 'video', src: 'https://www.youtube.com/watch?v=UweIi1-zBfw', caption: 'Watch: what actually happens to a homeowner when the installer fails and the financing survives.' },
     ],
   },
 
   {
     slug: "goodleap-solar-loan-cancellation-hidden-fees-2026",
     title: "Stuck in a GoodLeap Solar Loan? Here's What You Can Actually Do",
-    metaTitle: "Cancel a GoodLeap Solar Loan? Payoff, Fees & Reviews (2026)",
-    metaDescription: "Can you cancel a GoodLeap solar loan? Request a payoff quote, dispute hidden dealer fees, and see the state lawsuits against GoodLeap. Free review.",
+    metaTitle: "Cancel a GoodLeap Solar Loan: Payoff Quote & Fee Disputes",
+    metaDescription: "How to cancel a GoodLeap solar loan: request a payoff quote, dispute hidden dealer fees, and see the state allegations. Free review.",
     category: "Contract Help",
     readTime: "6 min read",
     publishDate: "August 16, 2026",

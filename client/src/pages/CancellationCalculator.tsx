@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { computeRemainingPayments } from "@shared/remainingPayments";
+import SocialLinks from "@/components/SocialLinks";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface CalcState {
@@ -553,6 +554,10 @@ export default function CancellationCalculator() {
             </div>
           </div>
         )}
+      </div>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
       </div>
     </div>
   );

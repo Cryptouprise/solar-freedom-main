@@ -14,6 +14,7 @@ import { trackPageView } from "./lib/analytics";
 import { useJourneyTracker } from "./hooks/useJourneyTracker";
 import OwnerVisualReview from "./components/OwnerVisualReview";
 import ArticleChatLayout from "./components/ArticleChatLayout";
+import HashScroll from "./components/HashScroll";
 
 const CityPage = lazy(() => import("./pages/CityPage"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -108,6 +109,7 @@ function Router() {
     <>
       <TrailingSlashRedirect />
       <LegacyCityRedirect />
+      <HashScroll />
       <AnalyticsPageViews />
       <JourneyPageTracker />
       <OwnerVisualReview />

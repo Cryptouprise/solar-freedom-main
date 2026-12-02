@@ -6,6 +6,7 @@ import { blogPosts } from "@/data/blog";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { trackPhoneClick } from "@/lib/analytics";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
+import SocialLinks from "@/components/SocialLinks";
 
 // Group cities by state
 function groupByState(cityList: typeof cities) {
@@ -202,6 +203,10 @@ export default function SitemapPage() {
           </p>
         </section>
 
+      </div>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { companies } from '@/data/companies';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
 import { ChevronDown, ChevronUp, AlertTriangle, CheckCircle, XCircle, Star } from 'lucide-react';
+import SocialLinks from "@/components/SocialLinks";
 
 // Cancellation difficulty scoring based on company data
 const DIFFICULTY_MAP: Record<string, { score: number; label: string; color: string }> = {
@@ -380,6 +381,10 @@ export default function CompanyComparison() {
           </Link>
         </div>
       </section>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
+      </div>
     </div>
   );
 }

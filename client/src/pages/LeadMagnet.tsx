@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { CheckCircle, Download, FileText, Shield, Clock, Star } from 'lucide-react';
+import { CheckCircle, Download, FileText, Shield, Clock } from 'lucide-react';
+import SocialLinks from "@/components/SocialLinks";
 
 const PDF_URL = '/manus-storage/solar-cancellation-letter-template_79f23296.pdf';
 
@@ -76,17 +77,17 @@ export default function LeadMagnet() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-full px-4 py-1.5 text-amber-400 text-sm font-medium mb-6">
               <Download className="w-4 h-4" />
-              Free Download — No Spam
+              Free Template Download
             </div>
 
             <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4" style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.02em' }}>
               SOLAR CONTRACT<br />
               <span className="text-amber-400">CANCELLATION</span><br />
-              LETTER TEMPLATE
+              LETTER TEMPLATES &amp; OPTIONS
             </h1>
 
             <p className="text-gray-300 text-lg mb-8 leading-relaxed">
-              3 attorney-drafted letter templates for every situation — FTC cooling-off cancellation, pre-installation cancellation, and post-installation rescission demand. Fill in the blanks and send.
+              Three free templates for the three situations homeowners ask about most — FTC cooling-off, pre-installation cancellation, and a post-installation dispute letter. These are educational starting points you fill in yourself. If you want a letter prepared for your file, that is done by attorneys as part of the paid service, not from this download.
             </p>
 
             {/* What's inside */}
@@ -115,8 +116,8 @@ export default function LeadMagnet() {
               </div>
               <div className="text-center">
                 <Shield className="w-6 h-6 text-amber-400 mx-auto mb-1" />
-                <div className="text-white font-bold text-sm">Attorney-Drafted</div>
-                <div className="text-gray-500 text-xs">Legal language</div>
+                <div className="text-white font-bold text-sm">Fill-In Format</div>
+                <div className="text-gray-500 text-xs">Plain-language</div>
               </div>
               <div className="text-center">
                 <Clock className="w-6 h-6 text-amber-400 mx-auto mb-1" />
@@ -130,12 +131,6 @@ export default function LeadMagnet() {
           <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
             {step === 'form' ? (
               <>
-                <div className="flex items-center gap-2 mb-2">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                  <span className="text-gray-400 text-sm ml-1">Used by 2,400+ homeowners</span>
-                </div>
                 <h2 className="text-2xl font-bold text-white mb-2">Get Your Free Templates</h2>
                 <p className="text-gray-400 text-sm mb-6">Enter your name and email to download instantly. No spam — ever.</p>
 
@@ -187,13 +182,13 @@ export default function LeadMagnet() {
                 {/* Bonus CTA */}
                 <div className="mt-6 pt-6 border-t border-white/10">
                   <p className="text-gray-400 text-sm text-center mb-3">
-                    Need more than a template?
+                    Need a letter prepared for your file? Done-for-you letters are attorney-prepared as part of the paid service. Start with a free case review.
                   </p>
                   <a
-                    href="/#contact"
+                    href="/#form"
                     className="block w-full text-center py-3 border border-amber-500/50 text-amber-400 rounded-lg text-sm font-medium hover:bg-amber-500/10 transition-colors"
                   >
-                    Get a Free Attorney Case Review →
+                    Get a Free Case Review →
                   </a>
                 </div>
               </>
@@ -222,7 +217,7 @@ export default function LeadMagnet() {
                     While you have the templates — find out if you have grounds for full cancellation:
                   </p>
                   <a
-                    href="/#contact"
+                    href="/#form"
                     className="block w-full text-center py-3 bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-lg text-sm font-medium transition-colors"
                   >
                     Get a Free Case Review →
@@ -245,6 +240,10 @@ export default function LeadMagnet() {
           </div>
         </div>
       </main>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
+      </div>
     </div>
   );
 }

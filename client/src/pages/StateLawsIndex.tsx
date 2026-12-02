@@ -18,6 +18,7 @@ import {
   AlertTriangle,
   CheckCircle,
 } from 'lucide-react';
+import SocialLinks from "@/components/SocialLinks";
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80&auto=format&fit=crop';
@@ -228,7 +229,7 @@ export default function StateLawsIndex() {
           <p className="text-amber-100 mb-6 max-w-xl mx-auto leading-relaxed">
             Browse state-specific consumer information and official resources. An individual review is required to assess any agreement, and no response time or outcome is guaranteed.
           </p>
-          <Link href="/#qualify">
+          <Link href="/#form">
             <Button className="bg-white text-orange-600 hover:bg-amber-50 font-bold text-lg px-8 py-3">
               Get a Free Case Review
               <ArrowRight size={18} className="ml-2" />
@@ -236,6 +237,10 @@ export default function StateLawsIndex() {
           </Link>
           <p className="text-amber-200 text-xs mt-3">No obligation · Takes 60 seconds</p>
         </div>
+      </div>
+      {/* SOCIAL */}
+      <div className="border-t border-white/10 py-8 flex justify-center">
+        <SocialLinks />
       </div>
     </div>
   );
