@@ -53,6 +53,11 @@ export interface BlogPost {
   content: BlogSection[];
   faq: { q: string; a: string }[];
   relatedSlugs: string[];
+  /**
+   * Opt-in tighter list/callout/stat spacing for this article only. Default (unset)
+   * leaves every existing article rendering exactly as before.
+   */
+  compactLayout?: boolean;
   canonicalUrl?: string; // Override canonical — use when this post duplicates a city/company page
   /**
    * Narration audio for the "Listen to this article" player rendered at the top
