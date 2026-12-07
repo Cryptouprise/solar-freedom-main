@@ -294,7 +294,7 @@ function EditorialMethod() {
   );
 }
 
-function renderSection(section: BlogSection, index: number) {
+function renderSection(section: BlogSection, index: number, compact = false) {
   const governedContent = suppressUnverifiedFirstPartyClaims(section.content ?? '');
   const governedStats = section.stats?.filter(stat =>
     suppressUnverifiedFirstPartyClaims(stat.value) === stat.value &&
@@ -319,7 +319,7 @@ function renderSection(section: BlogSection, index: number) {
       );
     case 'callout':
       return (
-        <div key={index} className="my-8 rounded-xl bg-amber-500/10 border border-amber-500/30 p-6">
+        <div key={index} className={compact ? "my-8 rounded-xl bg-amber-500/10 border border-amber-500/30 px-6 py-5 text-lg [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-3!" : "my-8 rounded-xl bg-amber-500/10 border border-amber-500/30 p-6"}>
           <ArticleContent content={governedContent} />
         </div>
       );
@@ -327,7 +327,7 @@ function renderSection(section: BlogSection, index: number) {
       return (
         <div key={index} className="my-8 rounded-xl bg-red-500/10 border border-red-500/30 p-6 flex gap-4">
           <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-          <div className="min-w-0"><ArticleContent content={governedContent} /></div>
+          <div className={compact ? "min-w-0 [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-3!" : "min-w-0"}><ArticleContent content={governedContent} /></div>
         </div>
       );
     case 'quote':
@@ -346,11 +346,11 @@ function renderSection(section: BlogSection, index: number) {
       );
     case 'list':
       return (
-        <ul key={index} className="my-6 space-y-3">
+        <ul key={index} className={compact ? "my-6 space-y-4" : "my-6 space-y-3"}>
           {section.items?.map((item, i) => (
             <li key={i} className="flex gap-3 text-zinc-300 leading-relaxed">
               <span className="text-amber-500 font-black mt-0.5 shrink-0">&#8594;</span>
-              <div className="min-w-0"><ArticleContent content={suppressUnverifiedFirstPartyClaims(item)} /></div>
+              <div className={compact ? "min-w-0 [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-2!" : "min-w-0"}><ArticleContent content={suppressUnverifiedFirstPartyClaims(item)} /></div>
             </li>
           ))}
         </ul>
@@ -363,7 +363,7 @@ function renderSection(section: BlogSection, index: number) {
               <div className="font-black text-amber-500 text-2xl md:text-3xl mb-1" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 {stat.value}
               </div>
-              <div className="text-zinc-500 text-xs leading-tight">{stat.label}</div>
+              <div className={compact ? "text-zinc-300 text-sm leading-snug" : "text-zinc-500 text-xs leading-tight"}>{stat.label}</div>
             </div>
           ))}
         </div>
@@ -862,7 +862,7 @@ export default function BlogPost() {
   const totalParagraphs = post.content.filter((s) => s.type === 'p').length;
   const midpoint = Math.floor(totalParagraphs / 2);
   post.content.forEach((section, i) => {
-    sectionsWithCTAs.push(<div key={`s-${i}`}>{renderSection(section, i)}</div>);
+    sectionsWithCTAs.push(<div key={`s-${i}`}>{renderSection(section, i, staticPost?.compactLayout)}</div>);
     if (section.type === "p") {
       paragraphCount += 1;
     }
