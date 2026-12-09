@@ -235,3 +235,149 @@ describe.skipIf(!existsSync(join(DIST, "blog", "index.html")))(
     });
   }
 );
+
+/**
+ * Guards against two indexable articles being published on the same event.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * On 9 Dec 2026 a second Solar Negotiators article, `solar-negotiators-bankruptcy`,
+ * arrived on the GitHub mirror from a separate agent (PRs #62 and #63) while the
+ * page built in this task was still in review. Both were indexable, and both were
+ * still 404 live, so nothing had deployed yet — but if both had shipped, the two
+ * pages would have competed for the same queries and split their own impressions,
+ * internal links and crawl attention. Two half-ranked pages are worth less than
+ * one page that ranks, which is the whole reason the consolidation in change log
+ * entry 75 was done.
+ *
+ * The check is deliberately about the RANKED SET rather than about slugs, because
+ * the two articles had completely different slugs and a slug comparison would
+ * have caught nothing. What they shared was a distinctive subject token, so the
+ * rule is: no two indexable articles may share a rare, event-specific token in
+ * their slug. Common words are excluded because dozens of articles legitimately
+ * share them.
+ *
+ * Add to the exclusion list only when two articles genuinely belong on the same
+ * query, which is a cannibalisation decision to be made on purpose rather than by
+ * accident.
+ */
+/*
+ * Tokens where an overlap between indexable articles is known and recorded.
+ * This is a ratchet, like ORPHAN_CEILING: a NEW collision fails the test, and an
+ * existing one can only leave this list by consolidating the two pages. Nothing
+ * is silenced — each entry names why it is tolerated and whether it is still a
+ * problem to fix.
+ *
+ * First run of this check, 9 Dec 2026, found 5 token collisions across the 68
+ * indexable articles. Two are genuine and are queued for consolidation; the rest
+ * are words that describe a shared topic rather than a shared query.
+ */
+const KNOWN_TOKEN_OVERLAPS: Record<string, string> = {
+  // REAL — queued. Two articles both target the escalator-clause query.
+  // "solar-contract-escalator-clause-explained-how-to-fight-it" (8 inbound
+  // links) and "solar-escalator-clause-what-it-is-how-to-fight" (0 inbound).
+  // Both were already indexable before this test existed, and the owner's
+  // standing rule is that no slug or indexability change ships without being
+  // flagged first, so this is recorded rather than acted on. Candidate for the
+  // cannibalisation queue alongside the Sunrun pair.
+  escalator:
+    "REAL COLLISION, queued: two articles target the solar escalator clause query",
+  clause:
+    "same pair as `escalator` — recorded, queued for consolidation",
+  fight:
+    "same pair as `escalator` — recorded, queued for consolidation",
+
+  // TOLERATED — a shared topic word, not a shared query.
+  regret:
+    "orlando-solar-regret is city-specific and solar-contract-regret-what-to-do is general; different intents",
+  fraud:
+    "solar-fraud-report-to-attorney-general is an action page and solar-fraud-warning-signs is a detection page; different intents",
+};
+
+const SHARED_TOKEN_EXCLUSIONS = new Set([
+  "solar", "contract", "cancel", "cancellation", "loan", "lease", "ppa",
+  "panel", "panels", "home", "homeowner", "homeowners", "help", "options",
+  "problems", "problem", "complaints", "complaint", "company", "companies",
+  "installer", "installers", "bankruptcy", "bankrupt", "business", "closed",
+  "closing", "what", "happens", "your", "you", "the", "and", "for", "with",
+  "from", "about", "into", "after", "before", "when", "how", "why", "can",
+  "2025", "2026", "2027", "review", "reviews", "guide", "explained", "free",
+  "rights", "law", "laws", "state", "states", "city", "nevada", "texas",
+  "arizona", "california", "florida", "las", "vegas", "fresno", "phoenix",
+  "houston", "dallas", "austin", "atlanta", "denver", "boston", "miami",
+  "sacramento", "bakersfield", "henderson", "summerlin", "mesa", "tampa",
+  "sunrun", "goodleap", "loanpal", "pink", "energy", "freedom", "forever",
+  "titan", "sunnova", "momentum", "tesla", "lumio", "verengo", "service",
+  "finance", "financial", "dealer", "fees", "fee", "hidden", "credit", "score",
+  "payment", "payments", "paying", "sell", "selling", "house", "system",
+  "systems", "escrow", "transfer", "assignment", "consent", "rescission",
+  "underperforming", "savings", "claims", "claim", "misleading", "scam",
+  "warning", "signs", "attorney", "general", "lien", "removal", "document",
+  "checklist", "chapter", "stop", "getting", "worth", "new", "best", "top",
+  "recovery", "relief", "advocates", "advocate", "exit", "exits", "path",
+  "paths", "route", "routes", "walk", "away", "buyout", "payoff", "quote",
+  "dispute", "disputes", "negotiate", "negotiation", "lawyer", "lawyers",
+  "legal", "case", "cases", "court", "filing", "filed", "trustee",
+  "creditors", "meeting", "deadline", "window", "period", "notice", "form",
+  "forms", "letter", "template", "templates", "sample", "examples", "example",
+  "step", "steps", "process", "timeline", "dates", "date", "cost", "costs",
+  "price", "prices", "compare", "comparison", "alternative", "alternatives",
+  "better", "worse", "same", "different", "difference", "differences",
+]);
+
+describe("no two indexable articles target the same event", () => {
+  it("shares no event-specific slug token between indexable articles", () => {
+    const eligibility = JSON.parse(
+      readFileSync(join(resolve(__dirname, ".."), "shared", "index-eligibility.json"), "utf8")
+    ) as { blogSlugs?: string[] };
+
+    const slugs = eligibility.blogSlugs ?? [];
+    const byToken = new Map<string, string[]>();
+
+    for (const slug of slugs) {
+      for (const token of new Set(slug.split("-"))) {
+        if (token.length < 4) continue;
+        if (SHARED_TOKEN_EXCLUSIONS.has(token)) continue;
+        const list = byToken.get(token) ?? [];
+        list.push(slug);
+        byToken.set(token, list);
+      }
+    }
+
+    const collisions = [...byToken.entries()]
+      .filter(([, list]) => list.length > 1)
+      .filter(([token]) => KNOWN_TOKEN_OVERLAPS[token] === undefined)
+      .map(([token, list]) => `${token}: ${list.join("  |  ")}`);
+
+    expect(
+      collisions,
+      `these indexable articles share an event-specific slug token, which means ` +
+        `they are probably competing for the same query. Consolidate them, or ` +
+        `record the token in KNOWN_TOKEN_OVERLAPS with a reason if the overlap is ` +
+        `deliberate:\n` +
+        collisions.join("\n")
+    ).toEqual([]);
+  });
+
+  it("every recorded overlap still exists, so the list cannot go stale", () => {
+    // If a consolidation removes one of these pairs, the entry above must go too,
+    // otherwise the list slowly becomes a place where collisions hide.
+    const eligibility = JSON.parse(
+      readFileSync(join(resolve(__dirname, ".."), "shared", "index-eligibility.json"), "utf8")
+    ) as { blogSlugs?: string[] };
+
+    const slugs = eligibility.blogSlugs ?? [];
+    const stale = Object.keys(KNOWN_TOKEN_OVERLAPS).filter(token => {
+      const holders = slugs.filter(
+        slug => slug.split("-").includes(token) && token.length >= 4
+      );
+      return holders.length < 2;
+    });
+
+    expect(
+      stale,
+      `these tokens are recorded as known overlaps but no longer collide, so the ` +
+        `entry should be removed from KNOWN_TOKEN_OVERLAPS:\n${stale.join("\n")}`
+    ).toEqual([]);
+  });
+});

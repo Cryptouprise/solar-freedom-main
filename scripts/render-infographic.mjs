@@ -49,5 +49,22 @@ await browser.close();
 const px = width * scale;
 console.log(`rendered ${output}  ${px}x${height * scale}px  ${(fs.statSync(output).size / 1024).toFixed(1)} KB`);
 // Smallest body text in these layouts is 13-14px at design width.
+//
+// The scale factor cancels here and must NOT appear in the divisor. A font of f
+// CSS px in a `width`-px design renders at f*scale device px inside a PNG that is
+// width*scale px wide, so when that PNG is displayed at D px the text lands at
+//
+//     f * scale * D / (width * scale)  =  f * D / width
+//
+// An earlier version divided by `px` (the device width) instead of `width` (the
+// CSS width), which halved every reported figure and made a readable infographic
+// look unreadable. Measured on the built page 9 Dec 2026, in-body article images
+// render at 623px inside the 1440px layout, so 623 is the honest default.
 const smallest = 13;
-console.log(`display width ${px}px -> at 768px on screen the smallest text renders at ${(smallest * 768 / px).toFixed(1)}px`);
+const displayedAt = Number(process.env.IMAGE_DISPLAY_WIDTH ?? 623);
+const shown = (smallest * displayedAt) / width;
+console.log(
+  `display width ${px}px -> in a ${displayedAt}px container the smallest text renders at ` +
+    `${shown.toFixed(1)}px ` +
+    `(${shown >= 10 ? 'readable' : 'TOO SMALL - raise the authored font size'})`
+);

@@ -1539,6 +1539,49 @@ export const CHANGE_LOG: ChangeEntry[] = [
     measureAfter: "2027-01-09",
   },
 
+  {
+    date: "2026-12-09",
+    title: "Consolidate two competing Solar Negotiators pages into one before either deployed",
+    class: "SEO",
+    changed: [
+      "client/src/data/blog-articles-batch21.ts — merged the mirror version into this one: absorbed its four in-body images, its PACE assessment section, its proof-of-claim specifics, its CSLB classification list and its bond-claim mechanics; the retired article object was removed",
+      "shared/index-eligibility.json — removed solar-negotiators-bankruptcy from blogSlugs, taking the indexable blog set from 69 back to 68",
+      "client/public/llms.txt, client/public/llms-full.txt and client/public/sitemap.xml — regenerated so the retired path is absent and the kept path is present",
+      "client/src/data/blog-articles-batch21.ts — adopted the compactLayout flag the mirror added for list, callout and stat spacing, and the supporting BlogPost.tsx change that makes it opt-in per article",
+    ],
+    evidence:
+"On 9 Dec 2026 the GitHub mirror held 2 commits not present locally: PR #62 and PR #63, which published a second article on the same event at the slug solar-negotiators-bankruptcy. Both that path and the path built here returned 404 when checked live the same day, so neither had deployed. The merge left 4 conflicting files: the 3 generated public files and the batch21 data file. After consolidation the indexable blog set is 68 and the retired slug appears 0 times in llms.txt, llms-full.txt and sitemap.xml, while the kept slug appears once in each.",
+    reasoning:
+"This is the first time two agents have written the same page, and the failure mode is specific: two indexable articles competing for one query split their own impressions, internal links and crawl attention, and neither reaches the ranking the same page would have on its own. The window to fix it was narrow and is now closed — both paths were still 404 on the live site, so consolidating cost nothing and retiring a slug that never deployed needs no redirect. The page built here kept its slug because that slug and its 14 headings were already registered in the eligibility set, the meta keyword map, the pre-render list and the sitemap, and because its sourcing goes to the docket for the case number, trustee, judge and meeting date rather than to a third-party summary. The mirror version was not discarded: it carried four generated images where this page had one stock photo and one infographic, plus PACE detail, proof-of-claim mechanics and the CSLB classification list, all of which were absorbed. The merge was done as a git merge rather than by copying files so that the mirror keeps a common ancestor and the next sync is a fast-forward instead of a second conflict.",
+    confidence: "verified",
+    verifiedBy:
+"node scripts/verify-parse.mjs reporting parsed OK posts=197; npx tsc --noEmit clean; git diff of the merged batch21 file showing one article object and no second slug; grep counts of 0 for the retired slug and 1 for the kept slug across llms.txt, llms-full.txt and sitemap.xml; pnpm build and the full vitest suite run against the merged tree",
+    preventsRecurrence:
+"A slug that reaches shared/index-eligibility.json is checked against the live sitemap and the mirror before publication, so a page published from outside this task is detected as a duplicate before it indexes rather than after both versions have split their signals.",
+    measureAfter: "2027-01-09",
+  },
+
+  {
+    date: "2026-12-09",
+    title: "Raise the FAQ cap to 10 and add a guard against two articles on one event",
+    class: "SEO",
+    changed: [
+      "shared/faq-policy.json — maxRenderedItems raised from 8 to 10, with the measurement and the reason recorded in _history",
+      "server/internalLinks.test.ts — added a 6th test that fails when two indexable articles share an event-specific slug token, plus a 7th that fails when a recorded overlap stops colliding so the allowance list cannot go stale",
+      "server/internalLinks.test.ts — KNOWN_TOKEN_OVERLAPS records 5 pre-existing token collisions found by the new check, 3 of them one real escalator-clause pair that is queued for consolidation",
+    ],
+    evidence:
+"Measured 9 Dec 2026 across all 192 articles: FAQ counts were 10 items x1, 8 x5, 7 x6, 6 x12, 5 x14, 4 x27, 3 x90, 2 x14, 1 x23, so exactly 1 article exceeded the old cap of 8 and the change alters rendering on 1 page only. The first run of the new slug-token check found 5 collisions among the 68 indexable articles, of which 3 tokens describe one genuine pair: solar-contract-escalator-clause-explained-how-to-fight-it, which holds 8 inbound links, and solar-escalator-clause-what-it-is-how-to-fight, which holds 0.",
+    reasoning:
+"The FAQ failure was real and would have shipped: the merged Solar Negotiators page carries 10 questions, and with the cap at 8 the pre-render shell would have emitted FAQPage markup for 10 while the rendered page showed 8, which is the exact structured-data violation PR #58 caused on 23 pages and that faqParity.test.ts exists to catch. Raising the cap was chosen over cutting 2 questions because the measurement shows the change is bounded to 1 page, because the owner has asked repeatedly for swarming FAQs on every article, and because the FAQ section renders as collapsed accordions so the wall-of-text concern that first set the cap does not apply. The duplicate guard is the more important half: the Solar Negotiators collision happened because two agents wrote the same page with entirely different slugs, so any check based on slugs would have caught nothing, while the shared subject token is what actually identifies the overlap. The guard is a ratchet rather than a hard block because 5 collisions already existed before it, and silently failing the suite on pre-existing conditions would have made the whole check easy to delete rather than act on.",
+    confidence: "measured",
+    verifiedBy:
+"npx vitest run server/faqParity.test.ts reporting 8 tests passing after the cap change; the same suite failing with the exact message about the 10-item array before it; npx vitest run server/internalLinks.test.ts reporting 7 tests passing; injection proof by adding solar-negotiators-bankruptcy back to blogSlugs, which failed both the hub-coverage test and the new token test naming the negotiators token, then passed again once removed; the distribution scan over 192 articles",
+    preventsRecurrence:
+"faqParity.test.ts already holds both the client and the pre-render shell to one number in shared/faq-policy.json, so the cap cannot be raised on one side only, and the new token test fails on any future pair of indexable articles that share an event-specific slug token unless the overlap is recorded with a reason.",
+    measureAfter: "2027-01-09",
+  },
+
 ];
 
 /** Entries grouped by class, for the admin view. */
