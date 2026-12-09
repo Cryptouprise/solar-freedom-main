@@ -72,6 +72,55 @@ Measured 2 Dec 2026 across the article library: **272 paragraph sections against
 images and 0 videos.** The renderer supports both, and neither is used. That is
 the defect.
 
+Measured 9 Dec 2026, after the first fixes: **1 article carried a narration audio
+file and 0 carried an in-body `video` field**, so the library is still almost
+entirely text. The paragraph-to-visual ratio improved only where infographics were
+added by hand. Treat any article with no visual break as unfinished.
+
+### Image sizing rule (measured, not guessed)
+
+Design infographics at **800px wide** and render at `deviceScaleFactor: 2`, which
+produces a 1600px PNG. The article body column is 768px at a 1440px viewport, so
+an 800px design lands at roughly 0.96 scale and 13–14px body text stays legible.
+
+The first infographic was designed at 1600px and scaled by 0.48, which rendered
+19px text at 9px and was unreadable. `scripts/render-infographic.mjs` now prints
+the effective on-screen size of the smallest text so this cannot pass unnoticed:
+
+```
+node scripts/render-infographic.mjs <input.html> <output.png> 800 2600
+```
+
+Never commit the PNG into the repository. Upload it with
+`manus-upload-file --webdev <file>` and reference the returned
+`https://breakyoursolarcontract.com/manus-storage/public/<name>` URL.
+
+### Related-article rule
+
+`getRelatedPosts` in `client/src/data/blog.ts` **slices `relatedSlugs` to the
+first three and then pads any shortfall positionally from the top of `blogPosts`.**
+Two consequences that are easy to get wrong:
+
+- Only the **first 3** `relatedSlugs` of any article ever render. Entries 4+ are
+  dead weight unless they exist to serve the inline-link graph.
+- If an article declares fewer than three, the remaining slots fill with whatever
+  happens to sit at the top of the library, which produces unrelated "related"
+  links rather than none.
+
+The prerender's own related-article selection is separate: it ranks curated slugs
+first and then scores remaining candidates by shared slug tokens
+(`relatedArticles` in `scripts/prerender.p3.txt`), taking five.
+
+### Blog hub coverage
+
+`/blog` is the crawl entry point for the library, so the hub must link to
+**every** linkable article. The cap in `buildInternalLinks`
+(`scripts/prerender.p3.txt`) is sized to `LINK_INDEX.blogs.length` rather than a
+fixed number. Measured 9 Dec 2026: a hard cap of 60 against 64 linkable articles
+silently dropped five articles from the hub, including three Nevada pages and the
+newest article. `server/internalLinks.test.ts` now asserts hub coverage against
+the built HTML and is injection-proven against the pre-fix cap.
+
 ### What the renderer supports
 
 | Type | Renders as | Required fields |

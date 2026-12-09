@@ -1730,6 +1730,11 @@ export const blogArticlesBatch8: BlogPost[] = [
         content:
           "Verengo is the earlier version of the same story, and the lessons transferred cleanly to every installer that failed after it: [the Verengo solar bankruptcy](/blog/verengo-solar-bankruptcy) is worth reading if you want to see how these wind-downs actually go for homeowners.",
       },
+      {
+        type: "p",
+        content:
+          "The most recent closure on this list is a 15-year Fresno installer: [Solar Negotiators closed on 18 November 2026](/blog/solar-negotiators-closed-fresno-central-valley-homeowners) and filed Chapter 7 on 30 November, and that page carries the case number, the trustee, and the two California routes that survive the closure.",
+      },
     ],
     faq: [
           { q: `If my solar installer (for example, SolarCo) went out of business in California, am I still covered under my system or equipment warranties?`, a: `Warranty coverage depends on whether your contract warranty was backed by the equipment manufacturer or by the installer. Check your written warranty and equipment serial numbers, then contact the panel/inverter manufacturer directly — many manufacturers honor product warranties even if the local installer closes. You may have grounds to pursue claims through the California Contractors State License Board or state consumer protection channels if the installer’s promised workmanship warranty is unfulfilled; consider getting an independent inspection to document issues.` },

@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { blogPosts } from "../client/src/data/blog";
+
+// The built output, read by the hub-coverage check below. Reading the BUILT hub
+// rather than the cap expression is deliberate: a source scan of the arithmetic
+// would pass while the served HTML stayed short.
+const DIST = resolve(__dirname, "..", "dist", "public");
 
 /**
  * Guards the internal link graph against re-orphaning.
@@ -166,3 +171,67 @@ describe("internal link graph", () => {
     );
   });
 });
+
+/**
+ * The blog hub is the crawl entry point for the article library, so a hub that
+ * links to only part of the set quietly orphans the tail.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * Measured 9 Dec 2026: buildInternalLinks in the prerender capped the /blog hub
+ * at a hard 60 links while the linkable article set had grown to 64. The hub
+ * silently dropped the last four in list order — verengo-solar-bankruptcy,
+ * what-happens-if-i-stop-paying-solar-loan, you-did-nothing-wrong and the newly
+ * published Solar Negotiators article. Nothing failed, no test went red, and the
+ * only visible symptom was that four articles had no route in from the page
+ * whose entire purpose is to list them. That is the same class of defect as the
+ * 36-orphan measurement, one layer up: the cap, not the content.
+ *
+ * The cap is now sized to the linkable set, so this test asserts coverage of the
+ * built hub rather than trusting the arithmetic. It reads dist/public because a
+ * source scan of the cap expression would pass while the served HTML stayed
+ * short. If dist/public is absent the test skips, so a fresh checkout is not
+ * blocked by never having been built.
+ */
+describe.skipIf(!existsSync(join(DIST, "blog", "index.html")))(
+  "the blog hub links to every linkable article",
+  () => {
+    const eligibility = JSON.parse(
+      readFileSync(join(resolve(__dirname, ".."), "shared", "index-eligibility.json"), "utf8")
+    ) as {
+      blogSlugs?: string[];
+      trustQuarantine?: { paths?: { path: string }[] };
+    };
+    const redirects = JSON.parse(
+      readFileSync(join(resolve(__dirname, ".."), "shared", "seo-redirects.json"), "utf8")
+    ) as { blog?: Record<string, string> };
+
+    const redirected = new Set(
+      Object.keys(redirects.blog ?? {}).map(pagePath => pagePath.replace(/^\/blog\//, ""))
+    );
+    const quarantine = new Set(
+      (eligibility.trustQuarantine?.paths ?? []).map(entry => entry.path)
+    );
+
+    it("reaches every article that is allowed to be linked", () => {
+      const hub = readFileSync(join(DIST, "blog", "index.html"), "utf8");
+      const linked = new Set<string>();
+      let match: RegExpExecArray | null;
+      const re = /href="\/blog\/([a-z0-9-]+)"/g;
+      while ((match = re.exec(hub))) linked.add(match[1]);
+
+      const missing = (eligibility.blogSlugs ?? []).filter(
+        slug =>
+          redirected.has(slug) === false &&
+          quarantine.has(`/blog/${slug}`) === false &&
+          linked.has(slug) === false
+      );
+
+      expect(
+        missing,
+        `these articles are absent from the blog hub, which is the crawl entry ` +
+          `point for the library:\n${missing.join("\n")}`
+      ).toEqual([]);
+    });
+  }
+);

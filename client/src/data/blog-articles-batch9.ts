@@ -228,6 +228,11 @@ export const batch9BlogPosts: BlogPost[] = [
         content:
           "The warranty side of this is a separate question from the bankruptcy itself, and it is worth understanding before you pay anyone to chase a guarantee that no longer has an operating company behind it: [what still works on a Freedom Forever warranty](/blog/freedom-forever-warranty-problems) sets out which obligations survived the Chapter 7 conversion and which did not.",
       },
+      {
+        type: "p",
+        content:
+          "A smaller installer went through the same sequence at the end of 2026, and it is the cleaner example because the whole case is short: [Solar Negotiators closed and filed Chapter 7](/blog/solar-negotiators-closed-fresno-central-valley-homeowners) in Fresno, and the trustee is not a replacement installer.",
+      },
     ],
   },
 

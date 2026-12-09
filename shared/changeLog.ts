@@ -1493,6 +1493,52 @@ export const CHANGE_LOG: ChangeEntry[] = [
 "The audit script compares raw markdown surviving into built HTML against the count authored in source, so any new emit path that forgets to convert shows up as a nonzero gap rather than as square brackets on a live page, and each fix script asserts an exact occurrence count so an added fifth site aborts the script instead of passing quietly.",
     measureAfter: "2027-01-02",
   },
+  {
+    date: "2026-12-09",
+    title: "Recover 5 articles the blog hub was silently dropping from its own index",
+    class: "SEO",
+    changed: [
+      "scripts/prerender.p3.txt — buildInternalLinks sized the /blog hub cap to LINK_INDEX.blogs.length + HUB_LINKS.length instead of the fixed 60 it used before",
+      "server/internalLinks.test.ts — added a 5th test that reads the BUILT blog hub and fails if any linkable article is absent from it",
+      "docs/article-standard.md — recorded the hub-coverage rule and the related-block slice(0, 3) behaviour that the standard never stated",
+    ],
+    evidence:
+"Measured 9 Dec 2026: the linkable article set was 64 against a hard hub cap of 60, so the /blog hub omitted 5 articles — nevada-net-metering-tier-which-one-am-i, nevada-solar-payment-before-permission-to-operate, nevada-solar-survey-price-increase-new-cancellation-window, selling-las-vegas-home-with-solar-lease-or-loan and the article published today. After the fix the built hub contains 64 unique article links and all 5 are present.",
+    reasoning:
+"This is the same defect class as the 36-orphan measurement from 2 Dec, one layer up: the content was fine and the cap was the problem. The blog hub exists to be the crawl entry point for the whole library, so a cap smaller than the set silently orphans the tail — and because the dropped items were the newest ones in list order, every future article would have been dropped on publication day without any test going red. The check reads the built HTML rather than the cap expression on purpose, because a source scan of the arithmetic would have passed while the served page stayed short. The failure was reproduced by restoring the old cap, which failed the new test with exactly those 5 slugs, and the test passed again once the fix was restored.",
+    confidence: "measured",
+    verifiedBy:
+"npx vitest run server/internalLinks.test.ts reporting 5 tests passing after the fix and 1 of 5 failing with the pre-fix cap injected; a built-HTML count of 64 unique /blog/ hrefs on dist/public/blog/index.html; npx tsc --noEmit clean; pnpm build reporting 584 pre-rendered pages; trust governance audit passed; 102 test files with 950 tests passing",
+    preventsRecurrence:
+"The new test asserts coverage of the built hub against the indexable set minus redirected and quarantined paths, so the cap can never again be smaller than the library without failing the suite, and it is injection-proven against the exact pre-fix expression rather than a synthetic stand-in.",
+    measureAfter: "2027-01-09",
+  },
+
+  {
+    date: "2026-12-09",
+    title: "Publish the Solar Negotiators Chapter 7 page and give it its first inbound links",
+    class: "content",
+    changed: [
+      "client/src/data/blog-articles-batch21.ts — new article, solar-negotiators-closed-fresno-central-valley-homeowners, 8 FAQ entries and a numbered sources block",
+      "client/src/data/blog.ts — registered batch21 in the import list and the blogPosts aggregation",
+      "scripts/prerender.p2.txt — added blog-articles-batch21.ts to the pre-render blog file list so the page gets a static shell",
+      "shared/index-eligibility.json — added the slug to blogSlugs and moved asOf to 2026-12-09",
+      "shared/page-meta-keywords.json — 5 keywords for the new path",
+      "scripts/add-solar-negotiators-inbound-links.py — new script that adds one contextual inbound link from solar-installer-out-of-business and one from the Freedom Forever Chapter 7 page",
+      "docs/drafts/solar-negotiators-fresno-draft.md — the fact-verification table and the do-not-claim list used while writing",
+    ],
+    evidence:
+"Solar Maintenance Pros, Inc. dba Solar Negotiators announced closure on 18 Nov 2026 and filed Chapter 7 on 30 Nov 2026 as case 1:26-bk-15144 in the U.S. Bankruptcy Court for the Eastern District of California, per the docket read on 9 Dec 2026; CSLB licence 1021919 showed current and active with a $25,000 bond, bond no. 100333798, on the same date. The new page ships as 1 of 108 sitemap URLs and 1 of 197 pre-rendered blog pages, with 0 trust-claim findings against it.",
+    reasoning:
+"The docket, not news coverage, was used as the source of record because the docket is the only place the case number, judge, trustee, debtor counsel and the 28 December meeting of creditors appear together and can be checked by a reader. The page deliberately does not publish a claims deadline, because no bar date appeared in the docket as of the read date, and it says so explicitly rather than leaving a gap a reader might fill with a guess. Two competitor pages rank for this event with a referral form and no primary sources, so the differentiator is the dated record plus the two California routes that survive a closure — a surety bond claim and a CSLB complaint — and a reader is told to verify each against the live record rather than trusting the snapshot. The first version of the inbound-link script deleted the original paragraph and broke both target modules; it was reverted, rewritten to re-emit the anchor verbatim, and now re-parses the modules before reporting success.",
+    confidence: "verified",
+    verifiedBy:
+"node scripts/verify-parse.mjs reporting parsed OK posts=197; npx tsc --noEmit clean; pnpm build reporting 584 pages and 197 blog posts; node scripts/generate-sitemap.mjs reporting 108 URLs with the new path present; node scripts/audit/verify-1202-batch.mjs reporting 22 of 22 checks over 584 pages; python3 scripts/audit-indexable-trust-claims.py reporting 0 findings on the new path; all 4 conversion paths present on the built page",
+    preventsRecurrence:
+"The inbound-link script re-emits the original anchor verbatim and re-parses both target modules before reporting success, so a future link insertion cannot delete the paragraph it was supposed to add to, and every figure on the page traces to a dated primary record rather than to news coverage of the closure.",
+    measureAfter: "2027-01-09",
+  },
+
 ];
 
 /** Entries grouped by class, for the admin view. */

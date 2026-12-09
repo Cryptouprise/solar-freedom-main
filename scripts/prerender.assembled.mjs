@@ -638,6 +638,7 @@ function loadBlogData() {
     "blog-articles-batch18.ts",
     "blog-articles-batch19.ts",
     "blog-articles-batch20.ts",
+    "blog-articles-batch21.ts",
   ];
   const blogEntries = {};
   for (const filename of blogFiles) {
@@ -1078,7 +1079,24 @@ function buildInternalLinks(urlPath) {
     });
 
   // The blog hub carries the whole article index; every other page stays compact.
-  const cap = urlPath === "/blog" ? 60 : urlPath === "/" ? 24 : 12;
+  //
+  // The hub cap must cover the entire linkable article set, not a fixed number.
+  // Measured 9 Dec 2026: the set had grown to 64 linkable articles against a
+  // hard cap of 60, so the hub silently dropped the last four in list order —
+  // verengo-solar-bankruptcy, what-happens-if-i-stop-paying-solar-loan,
+  // you-did-nothing-wrong and the newly published Solar Negotiators article.
+  // A truncated hub is the exact mechanism behind the owner's "same four or
+  // five pages" complaint: the one page meant to be the crawl entry point for
+  // every article stopped reaching the tail of the library, and it would have
+  // kept failing quietly with each new article. Sizing the cap to the set
+  // means a new article is never dropped, and the +HUB_LINKS headroom keeps
+  // the hub's own navigation links in place.
+  const cap =
+    urlPath === "/blog"
+      ? LINK_INDEX.blogs.length + HUB_LINKS.length
+      : urlPath === "/"
+        ? 24
+        : 12;
 
   return pairs
     .slice(0, cap)
