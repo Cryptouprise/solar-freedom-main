@@ -261,6 +261,13 @@ export const batch9BlogPosts: BlogPost[] = [
       { q: "Has GoodLeap been sued by any state attorney general?", a: "Yes, twice. Minnesota Attorney General Keith Ellison sued GoodLeap, Sunlight Financial, Solar Mosaic and Dividend Solar Finance on 8 March 2024 over $35 million in hidden fees on nearly 5,000 Minnesota loans. Virginia sued GoodLeap and others on 3 February 2026, alleging hidden loan fees of 5-33% on over $200 million in loans to more than 4,000 Virginians. Both are allegations; neither is a finding of liability, and neither creates a claim form for you." },
     ],
     content: [
+      // goodleap-experiment-2026-12-09 — answer-first opening (~40 words),
+      // three question H2s matching long multi-part fan-out phrasing, and one
+      // image. NO OTHER EDIT TO THIS PAGE FOR 14 DAYS. Baseline Nov 10–Dec 8
+      // 2026: 21 clicks / 2,217 impressions / 0.95% CTR / position 8.0.
+      // KPI at 14 days (checked 24 Dec 2026): CTR >= 1.2%, clicks >= 26,
+      // position at or better than 9.
+      { type: "p", content: "Once a GoodLeap solar loan is funded there is no cancel button, so what you can do depends on what went wrong: a payment that jumped, a savings figure the bills do not support, or a dealer fee built into the price." },
       { type: "h2", content: "Sound familiar?" },
       { type: "list", items: [
         "Your GoodLeap payment went up after the first 18 months.",
@@ -272,6 +279,17 @@ export const batch9BlogPosts: BlogPost[] = [
       { type: "p", content: "If any of these is you, keep reading. Most of the answer is right here." },
       { type: "h2", content: "The short answer" },
       { type: "p", content: "Once a GoodLeap loan is funded, there's no cancel button. But that's where most people stop, and it's the wrong place to stop. What you can do depends on what actually went wrong." },
+      // The three questions below are phrased the way people type long, multi-part
+      // questions into a search box or an AI assistant, so the page can match that
+      // phrasing directly rather than only its short-form variant.
+      { type: "h2", content: "Can I cancel a GoodLeap solar loan after installation in California?" },
+      { type: "p", content: "Not by sending a cancellation request. The right to cancel under the federal cooling-off rule runs from the sale, and once the loan is funded the agreement is live. What changes your position in California is not a cancellation notice but what the documents show: whether the financed amount matches the cash price you were quoted, whether the payment schedule you were shown matches the one you got, and whether the savings claims you were given hold up against your power bills. Those are comparisons, and they are what a case review actually looks at." },
+      { type: "h2", content: "What happens to my GoodLeap loan if the installer went bankrupt?" },
+      { type: "p", content: "In most cases the loan continues, because the installer and the lender are different companies. The installer built the system; GoodLeap holds the payment obligation, and it is still trading. That means the payment stays due even though the company that sold you the system may be gone. If your installer has closed, the [Fresno and Central Valley guide to the Solar Negotiators closure](/blog/solar-negotiators-closed-fresno-central-valley-homeowners) walks through the same structure and what to check first." },
+      { type: "h2", content: "Does cancelling a GoodLeap loan hurt my credit?" },
+      { type: "p", content: "Asking an account question does not. Requesting a payoff quote, requesting your loan documents, or disputing a fee is a servicing contact, not a new credit application, so it does not appear on your credit report as a negative. What does affect your credit is missing a payment: a delinquency can be reported, and it can weaken your position in a dispute at the same time. That is why the sequence on this page is to gather the documents and get the numbers first, and to change nothing about how you pay until someone qualified has read the file with you." },
+      { type: "image", src: "https://breakyoursolarcontract.com/manus-storage/public/goodleap-loan-review-checks_f9466983.png", alt: "Four document checks that decide what you can do about a GoodLeap solar loan: whether the payment changed after month 18, whether the amount financed exceeds the cash price, whether a savings figure was promised, and whether the tax credit was described as a payment reduction", caption: "Four comparisons in your own paperwork decide what a GoodLeap complaint can actually do. Facts last checked 9 December 2026." },
+      { type: "h2", content: "What actually went wrong: five patterns worth checking" },
       { type: "h3", content: "Your payment jumped" },
       { type: "p", content: "GoodLeap's own FAQ says many of its solar loans have lower payments for the first 18 months, then re-amortize based on how much you paid down. If the tax credit never went toward the loan, the payment can go up. What to do: get the new amount in writing, and check what you were told about the tax credit when you signed." },
       { type: "h3", content: "You were sold savings that never showed up" },

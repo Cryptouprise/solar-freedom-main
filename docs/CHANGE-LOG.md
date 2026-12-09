@@ -1,4 +1,25 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-09 — Start the GoodLeap 14-day experiment: answer-first opening, question headings, one image
+
+**Class:** SEO  
+**Confidence:** reasoned
+
+**Changed:**
+- `client/src/data/blog-articles-batch9.ts` — one answer-first paragraph of 40 words placed above the existing `Sound familiar` heading, so the page answers before it asks the reader to recognise themselves
+- `client/src/data/blog-articles-batch9.ts` — three question-shaped H2s using the exact long multi-part phrasings from the brief, each with an answer, placed directly after `The short answer` section
+- `client/src/data/blog-articles-batch9.ts` — one infographic beside the text, the four document checks, rendered at 800 CSS px and uploaded as `goodleap-loan-review-checks_f9466983.png`
+- `client/src/data/blog-articles-batch9.ts` — a dated comment marks the changed region and states the baseline, the freeze and the KPI, so a later editor can see the experiment without reading this log
+
+**Why:** Baseline measured over 10 Nov to 8 Dec 2026 from Search Console: 21 clicks, 2,217 impressions, 0.95% CTR, average position 8.0. The page now carries 12 H2s and 1 in-body image where it carried 9 H2s and 0, and the 3 added H2s are the exact question phrasings supplied in the brief. Check date is 24 Dec 2026, which is 14 days after the change. The brief asked for a controlled test rather than a broad rewrite, so the three edits are the only ones made and the page is frozen for 14 days. The reason for each: an answer-first opening matters because a page that opens with a symptom list makes a reader and an answer engine both work to find the answer, and the December core update is expected to reward pages that answer longer and more complex questions directly; question-shaped H2s matter because the queries this page receives are long and multi-part, and a heading that matches the query phrasing gives both a reader and a retrieval system an unambiguous match to lift; and an image beside the text is what the current AI-search guidance asks for and what the owner has asked for repeatedly. The freeze is the part that makes the test worth running at all. Stacking a second change on top before the window closes would make the result unattributable, which is the mistake this log exists to prevent. No ranking, traffic or appointment improvement is claimed here: the baseline is recorded, the change is recorded, and the outcome is left empty until the check date.
+
+**Verified:** `node scripts/verify-parse.mjs` reporting parsed OK posts=197 after the edit; `npx tsc --noEmit` clean; a section-order check confirming the answer-first paragraph precedes the `Sound familiar` heading and the 3 question H2s follow `The short answer`; `node scripts/render-infographic.mjs` reporting the image at 1600x1544px with the smallest text at 10.1px in the real 623px container
+
+**Recurrence guard:** A dated comment inside the article marks the changed region with the baseline, the freeze end date and the KPI, so a future editor sees that this page is mid-experiment before touching it, and the change-log entry carries `measureAfter` so the admin view reports it as pending rather than as a result.
+
+**Measure after:** 2026-12-24
+
+---
+
 ## 2026-12-09 — Raise the FAQ cap to 10 and add a guard against two articles on one event
 
 **Class:** SEO  
