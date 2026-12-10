@@ -1,0 +1,51 @@
+# Acquisition shortlist for Elite Solar Recovery (Dec 10, 2026)
+
+From sources/p3-acquisition.md, with cross-checks from p3-competitors.md and p2-hybrid.md. ESR profile used for fit: door-to-door permit app, phone advocacy agents, intake portal, about 30 deals/month, about $60k first-month revenue. **No outreach has been done.**
+
+**Money reality:** no solar-exit company publishes revenue, valuation, or a for-sale listing. Every target's revenue is **unknown**. Fit scores are judgment, not valuations.
+
+## Buyable operating businesses (ranked)
+
+| Rank | Target | Fit | What it is | Why it fits ESR | Main risks |
+|---|---|---|---|---|---|
+| 1 | Solar Exit Group (Uso Holdings LLC, Ogden UT) | 7/10 | Intake + documentation engine handing case files to unnamed partner law firms; flat fee (amount in client agreement only), payment plans via Acorn Finance, conditional refund | Closest structural match to ESR; conservative copy (tells customers not to stop paying, no guarantee beyond conditional refund); Utah, same state as ESR | New site (Nov 2026), scale unknown, partner firms unnamed, some visibility is paid (Solar Panel Exit partner); check Utah sandbox arrangement |
+| 2 | Solar Exit by PropAdvisor (Houston TX) | 6/10 | Free contract review, encrypted upload, case number + status tracker, English/Spanish; owns a 22-company comparison page | Portal/case-tracker tech + a strong content/SEO asset; bolt-on or referral source | Revenue model unknown; parent is general home services and may not sell; referral payments to attorneys can break fee rules |
+| 3 | End My Solar (Phoenix-area phone) | 5/10 | Intake quiz, intake specialists, "licensed attorneys," one-time fee | Same phone-intake model as ESR; Arizona ABS path may matter | No legal entity or owner named; "permanently cancelled" outcome claim |
+| 4 | Solar Equity Solutions (Solar World LLC, Houston + Santa Ana) | 4/10 | Exit company with independent attorneys; claims all 50 states and 1,000+ contracts cancelled since 2020 (self-claim) | Similar size class; Houston is a big solar-loan market | BBB revoked accreditation Oct 14, 2026 (per secondary source) for complaint patterns; refund/service problems are what a buyer inherits |
+| 5 | Solar Exit Partners (Republic Financial Services LLC, Phoenix) | 4/10 | Referral/advocacy brand, started Jul 2025, BBB A- | Arizona base; possible lead-source partner | Timeshare-exit lineage (same parent runs Timeshare Help Center); shares a phone with "Solar Exit Law" |
+| 6 | OnlyExits | 4/10 | Solar + timeshare contract review, flat fee after qualification | Intake platform with an active Facebook page | Owners unknown; timeshare crossover; refund terms unseen |
+| 7 | Solar Cancellation Resource Center (SCRC) | 3/10 (monitor) | Largest visible exit brand (Google 4.7 / 174 reviews) fronting CALG | Its customers could become orphaned if the suit goes badly - a possible demand source | Defendant in GoodLeap v. SCRC / CALG (M.D. Fla. 6:26-cv-01072; allegations; trial term Jan 2028). Do not buy. |
+| 8 | Solar Relief Center (Canton OH) | 2/10 (avoid) | Exit service, "100% Total Satisfaction," in-house attorney Dennis Donovan | - | 19 BBB complaints in 3 years; owner Brad Post appears in the Capital Vacations suit at the same address (same person not proven) |
+| 9 | The Stonegate Firm / Stonegate Law | 1/10 (avoid) | Timeshare + solar exit marketer with co-branded law arm | - | Pending Capital Vacations (D.S.C.) and Travel + Leisure/Wyndham (M.D. Fla.) suits alleging false advertising and a nominal "front" attorney (allegations) |
+
+**Unscreened names** (from a competitor's 22-company list; size, owner, revenue all unknown): ExitSolar, Panacea Solar Exits, National Solar Resolutions, SunExits, SolarExits, The Exit Firm, Legal Exit Associates, Solar Fraud Legal Center, Solar Exit Crew, Solar Exit Law. Many state-named sites (utahsolarexit.com, californiasolarexit.com, etc.) look like SEO fronts - treat them as **lead assets** (domain + traffic), not operating businesses.
+
+## Partnership-only: law firms (do not try to buy)
+
+Non-lawyers can't own or split fees with law firms in most states (Rule 5.4-type bans). Arizona ABS (since Jan 1, 2021, license required) and the Utah sandbox are the only ownership paths found. Top partner candidates are in ranked-firms.md; short version:
+
+| Firm | Why partner | Flag |
+|---|---|---|
+| Prevost Law Firm | Volume solar-loan arbitration | Loans only; TX/NC licenses |
+| Kneupper & Covey | Multi-state lender arbitration wins | Data-breach notice to clear |
+| Covar Law Group | Solar-only, runs Cancel My Solar | Florida licenses; firm-owned funnel competes; Linx Legal question |
+| Flitter Milz | Top consumer reputation PA/NJ/NY | Selective |
+| Bennett Legal | Strong TX trial brand | May not want partner deals |
+| Clouse Law Group | AZ flat-fee shop, ABS state | Verify bar standing |
+| Consumer Advocacy Law Group | Scale | **Avoid for now** - GoodLeap co-defendant |
+| Stonegate Law | - | **Avoid for now** - developer suits |
+
+## Risks
+
+1. **Lender lawsuits are the central risk.** GoodLeap's complaint is a roadmap of what gets attacked: telling customers to stop paying, "100% guaranteed" language, upfront fees, non-lawyers running cases, boilerplate letters, volume referral deals. Timeshare exit went the same way and drew FTC/DOJ/state AG actions.
+2. **ESR's own public claims (fix first).** elitesolarrecovery.com shows "99% resolution rate," "1,000+ families freed from solar debt," "money back guarantee," "100% satisfaction guarantee," and "$30M+ exposed." On the homepage text read, no "not a law firm" disclosure and no named partner firm were found (the researcher read about 12k characters and may have missed it - check the full site). Most comparable companies post that disclosure. A BBB Scam Tracker entry mentioning "Elite Solar Recovery" appeared in search results but could not be opened, so its content is unknown. Before buying anything, have an ethics/consumer-protection lawyer review ESR's claims, fee flow, refund terms, stop-paying guidance, and attorney arrangement.
+3. **Fee-sharing / referral payments.** Paying or receiving per-case fees with law firms is restricted in most states (ABA 5.4, 7.2; TX 5.04, 7.03; FL 4-5.4; NY Op. 1271).
+4. **Inherited liabilities.** Open cases, refunds owed, chargebacks, BBB complaints - all unknown for every target today.
+5. **Biased sources.** Several facts come from review sites that sell leads (SolarPanelExit, SolarExitPlan, FreeMySolar, PropAdvisor). Verify on BBB, CourtListener, bar and AG sites.
+
+## Diligence checklist (before any approach)
+
+1. ESR's own claims and attorney setup reviewed by counsel.
+2. Target entity, owners, Secretary of State filings, lawsuits, BBB, AG complaints, bar numbers of any attorney.
+3. Real numbers from the target: monthly sign-ups, fees collected, refunds, chargebacks, deals closed, open-case backlog, attorney referral flows.
+4. Order: Solar Exit Group and Solar Exit by PropAdvisor first; End My Solar second; others as lead sources or watch.
