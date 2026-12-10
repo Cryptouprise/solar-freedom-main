@@ -56,9 +56,9 @@ export function buildMetaMap(): Record<string, MetaEntry> {
         "Trapped in a solar contract? Solar Freedom helps homeowners review their options, understand their rights, and connect with consumer protection attorneys. Free case review.",
     },
     "/blog": {
-      title: "Solar Contract Cancellation Blog | Guides & Legal Tips | Solar Freedom",
+      title: "Solar Contract Guides by Company and Situation | Solar Freedom",
       description:
-        "In-depth guides on canceling solar contracts with Sunrun, GoodLeap, SunPower, Tesla Solar & more. Learn your rights, cancellation grounds, and next steps.",
+        "Find the guide for your situation: Sunrun, GoodLeap, Blue Raven and other companies, cancelling before installation, solar loans, liens and selling a home.",
     },
     "/how-it-works": {
       title: "How to Cancel a Solar Contract | Step-by-Step Process | Solar Freedom",

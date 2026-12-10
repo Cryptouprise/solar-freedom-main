@@ -774,7 +774,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     };
   }
   const staticPages = [
-    { path: "/blog", title: "All Solar Contract Guides & Articles | Solar Freedom", desc: "Browse every Solar Freedom guide by topic: cancellation, financing, complaints, liens, and selling a home with solar." },
+    { path: "/blog", title: "Solar Contract Guides by Company and Situation | Solar Freedom", desc: "Find the guide for your situation: Sunrun, GoodLeap, Blue Raven and other companies, cancelling before installation, solar loans, liens and selling a home." },
     { path: "/how-it-works", title: "How Solar Contract Cancellation Works | Solar Freedom", desc: "See how Solar Freedom reviews solar contracts, gathers records, and prepares an individual case review. Not a law firm. Outcomes depend on the documents and facts." },
     { path: "/solar-contract-help", title: "Solar Contract Help | Legal Options to Cancel | Solar Freedom", desc: "Review solar contract terms, rescission information, financing disputes, UCC filings, and records to gather before requesting an individual review." },
     { path: "/solar-panel-scam", title: "Solar Panel Scam Warning Signs | Solar Freedom", desc: "Learn common solar-sales warning signs and which records to keep." },
@@ -1686,6 +1686,23 @@ function buildServiceUniqueContent(urlPath) {
         <li><strong>How do I sell a house with solar attached?</strong> — <a href="/blog/selling-house-with-solar-loan">selling with a loan</a>, <a href="/blog/selling-home-with-solar-ppa-panels-transfer-or-cancel">selling with a PPA</a>, and <a href="/blog/sell-house-with-solar-panels">selling with owned panels</a>.</li>
       </ul>
       <p>Each guide is written to be read against your own agreement: it names the documents to pull, the notice clause to find, and the official channel to use. Start with the question that matches your situation, then gather the records before requesting an individual review.</p>
+      <h2>Which company guide answers which question</h2>
+      <p>Company questions usually come down to two things: the company's current status (still operating, sold, or in a court proceeding) and who now services, bills or holds the paperwork on your system. Each guide below answers one company's questions and points to its sources. Open the one that matches the name on your own documents, and read the legal names in your agreement before relying on any summary.</p>
+      <ul>
+        <li><strong>Is Blue Raven Solar still in business?</strong> — <a href="/blog/blue-raven-solar-complaints">Blue Raven Solar: still in business, who owns it now, and who covers your system</a>.</li>
+        <li><strong>Where do ADT Solar customers go now?</strong> — <a href="/blog/adt-solar-complaints">ADT Solar reviews and complaints: status and who services it now</a>.</li>
+        <li><strong>What does the Freedom Forever Chapter 7 mean for my loan and warranty?</strong> — <a href="/blog/freedom-forever-solar-bankruptcy-what-homeowners-can-do-2026">Freedom Forever bankruptcy: what homeowners can do</a> and <a href="/blog/freedom-forever-warranty-problems">Freedom Forever warranty questions</a>.</li>
+        <li><strong>What are my options with Titan Solar Power?</strong> — <a href="/blog/titan-solar-power-complaints">Titan Solar Power complaints and what to do after the shutdown</a>.</li>
+        <li><strong>What can Pink Energy customers do now?</strong> — <a href="/blog/pink-energy-bankruptcy-what-customers-can-do">Pink Energy customers: options after the bankruptcy</a>.</li>
+        <li><strong>What changed for Lumio customers?</strong> — <a href="/blog/lumio-chapter-11-homeowner-options">Lumio Chapter 11: homeowner options</a>.</li>
+        <li><strong>Who handles Tesla and SolarCity accounts?</strong> — <a href="/blog/tesla-solar-solarcity-complaints-cancel-2026">Tesla Solar and SolarCity: UCC-1, PPA, billing and transfer</a>.</li>
+        <li><strong>How do Sunrun customers in California handle NEM 3.0 and billing disputes?</strong> — <a href="/blog/sunrun-complaints-california">Sunrun complaints in California</a>.</li>
+        <li><strong>Is Loanpal now GoodLeap?</strong> — <a href="/blog/loanpal-solar-loan-complaints">Loanpal solar loan complaints: now GoodLeap</a>.</li>
+        <li><strong>What should I know about Sunlight Financial, Dividend Finance or Service Finance loans?</strong> — <a href="/blog/sunlight-financial-solar-loan-complaints">Sunlight Financial loan complaints</a>, <a href="/blog/dividend-finance-solar-loan-problems">Dividend Finance loan problems</a> and <a href="/blog/service-finance-solar-loan-problems">Service Finance loan problems</a>.</li>
+        <li><strong>What should I check with Momentum, Palmetto or Complete Solaria?</strong> — <a href="/blog/momentum-solar-complaints">Momentum Solar complaints</a>, <a href="/blog/palmetto-solar-complaints">Palmetto Solar complaints</a> and <a href="/blog/complete-solaria-complaints">Complete Solaria complaints</a>.</li>
+        <li><strong>How does a solar escalator clause work?</strong> — <a href="/blog/solar-contract-escalator-clause-explained-how-to-fight-it">the solar escalator clause explained</a>.</li>
+        <li><strong>How do I file a complaint against a solar company with my attorney general?</strong> — <a href="/blog/how-to-file-a-complaint-against-solar-company-attorney-general">the attorney general complaint guide</a>.</li>
+      </ul>
       <h2>Records that make a guide usable</h2>
       <ul>
         <li>The contract type and the legal names, so you open the matching company guide.</li>

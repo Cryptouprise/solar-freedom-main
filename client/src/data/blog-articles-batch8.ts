@@ -847,8 +847,8 @@ export const blogArticlesBatch8: BlogPost[] = [
   {
     slug: "blue-raven-solar-complaints",
     title: "Blue Raven Solar Complaints: Status, Support and Contract Help",
-    metaTitle: "Blue Raven Solar: Who Owns It Now & What to Do (2026)",
-    metaDescription: "Blue Raven Solar after the SunPower sale: who services your system now, what changed for pre-2024 systems, and your contract options.",
+    metaTitle: "Is Blue Raven Solar Still in Business? (2026)",
+    metaDescription: "Yes, the Blue Raven name is still in use. Complete Solar bought selected assets after SunPower's 2024 bankruptcy. Who covers you depends on project date.",
     category: "Company Guide",
     readTime: "8 min read",
     publishDate: "August 16, 2026",
