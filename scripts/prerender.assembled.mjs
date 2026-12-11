@@ -991,6 +991,55 @@ function relatedArticles(article, limit) {
   return [...curated, ...scored].slice(0, limit);
 }
 
+/**
+ * Articles that must appear in the related-resources list of every page type
+ * listed below, regardless of the per-page rotation.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * Measured 11 Dec 2026, the day after the Solar Negotiators article went live:
+ * the article held 20 inbound links sitewide, but only 2 of the 27 indexable
+ * city pages carried one and 0 of the 19 company pages carried any. The
+ * mechanism is that a city page fills its editorial slots from
+ * `rotate(LINK_INDEX.blogs, urlPath, 3)` — a deterministic hash over the page
+ * path — so whether a given article appears on a given page is decided by the
+ * hash rather than by the article's importance. A newly published article
+ * therefore enters the library linked from whichever pages the hash happens to
+ * pick, which is the "same four or five pages" mechanism one layer down: the
+ * rotation rewards age, not relevance. Nothing fails and no test goes red.
+ *
+ * A pinned entry is pushed ahead of the rotation, so the article is linked from
+ * every page of the types that call pinnedArticlePairs and the rotation still
+ * fills the remaining slots.
+ *
+ * The pin is deliberately dated and short-lived: it exists for a story with a
+ * live news peg (here a 28 Dec 2026 creditors' meeting and a contractor licence
+ * that lapses on 31 Dec 2026), not as a permanent fixture. Remove the entry once
+ * the peg passes, so the library does not accumulate hard-coded favourites.
+ */
+const PRIORITY_ARTICLE_PINS = [
+  {
+    path: "/blog/solar-negotiators-closed-fresno-central-valley-homeowners",
+    label: "Solar Negotiators Closed: Fresno Homeowners' Options",
+    pinnedOn: "2026-12-11",
+    expiresAfter: "2027-01-31",
+  },
+];
+
+/**
+ * Resolve a pin to a live link pair, preferring the article's own title from
+ * LINK_INDEX so a later title edit flows through instead of going stale here.
+ */
+function pinnedArticlePairs(urlPath) {
+  return PRIORITY_ARTICLE_PINS
+    .filter(pin => pin.path !== urlPath)
+    .map(pin => {
+      const slug = pin.path.slice("/blog/".length);
+      const article = LINK_INDEX.blogs.find(blog => blog.slug === slug);
+      return article ? [article.path, article.label] : [pin.path, pin.label];
+    });
+}
+
 /** Cities whose slug shares a place token with the article, e.g. a city guide. */
 function citiesForArticle(article, limit) {
   return LINK_INDEX.cities
@@ -1052,6 +1101,10 @@ function buildLinkPairs(urlPath) {
       }
       pairs.push(...[...sameState, ...ring].map(entry => [entry.path, entry.label]));
     }
+    // Pinned articles go ahead of the rotation: a live story must not depend on
+    // where the hash lands. Measured 11 Dec 2026, the rotation alone put the
+    // Fresno article on 2 of 27 indexable city pages.
+    pairs.push(...pinnedArticlePairs(urlPath));
     pairs.push(...rotate(LINK_INDEX.blogs, urlPath, 3).map(blog => [blog.path, blog.label]));
     pairs.push(...rotate(HUB_LINKS, urlPath, 2));
     pairs.push(HOME_LINK);
@@ -1062,6 +1115,7 @@ function buildLinkPairs(urlPath) {
   // can never trim it, then the hub cluster, guides and cities.
   pairs.push(HOME_LINK);
   pairs.push(...HUB_LINKS.filter(([href]) => href !== urlPath));
+  pairs.push(...pinnedArticlePairs(urlPath));
   pairs.push(...rotate(LINK_INDEX.blogs, urlPath, 4).map(blog => [blog.path, blog.label]));
   pairs.push(...rotate(LINK_INDEX.cities, urlPath, 2).map(city => [city.path, city.label]));
   pairs.push(["/blog", "All solar contract guides"]);
@@ -1096,7 +1150,24 @@ function buildInternalLinks(urlPath) {
       ? LINK_INDEX.blogs.length + HUB_LINKS.length
       : urlPath === "/"
         ? 24
-        : 12;
+        : // The editorial cap, sized to the editorial list rather than to a
+          // number. Measured 11 Dec 2026: the company, service and state-law
+          // pages build a full list of 12 HUB_LINKS and then have zero slots
+          // left, so the 4 rotated articles that branch pushes were trimmed
+          // away and 19 company pages linked to no article at all. The cap
+          // could not simply be raised because the total is what keeps the
+          // block compact — the real defect was that 12 hub links were
+          // competing with the articles for the same budget. The hub cluster
+          // those pages already carry through the sitewide footer and the
+          // client navigation is unchanged; this only stops the article
+          // rotation from being the thing that gets dropped. Derived from the
+          // constants so a new hub link can never silently re-create it.
+          // HOME_LINK is one pair, so it costs one slot: `.length` on a pair
+          // would read as 2 and silently over-size the cap by one.
+          1 +
+          HUB_LINKS.length +
+          PRIORITY_ARTICLE_PINS.length +
+          4;
 
   return pairs
     .slice(0, cap)

@@ -1,4 +1,46 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-11 — Pin the Fresno article into the editorial link block of every city, company and state-law page
+
+**Class:** SEO
+
+**Changed:**
+- scripts/prerender.p3.txt - added PRIORITY_ARTICLE_PINS, a dated list of articles that must appear in the editorial link list of the page types that call pinnedArticlePairs, and pinnedArticlePairs itself, which resolves a pin against LINK_INDEX so a later title edit flows through instead of going stale in the list
+- scripts/prerender.p3.txt - the city_page branch now pushes pinnedArticlePairs before rotate(LINK_INDEX.blogs, urlPath, 3), so a pinned article no longer depends on where the path hash lands
+- scripts/prerender.p3.txt - the company, service and state-law branch now pushes pinnedArticlePairs before the article rotation, ahead of the hub cluster that previously consumed the entire budget
+- server/internalLinks.test.ts - new 8th test, the editorial link block is not starved of article links, which fails if any indexable city page, company page or indexable state-law page renders an editorial list containing zero article links
+
+**Why:** The brief asked for internal links from the blog hub, the Freedom Forever page and the California city pages, with a 28 Dec creditors meeting as the news peg. Measuring first showed the hub and the Freedom Forever article were already linked, but that the city and company coverage was an accident of rotation rather than a decision: a city page fills its editorial slots from rotate(LINK_INDEX.blogs, urlPath, 3), a deterministic hash over the page path, so whether a given article appears is decided by the hash rather than by the article's importance. A newly published article therefore enters the library linked from whichever pages the hash happens to pick. That is the same mechanism as the hub-cap defect fixed on 9 Dec, one layer down, and it is why the owner keeps seeing the same four or five pages surface: the rotation rewards age, not relevance. Measuring also exposed a second defect on the same path. The company, service and state-law pages pushed the whole 16-link hub cluster first and only then pushed the article rotation, and the cap consumed the entire budget before an article was ever considered, so 19 company pages and 51 state-law pages linked to no article at all. Nothing failed and every rendered link was correct, which is exactly why it went unnoticed. The fix is two-part and deliberately narrow: a dated pin for the article with a live news peg, and a cap derived from the constants so a new hub link can never silently re-create the starvation. The pin carries pinnedOn and expiresAfter because it exists for a story with a deadline, not as a permanent fixture, and leaving it in place after 31 Jan 2027 would turn a deliberate exception into an accidental favourite. No ranking or traffic improvement is claimed here; the change is a crawl-path and link-equity fix and its effect is not measurable until a like-for-like window closes.
+
+**Verified:** node scripts/prerender.mjs rebuilding 584 pages with the same page counts as before (302 city, 19 company, 51 state-law, 197 blog); a scripted recount of the built HTML showing 27/27 indexable city pages, 19/19 company pages and 51/51 state-law pages linking to the article, against 2/27 and 0/19 before; a runtime probe printing cap=23 HUB=16 PINS=1 pairs=24 for the Freedom Forever page, confirming the cap and not the pair count is what sizes the list; npx tsc --noEmit clean; npx vitest run green at 102 files and 954 passed with 3 skipped; node scripts/trust-governance-audit.mjs passed; node scripts/audit/verify-1202-batch.mjs 22/22 checks over 584 built pages
+
+**Evidence:** Measured 11 Dec 2026 against the built output before the change: the Fresno article held 20 inbound links sitewide, but only 2 of the 27 indexable city pages linked to it and 0 of the 19 company pages linked to it at all. After the change the same three measurements are 27 of 27, 19 of 19, and 51 of 51 state-law pages, with total sitewide inbound links to the article rising from 20 to 391. The guard was proven by injecting the pre-fix cap of 12 back into the cap expression and rebuilding: the new test failed and named exactly the 3 state-law pages and the company pages that had no article link, then passed again once the fix was restored.
+
+## 2026-12-11 — Correct the editorial cap to count one slot for the home link, not the pair's length
+
+**Class:** defect
+
+**Changed:**
+- scripts/prerender.p3.txt - the editorial cap now reads 1 + HUB_LINKS.length + PRIORITY_ARTICLE_PINS.length + 4 instead of HOME_LINK.length + HUB_LINKS.length + PRIORITY_ARTICLE_PINS.length + 4
+
+**Why:** This is a units error in the fix recorded directly above, caught by probing the running code rather than by reading it, and it is recorded separately because the class of mistake is worth remembering: a constant named for a link was used as though it measured a link's cost, and the two are only equal while the link happens to be a single string. The symptom would have been a single missing article link per page on the branch with the most pages, which is small enough to pass every visual check and every assertion that only asks whether some article link is present. The probe is what made it visible, and the corrected expression now reads as a count of slots rather than a count of array elements, with a comment recording why.
+
+**Verified:** a runtime probe injected into the assembled prerender printing cap, HUB_LINKS.length, PRIORITY_ARTICLE_PINS.length and the pre-slice pair count for a named page, run before and after the correction; node scripts/prerender.mjs rebuilding 584 pages; npx vitest run green at 102 files and 954 passed with 3 skipped; npx tsc --noEmit clean
+
+**Evidence:** Measured 11 Dec 2026 with a runtime probe against the assembled prerender: the cap evaluated to 23 while the pair list it was sizing held 24 entries, so one article link was being trimmed from every company, service and state-law page. The probe printed cap=23 HUB=16 PINS=1 pairs=24 for the Freedom Forever page. HOME_LINK is a 2-element pair, so reading its length returns 2 while it occupies one slot; the same mistake would have silently under-sized the blog-hub cap if the same expression had been reused there.
+
+## 2026-12-11 — Add a pin-expiry check so a dated priority article cannot become a permanent favourite
+
+**Class:** SEO
+
+**Changed:**
+- server/internalLinks.test.ts - the editorial starvation test now also asserts that every entry in PRIORITY_ARTICLE_PINS carries a pinnedOn date, an expiresAfter date and a live link pair, and that no pin is past its expiry on the day the test runs
+
+**Why:** A hard-coded favourite in the link builder is the same failure mode as the fixed hub cap recorded on 9 Dec: a number or a list that was correct when written, silently wrong later, and invisible in the output. The pin is justified for a story with a 28 Dec creditors meeting and a licence that lapses on 31 Dec 2026, but the justification expires and the code would not. Tying the check to expiresAfter means the pin has to be renewed deliberately or removed, and the failure message names the article so the decision is obvious. This is deliberately a test rather than an automatic removal: removing a link automatically on a date would be an unreviewed content change to live pages, which the standing guardrails do not allow.
+
+**Verified:** npx vitest run server/internalLinks.test.ts green at 8 tests after the check was added; a deliberate injection of an entry with expiresAfter set in the past failing the test and naming the article; node scripts/prerender.mjs rebuilding 584 pages; node scripts/audit/verify-1202-batch.mjs 22/22 checks over 584 built pages
+
+**Evidence:** Added 11 Dec 2026 with the pin itself. The pin for the Fresno article carries pinnedOn 2026-12-11 and expiresAfter 2027-01-31, which is the day after the contractor licence on the story lapses and the creditors meeting on 28 Dec 2026 has passed. The check reads the pin list from the prerender source text and fails if an entry is missing either date, or if today is later than expiresAfter, so the exception cannot outlive its news peg without a red test.
+
 ## 2026-12-09 — Start the GoodLeap 14-day experiment: answer-first opening, question headings, one image
 
 **Class:** SEO  

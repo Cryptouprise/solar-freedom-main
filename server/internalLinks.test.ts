@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { blogPosts } from "../client/src/data/blog";
 
@@ -379,5 +379,154 @@ describe("no two indexable articles target the same event", () => {
       `these tokens are recorded as known overlaps but no longer collide, so the ` +
         `entry should be removed from KNOWN_TOKEN_OVERLAPS:\n${stale.join("\n")}`
     ).toEqual([]);
+  });
+});
+
+/**
+ * Guards the editorial link block against slot starvation.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * Measured 11 Dec 2026, one day after the Solar Negotiators article shipped.
+ * Every page carries an editorial list ("Related Solar Contract Resources") and
+ * a separate conversion list ("Next Steps"). The editorial list is capped. On
+ * the company, service and state-law branches the builder pushed the whole hub
+ * cluster first and only then pushed the article rotation, so the cap consumed
+ * the entire budget before an article was ever considered. The result was
+ * invisible from the article's side and silent everywhere else:
+ *
+ *   company pages linking to any article:            0 of 19
+ *   state-law pages linking to any article:          0 of 51
+ *   indexable city pages linking to the new article: 2 of 27
+ *
+ * Nothing failed. The pages were valid, the links that did render were correct,
+ * and the only symptom was an article nobody could reach — the same "same four
+ * or five pages" mechanism recorded above, one layer down: the list filled up
+ * with navigation before it ever reached the content.
+ *
+ * The assertion is deliberately about SHAPE rather than about any one slug, so
+ * it keeps holding as the library and the hub cluster both grow: every indexable
+ * city page, every company page and every indexable state-law page must render
+ * at least one article link in its editorial list.
+ *
+ * Reads dist/public because a source scan of the cap arithmetic would pass while
+ * the served HTML stayed empty. Skips when dist/public is absent so a fresh
+ * checkout is not blocked by never having been built.
+ */
+describe.skipIf(!existsSync(join(DIST, "index.html")))(
+  "the editorial link block is not starved of article links",
+  () => {
+    const editorialArticleLinks = (pagePath: string): string[] | null => {
+      const file = join(DIST, pagePath.replace(/^\//, ""), "index.html");
+      if (!existsSync(file)) return null;
+      const html = readFileSync(file, "utf8");
+      const block = html.match(/Related Solar Contract Resources<\/h2>\s*<ul>([\s\S]*?)<\/ul>/);
+      if (!block) return null;
+      return [...block[1].matchAll(/href="(\/blog\/[a-z0-9-]+)"/g)].map(m => m[1]);
+    };
+
+    const eligibility = JSON.parse(
+      readFileSync(join(resolve(__dirname, ".."), "shared", "index-eligibility.json"), "utf8")
+    ) as { citySlugs?: string[]; stateSlugs?: string[] };
+
+    const targets: string[] = [
+      ...(eligibility.citySlugs ?? []).map(slug => `/cancel-solar-contract/${slug}`),
+      ...(eligibility.stateSlugs ?? []).map(slug => `/solar-contract-laws/${slug}`),
+    ];
+
+    // Company pages are enumerated from the built output rather than from a
+    // hand-kept list, so a new company page is covered the day it builds.
+    for (const entry of readdirSync(DIST, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (!entry.name.startsWith("cancel-") || !entry.name.endsWith("-solar-contract")) continue;
+      targets.push(`/${entry.name}`);
+    }
+
+    it("every indexable city, company and state-law page links to at least one article", () => {
+      const starved: string[] = [];
+      let checked = 0;
+      for (const path of targets) {
+        const links = editorialArticleLinks(path);
+        if (links === null) continue;
+        checked += 1;
+        if (links.length === 0) starved.push(path);
+      }
+
+      expect(checked, "expected to find built pages to check").toBeGreaterThan(0);
+      expect(
+        starved,
+        `these pages render an editorial link list with no article link at all, ` +
+          `which means the hub cluster consumed the whole cap before the article ` +
+          `rotation was considered:\n${starved.join("\n")}`
+      ).toEqual([]);
+    });
+  }
+);
+
+/**
+ * Guards PRIORITY_ARTICLE_PINS against outliving its news peg.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * A hard-coded favourite in the link builder is the same failure mode as the
+ * fixed hub cap recorded on 9 Dec 2026: a list that was correct when written,
+ * silently wrong later, and invisible in the output. The pin added on 11 Dec
+ * 2026 is justified by a story with a deadline — a creditors' meeting on 28 Dec
+ * 2026 and a contractor licence that lapses on 31 Dec 2026 — but the
+ * justification expires and the code would not. Nothing about the rendered page
+ * would look wrong afterwards; the article would simply keep occupying a slot
+ * that a newer story should have.
+ *
+ * The check reads the pin list from the prerender source rather than from a
+ * duplicate kept here, so the two cannot drift, and it fails when a pin is past
+ * its expiry or is missing either date. It deliberately does NOT remove the link
+ * automatically: unpinning a live page is a content change to a served URL and
+ * the standing guardrails require that to be a reviewed decision, so the test
+ * makes the decision due instead of making it silently.
+ */
+describe("priority article pins stay bounded", () => {
+  const PRERENDER_PARTS = [
+    "prerender.p1.txt",
+    "prerender.p2.txt",
+    "prerender.p3.txt",
+    "prerender.p4.txt",
+  ];
+
+  const pinSource = PRERENDER_PARTS.map(name =>
+    readFileSync(join(resolve(__dirname, ".."), "scripts", name), "utf8")
+  ).join("");
+
+  it("every pin declares a start date and an expiry, and none has expired", () => {
+    const block = pinSource.match(/const PRIORITY_ARTICLE_PINS = \[([\s\S]*?)\n\];/);
+    expect(block, "expected to find PRIORITY_ARTICLE_PINS in the prerender source").not.toBeNull();
+
+    const entries = [...block![1].matchAll(/\{([\s\S]*?)\}/g)].map(m => m[1]);
+    expect(entries.length, "expected at least one pin").toBeGreaterThan(0);
+
+    const today = new Date().toISOString().slice(0, 10);
+    const problems: string[] = [];
+
+    for (const raw of entries) {
+      const path = raw.match(/path:\s*"([^"]+)"/)?.[1] ?? "(no path)";
+      const pinnedOn = raw.match(/pinnedOn:\s*"([^"]+)"/)?.[1];
+      const expiresAfter = raw.match(/expiresAfter:\s*"([^"]+)"/)?.[1];
+
+      if (!pinnedOn) problems.push(`${path} has no pinnedOn date`);
+      if (!expiresAfter) {
+        problems.push(`${path} has no expiresAfter date`);
+        continue;
+      }
+      if (expiresAfter < today) {
+        problems.push(
+          `${path} expired on ${expiresAfter} and is still pinned, so it is ` +
+            `occupying an editorial slot that should have been reviewed`
+        );
+      }
+      if (pinnedOn && expiresAfter < pinnedOn) {
+        problems.push(`${path} expires (${expiresAfter}) before it starts (${pinnedOn})`);
+      }
+    }
+
+    expect(problems, problems.join("\n")).toEqual([]);
   });
 });
