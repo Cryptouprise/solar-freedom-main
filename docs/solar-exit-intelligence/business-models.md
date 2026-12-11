@@ -31,3 +31,17 @@ Built from sources/p2-hybrid.md, p2-consultant-fronts.md, p2-direct-partnerships
 - Share of recovery: Solar Relief Center says the customer keeps 70%.
 - Alleged: SCRC upfront fees "from $4,500 on up" (consumers report $6,000-$9,000) - GoodLeap complaint, unproven. Stonegate: one unverified report of about $7,000 for a solar-loan case.
 - Estimated only: SES $3,500-$7,500+ (a competitor review site's estimate, not published).
+
+## Dec 10, 2026 6 PM MT additions
+
+(The 6 PM web pass wrote these into this file, but that edit was lost when the work box was replaced before the push. Rebuilt here only from facts kept in ad-intel.md, players-and-routing.md and sources/run-2026-12-10-pm.md. Re-check next run.)
+
+| # | Model | How money and cases move | Who is under it | Why it matters for ESR |
+|---|---|---|---|---|
+| 9 | **Mass-tort lead-gen crossover** | A multi-tort ad marketer adds solar next to its other torts. It runs its own paid social ads and labels its landing page "Paid Legal Advertisement - Not a law firm". Which firm gets the cases is not named. | All Tort Solutions / ATS Lawsuits (32 Meta ads since Jul 2026 per admanage.ai; ad offer: "Nominal one-time flat fee. Full refund if we don't recover at least your fee."; lists "Solar Bank Loan Relief" next to Roundup, Depo-Provera, Camp Lejeune, PFAS) | Shows mass-tort ad money moving into solar. These are well-funded ad buyers, and they could buy appointment flow or compete for it. |
+| 10 | **Expert-report / audit vendor** | Sells solar audits, expert reports and arbitration-witness work to homeowners and attorneys | My Solar Claim (mysolarclaim.com; also running Meta ads per the Dec 10 PM ad sweep) | A supplier to firms, not an exit company. Could partner with ESR on case files. |
+
+New fronts (model 2, no firm named): Contract Exit Solutions (Palm Beach Gardens FL, paid press release Oct 29, 2026), Unstuck Solar Consulting LLC ("independent licensed attorneys you hire directly"), solarcontractcancel.com ("not a law firm", placeholder phone). The Dec 10 PM ad sweep logged about 12 more small Meta advertisers with routing unknown (see players-and-routing.md).
+
+Model 4/5 updates: CALG (the firm behind SCRC) now runs its own paid social (Meta, TikTok, YouTube). Covar's new Meta ads (Nov 24, 2026) attack non-law exit companies ("Not every company offering help with a solar contract is a law firm"), and Prevost added a firm-owned microsite, solarmosaicrelief.com, that its own Meta ads point to. So direct firms are now marketing against model 1-3 players, ESR included.
+

@@ -2,6 +2,8 @@
 
 **Coverage is thin.** The nine research lanes were not ad-library sweeps. Nobody queried Meta Ad Library or Google Ads Transparency directly, and no traffic data was usable (SimilarWeb returned nothing). Everything below is what the source notes actually say. **No ad counts are invented.** The twice-daily runs (about 8 AM and 6 PM Mountain) should fill the gaps listed at the bottom.
 
+> **Dec 10, 2026 6 PM MT update:** Meta Ad Library and Google Ads Transparency have now been checked in a browser (public, no login). See **"Dec 10, 2026 6 PM MT ad-library browser sweep"**, the **channel map** and **"Changes since first compile"** at the bottom. The sections directly below are the first compile, kept as written. Where they conflict, the dated sections at the bottom are newer.
+
 ## Paid social
 
 | Advertiser | What was found | Source / confidence |
@@ -9,7 +11,7 @@
 | "Solar Exits" Meta page (ad copy names Cancel My Solar -> Covar Law Group) | 70 Facebook/Instagram ads since May 2025, 70 live, longest run 569 days, 100% US, 77% image / 23% video, "paused: 0 new ads in 12 weeks" as of Dec 10, 2026. Top copy: "Cancel My Solar's LEGAL EXPERTS and AGGRESSIVE REPRESENTATION..."; other ads target GoodLeap, Dividend and Sunlight Financial borrowers. | admanage.ai third-party tracker. A second tracker (Sprites) showed none running Nov 20, 2026 - **trackers conflict**. Page owner not confirmed as Covar. |
 | Solar Cancellation Resource Center (SCRC) | GoodLeap's complaint says SCRC "blankets the internet and social media - including channels specifically targeting Florida homeowners." | Court filing - **allegation only**. No ad count. |
 | OnlyExits | Active Facebook page. | Acquisition lane; no ad data. |
-| Stonegate, Solar Relief Center, SES, others | Not checked - may be advertising. | Gap. |
+| Stonegate, Solar Relief Center, SES, others | Not checked - may be advertising. | Gap. (Dec 10 PM: Stonegate and Solar Relief Center are now confirmed running Meta ads - see the sweep below. SES still not checked in the ad libraries.) |
 | Solar Freedom, Elite Solar Recovery | No Meta ad presence found. | Competitor lane. |
 
 ## Search (SEO and comparison sites)
@@ -41,6 +43,8 @@
 
 ## Channels not researched yet (the scheduled runs should fill these)
 
+(Dec 10 PM: Google Ads Transparency, TikTok and YouTube channels now have first data - see the channel map at the bottom. The rest of this list still stands.)
+
 Outdoor/billboard and CCTV/place-based, TV and radio, native ads, podcast ad buys, Google Ads (Transparency Center), TikTok, YouTube ads, Nextdoor, attorney co-branding, referral programs with installers/realtors, and affiliate pay-per-lead rates. For each: who is on it, how many ads, how long they run, creative style, offer, landing page, and evidence of performance (run length and refresh rate are the only public proxies - not spend).
 
 ## Run checklist (each 8 AM / 6 PM pass)
@@ -48,3 +52,120 @@ Outdoor/billboard and CCTV/place-based, TV and radio, native ads, podcast ad buy
 1. Meta Ad Library: count active ads and longest run for SCRC, Stonegate, Solar Relief Center, SES, Solar Exit Group, Cancel My Solar / "Solar Exits," Bennett, Prevost, Covar, OnlyExits, SunExits.
 2. Google Ads Transparency for the same names.
 3. Log changes in this file with date, count, source URL. Mark spend as unknown unless a source states it.
+
+## Dec 10, 2026 6 PM MT web-side sweep (third-party trackers and public pages)
+
+The Meta Ad Library and Google Ads Transparency UIs were **not** used in this pass (a separate browser sweep covers them). Everything below comes from third-party trackers (admanage.ai, Sprites, SimilarWeb free pages), YouTube channel pages, TikTok pages found via web search, press releases and court filings. **No spend, impressions or CTR are stated** - only ad counts, run length, creative volume and estimated traffic mix.
+
+### Paid social (third-party trackers)
+
+| Advertiser | Finding | Source | Change vs first compile |
+|---|---|---|---|
+| "Solar Exits" (Meta Page ID 480905738436974; copy names Cancel My Solar) | admanage.ai (checked "Dec 11, 2026" tracker time): still 70 ads since May 2025, 70 live, longest 569d, 77% image, 6 copy angles, 10 headlines, 4 landing pages, top "winner" 148 days live with 11 variants, 0 new ads in 12 weeks, traffic to fb.me. Sprites (updated Dec 9): "no ads running" as of Nov 20, 2026; 12 creatives read, median run 103d. | https://admanage.ai/ad-library/solar-exits ; https://www.sprites.ai/solar-exits-ads | No change. Trackers still conflict - the browser sweep should settle live status. |
+| **Consumer Advocacy Law Group** (Meta Page ID 842189732312165) - **new** | Sprites: 30 ads read, all shown "Live," start dates Oct 2026 to Nov 23, 2026, median run 39d, longest 54d; 77% image / 17% carousel / 7% video. Hooks: "Still paying your electric company every month, even after going solar?", "Selling your home with solar panels attached?", "Roof Leak After Your Solar Install?", "Take the free 30-second Solar Contract Eligibility Quiz." Offer: "CALG works on a one-time, fixed fee." Landing: consumeradvocacylaw.com. (Sprites page gives two capture dates, Oct 5 and Dec 7, 2026 - treat dates as approximate.) | https://www.sprites.ai/consumer-advocacy-law-group-ads | **New.** First ad data for CALG; shows a fresh creative push (4 new ads Nov 23) while the GoodLeap suit is open. |
+| **All Tort Solutions / ATS Lawsuits** - **new** | admanage.ai: 32 Meta ads since Jul 2026, 32 live, longest 137d, 53% image / 47% video, 17 copy angles, 8 hooks, 2 landing pages, traffic to go.atslawsuits.com. Hooks: "Solar loan pressure?", "Predatory solar loan? You're not alone", "The solar company is gone - but the bank that financed the loan may still be liable." Offer: "Nominal one-time flat fee. Full refund if we don't recover at least your fee." Landing page: "Paid Legal Advertisement - Not a law firm". | https://admanage.ai/ad-library/all-tort-solutions ; https://go.atslawsuits.com/ | **New** advertiser and new model (mass-tort lead-gen crossover). |
+| SCRC | GoodLeap's Second Amended Complaint (Oct 2, 2026) describes SCRC Facebook ads that lead to a quiz page ("Start your Solar Cancellation Today!" / "No more Solar Payments!") and a "Solar Cancellation Resource Center Florida" Facebook page. | Court filing - **allegation**: https://storage.courtlistener.com/recap/gov.uscourts.flmd.459845/gov.uscourts.flmd.459845.45.0.pdf | Upgraded from "blankets the internet" to a described funnel; still no ad count. |
+| The Stonegate Firm | A search-engine copy of a Meta Ad Library page for "The Stonegate Firm" shows "~71 results" for active ads (capture date unknown; likely mostly timeshare). | https://www.facebook.com/ads/library/?id=530181879568211 (seen only as a search result; not opened) | **New pointer** for the browser sweep to confirm. |
+| Not found on admanage.ai or Sprites (no page exists under the obvious slug) | SCRC, Cancel My Solar, Covar, Stonegate, Solar Relief Center, SES, Solar Exit Group, Bennett, Prevost, OnlyExits, SunExits, ESR, Solar Panel Exit, NSR, Solar Exit Partners, Kneupper & Covey, Counxel, Defiant | admanage.ai / sprites.ai slug checks | "No tracker page" is **not** proof of no ads. |
+
+### Estimated web traffic and channel mix (SimilarWeb free pages, Nov 2026 - estimates only)
+
+| Domain | Est. visits | Top channel(s) | Paid share of search | Note |
+|---|---|---|---|---|
+| stonegatefirm.com | ~2.1M | Paid Social 81.5%, then Affiliate, Paid Search | 33.6% | Mostly timeshare; SimilarWeb lists 51-200 employees, founded 2018, Tulsa HQ. By far the biggest spender-by-proxy. |
+| solarequitysolutions.com | ~303.5K | Direct 60.6%, Referrals, Mail | 6.1% | 51-200 employees listed; rank rising. |
+| solarcancellationrc.com (SCRC) | ~31.7K | Paid Search 42.0%, Direct, Display | 50.9% | Rank falling (~554K -> ~1.05M in 3 months). |
+| solarreliefcenter.com | ~19.9K | Affiliate 32.9%, Organic, Direct | 30.1% | |
+| consumeradvocacylaw.com (CALG) | ~15.6K | Direct 29.5%, Organic, Paid Search | 41.8% | Up month over month. |
+| covarlaw.com | ~11.1K | Direct 38.6%, Organic, Display | 45% | |
+| prevostlawfirm.com | ~7.7K | Direct 29.4%, Organic, Affiliate | 16.7% | |
+| bennettlegal.com | ~7.7K | Direct 29.7%, Organic, Affiliate | 0% | Pure SEO/content. |
+| solarpanelexit.com | ~5.1K | Direct 30.3%, Organic, Referrals | 0% | Lead-gen site is small by visits. |
+| gosolarexitgroup.com | ~4.4K | Direct, Organic, Referrals | n/a | |
+| cancelmysolar.com | ~924 | Direct, Organic, Referrals | 0% | Small - consistent with "Solar Exits" ads sending traffic to fb.me (on-platform lead forms), not the site. |
+| elitesolarrecovery.com | no SimilarWeb data (page returned the generic checker) | - | - | Too small to be measured, or the free-page limit was hit. |
+
+SimilarWeb's month-over-month % figures repeat oddly across sites (SCRC and Cancel My Solar both show 59.44%), so they are **not** used as growth signals here - only visit levels and channel mix.
+
+### YouTube, TikTok and other channels (public pages)
+
+| Channel | Who | Evidence |
+|---|---|---|
+| YouTube | Prevost Law Firm 291 subscribers / 6 videos; Solar Equity Solutions 110 / 23; Bennett Legal 22 / 34; CALG 14 / 53 (description covers solar **and** timeshare); Solar Panel Exit 10 videos | Channel pages fetched Dec 10, 2026: youtube.com/@PrevostLawFirm, /@solarequitysolutions, /@bennettlegal, /@consumeradvocacylawgroup, /@solarpanelexit |
+| TikTok | CALG (@consumeradvocacylawgroup; a video dated Oct 13); "cancellationcapital" ("Click below for an easy solar cancellation!", 11.5K shown on a TikTok discover page - unclear if likes or views; owner unknown); @solarcancellationguide (Linktree lists TikTok, Instagram, Facebook; "independent guide") | https://www.tiktok.com/@consumeradvocacylawgroup/video/7696260213296450829 ; https://www.tiktok.com/discover/why-are-people-canceling-their-solar-panel-panel ; https://linktr.ee/solarcancellationguide |
+| Paid press releases | SES "Best Solar Exit Company" (EIN Presswire, Oct 30, 2026); SolarPanelExit "91 solar companies went bankrupt" study (EIN Presswire, Oct 24, 2026); SCRC + Richard Fonbuena book "Trapped in Solar" on Amazon (EIN Presswire, Apr 22, 2026); Contract Exit Solutions launch (Press Services via StreetInsider, Oct 29, 2026) | einpresswire.com/article/953414691; rackcdn PDFs of EIN releases; streetinsider.com press release |
+| Book / authority content | SCRC + CALG co-authored book (Amazon) | EIN Presswire Apr 22, 2026 |
+| Multi-tort lead-gen sites | ATS Lawsuits lists "Solar Bank Loan Relief" beside Roundup, Depo-Provera, Camp Lejeune, PFAS | https://atslawsuits.com/ |
+| Billboard / outdoor, TV, radio, podcast ad buys, native ads, Nextdoor | **No public evidence found this run** for any solar-exit player. | Web searches Dec 10 PM |
+| Attorney co-branding | CALG named on SCRC pages and book (already known); SES press release says "the assigned attorney" takes over communication but names none | EIN Presswire |
+
+### Change log vs first compile (Dec 10 AM) - web-side pass
+
+1. New advertisers with tracker data: CALG (30 Meta ads) and All Tort Solutions (32 Meta ads).
+2. "Solar Exits" unchanged on admanage.ai; Sprites still says none running - conflict unresolved.
+3. First traffic-mix data (SimilarWeb, est.): Stonegate is heavily paid-social; SCRC and CALG lean on paid search; Bennett and Solar Panel Exit are pure SEO.
+4. YouTube subscriber counts and a CALG TikTok presence added. No billboard/TV/radio/podcast/native evidence found.
+5. Pointer for the browser sweep: Stonegate's Meta Ad Library page (~71 active results in a search snapshot), CALG page ID 842189732312165, Solar Exits page ID 480905738436974.
+
+## Dec 10, 2026 6 PM MT ad-library browser sweep (Meta Ad Library + Google Ads Transparency)
+
+Browser check on Dec 10, 2026. Public pages, **no login**, no forms clicked, no spend estimated. Full raw table: sources/ad-library-sweep-2026-12-10-pm.md.
+
+**How to read the counts (limits):**
+- **Meta** = keyword search, US, active ads. Meta's list view does **not** show page-level active-ad totals or verification badges, and the pages were not opened one by one. So each Meta number is either a **keyword-results count** (noisy: it includes any ad whose text matches) or a count of **ads seen in the first ~30 loaded results**. These are **approximate list-view counts, not page totals.**
+- **Google** = Ads Transparency Center search suggestions only (advertiser pages were not opened). The "~N ads" figure is the number shown in the suggestion list. It covers **all Google formats** (Search, YouTube, Display); the format split was not checked. "Verified" = Google's advertiser-verification label in the suggestion.
+- No count here is spend, reach or impressions.
+
+| Advertiser | Meta (approx. list-view count) | Earliest start seen (Meta) | Meta creative / hook | Meta landing domain | Google Ads Transparency |
+|---|---|---|---|---|---|
+| Solar Cancellation Resource Center (SCRC) | ~130 keyword results; at least 1 active ad confirmed on its own page | Oct 2, 2026 (video ad) | 1:08 video, long copy: "Promised savings? Solar Don must have misplaced them" ("Solar Don" creative); fixed-fee attorney representation | solarcancellationrc.com | No advertiser shown; only the domain solarcancellationrc.com was suggested (n/a) |
+| The Stonegate Firm | ~6 active solar ads seen (multiple versions) in loaded results - **see the Stonegate conflict note below** | Apr 30, 2025 (solar); timeshare ads from Jun 24, 2024 | Image/text: "Can you really cancel your solar? YES, but only with the oversight of an attorney"; "Attorney-Led Solar Cancellation"; BBB Accredited. Also runs timeshare exit (Timeshare Exit Co.) | quiz.stonegatefirm.com | "The Stonegate Firm LLC": ~300 ads, **Verified** (all topics, not split; likely mostly timeshare) |
+| Solar Relief Center | Many active (at least 5 seen; 4 in the generic-search sample) | Feb 3, 2026 | Image: "Regret buying solar? You might be entitled to cancel your solar contract!"; "Solar panel cancellation is possible"; BBB Accredited | quiz.solarreliefcenter.com | No advertiser shown; domain solarreliefcenter.com only (n/a) |
+| Prevost Law Firm | ~34 results (22 loaded, all active) | Nov 5, 2026 (earliest of the loaded ads) | News-style image/text hooks: "Thousands of people were told solar would eliminate their electric bill..."; Mosaic bankruptcy ("Mosaic's Bankruptcy Doesn't Let Them Off the Hook"); EverBright; dead-installer warranty | solarpanelrelief.com, solarmosaicrelief.com (new microsite), prevostlawfirm.com | "Prevost Law Firm, PC": ~41 ads, **Verified** (landing prevostlawfirm.com) |
+| Covar Law Group | ~14 results, all active, all from one Nov 24, 2026 batch | Nov 24, 2026 | "SOLAR HOMEOWNERS: Not every company offering help with a solar contract is a law firm." (attacks non-law exit companies); "Your Ticket to Freedom From a Bad Solar Deal!" Ad copy mentions "Cancel My Solar's L..." | not captured | "Covar Law Group, P.A.": ~34 ads, **Verified** |
+| Solar Exits / Cancel My Solar | **Not found as a page**; the name only appeared inside Covar Law Group ad copy | - | - | - | Not found |
+| Solar Exit Group | Not found (search returned unrelated) | - | - | - | Not found |
+| Solar Panel Exit | Not found | - | - | - | Not found |
+| End My Solar | Not found | - | - | - | No advertiser; domain endmysolar.com suggested only |
+| Elite Solar Recovery (ESR) | Not found | - | - | - | Not found |
+| Break Your Solar Contract / Solar Freedom | Not found (no matching page) | - | - | - | Not found |
+| OnlyExits, SunExits, The Exit Firm, Titan Solar Relief | Not found on Meta (The Exit Firm search only returned Stonegate / Timeshare Exit Co. noise) | - | - | - | Not checked |
+
+"Not found" means the public keyword search did not turn up a page under that name on Dec 10. It is **not proof** the brand runs no ads: it may advertise under another page or legal-entity name.
+
+**Stonegate conflict (both figures kept; neither is a page total):**
+1. **~71 active results**: from a search-engine copy of Stonegate's Meta Ad Library page (Page ID 530181879568211), seen only as a search result. Capture date unknown, very likely mostly timeshare ads (web-side pass, earlier on Dec 10 PM).
+2. **~6 active solar ads seen**: from today's browser keyword sweep, counting only solar ads that loaded in the first ~30 results.
+The two measure different things (an all-topic page snapshot vs. a solar-only loaded sample), so they do not contradict each other. Best read: Stonegate runs a large Meta ad account, mostly timeshare, with a smaller but real solar set live since at least Apr 30, 2025. Next check: open Page ID 530181879568211 directly.
+
+### Generic Meta searches (US, active): new small advertisers
+
+- **"cancel solar contract": ~2,700 keyword results.** Top advertisers by ads in the first 30 loaded (a sample, not page totals): Guaranteed Solar Contract Cancellation USA 6 (legalsolarrefundusa.com); The Stonegate Firm 6; Solar Relief Center 4; Solar Exit Advocate 2 (solarexitadvocate.com; video started Jul 31, 2026, "Were You Misled Into a Solar Contract?"); Solar Dispute Resource 2 (domain not captured); a page under a personal name 2 -> cancel-your-solar.com. Others: a second personal-name page -> go.cancelbadsolar.com; Solar Exit Help (solar-exit-help.com); Solar Cancellation Help (solarcancellationhelp.com); Solar Exit Support; Cancel Solar Payments; Covar Law Group.
+- **"solar loan": ~1,600 keyword results (28 loaded).** Relevant: Guaranteed Solar Contract Cancellation USA 3; Cancel Solar Payments 3; Solar Home Advocate 2; Prevost (solarpanelrelief.com); My Solar Claim (mysolarclaim.com); Solar Release Co. (solarreleaseco.com); Solar Exit Support (priorityjusticeassist.com); SCRC (solarcancellationrc.com); Amicus Lex Law. (Evergreen Solar 2 and All Things Solar 2 also appeared. They are likely installers and are not logged as exit players.)
+- The new advertisers are logged in players-and-routing.md as **routing unknown**.
+
+### Channel map (as of Dec 10, 2026 6 PM MT)
+
+| Channel | Evidence level | Who is on it | Source |
+|---|---|---|---|
+| **Meta (Facebook/Instagram)** | **Strong: browser-checked Dec 10 PM** | SCRC, Stonegate, Solar Relief Center, Prevost, Covar, plus the small advertisers above. Tracker-only: CALG (Sprites, 30 ads), All Tort Solutions (admanage.ai, 32 ads). "Solar Exits" page: admanage.ai says 70 live, Sprites says none since Nov 20, and the browser search did not find the page. **Three-way conflict, unresolved** | Meta Ad Library (no login); admanage.ai; sprites.ai |
+| **Google Ads (Search / YouTube / Display; format not split)** | **Medium: advertiser counts from Transparency Center suggestions** | Stonegate ~300 (Verified), Prevost ~41 (Verified), Covar ~34 (Verified). SCRC, Solar Relief Center, End My Solar: domain suggested, but no advertiser name shown. SimilarWeb (Est.) puts SCRC at ~42% paid-search traffic, so SCRC may advertise under a different legal-entity name (unconfirmed) | Google Ads Transparency Center; SimilarWeb free pages |
+| **YouTube (organic channels)** | Medium | Prevost (291 subs), SES (110), Bennett (22), CALG (14), Solar Panel Exit, ESR podcast video, Break Your Solar Contract (1 sub). YouTube **ads** were not checked separately (they would sit inside the Google counts above) | Channel pages, Dec 10 |
+| **TikTok** | Thin | CALG (@consumeradvocacylawgroup), "cancellationcapital" (owner unknown), @solarcancellationguide | TikTok pages found via web search |
+| **Paid press releases** | Medium | CALG (Jul 27, 2026), SES (Oct 30 and Nov 12, 2026), SolarPanelExit study (Oct 24, 2026), SCRC + Fonbuena book (Apr 22, 2026), Contract Exit Solutions (Oct 29, 2026) | EIN Presswire, citybuzz, StreetInsider |
+| **SEO / affiliate** | Strong | Comparison and lead-sale sites (Solar Panel Exit, Solar Exit by PropAdvisor, Solar Exit Plan, FreeMySolar, CredibleLaw, unverified review sites); law-firm content libraries (Bennett, Counxel, Vargas Gonzalez Delombard, SCRC Learning Hub); firm-owned microsites (Prevost: titansolarrelief.com, solarpanelrelief.com, **solarmosaicrelief.com, new from its Meta landing pages**; Arnell, Perryman, Matern). Bennett and Solar Panel Exit get ~0% paid search (SimilarWeb Est.) | Search snapshots; SimilarWeb |
+| **Direct mail** | Thin: one reference | Jacob Pollock Law / Solar1Law ("NOTICE in the mail" with a reference number). (SimilarWeb's "Mail" channel for SES means email, not postal mail) | West lane |
+| **Billboard / outdoor, TV, radio, podcast ad buys, native ads, Nextdoor** | **No evidence** found for any solar-exit player | None. (ESR's own podcast is owned content, not an ad buy) | Web searches Dec 10 PM |
+
+### Changes since first compile (Dec 10 AM -> Dec 10 6 PM MT)
+
+1. **Ad libraries now checked directly.** The first compile had one Meta trail ("Solar Exits", via a tracker) and no Google data. Now 5 named players are confirmed on Meta by browser (SCRC, Stonegate, Solar Relief Center, Prevost, Covar), and 3 are confirmed as verified Google advertisers (Stonegate ~300, Prevost ~41, Covar ~34). All counts are approximate list-view counts, not page totals.
+2. **SCRC:** upgraded from "allegation only, no ad count" to ~130 Meta keyword results and a live video ad since Oct 2, 2026 ("Solar Don" creative) -> solarcancellationrc.com. No Google advertiser under its name.
+3. **Stonegate:** solar ads live on Meta since Apr 30, 2025 -> quiz.stonegatefirm.com. ~6 solar ads seen vs. the earlier ~71-result snapshot (both kept; see the conflict note). Largest Google advertiser found (~300, presumed mostly timeshare).
+4. **Solar Relief Center:** first ad data. Many active Meta ads since Feb 3, 2026 -> quiz.solarreliefcenter.com.
+5. **Prevost:** new heavy Meta push (~34 results, all loaded ads active, earliest Nov 5, 2026) using Mosaic-bankruptcy, EverBright and dead-installer hooks. New microsite solarmosaicrelief.com. ~41 Google ads.
+6. **Covar:** a new Meta batch of ~14 ads, all started Nov 24, 2026, attacking non-law exit companies. ~34 Google ads. This **reverses** the first-compile read that Covar's ad volume had stalled (that read came only from the "Solar Exits" page tracker).
+7. **"Solar Exits" / Cancel My Solar:** not found as a Meta page in the browser sweep; its copy now shows up inside Covar's own ads. Trackers still conflict (admanage.ai 70 live vs. Sprites none). Covar may now run this copy from its own page (**not confirmed**).
+8. **Not found on Meta or Google:** Solar Exits/Cancel My Solar (as a page), Solar Exit Group, Solar Panel Exit, End My Solar, ESR, Break Your Solar Contract. ESR and Solar Freedom have no visible paid presence.
+9. **Market-size signal:** "cancel solar contract" returns ~2,700 active Meta keyword results. 12 new small advertisers logged (routing unknown), and My Solar Claim (already listed) was seen running ads.
+10. **Channel map added.** Billboard/TV/radio/podcast ad buys/native/Nextdoor: still no evidence.

@@ -1,10 +1,10 @@
 # Ranked homeowner-side solar-exit law firms (nationwide)
 
-Compiled Dec 10, 2026 from the East, Central and West firm lanes plus the direct-partnership lane. Public sources only. Nobody was contacted.
+Compiled Dec 10, 2026 from the East, Central and West firm lanes plus the direct-partnership lane. **Refreshed Dec 10, 2026 6 PM MT:** all 30 original firm pages re-fetched and live (top 10 spot-checked for solar content; Perryman's solar-cancellation.com fetch got a 403, perrymanlaw.com not re-checked); ranks 31-35 added from court filings and firm sites. Public sources only. Nobody was contacted.
 
 **How to read this.** Ranked on national partner fit for Elite Solar Recovery (ESR) next ~20 deals, not on region. Where a regional lane scored a firm low only because it sits outside that region (West rated Bennett, Prevost and Covar low for that reason), the score was reset on national fit. Viability is a judgment from public pages, not a promise any firm will take referred cases - none publishes a referral-partner program.
 
-**Honest count.** 30 real homeowner-side law firms are ranked. Only about the top 18 are realistic partner candidates; ranks 19-30 are real firms with low fit (single-state, side-line solar, wrong fee model, or active litigation). Lead-gen shells and wrong-side firms are excluded below, not padded in.
+**Honest count.** 35 real homeowner-side law firms are ranked (30 from the first compile + 5 added Dec 10 PM: #31 Dignity Law Group, #32 Elemental Law, #33 Letona Law, #34 Jacobson Phillips PLLC, #35 Normand PLLC - Jacobson Phillips and Normand are two separate firms that are co-counsel on one case). Only about the top 18 are realistic partner candidates; ranks 19-35 are real firms with low fit (single-state, side-line solar, wrong fee model, or active litigation). Lead-gen shells and wrong-side firms are excluded below, not padded in.
 
 Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 
@@ -40,6 +40,11 @@ Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 | 28 | Gene Rosen's Law Firm (named firm behind National Solar Resolutions) | New York / Garden City NY | Licensed in 3 states (not named); NSR claims affiliates in all 50 | Low (structure worth studying) | Real NY firm openly named as the legal side of a non-law exit company - the cleanest public named-firm wording in the hybrid lane. | Core practice is MCA/business litigation; solar track record unverified; verify who actually handles cases. |
 | 29 | Jacob Pollock Law, APC (solar1law.com) | CA State Bar address: 501 W Broadway Ste 800 #803, San Dieg… | California license #338978 Active (State Bar page); intake lets clients pick state | Low (diligence first) | California firm focused on solar consumer arbitration and UCC lien removal. | Site operated by Amloss Claims & Arbitration, LLC (non-law company) under law-firm branding; direct-mail "NOTICE" solicitation; cash-advance claim (secondary). |
 | 30 | Stonegate Law, LLC (Dennis Donovan) - legal arm of The Stonegate Firm | Canton, OH (4450 Belden Village); also lists Tulsa OK, Atla… | Nationwide marketing; Central: OH, OK. Of-Counsel 'in certain states' per team page | Low (avoid while suits are open) | Real attorney-backed operation with nationwide marketing; useful to understand the competitor model. | Co-branded legal arm of a non-law timeshare-exit marketer; Donovan licensed only in NJ per complaint; pending Capital Vacations (D.S.C. 9:25-cv-13124) and Travel + Leisure/Wyndham (M.D. Fla. 6:26-cv-00959) suits (allegations only); competitor to ESR. |
+| 31 | Dignity Law Group, APC (solar site: topsolarlawyers.com) | Los Angeles, CA (solar site phone 818-396-8463) | California (only LA office named) | Low (CA side line) | Real LA boutique with a dedicated homeowner solar-fraud microsite (poor installation, predatory lending). | Solar is a side line to tenant law; states it does not take cases via intermediaries (may reject referred flow); CA bar status not checked this run. |
+| 32 | Elemental Law LLC (Hope Del Carlo) | 7805 SW 40th Ave #19025, Portland, OR 97280 (court filing +… | Oregon ('We practice law all over Oregon') | Medium-Low (OR niche) | Only Oregon homeowner-side firm found with a filed solar-loan case; fills the Oregon gap. | Small; Oregon only; also does employment and mortgage work; fee model not published. |
+| 33 | Letona Law (Balam O. Letona) | California (phone 831-421-0200; city not captured) | California | Low | Real CA consumer lawyer with a Spanish-language solar-fraud page - fits Spanish-speaking door-to-door victims. | Solar is a side line; capacity small; HQ city and bar standing not checked. |
+| 34 | Jacobson Phillips PLLC (Joshua R. Jacobson) | 2277 Lee Rd Ste B, Winter Park, FL 32789 (court filing) | FL (pro hac vice in E.D. Va.) | Low (class model) | Homeowner-side class counsel actively suing GoodLeap in 2026. | Class-action model, not individual exits; pro hac vice pending at filing; would want class reps (military borrowers), not flat-fee exit files. |
+| 35 | Normand PLLC (Normand, Judkins & Couch, PLLC - Amy L. Judkins) | 3165 McCrory Place Ste 175, Orlando, FL 32803 (court filing) | FL (pro hac vice in E.D. Va.) | Low (class model) | Consumer class-action firm on a live 2026 GoodLeap solar class case. | Class model; no solar practice page found on homepage. |
 
 ## Partner-fit notes that apply to every firm
 
@@ -61,6 +66,9 @@ Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 | My Solar Lawyer (mysolarlawyer.com) | Direct-partnership lane read it as a law firm ("since 2010"); Central and West lanes found no named firm or attorney. Unverified - not ranked. | p1-central, p1-west, p2-direct |
 | Solar Debt Pro | Names a supervising attorney and claims all 50 states (per a competitor list); bar status unverified. | p3-acquisition |
 | Solar Exit Law (site, phone 888-918-3519) | Calls itself a law firm but no attorney, bar number or address found; shares a phone with Solar Exit Partners. Not the Covar "Solar Exit Law" page. | p3-acquisition, p3-competitors |
+| Munro Byrd P.C. (VA) - new Dec 10 PM | Local counsel with Jacobson Phillips and Normand in Dominguez & Leja v. GoodLeap (E.D. Va. 1:26-cv-1479); local-counsel role only, no solar practice page checked. | run-2026-12-10-pm (trialsva.com) |
+
+Dec 10 PM watchlist note: three more watchlist leads were logged in the 6 PM web pass - Blake Law Group (IL), Lemon Aid Legal, SolarDefenseGroup - plus updated notes on Milan Chatterjee and Kenneth W. DeJean (a solar-panel-fraud page exists at kwdejean.com/solar-panel-fraud, so the "no verifiable solar practice" exclusion below needs a re-check). Their row text was lost when the work box was replaced before the push; the source URLs are in sources/run-2026-12-10-pm.md. Re-verify next run before ranking anything.
 
 ## Excluded - lead-gen shells and non-law intake brands (not law firms)
 
@@ -94,3 +102,5 @@ Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 ## Region gaps
 
 No dedicated homeowner-side solar-exit firm was found in MI, IL, WI, MN, IA, ND, SD, NE, KS, AR, AL, TN or KY (Central lane). The twice-daily runs should keep checking these states.
+
+Dec 10 PM update: Oregon now has a ranked firm (Elemental Law, #32). Illinois has one thin watchlist lead (Blake Law Group). Michigan still has no firm, but the Michigan AG sued Climax Solar (Orbit Marketing LLC) and eight finance companies on Jul 15, 2026 (W.D. Mich. 1:26-cv-02084; ~1,700 residents, ~$81M per news coverage) - a demand signal for Michigan firms. No Utah-based homeowner-side solar firm found yet (Counxel in Mesa AZ still covers UT).

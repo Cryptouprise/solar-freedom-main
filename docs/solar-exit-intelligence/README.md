@@ -10,13 +10,13 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 
 | File | What it is |
 |---|---|
-| ranked-firms.md / ranked-firms.csv | One deduped nationwide ranked list of 30 real homeowner-side solar-exit law firms, scored on partner fit for ESR's next ~20 deals. Watchlist, lead-gen shells, and wrong-side firms are listed separately. |
+| ranked-firms.md / ranked-firms.csv | One deduped nationwide ranked list of 35 real homeowner-side solar-exit law firms (30 first compile + 5 added Dec 10 PM), scored on partner fit for ESR's next ~20 deals. Watchlist, lead-gen shells, and wrong-side firms are listed separately. |
 | business-models.md | The main business models (hybrid, consultant front, direct firm, law-firm-owned intake brand, lead-gen/affiliate, timeshare crossover, DIY kit), who is under each, and why it matters. |
 | players-and-routing.md | Each player and which law firm it routes cases to, marked confirmed / likely / unknown, plus a reverse firm-to-brand map. |
 | acquisition-shortlist.md | Ranked buyable companies for ESR, partnership-only law firms, and the risks - including ESR's own public claims. |
 | financial-board.md | Competitive financial board for every player found: revenue, deal volume, pricing, funding, growth signals (confirmed / estimated / unknown), and what ESR could offer each one. |
 | ad-intel.md | Only what the research actually found about ads and marketing channels, plus what the scheduled runs need to fill. |
-| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition). |
+| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) and ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM). |
 
 ## Rules for this tracker
 
@@ -33,4 +33,28 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Best national partner candidates for loan deals: Prevost Law Firm, Kneupper & Covey, Covar Law Group, Flitter Milz. None publishes a referral program.
 - Best acquisition looks: Solar Exit Group, Solar Exit by PropAdvisor, End My Solar - all small and unknown in size. The biggest names (SCRC, Stonegate / Solar Relief Center) carry lawsuits.
 - ESR's own site claims ("99% resolution," money-back and 100% satisfaction guarantees, no "not a law firm" disclosure or named attorney found on the homepage) sit in the same zone the GoodLeap suit attacks. Fix first.
-- Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this.
+- Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
+
+## Run log
+
+### Dec 10, 2026 - 6 PM MT run (web side; ad-library browser sweep to be merged separately)
+
+Nobody was contacted. GoHighLevel not touched. Public pages only. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) used only to brainstorm firm leads and summarize one court filing; every kept fact was checked on a public page (most model leads were big class-action firms with no solar page and were dropped).
+
+- **Branch check:** local tracker matched branch research/solar-exit-intelligence byte-for-byte (all 22 blob SHAs identical) before edits.
+- **Firms:** all 30 ranked firm pages re-fetched and live (HTTP 200; top 10 checked for solar content). One fetch got a 403 (Perryman's solar-cancellation.com). **Added 5 verified firms -> 35 ranked:** (1) Dignity Law Group (CA), (2) Elemental Law (OR - first Oregon firm), (3) Letona Law (CA, bilingual), (4) Jacobson Phillips PLLC and (5) Normand PLLC. The last two are separate FL firms, co-counsel in Dominguez & Leja v. GoodLeap (E.D. Va., filed May 29, 2026); they are ranks 34 and 35 but share one row on the financial board. Watchlist +4 (Munro Byrd, Blake Law Group IL, Lemon Aid Legal, SolarDefenseGroup). Milan Chatterjee and DeJean notes updated. Region-gap note updated (Oregon filled; Michigan AG v. Climax Solar noted).
+- **Business models:** added model 9 (mass-tort lead-gen crossover - All Tort Solutions) and model 10 (expert-report/audit vendor - My Solar Claim); new fronts Contract Exit Solutions, Unstuck Solar, solarcontractcancel.com; CALG now runs its own paid social.
+- **Routing:** 5 new players + 3 routing rows (Utah Solar Exit "independent law firm," CALG's own ads, SCRC Florida Facebook page). New class counsel on GoodLeap logged. GoodLeap's Second Amended Complaint (Oct 2, 2026) added - allegations only.
+- **Acquisition:** new signals table - SES much larger by traffic than assumed (est. ~303K visits/month, 51-200 staff per SimilarWeb); SCRC traffic falling; CALG going direct; Contract Exit Solutions and Unstuck Solar added to "screen next." Buy order unchanged.
+- **Ad intel:** first tracker data for CALG (30 Meta ads, Oct-Nov 2026) and All Tort Solutions (32 live Meta ads since Jul 2026); "Solar Exits" unchanged (trackers still conflict); SimilarWeb channel mix for 11 domains; YouTube counts; CALG TikTok; 4 paid press releases. No billboard/TV/radio/podcast/native evidence found.
+- **Financial board:** growth/pricing cells updated for SCRC, Stonegate, Solar Relief Center, Solar Exit Group, SES, Solar Panel Exit, Covar, Prevost, Bennett, Moster, CALG; 9 new rows. Still no public revenue or funding figure for anyone. Ethics caveat kept.
+
+### Dec 10, 2026 - 6 PM MT run, part 2 (ad-library browser sweep merged)
+
+A browser check of Meta Ad Library and Google Ads Transparency (public, no login, no forms, no spend estimates). Nobody was contacted. GoHighLevel not touched. Counts are **approximate list-view counts, not page totals**.
+
+- **Ad intel:** new sweep table, a channel map (Meta, Google, YouTube, TikTok, press releases, SEO/affiliate, direct mail; billboard/TV/radio/podcast ad buys/native/Nextdoor = no evidence), and a "Changes since first compile" block. SCRC ~130 Meta keyword results (video since Oct 2, 2026); Stonegate ~6 solar Meta ads seen (since Apr 30, 2025) + ~300 Google ads (Verified); Solar Relief Center many Meta ads since Feb 3, 2026; Prevost ~34 Meta (earliest loaded Nov 5, 2026) + ~41 Google; Covar ~14 Meta (all Nov 24, 2026) + ~34 Google. Stonegate's earlier ~71-result snapshot and today's ~6 solar ads are both kept, with their limits. Not found: Solar Exits/Cancel My Solar (as a page), Solar Exit Group, Solar Panel Exit, End My Solar, ESR, Break Your Solar Contract.
+- **Routing:** 12 new Meta advertisers added as routing unknown; Prevost microsite solarmosaicrelief.com added.
+- **Financial board:** ad counts added to the growth column for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. Correction: Covar's row said its ads had "stalled". That came only from the "Solar Exits" tracker, and Covar's own page started a new batch on Nov 24, 2026, so the row is fixed.
+- **Firm count check:** 35 ranked firms in ranked-firms.md and ranked-firms.csv (5 added Dec 10 PM, listed above).
+- **File-loss note:** the work box was replaced at about 6:33 PM MT, before this push. README, players-and-routing, ad-intel, financial-board and sources/run-2026-12-10-pm.md were restored byte-for-byte (blob SHAs matched the pre-loss hashes). The 6 PM web-pass edits to ranked-firms, business-models and acquisition-shortlist were rebuilt only from text and facts that survived: new firm rows 31-35 are verbatim in the .md, and CSV tenure/size/reputation for them are marked "not recovered". Three watchlist rows (Blake Law Group, Lemon Aid Legal, SolarDefenseGroup) and the Milan Chatterjee/DeJean note edits could not be recovered and are flagged for the next run.

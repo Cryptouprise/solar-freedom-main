@@ -49,3 +49,16 @@ Non-lawyers can't own or split fees with law firms in most states (Rule 5.4-type
 2. Target entity, owners, Secretary of State filings, lawsuits, BBB, AG complaints, bar numbers of any attorney.
 3. Real numbers from the target: monthly sign-ups, fees collected, refunds, chargebacks, deals closed, open-case backlog, attorney referral flows.
 4. Order: Solar Exit Group and Solar Exit by PropAdvisor first; End My Solar second; others as lead sources or watch.
+
+## Dec 10, 2026 6 PM MT signals
+
+(The 6 PM web pass first wrote a signals table here, and that edit was lost when the work box was replaced before the push. The SES row below is the original text. The other rows were rebuilt from facts kept in ad-intel.md and financial-board.md. **Buy order unchanged.**)
+
+| Signal | What it means for ESR | Source |
+|---|---|---|
+| **Solar Equity Solutions is bigger than it looked.** SimilarWeb est. ~303.5K visits in Nov 2026 (up month over month), lists 51-200 employees, Houston HQ. Founded Jan 2025 (its own Oct 30, 2026 press release); new "Best Solar Exit Company" award from a "Consumer Ratings Institute" registry (paid-style recognition). BBB revocation (Oct 2026, secondary) still stands. | Moves SES from "similar size class" to likely the largest pure solar-exit brand by web traffic. Harder and costlier to buy; inherited complaint risk is larger. Keep at 4/10 but note scale. | https://www.similarweb.com/website/solarequitysolutions.com/ ; https://www.einpresswire.com/article/953414691 |
+| SCRC traffic falling: SimilarWeb est. ~31.7K visits Nov 2026, global rank ~554K -> ~1.05M in 3 months (Est.). Meta ads still live (video since Oct 2, 2026). | The biggest brand is weakening while the GoodLeap suit runs. Stay on monitor. | SimilarWeb; Meta Ad Library (Dec 10 PM sweep) |
+| CALG going direct: its own Meta page (30 ads Oct-Nov 2026 per Sprites), TikTok and YouTube | SCRC is no longer CALG's only lead source. Avoid-for-now still stands. | sprites.ai; YouTube/TikTok |
+| Solar Exit Group, End My Solar, Solar Panel Exit: **no ads found** on Meta Ad Library or Google Ads Transparency (Dec 10 PM browser sweep; not proof of zero ads) | They appear to rely on SEO/referrals, not paid ads. Paid acquisition is an upside lever ESR could add after a buy. | sources/ad-library-sweep-2026-12-10-pm.md |
+| Screen next: Contract Exit Solutions, Unstuck Solar; plus the new small Meta advertisers (Guaranteed Solar Contract Cancellation USA, Solar Exit Advocate, Solar Release Co., etc.) | Small, unknown owners. Screen before ranking. | players-and-routing.md |
+
