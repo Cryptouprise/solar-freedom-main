@@ -24,6 +24,7 @@ import {
   ESR_CATEGORIES, ESR_COLUMNS, ESR_OUTCOMES, ESR_PRODUCT_FIT, ESR_PRODUCT_LINES, ESR_STATUSES, ESR_TYPES,
   hasLowPublishedFee, ESR_ACQUISITION_SOURCES, ESR_LEAD_STAGES, summarizeChannels,
   type EsrAcquisitionSource, type EsrChannelSummary, type EsrLead, type EsrLeadStage,
+  type EsrAsset,
   type EsrActivity, type EsrCategory, type EsrColumn, type EsrContact, type EsrDashboardState,
   type EsrFollowUp, type EsrLearning, type EsrOutcome, type EsrOutreachThread, type EsrProductFit, type EsrProductLine, type EsrStatus,
 } from "@shared/esrDashboard";
@@ -128,6 +129,7 @@ export default function EsrDashboard() {
                 <TabsTrigger value="intel"><Database className="w-4 h-4 mr-1" />Intel Store</TabsTrigger>
                 <TabsTrigger value="outreach"><Inbox className="w-4 h-4 mr-1" />Outreach Log</TabsTrigger>
                 <TabsTrigger value="acquisition"><Send className="w-4 h-4 mr-1" />Acquisition</TabsTrigger>
+                <TabsTrigger value="assets"><Building2 className="w-4 h-4 mr-1" />Asset Sheet</TabsTrigger>
                 <TabsTrigger value="learning"><BookOpen className="w-4 h-4 mr-1" />Learning Metrics</TabsTrigger>
                 <TabsTrigger value="activity"><Activity className="w-4 h-4 mr-1" />Agent Feed</TabsTrigger>
               </TabsList>
@@ -142,6 +144,9 @@ export default function EsrDashboard() {
               </TabsContent>
               <TabsContent value="acquisition" className="mt-4">
                 <AcquisitionPanel data={data} />
+              </TabsContent>
+              <TabsContent value="assets" className="mt-4">
+                <AssetSheet assets={data.assets} />
               </TabsContent>
               <TabsContent value="learning" className="mt-4">
                 <LearningMetrics contacts={contacts} onOpen={setSelectedId} />
@@ -734,5 +739,70 @@ function LeadRow({ lead, onSave }: { lead: EsrLead; onSave: (patch: { stage?: Es
       }}>Save</Button>
       <span className="text-gray-600">Logged {fmtTime(lead.createdAt)}</span>
     </div>
+  );
+}
+
+// ─── Sellable Products / Asset Sheet ─────────────────────────────────────────
+function AssetSheet({ assets }: { assets: EsrAsset[] }) {
+  const flagship = assets.find(a => a.flagship);
+  const others = assets.filter(a => !a.flagship);
+  return (
+    <div className="space-y-4">
+      <p className="text-xs text-gray-500">{assets.length} ESR sellable assets. Details come from Chase's Dec 11 intel and are editable; figures are as reported, not independently verified.</p>
+      {flagship && <AssetCard asset={flagship} />}
+      <h3 className="text-sm text-white font-medium">Companion assets ({others.length})</h3>
+      <div className="grid md:grid-cols-2 gap-3">{others.map(a => <AssetCard key={a.id} asset={a} />)}</div>
+    </div>
+  );
+}
+
+function AssetCard({ asset: a }: { asset: EsrAsset }) {
+  const utils = trpc.useUtils();
+  const [open, setOpen] = useState(false);
+  const [f, setF] = useState({ summary: a.summary, capacity: a.capacity, role: a.role, provenResults: a.provenResults, notes: a.notes });
+  const [pricing, setPricing] = useState(a.pricingModels.map(p => p.label + (p.detail ? " | " + p.detail : "")).join("\n"));
+  const save = trpc.esrDashboard.updateAsset.useMutation({
+    onSuccess: () => { toast.success("Asset saved"); setOpen(false); utils.esrDashboard.state.invalidate(); },
+    onError: e => toast.error(e.message),
+  });
+  return (
+    <article className={"rounded-xl border p-3 space-y-2 " + (a.flagship ? "bg-amber-500/5 border-amber-500/25" : "bg-[#111318] border-white/5")}>
+      <div className="flex items-center gap-2 flex-wrap">
+        <h3 className="text-white font-semibold">{a.name}</h3>
+        {a.flagship && <Badge className="text-[10px] border bg-amber-500/15 text-amber-200 border-amber-500/40">Flagship</Badge>}
+        <Button size="sm" variant="ghost" className="ml-auto h-7 text-xs text-gray-400" onClick={() => setOpen(o => !o)}>{open ? "Cancel" : "Edit"}</Button>
+      </div>
+      {!open ? (
+        <div className="space-y-1 text-xs">
+          {a.summary && <p className="text-gray-300">{a.summary}</p>}
+          {a.capacity && <Row k="Capacity">{a.capacity}</Row>}
+          {a.role && <Row k="Role">{a.role}</Row>}
+          {a.provenResults && <Row k="Proven results">{a.provenResults}</Row>}
+          {a.pricingModels.length > 0 && (
+            <Row k="Pricing models">
+              <ul className="space-y-0.5">{a.pricingModels.map(p => <li key={p.label}><span className="text-white">{p.label}</span>{p.detail ? ": " + p.detail : ""}</li>)}</ul>
+            </Row>
+          )}
+          {a.notes && <Row k="Notes">{a.notes}</Row>}
+          {!a.capacity && !a.role && !a.provenResults && !a.summary && a.pricingModels.length === 0 && <p className="text-gray-500">No details recorded yet. Use Edit to add capacity, results and pricing.</p>}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {([["summary", "Summary"], ["capacity", "Capacity"], ["role", "Role"], ["provenResults", "Proven results"], ["notes", "Notes"]] as const).map(([k, l]) => (
+            <label key={k} className="text-xs text-gray-400 block">{l}<Textarea rows={2} value={f[k]} onChange={e => setF({ ...f, [k]: e.target.value })} className={fieldCls + " mt-1"} /></label>
+          ))}
+          <label className="text-xs text-gray-400 block">Pricing models (one per line: label | detail)
+            <Textarea rows={3} value={pricing} onChange={e => setPricing(e.target.value)} className={fieldCls + " mt-1"} />
+          </label>
+          <Button size="sm" disabled={save.isPending} onClick={() => {
+            const pricingModels = pricing.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+              const [label, ...rest] = line.split("|");
+              return { label: label.trim(), detail: rest.join("|").trim() };
+            }).filter(p => p.label);
+            save.mutate({ id: a.id, patch: { ...f, pricingModels } });
+          }}>Save asset</Button>
+        </div>
+      )}
+    </article>
   );
 }

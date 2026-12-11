@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addEsrLead, updateEsrLead, ESR_SEED_CONTACTS, getEsrDashboardState, moveEsrContact, seedThreads, updateEsrFollowUp, updateEsrLearning, appendEsrActivity } from "./esrDashboard";
+import { updateEsrAsset, addEsrLead, updateEsrLead, ESR_SEED_CONTACTS, getEsrDashboardState, moveEsrContact, seedThreads, updateEsrFollowUp, updateEsrLearning, appendEsrActivity } from "./esrDashboard";
 import { summarizeChannels, ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee } from "../shared/esrDashboard";
 
 describe("ESR AI Agent Dashboard seed", () => {
@@ -80,6 +80,33 @@ describe("ESR acquisition channel tracking", () => {
       const [d2d, il] = summarizeChannels(state.leads);
       expect([d2d.leads, d2d.signed, d2d.lost, d2d.revenue]).toEqual([1, 1, 1, 2000]);
       expect([il.leads, il.appointments, il.signed]).toEqual([1, 1, 0]);
+    } finally {
+      if (prev !== undefined) process.env.DATABASE_URL = prev;
+    }
+  });
+});
+
+describe("ESR sellable asset sheet", () => {
+  it("seeds Jamie plus the 8 companion assets, and a feed entry for the sheet", async () => {
+    const prev = process.env.DATABASE_URL;
+    delete process.env.DATABASE_URL;
+    try {
+      const state = await getEsrDashboardState();
+      expect(state.assets).toHaveLength(9);
+      const jamie = state.assets.find(a => a.id === "asset-jamie")!;
+      expect(jamie.flagship).toBe(true);
+      expect(jamie.capacity).toContain("30,000");
+      expect(jamie.provenResults).toContain("80-99");
+      expect(jamie.pricingModels.map(p => p.label)).toEqual(["Standalone purchase", "Revenue-share licensing"]);
+      expect(state.assets.filter(a => !a.flagship).map(a => a.name)).toEqual([
+        "CRM with pipelines and sequences", "Intake portal", "Training portal", "My-Clients portal",
+        "Contract portal", "D2D app with red-dot bankruptcy overlay", "Database reactivation", "Video software",
+      ]);
+      expect(state.activity.some(a => a.kind === "asset" && a.message.includes("Sellable Asset Sheet"))).toBe(true);
+
+      await updateEsrAsset("asset-crm", { notes: "Pipelines documented" });
+      const after = await getEsrDashboardState();
+      expect(after.assets.find(a => a.id === "asset-crm")!.notes).toBe("Pipelines documented");
     } finally {
       if (prev !== undefined) process.env.DATABASE_URL = prev;
     }

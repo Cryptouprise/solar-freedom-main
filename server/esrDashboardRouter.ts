@@ -10,6 +10,7 @@ import {
   updateEsrFollowUp,
   updateEsrLearning,
   addEsrLead,
+  updateEsrAsset,
   updateEsrLead,
 } from "./esrDashboard";
 import { ESR_ACQUISITION_SOURCE_KEYS, ESR_LEAD_STAGE_KEYS, ESR_PRODUCT_FIT_KEYS, ESR_PRODUCT_LINE_KEYS, ESR_CATEGORY_KEYS, ESR_COLUMN_KEYS, ESR_OUTCOME_KEYS, ESR_STATUS_KEYS, ESR_TYPE_KEYS } from "../shared/esrDashboard";
@@ -115,6 +116,20 @@ export const esrDashboardRouter = router({
       }),
     }))
     .mutation(({ input }) => updateEsrLead(input.id, input.patch)),
+
+  updateAsset: adminProcedure
+    .input(z.object({
+      id: z.string().min(1).max(80),
+      patch: z.object({
+        summary: text(2000).optional(),
+        capacity: text(1000).optional(),
+        role: text(2000).optional(),
+        provenResults: text(2000).optional(),
+        notes: text(4000).optional(),
+        pricingModels: z.array(z.object({ label: text(120).min(1), detail: text(1000) })).max(10).optional(),
+      }),
+    }))
+    .mutation(({ input }) => updateEsrAsset(input.id, input.patch)),
 
   postActivity: adminProcedure
     .input(z.object({

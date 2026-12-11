@@ -26,6 +26,9 @@ import {
   type EsrAcquisitionSource,
   type EsrLead,
   type EsrLeadStage,
+  ESR_SEED_ASSETS,
+  ESR_ASSET_EDITABLE_FIELDS,
+  type EsrAsset,
   emptyLearning,
   ESR_PRODUCT_LINES,
   type EsrLearning,
@@ -43,6 +46,7 @@ const CONTACT_KEY = (id: string) => PREFIX + "contact:" + id;
 const THREAD_KEY = (id: string) => PREFIX + "thread:" + id;
 const ACTIVITY_KEY = PREFIX + "activity";
 const LEAD_PREFIX = PREFIX + "lead:";
+const ASSET_PREFIX = PREFIX + "asset:";
 const MAX_ACTIVITY = 250;
 const MAX_VALUE_BYTES = 60_000;
 
@@ -95,6 +99,7 @@ function seededActivity(): EsrActivity[] {
     { at: at("18:05"), actor: "agent", kind: "intel", contactId: "internal-rob", message: "Internal counsel intel from Chase: Rob (Elite's current attorney; UT, TX + a few more liberal states) represents Elite only, so files branded Elite Solar Recovery are getting rejected. He now signals he'll put his name on files since Elite says it will switch attorneys; that means representing both Elite and the client (flagged for ethics/conflict review). Jeff is nervous about the transition. Target stays 30-50 deals/month minimum via Jackson and his team." },
     { at: at("18:06"), actor: "agent", kind: "learning", message: "Started Learning Metrics on every tracked firm: compliance structures, fee negotiations, and product-line sellability (intake portal, D2D app, AI agents, CRM builds, database reactivation, video software, leads at $150/pop)." },
     { at: at("18:12"), actor: "agent", kind: "acquisition", message: "Channel tracking on: the " + ESR_ACQUISITION_WORKFLOW + " workflow is fed by two acquisition sources. D2D = door-to-door team on the D2D app with the permit-scan / bankruptcy-overlay red-dot map. Infinite Leads = named outside vendor. Counters start at 0 until real leads are logged." },
+    { at: at("18:16"), actor: "agent", kind: "asset", message: "Opened the Sellable Asset Sheet: Jamie (voice AI agent; 30,000 calls/day capacity, 80-99 appointments in two weeks, roughly $60k-$70k revenue as reported; standalone purchase or 30% revenue-share licensing) plus 8 companion assets: CRM with pipelines and sequences, intake portal, training portal, My-Clients portal, contract portal, D2D app with red-dot bankruptcy overlay, database reactivation, video software." },
     { at: at("17:40"), actor: "agent", kind: "outreach", message: "Drafted 4 outreach emails from " + ESR_OUTREACH_FROM + " to Prevost, Covar, Energy Consumer Law Group and Bennett Legal. Not sent: waiting on Chase's approval." },
   ];
   return items.map((a, i) => ({ ...a, id: "seed-" + i }));
@@ -184,6 +189,10 @@ export async function getEsrDashboardState(): Promise<EsrDashboardState> {
   return {
     persistence, sendingEnabled: false, researchDate: ESR_RESEARCH_DATE, contacts, threads, activity,
     acquisitionSources: ESR_ACQUISITION_SOURCES, acquisitionWorkflow: ESR_ACQUISITION_WORKFLOW, leads,
+    assets: ESR_SEED_ASSETS.map(a => {
+      const o = parse<Partial<EsrAsset>>(rows.get(ASSET_PREFIX + a.id));
+      return o ? { ...a, ...o, id: a.id } : a;
+    }),
   };
 }
 
@@ -347,4 +356,19 @@ export async function updateEsrLead(id: string, patch: { stage?: EsrLeadStage; a
   if (patch.appointmentAt !== undefined && patch.appointmentAt !== lead.appointmentAt) parts.push("appointment " + (patch.appointmentAt ?? "cleared"));
   if (parts.length) await appendEsrActivity({ actor, kind: "acquisition", message: sourceLabel(next.acquisitionSource) + " lead " + next.reference + ": " + parts.join("; ") + "." });
   return next;
+}
+
+// ─── Sellable asset sheet ────────────────────────────────────────────────────
+export async function updateEsrAsset(id: string, patch: Partial<Pick<EsrAsset, (typeof ESR_ASSET_EDITABLE_FIELDS)[number] | "pricingModels">>, actor: EsrActivity["actor"] = "operator") {
+  const base = ESR_SEED_ASSETS.find(a => a.id === id);
+  if (!base) throw new Error("Unknown ESR asset: " + id);
+  const override = parse<Partial<EsrAsset>>(await readKey(ASSET_PREFIX + id)) ?? {};
+  const current: EsrAsset = { ...base, ...override, id };
+  const clean: Record<string, unknown> = {};
+  for (const k of [...ESR_ASSET_EDITABLE_FIELDS, "pricingModels"] as const) if (k in patch) clean[k] = (patch as Record<string, unknown>)[k];
+  const next = { ...override, ...clean, updatedAt: new Date().toISOString() };
+  await writeKey(ASSET_PREFIX + id, next);
+  const changed = Object.keys(clean).filter(k => JSON.stringify((current as Record<string, unknown>)[k]) !== JSON.stringify(clean[k]));
+  if (changed.length) await appendEsrActivity({ actor, kind: "asset", message: "Updated asset " + base.name + ": " + changed.join(", ") + "." });
+  return { ...current, ...clean } as EsrAsset;
 }

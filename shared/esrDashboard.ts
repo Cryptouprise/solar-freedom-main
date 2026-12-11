@@ -172,7 +172,7 @@ export type EsrActivity = {
   id: string;
   at: string;
   actor: "agent" | "operator" | "system";
-  kind: "intel" | "move" | "status" | "follow_up" | "note" | "outreach" | "contact" | "learning" | "acquisition";
+  kind: "intel" | "move" | "status" | "follow_up" | "note" | "outreach" | "contact" | "learning" | "acquisition" | "asset";
   message: string;
   contactId?: string | null;
 };
@@ -264,6 +264,55 @@ export function summarizeChannels(leads: EsrLead[]): EsrChannelSummary[] {
   });
 }
 
+// ─── Sellable Products / Asset Sheet ─────────────────────────────────────────
+export type EsrAssetPricingModel = { label: string; detail: string };
+
+/** An ESR product or asset that could be sold or licensed to buyers. */
+export type EsrAsset = {
+  id: string;
+  name: string;
+  flagship: boolean;
+  summary: string;
+  capacity: string;
+  role: string;
+  provenResults: string;
+  pricingModels: EsrAssetPricingModel[];
+  notes: string;
+  source: string;
+  updatedAt?: string | null;
+};
+
+const ASSET_SOURCE = "Chase Fowler, internal intel (Dec 11 2026)";
+
+/** Seeded from Chase's Dec 11, 2026 intel. Figures are reported, not independently verified here. */
+export const ESR_SEED_ASSETS: EsrAsset[] = [
+  {
+    id: "asset-jamie",
+    name: "Jamie (Voice AI Agent)",
+    flagship: true,
+    summary: "Voice AI agent that sets appointments with specific leads.",
+    capacity: "Capable of calling 30,000 people per day",
+    role: "Sets appointments with specific leads (permit-scan and bankruptcy-overlay sourced), working alongside the door-to-door team",
+    provenResults: "Set 80-99 appointments in two weeks, generating roughly $60k-$70k in revenue",
+    pricingModels: [
+      { label: "Standalone purchase", detail: "Buyer buys Jamie outright (price not set yet)" },
+      { label: "Revenue-share licensing", detail: "Example: buyer gets $300 per closed appointment, ESR takes 30% = $100 per deal" },
+    ],
+    notes: "Results are as reported by Chase; not verified in this dashboard.",
+    source: ASSET_SOURCE,
+  },
+  { id: "asset-crm", name: "CRM with pipelines and sequences", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-intake-portal", name: "Intake portal", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-training-portal", name: "Training portal", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-my-clients-portal", name: "My-Clients portal", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-contract-portal", name: "Contract portal", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-d2d-app", name: "D2D app with red-dot bankruptcy overlay", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-db-reactivation", name: "Database reactivation", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+  { id: "asset-video-software", name: "Video software", flagship: false, summary: "", capacity: "", role: "", provenResults: "", pricingModels: [], notes: "", source: ASSET_SOURCE },
+];
+
+export const ESR_ASSET_EDITABLE_FIELDS = ["summary", "capacity", "role", "provenResults", "notes"] as const;
+
 export type EsrDashboardState = {
   persistence: "database" | "memory";
   sendingEnabled: false;
@@ -274,6 +323,7 @@ export type EsrDashboardState = {
   acquisitionSources: typeof ESR_ACQUISITION_SOURCES;
   acquisitionWorkflow: string;
   leads: EsrLead[];
+  assets: EsrAsset[];
 };
 
 export const ESR_OUTREACH_FROM = "support@helpcancelsolar.com";
