@@ -1,0 +1,208 @@
+/**
+ * ESR AI Agent Dashboard — shared types and constants.
+ * Internal ops tool for Elite Solar Recovery at /admin/esr-dashboard.
+ */
+
+export const ESR_COLUMNS = [
+  { key: "sell_to", label: "Sell To", hint: "Firms and case acquirers that would buy ESR case flow" },
+  { key: "case_partners", label: "Case Partners", hint: "Attorneys who might take ESR homeowner cases" },
+  { key: "buyers", label: "Buyers", hint: "Potential acquirers of Elite Solar Recovery" },
+] as const;
+export type EsrColumn = (typeof ESR_COLUMNS)[number]["key"];
+export const ESR_COLUMN_KEYS = ESR_COLUMNS.map(c => c.key) as [EsrColumn, ...EsrColumn[]];
+
+export const ESR_CATEGORIES = [
+  { key: "nationwide", label: "Nationwide Case Partner" },
+  { key: "multi_state", label: "Multi-State" },
+  { key: "single_state", label: "Single-State" },
+  { key: "single_city", label: "Single-City" },
+  { key: "buyer_shortlist", label: "Buyer Shortlist" },
+  { key: "internal_counsel", label: "Current Internal Counsel" },
+  { key: "manual", label: "Added Manually" },
+] as const;
+export type EsrCategory = (typeof ESR_CATEGORIES)[number]["key"];
+export const ESR_CATEGORY_KEYS = ESR_CATEGORIES.map(c => c.key) as [EsrCategory, ...EsrCategory[]];
+
+export const ESR_TYPES = [
+  { key: "attorney", label: "Attorney" },
+  { key: "case_partner", label: "Case Partner" },
+  { key: "buyer", label: "Buyer" },
+  { key: "sell_to", label: "Sell-To Company" },
+] as const;
+export type EsrContactType = (typeof ESR_TYPES)[number]["key"];
+export const ESR_TYPE_KEYS = ESR_TYPES.map(t => t.key) as [EsrContactType, ...EsrContactType[]];
+
+export const ESR_STATUSES = [
+  { key: "researched", label: "Researched" },
+  { key: "outreach_drafted", label: "Outreach drafted" },
+  { key: "contacted", label: "Contacted" },
+  { key: "in_conversation", label: "In conversation" },
+  { key: "meeting_set", label: "Meeting set" },
+  { key: "active_transition", label: "Active transition" },
+  { key: "partner", label: "Partner / signed" },
+  { key: "not_a_fit", label: "Not a fit" },
+  { key: "avoid", label: "Avoid" },
+] as const;
+export type EsrStatus = (typeof ESR_STATUSES)[number]["key"];
+export const ESR_STATUS_KEYS = ESR_STATUSES.map(s => s.key) as [EsrStatus, ...EsrStatus[]];
+
+export const ESR_OUTCOMES = [
+  { key: "pending", label: "Pending" },
+  { key: "worked", label: "Worked" },
+  { key: "didnt_work", label: "Didn't work" },
+  { key: "no_response", label: "No response" },
+] as const;
+export type EsrOutcome = (typeof ESR_OUTCOMES)[number]["key"];
+export const ESR_OUTCOME_KEYS = ESR_OUTCOMES.map(o => o.key) as [EsrOutcome, ...EsrOutcome[]];
+
+export type EsrFollowUp = {
+  lastTouch: string | null;
+  nextAction: string;
+  outcome: EsrOutcome;
+  notes: string;
+};
+
+export const ESR_PRODUCT_LINES = [
+  { key: "intake_portal", label: "Intake portal" },
+  { key: "d2d_app", label: "D2D app" },
+  { key: "ai_agents", label: "AI agents" },
+  { key: "crm_builds", label: "CRM builds" },
+  { key: "database_reactivation", label: "Database reactivation" },
+  { key: "video_software", label: "Video software" },
+  { key: "leads_150", label: "Leads at $150/pop" },
+] as const;
+export type EsrProductLine = (typeof ESR_PRODUCT_LINES)[number]["key"];
+export const ESR_PRODUCT_LINE_KEYS = ESR_PRODUCT_LINES.map(p => p.key) as [EsrProductLine, ...EsrProductLine[]];
+
+export const ESR_PRODUCT_FIT = [
+  { key: "unknown", label: "Unknown" },
+  { key: "interested", label: "Interested" },
+  { key: "pitched", label: "Pitched" },
+  { key: "sold", label: "Sold" },
+  { key: "not_interested", label: "Not interested" },
+] as const;
+export type EsrProductFit = (typeof ESR_PRODUCT_FIT)[number]["key"];
+export const ESR_PRODUCT_FIT_KEYS = ESR_PRODUCT_FIT.map(p => p.key) as [EsrProductFit, ...EsrProductFit[]];
+
+/** What we are learning from each firm: compliance, fees, and what they would buy. */
+export type EsrLearning = {
+  compliance: string;
+  feeNegotiation: string;
+  productFit: Record<EsrProductLine, EsrProductFit>;
+  notes: string;
+};
+
+export function emptyLearning(): EsrLearning {
+  return {
+    compliance: "",
+    feeNegotiation: "",
+    productFit: Object.fromEntries(ESR_PRODUCT_LINE_KEYS.map(k => [k, "unknown"])) as Record<EsrProductLine, EsrProductFit>,
+    notes: "",
+  };
+}
+
+export type EsrContact = {
+  id: string;
+  origin: "ranked_firms" | "buyer_shortlist" | "internal" | "manual";
+  rank: number | null;
+  name: string;
+  firm: string;
+  type: EsrContactType;
+  category: EsrCategory;
+  column: EsrColumn;
+  hq: string;
+  statesCovered: string;
+  publishedFees: string;
+  feeAmount: number | null;
+  capacitySignals: string;
+  email: string;
+  altEmails: string[];
+  phone: string;
+  contactUrl: string;
+  website: string;
+  source: string;
+  sources: string;
+  status: EsrStatus;
+  viability: string;
+  intel: string;
+  risks: string;
+  tenure: string;
+  linkedTo: string[];
+  followUp: EsrFollowUp;
+  learning: EsrLearning;
+  updatedAt?: string | null;
+};
+
+/** Fields an operator can edit on a contact. */
+export const ESR_EDITABLE_FIELDS = [
+  "name", "firm", "type", "category", "column", "hq", "statesCovered", "publishedFees", "feeAmount",
+  "capacitySignals", "email", "phone", "contactUrl", "website", "source", "status", "intel", "risks",
+] as const;
+export type EsrEditableField = (typeof ESR_EDITABLE_FIELDS)[number];
+
+export const ESR_FEE_FLAG_THRESHOLD = 2000;
+export function hasLowPublishedFee(c: Pick<EsrContact, "feeAmount">): boolean {
+  return typeof c.feeAmount === "number" && c.feeAmount > 0 && c.feeAmount < ESR_FEE_FLAG_THRESHOLD;
+}
+
+export type EsrThreadMessage = {
+  id: string;
+  direction: "outbound" | "inbound" | "note";
+  from: string;
+  to: string;
+  at: string;
+  body: string;
+  status?: "drafted" | "sent" | "received" | "logged";
+};
+
+export type EsrOutreachThread = {
+  id: string;
+  contactId: string;
+  firm: string;
+  from: string;
+  to: string;
+  altTo: string[];
+  subject: string;
+  status: "drafted_not_sent" | "sent" | "replied";
+  draftedAt: string;
+  messages: EsrThreadMessage[];
+};
+
+export type EsrActivity = {
+  id: string;
+  at: string;
+  actor: "agent" | "operator" | "system";
+  kind: "intel" | "move" | "status" | "follow_up" | "note" | "outreach" | "contact" | "learning";
+  message: string;
+  contactId?: string | null;
+};
+
+export type EsrDashboardState = {
+  persistence: "database" | "memory";
+  sendingEnabled: false;
+  researchDate: string;
+  contacts: EsrContact[];
+  threads: EsrOutreachThread[];
+  activity: EsrActivity[];
+};
+
+export const ESR_OUTREACH_FROM = "support@helpcancelsolar.com";
+export const ESR_OUTREACH_SUBJECT = "Solar dispute case flow — quick question";
+export const ESR_OUTREACH_BODY = [
+  "Hi [Attorney Name],",
+  "",
+  "I'm Chase Fowler with Solar Freedom and Elite Solar Recovery. We work directly with homeowners trying to get out of residential solar contracts and close our own deals.",
+  "",
+  "As our volume grows, we're looking for a few strong consumer law firms that can take on organized homeowner dispute files when a case needs an attorney. We're open to whatever compliant structure works best for your firm.",
+  "",
+  "Could you let me know:",
+  "- What types of solar cases you handle (loans, leases, PPAs) and which states you cover",
+  "- Whether you're open to taking on steady case volume",
+  "- How you prefer the handoff to work and a rough fee range",
+  "",
+  "Happy to jump on a quick 10-minute call if it's a fit.",
+  "",
+  "Best,",
+  "Chase Fowler",
+  "Solar Freedom / Elite Solar Recovery",
+].join("\n");
