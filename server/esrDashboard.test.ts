@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { updateEsrAsset, addEsrLead, updateEsrLead, ESR_SEED_CONTACTS, getEsrDashboardState, moveEsrContact, seedThreads, updateEsrFollowUp, updateEsrLearning, appendEsrActivity } from "./esrDashboard";
-import { summarizeChannels, ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee } from "../shared/esrDashboard";
+import { summarizeChannels, ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee, sortNacaExpansion } from "../shared/esrDashboard";
 
 describe("ESR AI Agent Dashboard seed", () => {
   it("covers 36 ranked firms, 17 buyers and the internal counsel record with unique ids", () => {
@@ -11,6 +11,7 @@ describe("ESR AI Agent Dashboard seed", () => {
     expect(ESR_SEED_CONTACTS.filter(c => c.origin === "internal")).toHaveLength(1);
     const count = (cat: string) => ESR_SEED_CONTACTS.filter(c => c.category === cat).length;
     expect([count("nationwide"), count("multi_state"), count("single_state"), count("single_city")]).toEqual([5, 8, 21, 2]);
+    expect(count("naca_expansion")).toBe(31);
   });
 
   it("flags only Counxel as a published fee under $2,000", () => {
@@ -110,5 +111,44 @@ describe("ESR sellable asset sheet", () => {
     } finally {
       if (prev !== undefined) process.env.DATABASE_URL = prev;
     }
+  });
+});
+
+describe("NACA expansion category", () => {
+  const naca = ESR_SEED_CONTACTS.filter(c => c.category === "naca_expansion");
+  const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+
+  it("seeds 31 researched case-partner prospects, each with a NACA proof URL", () => {
+    expect(naca).toHaveLength(31);
+    for (const c of naca) {
+      expect(c.origin).toBe("naca_expansion");
+      expect(c.type).toBe("case_partner");
+      expect(c.column).toBe("case_partners");
+      expect(c.status).toBe("researched");
+      expect(c.nacaProofUrl).toMatch(/^https:\/\/www\.consumeradvocates\.org\/attorney\//);
+      expect(c.website).toMatch(/^https?:\/\//);
+    }
+  });
+
+  it("does not overlap the 36 ranked firms or other seeded contacts", () => {
+    const others = ESR_SEED_CONTACTS.filter(c => c.category !== "naca_expansion");
+    const otherHosts = new Set(others.map(c => host(c.website)).filter(Boolean));
+    const otherNames = new Set(others.map(c => c.name.toLowerCase()));
+    for (const c of naca) {
+      expect(otherHosts.has(host(c.website))).toBe(false);
+      expect(otherNames.has(c.name.toLowerCase())).toBe(false);
+    }
+  });
+
+  it("ranks a Top 10 with acquisition-willingness ratings, sorted first", () => {
+    const top = naca.filter(c => c.priorityRank);
+    expect(top.map(c => c.priorityRank).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    for (const c of top) {
+      expect(["high", "medium", "low"]).toContain(c.acquisitionWillingness?.rating);
+      expect(c.acquisitionWillingness?.rationale.length).toBeGreaterThan(20);
+    }
+    expect(naca.filter(c => !c.priorityRank).every(c => c.acquisitionWillingness == null)).toBe(true);
+    const sorted = sortNacaExpansion([...naca].reverse());
+    expect(sorted.slice(0, 10).map(c => c.priorityRank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 });

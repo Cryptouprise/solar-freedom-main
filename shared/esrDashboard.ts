@@ -18,6 +18,7 @@ export const ESR_CATEGORIES = [
   { key: "single_city", label: "Single-City" },
   { key: "buyer_shortlist", label: "Buyer Shortlist" },
   { key: "internal_counsel", label: "Current Internal Counsel" },
+  { key: "naca_expansion", label: "NACA expansion" },
   { key: "manual", label: "Added Manually" },
 ] as const;
 export type EsrCategory = (typeof ESR_CATEGORIES)[number]["key"];
@@ -103,7 +104,7 @@ export function emptyLearning(): EsrLearning {
 
 export type EsrContact = {
   id: string;
-  origin: "ranked_firms" | "buyer_shortlist" | "internal" | "manual";
+  origin: "ranked_firms" | "buyer_shortlist" | "internal" | "naca_expansion" | "manual";
   rank: number | null;
   name: string;
   firm: string;
@@ -131,7 +132,45 @@ export type EsrContact = {
   followUp: EsrFollowUp;
   learning: EsrLearning;
   updatedAt?: string | null;
+  /** NACA expansion only: consumeradvocates.org profile proving NACA membership. */
+  nacaProofUrl?: string;
+  /** NACA expansion only: the verified NACA member attorney at the firm. */
+  primaryAttorney?: string;
+  practiceFocus?: string;
+  sizeSignal?: string;
+  /** NACA expansion only: 1..10 for the Top 10 priority firms, null otherwise. */
+  priorityRank?: number | null;
+  acquisitionWillingness?: EsrAcquisitionWillingness | null;
 };
+
+export const ESR_ACQUISITION_WILLINGNESS = [
+  { key: "high", label: "High" },
+  { key: "medium", label: "Medium" },
+  { key: "low", label: "Low" },
+] as const;
+export type EsrWillingnessRating = (typeof ESR_ACQUISITION_WILLINGNESS)[number]["key"];
+
+/**
+ * Likely willingness to eventually acquire Elite's case volume or company.
+ * Law firms generally cannot own a non-law company or share fees with one
+ * (ABA Rule 5.4) outside Arizona ABS, so "acquire" usually means buying volume,
+ * lead-gen, software, or assets rather than equity.
+ */
+export type EsrAcquisitionWillingness = {
+  rating: EsrWillingnessRating;
+  rationale: string;
+  attorneyCount: string;
+  growthSignals: string;
+  multiStateFootprint: string;
+};
+
+/** NACA expansion contacts, Top 10 priority firms first (by priorityRank), then the rest in seed order. */
+export function sortNacaExpansion<T extends Pick<EsrContact, "priorityRank">>(rows: T[]): T[] {
+  return rows
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => (a.c.priorityRank ?? 1e9) - (b.c.priorityRank ?? 1e9) || a.i - b.i)
+    .map(x => x.c);
+}
 
 /** Fields an operator can edit on a contact. */
 export const ESR_EDITABLE_FIELDS = [

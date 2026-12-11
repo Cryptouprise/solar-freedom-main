@@ -21,6 +21,7 @@ import {
   Inbox, Loader2, Lock, Mail, MapPin, Phone, Plus, Search, Send, ShieldAlert,
 } from "lucide-react";
 import {
+  ESR_ACQUISITION_WILLINGNESS, sortNacaExpansion, type EsrWillingnessRating,
   ESR_CATEGORIES, ESR_COLUMNS, ESR_OUTCOMES, ESR_PRODUCT_FIT, ESR_PRODUCT_LINES, ESR_STATUSES, ESR_TYPES,
   hasLowPublishedFee, ESR_ACQUISITION_SOURCES, ESR_LEAD_STAGES, summarizeChannels,
   type EsrAcquisitionSource, type EsrChannelSummary, type EsrLead, type EsrLeadStage,
@@ -52,7 +53,13 @@ const CATEGORY_STYLE: Record<EsrCategory, string> = {
   single_city: "bg-cyan-500/10 text-cyan-300 border-cyan-500/30",
   buyer_shortlist: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
   internal_counsel: "bg-rose-500/10 text-rose-300 border-rose-500/30",
+  naca_expansion: "bg-teal-500/10 text-teal-300 border-teal-500/30",
   manual: "bg-slate-500/10 text-slate-300 border-slate-500/30",
+};
+const WILLINGNESS_STYLE: Record<EsrWillingnessRating, string> = {
+  high: "bg-emerald-500/15 text-emerald-200 border-emerald-500/40",
+  medium: "bg-amber-500/15 text-amber-200 border-amber-500/40",
+  low: "bg-slate-500/15 text-slate-300 border-slate-500/40",
 };
 const OUTCOME_STYLE: Record<EsrOutcome, string> = {
   pending: "text-slate-300 border-slate-500/30",
@@ -70,6 +77,15 @@ const FIT_STYLE: Record<EsrProductFit, string> = {
 
 function CategoryBadge({ c }: { c: EsrContact }) {
   return <Badge className={"text-[10px] border " + CATEGORY_STYLE[c.category]}>{label(ESR_CATEGORIES, c.category)}</Badge>;
+}
+function PriorityBadge({ c }: { c: EsrContact }) {
+  if (!c.priorityRank) return null;
+  return <Badge className="text-[10px] border bg-teal-500/15 text-teal-200 border-teal-500/40">NACA Top 10 · P{c.priorityRank}</Badge>;
+}
+function WillingnessBadge({ c }: { c: EsrContact }) {
+  const w = c.acquisitionWillingness;
+  if (!w) return null;
+  return <Badge title={w.rationale} className={"text-[10px] border " + WILLINGNESS_STYLE[w.rating]}>Acquire: {label(ESR_ACQUISITION_WILLINGNESS, w.rating)}</Badge>;
 }
 function FeeFlag({ c }: { c: EsrContact }) {
   if (!hasLowPublishedFee(c)) return null;
@@ -173,12 +189,13 @@ function StatStrip({ data, counts }: { data: EsrDashboardState; counts: Record<E
     { label: "Nationwide partners", value: c.filter(x => x.category === "nationwide").length },
     { label: "Geo-bundled firms", value: c.filter(x => ["multi_state", "single_state", "single_city"].includes(x.category)).length },
     { label: "Buyer shortlist", value: c.filter(x => x.category === "buyer_shortlist").length },
+    { label: "NACA expansion", value: c.filter(x => x.category === "naca_expansion").length },
     { label: "Outreach drafted", value: data.threads.filter(t => t.status === "drafted_not_sent").length },
     { label: "Fee < $2k", value: c.filter(hasLowPublishedFee).length },
     { label: "Follow-ups that worked", value: c.filter(x => x.followUp.outcome === "worked").length },
   ];
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2">
+    <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
       {stats.map(s => (
         <div key={s.label} className="rounded-lg bg-[#111318] border border-white/5 p-3">
           <div className="text-xl font-semibold text-white">{s.value}</div>
@@ -236,6 +253,8 @@ function PipelineBoard({ contacts, counts, onOpen, onMove }: { contacts: EsrCont
                     </div>
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       <CategoryBadge c={c} />
+                      <PriorityBadge c={c} />
+                      <WillingnessBadge c={c} />
                       <FeeFlag c={c} />
                       {c.status === "avoid" && <Badge className="text-[10px] border bg-rose-500/10 text-rose-300 border-rose-500/30">Avoid</Badge>}
                       {c.status === "outreach_drafted" && <Badge className="text-[10px] border bg-sky-500/10 text-sky-300 border-sky-500/30">Drafted, not sent</Badge>}
@@ -262,12 +281,14 @@ function IntelStore({ contacts, onOpen, onAdd }: { contacts: EsrContact[]; onOpe
   const [col, setCol] = useState<"all" | EsrColumn>("all");
   const [cat, setCat] = useState<"all" | EsrCategory>("all");
   const [feeOnly, setFeeOnly] = useState(false);
-  const rows = contacts.filter(c =>
+  const matched = contacts.filter(c =>
     (col === "all" || c.column === col) &&
     (cat === "all" || c.category === cat) &&
     (!feeOnly || hasLowPublishedFee(c)) &&
     (!q || [c.name, c.firm, c.statesCovered, c.hq, c.email, c.capacitySignals, c.intel, c.publishedFees].join(" ").toLowerCase().includes(q.toLowerCase())),
   );
+  // NACA expansion: Top 10 priority firms first, then the rest.
+  const rows = [...matched.filter(c => c.category !== "naca_expansion"), ...sortNacaExpansion(matched.filter(c => c.category === "naca_expansion"))];
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2 items-center">
@@ -283,6 +304,7 @@ function IntelStore({ contacts, onOpen, onAdd }: { contacts: EsrContact[]; onOpe
           <option value="all">All categories</option>
           {ESR_CATEGORIES.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
         </select>
+        <Button size="sm" variant="outline" className={"h-9 border-teal-500/40 text-xs " + (cat === "naca_expansion" ? "bg-teal-500/20 text-teal-100" : "text-teal-300")} onClick={() => setCat(cat === "naca_expansion" ? "all" : "naca_expansion")}>NACA expansion</Button>
         <label className="flex items-center gap-1.5 text-xs text-gray-300">
           <input type="checkbox" checked={feeOnly} onChange={e => setFeeOnly(e.target.checked)} /> Published fee &lt; $2,000
         </label>
@@ -297,9 +319,9 @@ function IntelStore({ contacts, onOpen, onAdd }: { contacts: EsrContact[]; onOpe
           <tbody>
             {rows.map(c => (
               <tr key={c.id} onClick={() => onOpen(c.id)} className="border-t border-white/5 hover:bg-white/[0.03] cursor-pointer align-top">
-                <td className="px-3 py-2 text-gray-500">{c.rank ?? "—"}</td>
-                <td className="px-3 py-2"><div className="text-white">{c.name}</div><div className="text-[11px] text-gray-500">{label(ESR_TYPES, c.type)}</div></td>
-                <td className="px-3 py-2"><CategoryBadge c={c} /></td>
+                <td className="px-3 py-2 text-gray-500">{c.rank ?? (c.priorityRank ? "P" + c.priorityRank : "—")}</td>
+                <td className="px-3 py-2"><div className="text-white">{c.name}</div><div className="text-[11px] text-gray-500">{c.primaryAttorney ? c.primaryAttorney + " · " : ""}{label(ESR_TYPES, c.type)}</div></td>
+                <td className="px-3 py-2"><div className="flex flex-wrap gap-1"><CategoryBadge c={c} /><PriorityBadge c={c} /><WillingnessBadge c={c} /></div></td>
                 <td className="px-3 py-2 text-gray-300 whitespace-nowrap">{label(ESR_COLUMNS, c.column)}</td>
                 <td className="px-3 py-2 text-gray-400 text-xs max-w-[260px]"><span className="line-clamp-2">{c.statesCovered || "—"}</span></td>
                 <td className="px-3 py-2 text-xs max-w-[200px]"><div className="flex flex-col gap-1"><span className="text-gray-300 line-clamp-2">{c.publishedFees || "Not published"}</span><FeeFlag c={c} /></div></td>
@@ -513,7 +535,7 @@ function ContactBody({ contact: c, contacts, threads, onMove, onOpenThread, onOp
       </SheetHeader>
       <div className="px-4 pb-6 space-y-3">
         <div className="flex flex-wrap gap-1.5 items-center">
-          <CategoryBadge c={c} /><FeeFlag c={c} />
+          <CategoryBadge c={c} /><PriorityBadge c={c} /><WillingnessBadge c={c} /><FeeFlag c={c} />
           <Badge className="text-[10px] border border-white/10 bg-white/5 text-gray-300">{label(ESR_STATUSES, c.status)}</Badge>
           <select className={selectCls + " ml-auto h-8"} value={c.column} onChange={e => onMove(c.id, e.target.value as EsrColumn)}>
             {ESR_COLUMNS.map(col => <option key={col.key} value={col.key}>Column: {col.label}</option>)}
@@ -579,7 +601,12 @@ function ContactBody({ contact: c, contacts, threads, onMove, onOpenThread, onOp
             <Row k="Capacity signals">{c.capacitySignals || "—"}</Row>
             <Row k="Email">{c.email ? <a className="text-amber-300" href={"mailto:" + c.email} onClick={e => e.preventDefault()}>{c.email}</a> : "Not published"}{c.altEmails.length ? " (also " + c.altEmails.join(", ") + ")" : ""}</Row>
             <Row k="Phone">{c.phone ? <><Phone className="w-3 h-3 inline mr-1" />{c.phone}</> : "Not published"}</Row>
+            {c.website && <Row k="Website"><a className="text-amber-300" href={c.website} target="_blank" rel="noreferrer">{c.website}</a></Row>}
             {c.contactUrl && <Row k="Contact page"><a className="text-amber-300" href={c.contactUrl} target="_blank" rel="noreferrer">{c.contactUrl}</a></Row>}
+            {c.primaryAttorney && <Row k="NACA member">{c.primaryAttorney}</Row>}
+            {c.nacaProofUrl && <Row k="NACA proof"><a className="text-amber-300" href={c.nacaProofUrl} target="_blank" rel="noreferrer">{c.nacaProofUrl}</a></Row>}
+            {c.practiceFocus && <Row k="Practice focus">{c.practiceFocus}</Row>}
+            {c.acquisitionWillingness && <Row k="Acquisition willingness"><span className="text-white">{label(ESR_ACQUISITION_WILLINGNESS, c.acquisitionWillingness.rating)}</span>{c.priorityRank ? " (Top 10, P" + c.priorityRank + ")" : ""}: {c.acquisitionWillingness.rationale}<br /><span className="text-gray-400">Size: {c.acquisitionWillingness.attorneyCount || "not verified"} · Growth: {c.acquisitionWillingness.growthSignals} · Footprint: {c.acquisitionWillingness.multiStateFootprint}</span></Row>}
             {c.viability && <Row k="Viability">{c.viability}</Row>}
             {c.intel && <Row k="Intel">{c.intel}</Row>}
             {c.risks && <Row k="Risks"><AlertTriangle className="w-3 h-3 inline mr-1 text-amber-400" />{c.risks}</Row>}
