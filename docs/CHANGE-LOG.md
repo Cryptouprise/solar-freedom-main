@@ -1,4 +1,42 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-11 — The analytics fix is confirmed live and pageviews are being recorded
+
+**Class:** infrastructure  
+**Confidence:** measured
+
+**Changed:**
+
+- scripts/probe-ga4-fire.mjs — the verdict now reads the untruncated payload from both the request URL and the POST body, because two earlier versions produced a false NOT FOUND
+
+**Why:**
+
+A fix is not done when it is committed, it is done when the live site behaves differently, and this deploy had to be confirmed because the previous deploy in the same hour was for an earlier commit. The check was run against production rather than the preview, because the defect was in the prerendered output and only production serves it. The probe itself needed fixing first: it truncated the payload to 400 characters before searching for en=page_view, and the event name lands past that point, so it reported NOT being recorded while the network log plainly showed the hit. A measurement tool that reports a false negative is worse than no tool, because it invites you to keep fixing something that already works.
+
+**Verified:**
+
+curl over six live URLs confirming the loader, dataLayer and measurement ID; two Playwright runs reporting window.gtag as a function, 5 dataLayer entries, a page_view event and a collect hit with tid=G-WVL7BKD68V; the live asset hash changing from index-DA0VaBP2.js to index-DGLOW-GT.js
+
+---
+## 2026-12-11 — Every IndexNow submission this project ever made used an invalid key and failed
+
+**Class:** defect  
+**Confidence:** measured
+
+**Changed:**
+
+- scripts/submit-indexnow.mjs — the hex key 5a51ae4fc501a309d6303c76d64eeb28 is now first in INDEXNOW_KEYS, and isValidIndexNowKey refuses to send a non-hex key
+- scripts/submit-indexnow.mjs — the two non-hex keys stay in the list but are skipped with a printed reason, so the history is visible instead of deleted
+- server/indexNowKeyFormat.test.ts — new, 6 tests, proving the first key is valid hex, that a key file exists for every key it will try, and that a non-hex key cannot reach the network
+
+**Why:**
+
+IndexNow verifies the key file, but it only verifies keys that are hex, and the two keys this project had been using contain letters outside a-f. The error it returns says to verify the site using the key, which reads exactly like a key-file problem and points at the wrong thing: the file was live, correct and byte-identical the whole time. The script's own fallback logic made it worse, because the first key was non-hex, so every run failed on the first attempt, fell through to a second non-hex key, failed again, and reported a key-verification error. The practical cost is that no IndexNow submission had ever succeeded, so Bing, Yandex, Seznam, Naver and DuckDuckGo were never notified of any new or changed URL through this channel. IndexNow is the only fast-submission channel available to a site this size that does not depend on Google, and the fix costs nothing to keep. The valid key was already sitting in client/public/ and was already guarded by server/sunrunIndexNowKey.test.ts, which asserted its format but never checked that the submission script used it.
+
+**Verified:**
+
+The three-key HTTP matrix above, run against api.indexnow.org on 11 Dec 2026; the live key file returning HTTP 200 with the expected bytes; a full run of scripts/submit-indexnow.mjs reporting 108 of 108 URLs accepted by IndexNow and by Bing; the new guard failing on an injected pre-fix key order and passing after restoring it
+
+---
 ## 2026-12-11 — 583 of 584 pages shipped no analytics at all
 
 **Class:** defect  

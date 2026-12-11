@@ -16,16 +16,37 @@ const BASE_URL = "https://breakyoursolarcontract.com";
 const HOST = "breakyoursolarcontract.com";
 const INDEXNOW_KEYS = [
   {
+    key: "5a51ae4fc501a309d6303c76d64eeb28",
+    keyLocation: `${BASE_URL}/5a51ae4fc501a309d6303c76d64eeb28.txt`,
+    label: "hex key (the only one IndexNow accepts)",
+  },
+  {
     key: "bysolarcontract2026",
     keyLocation: `${BASE_URL}/bysolarcontract2026.txt`,
-    label: "verified Bing key",
+    label: "legacy key — NOT valid hex, IndexNow always 403s on it",
   },
   {
     key: "solarfreedom2026indexnow",
     keyLocation: `${BASE_URL}/solarfreedom2026indexnow.txt`,
-    label: "fallback site key",
+    label: "legacy key — NOT valid hex, IndexNow always 403s on it",
   },
 ];
+
+/**
+ * IndexNow requires the key to be 8-128 characters, and the service only
+ * verifies hex keys: anything containing a non-hex character returns
+ * HTTP 403 UserForbiddedToAccessSite even when the key file is live and
+ * byte-identical. Verified 11 Dec 2026 — three keys, same URL, same host:
+ *   bysolarcontract2026                  (19 chars, non-hex) -> 403
+ *   solarfreedom2026indexnow             (24 chars, non-hex) -> 403
+ *   5a51ae4fc501a309d6303c76d64eeb28     (32 chars, hex)     -> 200
+ * The two non-hex keys sat first in this list, so every run submitted with a
+ * key that could never work and then reported failure. Keep this guard: a
+ * non-hex key is never worth a network call.
+ */
+function isValidIndexNowKey(key) {
+  return typeof key === "string" && /^[0-9a-fA-F]{8,128}$/.test(key);
+}
 
 function getUrlsFromSitemap() {
   const sitemapPath = path.resolve(ROOT, "client/public/sitemap.xml");
@@ -115,12 +136,22 @@ async function submitToBing(urls, keyConfig) {
 
 const urls = getUrlsFromSitemap();
 console.log(`Found ${urls.length} URLs in sitemap`);
-console.log(`Trying ${INDEXNOW_KEYS.length} IndexNow key(s)`);
+const usableKeys = INDEXNOW_KEYS.filter((k) => isValidIndexNowKey(k.key));
+const skippedKeys = INDEXNOW_KEYS.filter((k) => !isValidIndexNowKey(k.key));
+for (const k of skippedKeys) {
+  console.log(`  SKIPPING ${k.label}: "${k.key}" is not a valid IndexNow key (must be 8-128 hex chars)`);
+}
+console.log(`Trying ${usableKeys.length} of ${INDEXNOW_KEYS.length} IndexNow key(s)`);
+
+if (usableKeys.length === 0) {
+  console.error("\nNo valid IndexNow key configured. Expected a hex key of 8-128 characters.");
+  process.exit(1);
+}
 
 let acceptedSubmission = null;
 const attempts = [];
 
-for (const keyConfig of INDEXNOW_KEYS) {
+for (const keyConfig of usableKeys) {
   console.log(`\nUsing ${keyConfig.label}: ${keyConfig.key}`);
 
   const submitted = await submitToIndexNow(urls, keyConfig);

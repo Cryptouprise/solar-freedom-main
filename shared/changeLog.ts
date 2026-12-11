@@ -1843,6 +1843,42 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "Every GA4-derived figure from before this fix is now labelled unusable in writing, with the window stated, so a future report cannot resurrect one by quoting a dashboard that still shows the old numbers. Search Console is named as the surviving source for clicks, impressions, CTR and position.",
   },
+  {
+    date: "2026-12-11",
+    title: "Every IndexNow submission this project ever made used an invalid key and failed",
+    class: "defect",
+    changed: [
+      "scripts/submit-indexnow.mjs — the hex key 5a51ae4fc501a309d6303c76d64eeb28 is now first in INDEXNOW_KEYS, and isValidIndexNowKey refuses to send a non-hex key",
+      "scripts/submit-indexnow.mjs — the two non-hex keys stay in the list but are skipped with a printed reason, so the history is visible instead of deleted",
+      "server/indexNowKeyFormat.test.ts — new, 6 tests, proving the first key is valid hex, that a key file exists for every key it will try, and that a non-hex key cannot reach the network",
+    ],
+    evidence:
+      "Three keys submitted to api.indexnow.org on 11 Dec 2026 with the same URL, the same host and the same keyLocation pattern: bysolarcontract2026 (19 chars, non-hex) returned HTTP 403 UserForbiddedToAccessSite; solarfreedom2026indexnow (24 chars, non-hex) returned HTTP 403; 5a51ae4fc501a309d6303c76d64eeb28 (32 chars, hex) returned HTTP 200. The key file for the hex key is live at HTTP 200 with the correct 33 bytes and a filename matching the key. The script had the two non-hex keys FIRST and only fell through on failure, so it never reached the working key. After the fix, node scripts/submit-indexnow.mjs submitted all 108 sitemap URLs to IndexNow at HTTP 200 and to Bing at HTTP 200.",
+    reasoning:
+      "IndexNow verifies the key file, but it only verifies keys that are hex, and the two keys this project had been using contain letters outside a-f. The error it returns says to verify the site using the key, which reads exactly like a key-file problem and points at the wrong thing: the file was live, correct and byte-identical the whole time. The script's own fallback logic made it worse, because the first key was non-hex, so every run failed on the first attempt, fell through to a second non-hex key, failed again, and reported a key-verification error. The practical cost is that no IndexNow submission had ever succeeded, so Bing, Yandex, Seznam, Naver and DuckDuckGo were never notified of any new or changed URL through this channel. IndexNow is the only fast-submission channel available to a site this size that does not depend on Google, and the fix costs nothing to keep. The valid key was already sitting in client/public/ and was already guarded by server/sunrunIndexNowKey.test.ts, which asserted its format but never checked that the submission script used it.",
+    confidence: "measured",
+    verifiedBy:
+      "The three-key HTTP matrix above, run against api.indexnow.org on 11 Dec 2026; the live key file returning HTTP 200 with the expected bytes; a full run of scripts/submit-indexnow.mjs reporting 108 of 108 URLs accepted by IndexNow and by Bing; the new guard failing on an injected pre-fix key order and passing after restoring it",
+    preventsRecurrence:
+      "server/indexNowKeyFormat.test.ts asserts that the FIRST key in the list is valid hex and that a key file exists for every key the script will try, and it asserts the loop iterates the filtered list rather than the raw one. It was proven by putting the pre-fix non-hex key back in first position: the guard failed and named the key.",
+  },
+  {
+    date: "2026-12-11",
+    title: "The analytics fix is confirmed live and pageviews are being recorded",
+    class: "infrastructure",
+    changed: [
+      "scripts/probe-ga4-fire.mjs — the verdict now reads the untruncated payload from both the request URL and the POST body, because two earlier versions produced a false NOT FOUND",
+    ],
+    evidence:
+      "The fix commit was pushed at 14:47 UTC on 11 Dec 2026 and the deploy finished at about 14:55 UTC, changing the live asset hash from index-DA0VaBP2.js to index-DGLOW-GT.js. After that, the GA4 loader is present on the homepage, two blog articles, a city page, a state-law page and the Fresno article, with the measurement ID G-WVL7BKD68V. A Playwright session against the live site reports window.gtag as a function, 5 dataLayer entries including an explicit page_view event, and 1 network hit to google-analytics.com/g/collect carrying tid=G-WVL7BKD68V. Repeated on a second page type with the same result.",
+    reasoning:
+      "A fix is not done when it is committed, it is done when the live site behaves differently, and this deploy had to be confirmed because the previous deploy in the same hour was for an earlier commit. The check was run against production rather than the preview, because the defect was in the prerendered output and only production serves it. The probe itself needed fixing first: it truncated the payload to 400 characters before searching for en=page_view, and the event name lands past that point, so it reported NOT being recorded while the network log plainly showed the hit. A measurement tool that reports a false negative is worse than no tool, because it invites you to keep fixing something that already works.",
+    confidence: "measured",
+    verifiedBy:
+      "curl over six live URLs confirming the loader, dataLayer and measurement ID; two Playwright runs reporting window.gtag as a function, 5 dataLayer entries, a page_view event and a collect hit with tid=G-WVL7BKD68V; the live asset hash changing from index-DA0VaBP2.js to index-DGLOW-GT.js",
+    preventsRecurrence:
+      "scripts/probe-ga4-fire.mjs keeps the full URL and the full POST body for its verdict and truncates only for display, and it searches both fields for the event name, because GA4 puts the measurement ID in the URL and the event name in either place depending on payload size. It now prints the measurement ID it saw, so a wrong property is visible.",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */

@@ -6,10 +6,19 @@
  * Analytics, plus the dataLayer contents. This is the only way to settle it:
  * reading the source cannot distinguish "the tag fires" from "the tag is
  * configured not to fire".
+ *
+ * Two false negatives were produced by earlier versions of this file, both from
+ * truncating the payload before checking it. Keep the FULL url and the FULL post
+ * body for the verdict; the slices are display only.
+ *   - `tid` (the measurement ID) arrives in the request URL query string.
+ *   - `en` (the event name) arrives in the URL for small payloads and in the POST
+ *     body for large or batched ones. Search BOTH.
+ *
+ * Usage: node scripts/probe-ga4-fire.mjs [url]
  */
 import { chromium } from 'playwright';
 
-const URL = process.argv[2] || "https://breakyoursolarcontract.com/blog/blue-raven-solar-complaints";
+const URL_ARG = process.argv[2] || "https://breakyoursolarcontract.com/blog/blue-raven-solar-complaints";
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ userAgent: "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36" });
 const page = await ctx.newPage();
@@ -18,20 +27,21 @@ const gaHits = [];
 page.on("request", req => {
   const u = req.url();
   if (u.includes("google-analytics.com") || u.includes("analytics.google.com") || u.includes("/g/collect")) {
-    gaHits.push({ method: req.method(), url: u.slice(0, 300), post: (req.postData() || "").slice(0, 400) });
+    gaHits.push({ method: req.method(), fullUrl: u, fullPost: req.postData() || "" });
   }
 });
 
-console.log(`Opening ${URL}\n`);
-await page.goto(URL, { waitUntil: "networkidle", timeout: 60000 });
+console.log(`Opening ${URL_ARG}\n`);
+await page.goto(URL_ARG, { waitUntil: "networkidle", timeout: 60000 });
 await page.waitForTimeout(5000); // let GA flush
 
 console.log(`=== network hits to Google Analytics: ${gaHits.length} ===`);
 for (const h of gaHits) {
-  console.log(`\n  ${h.method} ${h.url}`);
-  if (h.post) {
-    const params = h.post.split("&").slice(0, 25);
-    for (const p of params) console.log(`      ${p}`);
+  console.log(`\n  ${h.method} ${h.fullUrl.slice(0, 300)}`);
+  if (h.fullPost) {
+    for (const p of h.fullPost.split("&").slice(0, 25)) console.log(`      ${p}`);
+  } else {
+    console.log(`      (no POST body — params are in the URL)`);
   }
 }
 
@@ -51,7 +61,16 @@ console.log("\n=== VERDICT ===");
 if (gaHits.length === 0) {
   console.log("  NO request reached Google Analytics. Pageviews are NOT being recorded.");
 } else {
-  const hasPageView = gaHits.some(h => (h.post || "").includes("en=page_view"));
+  // `en` may be a URL param or a POST body param; check both, untruncated.
+  const hasPageView = gaHits.some(h =>
+    /[?&]en=page_view/.test(h.fullUrl) || /(^|&)en=page_view/.test(h.fullPost)
+  );
+  const hitIds = [...new Set(gaHits.flatMap(h => [
+    (h.fullUrl.match(/[?&]tid=([^&]+)/) || [])[1],
+    (h.fullPost.match(/(^|&)tid=([^&]+)/) || [])[2],
+  ]).filter(Boolean))];
   console.log(`  ${gaHits.length} request(s) reached Google Analytics.`);
+  console.log(`  measurement ID(s) seen: ${hitIds.join(", ") || "(none)"}`);
   console.log(`  an explicit page_view event was ${hasPageView ? "PRESENT" : "NOT FOUND"} in the payloads.`);
+  console.log(`  VERDICT: pageviews are ${hasPageView ? "BEING RECORDED" : "NOT being recorded"}.`);
 }
