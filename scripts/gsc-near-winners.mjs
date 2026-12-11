@@ -43,8 +43,23 @@ async function q(token, body) {
   return d.rows ?? [];
 }
 
-const START = '2026-09-01';   // 90-day window ending 22 Nov
-const END = '2026-11-22';
+/**
+ * Window is dynamic on purpose. A hardcoded window silently goes stale and the
+ * report starts describing a period nobody asked about. Search Console finalises
+ * data about 3 days behind, so the default end is 3 days ago.
+ *
+ * Usage:
+ *   node scripts/gsc-near-winners.mjs                 # last 90 days
+ *   node scripts/gsc-near-winners.mjs 2026-11-01 2026-12-10
+ */
+function isoDaysAgo(n) {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+const START = process.argv[2] || isoDaysAgo(90);
+const END = process.argv[3] || isoDaysAgo(3);
+console.log(`Window: ${START} .. ${END}  (${START === process.argv[2] ? 'explicit' : 'default last 90 days'})`);
 const token = await getToken();
 
 // Page-level totals
@@ -113,6 +128,11 @@ const totalP1Clicks = page1.reduce((s, r) => s + r.clicks, 0);
 console.log(`  ${page1.length} pages on page 1 lower half: ${totalP1Impr.toLocaleString()} impressions, ${totalP1Clicks} clicks`);
 console.log(`  At position 3 (~11% CTR): ${Math.round(totalP1Impr * 0.11)} clicks  (+${Math.round(totalP1Impr * 0.11) - totalP1Clicks})`);
 
-fs.writeFileSync('/home/ubuntu/solar-freedom-deliverables/seo-2026-11-24/near-winners.json',
-  JSON.stringify({ page2, page1, detail: Object.fromEntries(byPage) }, null, 2));
-console.log('\nSaved to near-winners.json');
+// Output folder is named for the run date and the window, so a later run cannot
+// silently overwrite an earlier report and leave a stale file looking current.
+const OUT_DIR = `/home/ubuntu/solar-freedom-deliverables/seo-near-winners-${END}`;
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const OUT_FILE = `${OUT_DIR}/near-winners.json`;
+fs.writeFileSync(OUT_FILE,
+  JSON.stringify({ window: { start: START, end: END }, page2, page1, detail: Object.fromEntries(byPage) }, null, 2));
+console.log(`\nSaved to ${OUT_FILE}`);
