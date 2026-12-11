@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { updateEsrAsset, addEsrLead, updateEsrLead, ESR_SEED_CONTACTS, getEsrDashboardState, moveEsrContact, seedThreads, updateEsrFollowUp, updateEsrLearning, appendEsrActivity } from "./esrDashboard";
-import { summarizeChannels, ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee, sortNacaExpansion } from "../shared/esrDashboard";
+import { readFileSync } from "node:fs";
+import { summarizeChannels, ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee, sortNacaExpansion, sortByCaseTaking, countCaseTaking } from "../shared/esrDashboard";
+import seed from "../shared/esrDashboardSeed.json";
+
+const seedCounts = seed.counts;
 
 describe("ESR AI Agent Dashboard seed", () => {
   it("covers 36 ranked firms, 17 buyers and the internal counsel record with unique ids", () => {
@@ -140,15 +144,75 @@ describe("NACA expansion category", () => {
     }
   });
 
-  it("ranks a Top 10 with acquisition-willingness ratings, sorted first", () => {
+  it("ranks a NACA Case-Taking Top 10, sorted first", () => {
     const top = naca.filter(c => c.priorityRank);
     expect(top.map(c => c.priorityRank).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    for (const c of top) {
-      expect(["high", "medium", "low"]).toContain(c.acquisitionWillingness?.rating);
-      expect(c.acquisitionWillingness?.rationale.length).toBeGreaterThan(20);
-    }
-    expect(naca.filter(c => !c.priorityRank).every(c => c.acquisitionWillingness == null)).toBe(true);
+    expect([...top].sort((a, b) => a.priorityRank! - b.priorityRank!).map(c => c.name)).toEqual([
+      "Law Office of Joseph A. George", "Kazerouni Law Group, APC", "Kimmel & Silverman, P.C.", "Auto Fraud Legal Center LLP", "Klein & Sheridan, LC",
+      "Golden & Cardona-Loya, LLP", "Frederick & Berler, LLC", "Bond Botes Sykstus & Tanner, P.C. (Bond & Botes Law Offices)", "Consumer Litigation Associates, PC", "Crosner Legal, P.C.",
+    ]);
     const sorted = sortNacaExpansion([...naca].reverse());
     expect(sorted.slice(0, 10).map(c => c.priorityRank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+});
+
+describe("Case Partners case-taking fit", () => {
+  const partners = ESR_SEED_CONTACTS.filter(c => c.column === "case_partners");
+  const byRank = [...partners].sort((a, b) => (a.caseTakingRank ?? 0) - (b.caseTakingRank ?? 0));
+
+  it("rates all 68 Case Partners with a fit, a rank 1..68 and a note", () => {
+    expect(ESR_SEED_CONTACTS).toHaveLength(85);
+    expect(partners).toHaveLength(68);
+    for (const c of partners) {
+      expect(["yes", "maybe", "no"]).toContain(c.caseTakingFit);
+      expect(c.caseTakingNote && c.caseTakingNote.length).toBeGreaterThan(10);
+    }
+    expect(byRank.map(c => c.caseTakingRank)).toEqual(Array.from({ length: 68 }, (_, i) => i + 1));
+    expect(byRank.slice(0, 17).every(c => c.caseTakingFit === "yes")).toBe(true);
+    expect(byRank.slice(17, 60).every(c => c.caseTakingFit === "maybe")).toBe(true);
+    expect(byRank.slice(60).every(c => c.caseTakingFit === "no")).toBe(true);
+    expect(ESR_SEED_CONTACTS.filter(c => c.column !== "case_partners").every(c => c.caseTakingFit == null)).toBe(true);
+  });
+
+  it("counts 17 Yes, 43 Maybe, 8 No and 60 plausible case-takers", () => {
+    expect(countCaseTaking(partners)).toEqual({ yes: 17, maybe: 43, no: 8, plausible: 60 });
+    expect((seedCounts as { caseTakingCounts: unknown }).caseTakingCounts).toEqual({ yes: 17, maybe: 43, no: 8, plausible: 60 });
+    expect(byRank.slice(60).map(c => c.name)).toEqual([
+      "Consumer Advocacy Law Group", "Stonegate Law, LLC (Dennis Donovan) - legal arm of The Stonegate Firm", "Dignity Law Group, APC", "Jacqueline A. Salcines, P.A.",
+      "Vargas Gonzalez Delombard, LLP", "Jacobson Phillips PLLC", "Normand PLLC", "Terrell Marshall Law Group PLLC",
+    ]);
+  });
+
+  it("puts Prevost, Kneupper & Covey, Covar, Bennett Legal and Energy Consumer Law Group in the top 5", () => {
+    expect(sortByCaseTaking([...partners].reverse()).slice(0, 5).map(c => c.name)).toEqual([
+      "Prevost Law Firm", "Kneupper & Covey PC", "Covar Law Group, P.A.", "Bennett Legal", "Energy Consumer Law Group",
+    ]);
+    expect(byRank[16].id).toBe("internal-rob");
+    expect(byRank[17].name).toBe("Law Office of Joseph A. George");
+  });
+
+  it("keeps acquisition-willingness framing out of Case Partners and NACA data", async () => {
+    const prev = process.env.DATABASE_URL;
+    delete process.env.DATABASE_URL;
+    try {
+      const state = await getEsrDashboardState();
+      for (const c of state.contacts.filter(c => c.column === "case_partners")) {
+        expect("acquisitionWillingness" in c).toBe(false);
+        expect(JSON.stringify(c)).not.toMatch(/Acquire:|acquisition willingness|acquisition-willingness/i);
+        expect(c.caseTakingNote ?? "").not.toMatch(/acquir|buyout|buy out/i);
+      }
+      expect(JSON.stringify(state.activity)).not.toMatch(/acquisition willingness/i);
+      expect(state.activity.some(a => a.message.includes("case-taking fit: of the 68 Case Partners, 17 Yes, 43 Maybe, 8 No"))).toBe(true);
+    } finally {
+      if (prev !== undefined) process.env.DATABASE_URL = prev;
+    }
+  });
+
+  it("renders Case-Taking Fit badges instead of Acquire badges in the dashboard UI", () => {
+    const ui = readFileSync(new URL("../client/src/pages/admin/EsrDashboard.tsx", import.meta.url), "utf8");
+    expect(ui).not.toMatch(/Acquire:|acquisitionWillingness|Acquisition willingness/);
+    expect(ui).toContain("Cases: ");
+    expect(ui).toContain("NACA Case Top 10 · #");
+    expect(ui).toContain("Case-taking fit:");
   });
 });

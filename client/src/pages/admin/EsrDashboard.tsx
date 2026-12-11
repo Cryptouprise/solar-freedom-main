@@ -21,7 +21,7 @@ import {
   Inbox, Loader2, Lock, Mail, MapPin, Phone, Plus, Search, Send, ShieldAlert,
 } from "lucide-react";
 import {
-  ESR_ACQUISITION_WILLINGNESS, sortNacaExpansion, type EsrWillingnessRating,
+  sortNacaExpansion, sortByCaseTaking, countCaseTaking, ESR_CASE_TAKING_FIT, type EsrCaseTakingFit,
   ESR_CATEGORIES, ESR_COLUMNS, ESR_OUTCOMES, ESR_PRODUCT_FIT, ESR_PRODUCT_LINES, ESR_STATUSES, ESR_TYPES,
   hasLowPublishedFee, ESR_ACQUISITION_SOURCES, ESR_LEAD_STAGES, summarizeChannels,
   type EsrAcquisitionSource, type EsrChannelSummary, type EsrLead, type EsrLeadStage,
@@ -56,10 +56,10 @@ const CATEGORY_STYLE: Record<EsrCategory, string> = {
   naca_expansion: "bg-teal-500/10 text-teal-300 border-teal-500/30",
   manual: "bg-slate-500/10 text-slate-300 border-slate-500/30",
 };
-const WILLINGNESS_STYLE: Record<EsrWillingnessRating, string> = {
-  high: "bg-emerald-500/15 text-emerald-200 border-emerald-500/40",
-  medium: "bg-amber-500/15 text-amber-200 border-amber-500/40",
-  low: "bg-slate-500/15 text-slate-300 border-slate-500/40",
+const CASE_FIT_STYLE: Record<EsrCaseTakingFit, string> = {
+  yes: "bg-emerald-500/15 text-emerald-200 border-emerald-500/40",
+  maybe: "bg-amber-500/15 text-amber-200 border-amber-500/40",
+  no: "bg-rose-500/10 text-rose-300 border-rose-500/30",
 };
 const OUTCOME_STYLE: Record<EsrOutcome, string> = {
   pending: "text-slate-300 border-slate-500/30",
@@ -80,12 +80,30 @@ function CategoryBadge({ c }: { c: EsrContact }) {
 }
 function PriorityBadge({ c }: { c: EsrContact }) {
   if (!c.priorityRank) return null;
-  return <Badge className="text-[10px] border bg-teal-500/15 text-teal-200 border-teal-500/40">NACA Top 10 · P{c.priorityRank}</Badge>;
+  return <Badge className="text-[10px] border bg-teal-500/15 text-teal-200 border-teal-500/40">NACA Case Top 10 · #{c.priorityRank}</Badge>;
 }
-function WillingnessBadge({ c }: { c: EsrContact }) {
-  const w = c.acquisitionWillingness;
-  if (!w) return null;
-  return <Badge title={w.rationale} className={"text-[10px] border " + WILLINGNESS_STYLE[w.rating]}>Acquire: {label(ESR_ACQUISITION_WILLINGNESS, w.rating)}</Badge>;
+function CaseFitBadge({ c }: { c: EsrContact }) {
+  if (!c.caseTakingFit) return null;
+  return <Badge title={c.caseTakingNote} className={"text-[10px] border " + CASE_FIT_STYLE[c.caseTakingFit]}>Cases: {label(ESR_CASE_TAKING_FIT, c.caseTakingFit)}</Badge>;
+}
+type CaseFitFilter = "all" | EsrCaseTakingFit;
+function CaseFitFilterButtons({ value, onChange, contacts }: { value: CaseFitFilter; onChange: (v: CaseFitFilter) => void; contacts: EsrContact[] }) {
+  const n = countCaseTaking(contacts);
+  const opts: { key: CaseFitFilter; text: string }[] = [
+    { key: "all", text: "All" },
+    { key: "yes", text: "Yes (" + n.yes + ")" },
+    { key: "maybe", text: "Maybe (" + n.maybe + ")" },
+    { key: "no", text: "No (" + n.no + ")" },
+  ];
+  return (
+    <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Case-taking fit filter">
+      <span className="text-[11px] text-gray-500 mr-1">Case-taking fit:</span>
+      {opts.map(o => (
+        <Button key={o.key} size="sm" variant="outline" onClick={() => onChange(o.key)}
+          className={"h-7 px-2 text-[11px] border-white/10 " + (value === o.key ? "bg-white/10 text-white" : "text-gray-400")}>{o.text}</Button>
+      ))}
+    </div>
+  );
 }
 function FeeFlag({ c }: { c: EsrContact }) {
   if (!hasLowPublishedFee(c)) return null;
@@ -184,18 +202,20 @@ export default function EsrDashboard() {
 
 function StatStrip({ data, counts }: { data: EsrDashboardState; counts: Record<EsrColumn, number> }) {
   const c = data.contacts;
+  const fit = countCaseTaking(c);
   const stats = [
     { label: "Tracked contacts", value: c.length },
     { label: "Nationwide partners", value: c.filter(x => x.category === "nationwide").length },
     { label: "Geo-bundled firms", value: c.filter(x => ["multi_state", "single_state", "single_city"].includes(x.category)).length },
     { label: "Buyer shortlist", value: c.filter(x => x.category === "buyer_shortlist").length },
     { label: "NACA expansion", value: c.filter(x => x.category === "naca_expansion").length },
+    { label: "Plausible case-takers (" + fit.yes + " Yes · " + fit.maybe + " Maybe)", value: fit.plausible },
     { label: "Outreach drafted", value: data.threads.filter(t => t.status === "drafted_not_sent").length },
     { label: "Fee < $2k", value: c.filter(hasLowPublishedFee).length },
     { label: "Follow-ups that worked", value: c.filter(x => x.followUp.outcome === "worked").length },
   ];
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
+    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-9 gap-2">
       {stats.map(s => (
         <div key={s.label} className="rounded-lg bg-[#111318] border border-white/5 p-3">
           <div className="text-xl font-semibold text-white">{s.value}</div>
@@ -211,7 +231,14 @@ function StatStrip({ data, counts }: { data: EsrDashboardState; counts: Record<E
 function PipelineBoard({ contacts, counts, onOpen, onMove }: { contacts: EsrContact[]; counts: Record<EsrColumn, number>; onOpen: (id: string) => void; onMove: (id: string, col: EsrColumn) => void }) {
   const [over, setOver] = useState<EsrColumn | null>(null);
   const [q, setQ] = useState("");
+  const [fitFilter, setFitFilter] = useState<CaseFitFilter>("all");
   const filtered = contacts.filter(c => !q || (c.name + " " + c.firm + " " + c.statesCovered).toLowerCase().includes(q.toLowerCase()));
+  // Case Partners: strictly by case-taking fit (Yes 1..17, Maybe 18..60, No 61..68).
+  const columnCards = (col: EsrColumn) => {
+    const list = filtered.filter(c => c.column === col);
+    if (col !== "case_partners") return list;
+    return sortByCaseTaking(list.filter(c => fitFilter === "all" || c.caseTakingFit === fitFilter));
+  };
   const onDrop = (e: DragEvent, col: EsrColumn) => {
     e.preventDefault(); setOver(null);
     const id = e.dataTransfer.getData("text/esr-contact");
@@ -224,6 +251,7 @@ function PipelineBoard({ contacts, counts, onOpen, onMove }: { contacts: EsrCont
         <Search className="w-4 h-4 text-gray-500 absolute left-2.5 top-2.5" />
         <Input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter cards…" className={fieldCls + " pl-8"} />
       </div>
+      <CaseFitFilterButtons value={fitFilter} onChange={setFitFilter} contacts={contacts} />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {ESR_COLUMNS.map((col, idx) => (
           <section
@@ -237,9 +265,9 @@ function PipelineBoard({ contacts, counts, onOpen, onMove }: { contacts: EsrCont
               <h2 className="text-white font-semibold text-sm">{col.label}</h2>
               <Badge className="bg-white/10 text-white border-white/10">{counts[col.key]}</Badge>
             </header>
-            <p className="text-[11px] text-gray-500 mb-3">{col.hint}</p>
+            <p className="text-[11px] text-gray-500 mb-3">{col.key === "case_partners" ? "Attorneys rated by case-taking fit (Yes / Maybe / No): can they take ESR solar-exit or consumer cases on a flat-fee or per-case basis? Sorted Yes → Maybe → No." : col.hint}</p>
             <div className="space-y-2 max-h-[70vh] overflow-y-auto pr-1">
-              {filtered.filter(c => c.column === col.key).map(c => (
+              {columnCards(col.key).map(c => (
                 <article
                   key={c.id}
                   draggable
@@ -248,17 +276,18 @@ function PipelineBoard({ contacts, counts, onOpen, onMove }: { contacts: EsrCont
                 >
                   <button type="button" onClick={() => onOpen(c.id)} className="text-left w-full">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm text-white font-medium leading-tight">{c.rank ? "#" + c.rank + " " : ""}{c.name}</span>
+                      <span className="text-sm text-white font-medium leading-tight">{c.column === "case_partners" && c.caseTakingRank ? "#" + c.caseTakingRank + " " : c.rank ? "#" + c.rank + " " : ""}{c.name}</span>
                       <span className={"text-[10px] px-1.5 py-0.5 rounded border shrink-0 " + OUTCOME_STYLE[c.followUp.outcome]}>{label(ESR_OUTCOMES, c.followUp.outcome)}</span>
                     </div>
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       <CategoryBadge c={c} />
                       <PriorityBadge c={c} />
-                      <WillingnessBadge c={c} />
+                      <CaseFitBadge c={c} />
                       <FeeFlag c={c} />
                       {c.status === "avoid" && <Badge className="text-[10px] border bg-rose-500/10 text-rose-300 border-rose-500/30">Avoid</Badge>}
                       {c.status === "outreach_drafted" && <Badge className="text-[10px] border bg-sky-500/10 text-sky-300 border-sky-500/30">Drafted, not sent</Badge>}
                     </div>
+                    {c.column === "case_partners" && c.caseTakingNote && <p className="text-[11px] text-gray-400 mt-1.5 line-clamp-2">{c.caseTakingNote}</p>}
                     {c.followUp.nextAction && <p className="text-[11px] text-gray-500 mt-1.5 line-clamp-2">Next: {c.followUp.nextAction}</p>}
                   </button>
                   <div className="flex gap-1 mt-2">
@@ -281,14 +310,19 @@ function IntelStore({ contacts, onOpen, onAdd }: { contacts: EsrContact[]; onOpe
   const [col, setCol] = useState<"all" | EsrColumn>("all");
   const [cat, setCat] = useState<"all" | EsrCategory>("all");
   const [feeOnly, setFeeOnly] = useState(false);
+  const [fitFilter, setFitFilter] = useState<CaseFitFilter>("all");
   const matched = contacts.filter(c =>
     (col === "all" || c.column === col) &&
     (cat === "all" || c.category === cat) &&
+    (fitFilter === "all" || c.caseTakingFit === fitFilter) &&
     (!feeOnly || hasLowPublishedFee(c)) &&
     (!q || [c.name, c.firm, c.statesCovered, c.hq, c.email, c.capacitySignals, c.intel, c.publishedFees].join(" ").toLowerCase().includes(q.toLowerCase())),
   );
-  // NACA expansion: Top 10 priority firms first, then the rest.
-  const rows = [...matched.filter(c => c.category !== "naca_expansion"), ...sortNacaExpansion(matched.filter(c => c.category === "naca_expansion"))];
+  // Case Partners / NACA views: strictly by case-taking rank. Otherwise NACA expansion sits after the rest, Case-Taking Top 10 first.
+  const caseView = col === "case_partners" || cat === "naca_expansion" || fitFilter !== "all";
+  const rows = caseView
+    ? sortByCaseTaking(matched)
+    : [...matched.filter(c => c.category !== "naca_expansion"), ...sortNacaExpansion(matched.filter(c => c.category === "naca_expansion"))];
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2 items-center">
@@ -305,6 +339,7 @@ function IntelStore({ contacts, onOpen, onAdd }: { contacts: EsrContact[]; onOpe
           {ESR_CATEGORIES.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
         </select>
         <Button size="sm" variant="outline" className={"h-9 border-teal-500/40 text-xs " + (cat === "naca_expansion" ? "bg-teal-500/20 text-teal-100" : "text-teal-300")} onClick={() => setCat(cat === "naca_expansion" ? "all" : "naca_expansion")}>NACA expansion</Button>
+        <CaseFitFilterButtons value={fitFilter} onChange={setFitFilter} contacts={contacts} />
         <label className="flex items-center gap-1.5 text-xs text-gray-300">
           <input type="checkbox" checked={feeOnly} onChange={e => setFeeOnly(e.target.checked)} /> Published fee &lt; $2,000
         </label>
@@ -319,9 +354,9 @@ function IntelStore({ contacts, onOpen, onAdd }: { contacts: EsrContact[]; onOpe
           <tbody>
             {rows.map(c => (
               <tr key={c.id} onClick={() => onOpen(c.id)} className="border-t border-white/5 hover:bg-white/[0.03] cursor-pointer align-top">
-                <td className="px-3 py-2 text-gray-500">{c.rank ?? (c.priorityRank ? "P" + c.priorityRank : "—")}</td>
+                <td className="px-3 py-2 text-gray-500">{caseView && c.caseTakingRank ? c.caseTakingRank : c.rank ?? (c.priorityRank ? "#" + c.priorityRank : "—")}</td>
                 <td className="px-3 py-2"><div className="text-white">{c.name}</div><div className="text-[11px] text-gray-500">{c.primaryAttorney ? c.primaryAttorney + " · " : ""}{label(ESR_TYPES, c.type)}</div></td>
-                <td className="px-3 py-2"><div className="flex flex-wrap gap-1"><CategoryBadge c={c} /><PriorityBadge c={c} /><WillingnessBadge c={c} /></div></td>
+                <td className="px-3 py-2"><div className="flex flex-wrap gap-1"><CategoryBadge c={c} /><PriorityBadge c={c} /><CaseFitBadge c={c} /></div></td>
                 <td className="px-3 py-2 text-gray-300 whitespace-nowrap">{label(ESR_COLUMNS, c.column)}</td>
                 <td className="px-3 py-2 text-gray-400 text-xs max-w-[260px]"><span className="line-clamp-2">{c.statesCovered || "—"}</span></td>
                 <td className="px-3 py-2 text-xs max-w-[200px]"><div className="flex flex-col gap-1"><span className="text-gray-300 line-clamp-2">{c.publishedFees || "Not published"}</span><FeeFlag c={c} /></div></td>
@@ -530,12 +565,12 @@ function ContactBody({ contact: c, contacts, threads, onMove, onOpenThread, onOp
   return (
     <>
       <SheetHeader>
-        <SheetTitle className="text-white">{c.rank ? "#" + c.rank + " " : ""}{c.name}</SheetTitle>
+        <SheetTitle className="text-white">{c.column === "case_partners" && c.caseTakingRank ? "#" + c.caseTakingRank + " " : c.rank ? "#" + c.rank + " " : ""}{c.name}</SheetTitle>
         <SheetDescription className="text-gray-400">{c.firm}</SheetDescription>
       </SheetHeader>
       <div className="px-4 pb-6 space-y-3">
         <div className="flex flex-wrap gap-1.5 items-center">
-          <CategoryBadge c={c} /><PriorityBadge c={c} /><WillingnessBadge c={c} /><FeeFlag c={c} />
+          <CategoryBadge c={c} /><PriorityBadge c={c} /><CaseFitBadge c={c} /><FeeFlag c={c} />
           <Badge className="text-[10px] border border-white/10 bg-white/5 text-gray-300">{label(ESR_STATUSES, c.status)}</Badge>
           <select className={selectCls + " ml-auto h-8"} value={c.column} onChange={e => onMove(c.id, e.target.value as EsrColumn)}>
             {ESR_COLUMNS.map(col => <option key={col.key} value={col.key}>Column: {col.label}</option>)}
@@ -606,7 +641,8 @@ function ContactBody({ contact: c, contacts, threads, onMove, onOpenThread, onOp
             {c.primaryAttorney && <Row k="NACA member">{c.primaryAttorney}</Row>}
             {c.nacaProofUrl && <Row k="NACA proof"><a className="text-amber-300" href={c.nacaProofUrl} target="_blank" rel="noreferrer">{c.nacaProofUrl}</a></Row>}
             {c.practiceFocus && <Row k="Practice focus">{c.practiceFocus}</Row>}
-            {c.acquisitionWillingness && <Row k="Acquisition willingness"><span className="text-white">{label(ESR_ACQUISITION_WILLINGNESS, c.acquisitionWillingness.rating)}</span>{c.priorityRank ? " (Top 10, P" + c.priorityRank + ")" : ""}: {c.acquisitionWillingness.rationale}<br /><span className="text-gray-400">Size: {c.acquisitionWillingness.attorneyCount || "not verified"} · Growth: {c.acquisitionWillingness.growthSignals} · Footprint: {c.acquisitionWillingness.multiStateFootprint}</span></Row>}
+            {c.caseTakingFit && <Row k="Case-taking fit"><span className="text-white">{label(ESR_CASE_TAKING_FIT, c.caseTakingFit)}</span>{c.caseTakingRank ? " (case-taking rank #" + c.caseTakingRank + " of 68)" : ""}{c.caseTakingNote ? ": " + c.caseTakingNote : ""}</Row>}
+            {c.sizeSignal && <Row k="Size signal">{c.sizeSignal}</Row>}
             {c.viability && <Row k="Viability">{c.viability}</Row>}
             {c.intel && <Row k="Intel">{c.intel}</Row>}
             {c.risks && <Row k="Risks"><AlertTriangle className="w-3 h-3 inline mr-1 text-amber-400" />{c.risks}</Row>}

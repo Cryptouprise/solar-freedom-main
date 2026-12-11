@@ -138,37 +138,47 @@ export type EsrContact = {
   primaryAttorney?: string;
   practiceFocus?: string;
   sizeSignal?: string;
-  /** NACA expansion only: 1..10 for the Top 10 priority firms, null otherwise. */
+  /** NACA expansion only: 1..10 for the NACA Case-Taking Top 10, null otherwise. */
   priorityRank?: number | null;
-  acquisitionWillingness?: EsrAcquisitionWillingness | null;
+  /** Case Partners only: can this firm plausibly take ESR solar-exit / consumer cases (flat-fee or per-case)? */
+  caseTakingFit?: EsrCaseTakingFit;
+  /** Case Partners only: 1..68, strictly Yes (1..17), Maybe (18..60), No (61..68). */
+  caseTakingRank?: number | null;
+  /** Case Partners only: one-line case-taking rationale. */
+  caseTakingNote?: string;
 };
 
-export const ESR_ACQUISITION_WILLINGNESS = [
-  { key: "high", label: "High" },
-  { key: "medium", label: "Medium" },
-  { key: "low", label: "Low" },
+export type EsrCaseTakingFit = "yes" | "maybe" | "no";
+
+export const ESR_CASE_TAKING_FIT = [
+  { key: "yes", label: "Yes" },
+  { key: "maybe", label: "Maybe" },
+  { key: "no", label: "No" },
 ] as const;
-export type EsrWillingnessRating = (typeof ESR_ACQUISITION_WILLINGNESS)[number]["key"];
 
 /**
- * Likely willingness to eventually acquire Elite's case volume or company.
- * Law firms generally cannot own a non-law company or share fees with one
- * (ABA Rule 5.4) outside Arizona ABS, so "acquire" usually means buying volume,
- * lead-gen, software, or assets rather than equity.
+ * Case-taking fit: whether a Case Partner firm can plausibly accept solar-exit or
+ * consumer-protection cases from Elite Solar Recovery on a flat-fee or per-case basis.
  */
-export type EsrAcquisitionWillingness = {
-  rating: EsrWillingnessRating;
-  rationale: string;
-  attorneyCount: string;
-  growthSignals: string;
-  multiStateFootprint: string;
-};
-
-/** NACA expansion contacts, Top 10 priority firms first (by priorityRank), then the rest in seed order. */
-export function sortNacaExpansion<T extends Pick<EsrContact, "priorityRank">>(rows: T[]): T[] {
+export function sortByCaseTaking<T extends Pick<EsrContact, "caseTakingRank">>(rows: T[]): T[] {
   return rows
     .map((c, i) => ({ c, i }))
-    .sort((a, b) => (a.c.priorityRank ?? 1e9) - (b.c.priorityRank ?? 1e9) || a.i - b.i)
+    .sort((a, b) => (a.c.caseTakingRank ?? 1e9) - (b.c.caseTakingRank ?? 1e9) || a.i - b.i)
+    .map(x => x.c);
+}
+
+export function countCaseTaking(rows: Pick<EsrContact, "caseTakingFit">[]) {
+  const yes = rows.filter(c => c.caseTakingFit === "yes").length;
+  const maybe = rows.filter(c => c.caseTakingFit === "maybe").length;
+  const no = rows.filter(c => c.caseTakingFit === "no").length;
+  return { yes, maybe, no, plausible: yes + maybe };
+}
+
+/** NACA expansion contacts, NACA Case-Taking Top 10 first (by priorityRank), then the rest by case-taking rank. */
+export function sortNacaExpansion<T extends Pick<EsrContact, "priorityRank" | "caseTakingRank">>(rows: T[]): T[] {
+  return rows
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => (a.c.priorityRank ?? 1e9) - (b.c.priorityRank ?? 1e9) || (a.c.caseTakingRank ?? 1e9) - (b.c.caseTakingRank ?? 1e9) || a.i - b.i)
     .map(x => x.c);
 }
 

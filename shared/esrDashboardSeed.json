@@ -9,7 +9,13 @@
     "singleCity": 2,
     "buyers": 17,
     "internal": 1,
-    "nacaExpansion": 31
+    "nacaExpansion": 31,
+    "caseTakingCounts": {
+      "yes": 17,
+      "maybe": 43,
+      "no": 8,
+      "plausible": 60
+    }
   },
   "contacts": [
     {
@@ -60,7 +66,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 1,
+      "caseTakingNote": "Solar-only volume leader (~2,100 solar cases/yr) with mass-arbitration lender playbook (loan deals only)."
     },
     {
       "id": "firm-02",
@@ -110,7 +119,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 2,
+      "caseTakingNote": "Proven FTC Holder Rule & consumer arbitration wins against solar lenders across 7 licensed states."
     },
     {
       "id": "firm-03",
@@ -160,7 +172,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 3,
+      "caseTakingNote": "Exclusively represents homeowners in residential solar disputes (flat-fee / retainer model)."
     },
     {
       "id": "firm-04",
@@ -208,7 +223,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 19,
+      "caseTakingNote": "Elite homeowner-side consumer-protection firm with solar cases in NJ, FL, MD, CA, but likely selective (fraud/forgery/FCRA angles)."
     },
     {
       "id": "firm-05",
@@ -256,7 +274,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 4,
+      "caseTakingNote": "Strongest Texas trial brand with lender-specific solar-financing intake (GoodLeap, Sunlight, EverBright)."
     },
     {
       "id": "firm-06",
@@ -306,7 +327,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 6,
+      "caseTakingNote": "Single-purpose flat-fee solar-cancellation shop in Arizona."
     },
     {
       "id": "firm-07",
@@ -354,7 +378,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 7,
+      "caseTakingNote": "~20 attorneys across 5 Texas offices with recent solar fraud / DTPA results."
     },
     {
       "id": "firm-08",
@@ -405,7 +432,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 5,
+      "caseTakingNote": "Dedicated homeowner-side solar brand claiming nationwide reach (FL & DC licensed)."
     },
     {
       "id": "firm-09",
@@ -453,7 +483,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 9,
+      "caseTakingNote": "California solar-cancellation boutique with Spanish-language intake for door-to-door markets."
     },
     {
       "id": "firm-10",
@@ -501,7 +534,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 10,
+      "caseTakingNote": "Dedicated California solar consumer-protection practice naming lender/installer defendants."
     },
     {
       "id": "firm-11",
@@ -549,7 +585,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 11,
+      "caseTakingNote": "Two-attorney Texas trial boutique with dedicated solar-fraud brand."
     },
     {
       "id": "firm-12",
@@ -597,7 +636,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 12,
+      "caseTakingNote": "Proven New Jersey jury verdict against Trinity Solar under NJ Consumer Fraud Act."
     },
     {
       "id": "firm-13",
@@ -645,7 +687,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 8,
+      "caseTakingNote": "Covers AZ, NM, and UT (ESR's home base) with an active $1,000 initial lawsuit filing promo."
     },
     {
       "id": "firm-14",
@@ -693,7 +738,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 14,
+      "caseTakingNote": "Established Maryland consumer-protection firm taking homeowner solar disputes."
     },
     {
       "id": "firm-15",
@@ -741,7 +789,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 13,
+      "caseTakingNote": "Flat-fee South Carolina homeowner exit-style firm (NACA member)."
     },
     {
       "id": "firm-16",
@@ -789,7 +840,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 15,
+      "caseTakingNote": "Only New Mexico consumer attorney found publicly suing solar companies for homeowners."
     },
     {
       "id": "firm-17",
@@ -837,7 +891,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 26,
+      "caseTakingNote": "Only Colorado firm found publicly engaging homeowner solar disputes; founded 2024, two attorneys, solar not core."
     },
     {
       "id": "firm-18",
@@ -885,7 +942,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 65,
+      "caseTakingNote": "Class-action / defect model, not individual contract exits."
     },
     {
       "id": "firm-19",
@@ -933,7 +993,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 61,
+      "caseTakingNote": "Direct competitor (SCRC) with active federal lender lawsuits."
     },
     {
       "id": "firm-20",
@@ -981,7 +1044,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 27,
+      "caseTakingNote": "Only Indiana solar-litigation page found (Pink Energy / Holder Rule); narrow and small, needs a verification call."
     },
     {
       "id": "firm-21",
@@ -1029,7 +1095,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 34,
+      "caseTakingNote": "Only Mississippi / Deep South solar-fraud page found; solo, no proof of solar volume."
     },
     {
       "id": "firm-22",
@@ -1077,7 +1146,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 31,
+      "caseTakingNote": "Only Oklahoma firm with a homeowner-side solar page; generalist consumer-fraud firm, capacity unknown."
     },
     {
       "id": "firm-23",
@@ -1125,7 +1197,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 35,
+      "caseTakingNote": "Missouri solar-cancellation page behind a solo business lawyer; a few MO/TX files at most."
     },
     {
       "id": "firm-24",
@@ -1173,7 +1248,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 28,
+      "caseTakingNote": "Florida firm with a homeowner solar-dispute page (dealer fees, cancellation-notice claims); size and results unverified."
     },
     {
       "id": "firm-25",
@@ -1221,7 +1299,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 36,
+      "caseTakingNote": "Best-reputation California consumer firm on the list, but selective and runs its own intake."
     },
     {
       "id": "firm-26",
@@ -1269,7 +1350,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 37,
+      "caseTakingNote": "Large California firm (24-26 lawyers) running a Sunrun/Vivint solar campaign; mostly employment/class work."
     },
     {
       "id": "firm-27",
@@ -1317,7 +1401,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 64,
+      "caseTakingNote": "Core practice is high-net-worth real estate, not volume consumer cases."
     },
     {
       "id": "firm-28",
@@ -1367,7 +1454,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 33,
+      "caseTakingNote": "Named legal side of a non-law exit company; core practice is business litigation, solar track record unverified."
     },
     {
       "id": "firm-29",
@@ -1415,7 +1505,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 32,
+      "caseTakingNote": "California firm focused on solar consumer arbitration and UCC lien removal; non-law operator behind the site, diligence first."
     },
     {
       "id": "firm-30",
@@ -1463,7 +1556,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 62,
+      "caseTakingNote": "Direct competitor with active developer lawsuits."
     },
     {
       "id": "firm-31",
@@ -1511,7 +1607,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 63,
+      "caseTakingNote": "Explicitly states it does not accept intermediary referrals."
     },
     {
       "id": "firm-32",
@@ -1559,7 +1658,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 29,
+      "caseTakingNote": "Only Oregon homeowner-side firm found with a filed solar-loan case; small and Oregon only."
     },
     {
       "id": "firm-33",
@@ -1607,7 +1709,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 30,
+      "caseTakingNote": "California consumer lawyer with a Spanish-language solar-fraud page; solar is a side line, small capacity."
     },
     {
       "id": "firm-34",
@@ -1655,7 +1760,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 66,
+      "caseTakingNote": "Class-action counsel only."
     },
     {
       "id": "firm-35",
@@ -1703,7 +1811,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "no",
+      "caseTakingRank": 67,
+      "caseTakingNote": "Class-action counsel only."
     },
     {
       "id": "firm-36",
@@ -1751,7 +1862,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 16,
+      "caseTakingNote": "Dedicated Minnesota statewide solar page covering rescission and FTC Holder Rule unwinds."
     },
     {
       "id": "buyer-01",
@@ -2625,7 +2739,10 @@
           "leads_150": "unknown"
         },
         "notes": ""
-      }
+      },
+      "caseTakingFit": "yes",
+      "caseTakingRank": 17,
+      "caseTakingNote": "Current internal counsel (UT, TX + liberal states); already handles Elite files, needs direct-client structure."
     },
     {
       "id": "naca-01",
@@ -2678,14 +2795,10 @@
       "primaryAttorney": "Abbas Kazerounian",
       "practiceFocus": "Nationwide consumer protection: auto/financing fraud, sales fraud, class actions, TCPA/FCRA",
       "sizeSignal": "~23 attorneys listed on kazlg.com/attorneys (9 partners incl. 2 founders, associates, of counsel); offices in 10 states incl. St. George UT and Phoenix AZ",
-      "priorityRank": 1,
-      "acquisitionWillingness": {
-        "rating": "high",
-        "rationale": "Largest verified footprint (~23 attorneys, offices in 10 states incl. UT, AZ, NV, TX) and nationwide consumer-protection intake; best able to absorb ESR volume through flat marketing/lead or software fees. Buying ESR itself would need an Arizona ABS structure (Rule 5.4); it does have a Phoenix office.",
-        "attorneyCount": "~23 attorneys listed on kazlg.com/attorneys (9 partners incl. 2 founders, associates, of counsel); offices in 10 states incl. St. George UT and Phoenix AZ",
-        "growthSignals": "Office list spans 10 states; no dated expansion announcement verified",
-        "multiStateFootprint": "CA, AZ, UT, NV, MN, IL, TX, WA, NY, NJ (office list on kazlg.com); NACA license list: CA, CO, IL, TX"
-      }
+      "priorityRank": 2,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 20,
+      "caseTakingNote": "~23 attorneys, offices in 10 states incl. UT, AZ, NV, TX; nationwide consumer financing/sales-fraud intake, not yet solar-branded."
     },
     {
       "id": "naca-02",
@@ -2738,14 +2851,10 @@
       "primaryAttorney": "Zachary Crosner",
       "practiceFocus": "Consumer class actions, auto/sales fraud, lemon law",
       "sizeSignal": "20+ names on crosnerlegal.com attorneys page (attorneys and staff not separated); offices in CA, WA, IL, OR",
-      "priorityRank": 3,
-      "acquisitionWillingness": {
-        "rating": "medium",
-        "rationale": "20+ person team in 4 states, but a class-action model; more likely to want pooled lender claims than one-off exits.",
-        "attorneyCount": "20+ names on crosnerlegal.com attorneys page (attorneys and staff not separated); offices in CA, WA, IL, OR",
-        "growthSignals": "Offices in CA, WA, IL, OR; no dated expansion found",
-        "multiStateFootprint": "CA, WA, IL, OR (office addresses on crosnerlegal.com)"
-      }
+      "priorityRank": 10,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 38,
+      "caseTakingNote": "Consumer fraud, lemon law and class actions across CA/WA/IL/OR offices; class-action lean."
     },
     {
       "id": "naca-03",
@@ -2798,14 +2907,10 @@
       "primaryAttorney": "Robert Silverman",
       "practiceFocus": "Lemon law, auto fraud, consumer class actions (1-800-LEMON-LAW brand)",
       "sizeSignal": "11 attorneys and six fully staffed offices (lemonlaw.com)",
-      "priorityRank": 2,
-      "acquisitionWillingness": {
-        "rating": "high",
-        "rationale": "11 attorneys, six offices and the 1-800-LEMON-LAW intake brand show a firm built to buy marketing and process volume; fit is flat-fee case flow or intake tech, not equity (Rule 5.4).",
-        "attorneyCount": "11 attorneys and six fully staffed offices (lemonlaw.com)",
-        "growthSignals": "National 1-800-LEMON-LAW intake brand; no dated expansion found",
-        "multiStateFootprint": "NJ, NY, PA (NACA licenses); six offices per lemonlaw.com"
-      }
+      "priorityRank": 3,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 21,
+      "caseTakingNote": "NJ/NY/PA, 11 attorneys, six offices and high-volume 1-800-LEMON-LAW consumer intake; not yet solar-branded."
     },
     {
       "id": "naca-04",
@@ -2858,14 +2963,10 @@
       "primaryAttorney": "Ronald Sykstus",
       "practiceFocus": "Consumer bankruptcy and consumer protection, auto, sales fraud",
       "sizeSignal": "~21 attorneys listed across Alabama and Mississippi offices; site says the firm grew into 19 offices in 4 states",
-      "priorityRank": 4,
-      "acquisitionWillingness": {
-        "rating": "medium",
-        "rationale": "~21 attorneys and a multi-office network built on high-volume consumer intake, but bankruptcy-first and in low-solar states (AL, MS).",
-        "attorneyCount": "~21 attorneys listed across Alabama and Mississippi offices; site says the firm grew into 19 offices in 4 states",
-        "growthSignals": "Site says the firm grew into 19 offices in 4 states",
-        "multiStateFootprint": "AL, MS offices; NACA licenses AL, IL"
-      }
+      "priorityRank": 8,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 39,
+      "caseTakingNote": "~21 attorneys with high-volume consumer intake in AL/MS; bankruptcy-first, low-solar states."
     },
     {
       "id": "naca-05",
@@ -2918,14 +3019,10 @@
       "primaryAttorney": "Toby Marshall",
       "practiceFocus": "Consumer class actions, consumer protection, FCRA, TCPA",
       "sizeSignal": "12+ attorneys on terrellmarshall.com profiles page (6 members + associates)",
-      "priorityRank": 8,
-      "acquisitionWillingness": {
-        "rating": "low",
-        "rationale": "12+ attorney class-action and complex-litigation shop; selective, not a volume buyer.",
-        "attorneyCount": "12+ attorneys on terrellmarshall.com profiles page (6 members + associates)",
-        "growthSignals": "None found",
-        "multiStateFootprint": "WA"
-      }
+      "priorityRank": null,
+      "caseTakingFit": "no",
+      "caseTakingRank": 68,
+      "caseTakingNote": "Selective complex class-action shop, not individual case-taking."
     },
     {
       "id": "naca-06",
@@ -2978,14 +3075,10 @@
       "primaryAttorney": "Daniel Edelman",
       "practiceFocus": "Consumer protection, auto financing fraud, sales fraud, class actions",
       "sizeSignal": "9 attorneys; site claims $500M recovered for consumers",
-      "priorityRank": 9,
-      "acquisitionWillingness": {
-        "rating": "low",
-        "rationale": "9 attorneys and a long consumer class-action record, but single-state (IL) and selective.",
-        "attorneyCount": "9 attorneys; site claims $500M recovered for consumers",
-        "growthSignals": "None found",
-        "multiStateFootprint": "IL"
-      }
+      "priorityRank": null,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 40,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer protection, auto financing fraud, sales fraud, class actions; IL; not yet solar-branded."
     },
     {
       "id": "naca-07",
@@ -3038,14 +3131,10 @@
       "primaryAttorney": "Leonard Bennett",
       "practiceFocus": "FCRA, auto, financing and sales fraud, class actions; runs a co-counsel coordination page",
       "sizeSignal": "7 attorneys listed in site team menu; 3 Virginia offices",
-      "priorityRank": 5,
-      "acquisitionWillingness": {
-        "rating": "medium",
-        "rationale": "7 attorneys, 3 VA offices and a public co-counsel coordination program; FCRA-heavy, so solar would be a new line.",
-        "attorneyCount": "7 attorneys listed in site team menu; 3 Virginia offices",
-        "growthSignals": "Co-counsel coordination program; no expansion found",
-        "multiStateFootprint": "VA (offices: Newport News, Richmond, Harrisonburg)"
-      }
+      "priorityRank": 9,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 41,
+      "caseTakingNote": "7 attorneys, 3 VA offices and a public co-counsel program; FCRA-heavy, so solar would be a new line."
     },
     {
       "id": "naca-08",
@@ -3098,14 +3187,10 @@
       "primaryAttorney": "Gregory Babbitt",
       "practiceFocus": "Auto dealer fraud, lemon law, auto financing fraud, class actions",
       "sizeSignal": "8 names on the Attorneys page (Hawk Barry, Gregory Babbitt, Josh Green, and others)",
-      "priorityRank": 6,
-      "acquisitionWillingness": {
-        "rating": "medium",
-        "rationale": "Dealer-fraud and auto-finance practice in CA and AZ is the closest analog to solar loan fraud; mid-size team.",
-        "attorneyCount": "8 names on the Attorneys page (Hawk Barry, Gregory Babbitt, Josh Green, and others)",
-        "growthSignals": "None found",
-        "multiStateFootprint": "CA, AZ"
-      }
+      "priorityRank": 4,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 22,
+      "caseTakingNote": "CA/AZ dealer and auto-finance fraud practice, the closest playbook match to solar-loan fraud; not yet solar-branded."
     },
     {
       "id": "naca-09",
@@ -3158,14 +3243,10 @@
       "primaryAttorney": "Benjamin Sheridan",
       "practiceFocus": "Consumer protection only: auto fraud, lemon law, home improvement and construction disputes",
       "sizeSignal": "3 attorneys; offices in 3 states (2 NC locations: Cary and Fayetteville)",
-      "priorityRank": 7,
-      "acquisitionWillingness": {
-        "rating": "medium",
-        "rationale": "Consumer-only firm across 3 states with home-improvement/construction dispute work; only 3 attorneys, so volume capacity is limited.",
-        "attorneyCount": "3 attorneys; offices in 3 states (2 NC locations: Cary and Fayetteville)",
-        "growthSignals": "Offices in 3 states (2 NC locations); no dated expansion found",
-        "multiStateFootprint": "WV, NC, WA"
-      }
+      "priorityRank": 5,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 23,
+      "caseTakingNote": "Consumer-only firm in WV/NC/WA handling home-improvement and construction disputes; 3 attorneys, small capacity."
     },
     {
       "id": "naca-10",
@@ -3218,14 +3299,10 @@
       "primaryAttorney": "Elizabeth Wells (Managing Partner)",
       "practiceFocus": "Ohio lemon law, auto fraud, consumer sales practices",
       "sizeSignal": "3 active attorneys (Wells, Matte, Smith); founder Ronald Burdge listed as retired",
-      "priorityRank": 10,
-      "acquisitionWillingness": {
-        "rating": "low",
-        "rationale": "3 active attorneys; lemon-law practice with little capacity to buy volume despite 4 state licenses.",
-        "attorneyCount": "3 active attorneys (Wells, Matte, Smith); founder Ronald Burdge listed as retired",
-        "growthSignals": "None found",
-        "multiStateFootprint": "OH, KY, IN, IA (NACA licenses)"
-      }
+      "priorityRank": null,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 42,
+      "caseTakingNote": "NACA consumer-protection firm: Ohio lemon law, auto fraud, consumer sales practices; OH, KY, IN, IA; not yet solar-branded."
     },
     {
       "id": "naca-11",
@@ -3279,7 +3356,9 @@
       "practiceFocus": "Auto fraud, FCRA, FDCPA, class actions",
       "sizeSignal": "3+ attorneys (Skaar, Feagle, Holcombe, plus a senior associate); Woodstock and Tucker offices",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 43,
+      "caseTakingNote": "NACA consumer-protection firm: Auto fraud, FCRA, FDCPA, class actions; GA; not yet solar-branded."
     },
     {
       "id": "naca-12",
@@ -3333,7 +3412,9 @@
       "practiceFocus": "Consumer protection: financing and sales fraud, auto, class actions, identity theft",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 44,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer protection: financing and sales fraud, auto, class actions, identity theft; NY, NJ; not yet solar-branded."
     },
     {
       "id": "naca-13",
@@ -3387,7 +3468,9 @@
       "practiceFocus": "Consumer rights: auto, financing and sales fraud, lemon law, class actions",
       "sizeSignal": "2+ named attorneys (Larry Smith, David Marco)",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 45,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer rights: auto, financing and sales fraud, lemon law, class actions; IL; not yet solar-branded."
     },
     {
       "id": "naca-14",
@@ -3441,7 +3524,9 @@
       "practiceFocus": "Consumer protection, auto, class actions, FCRA, FDCPA",
       "sizeSignal": "Family-run firm (site); headcount not verified",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 46,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer protection, auto, class actions, FCRA, FDCPA; MN; not yet solar-branded."
     },
     {
       "id": "naca-15",
@@ -3494,8 +3579,10 @@
       "primaryAttorney": "Ronald Frederick",
       "practiceFocus": "Auto fraud, lemon law, financing and sales fraud, home improvement",
       "sizeSignal": "",
-      "priorityRank": null,
-      "acquisitionWillingness": null
+      "priorityRank": 7,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 25,
+      "caseTakingNote": "Ohio firm handling financing and sales fraud, lemon law and home-improvement disputes."
     },
     {
       "id": "naca-16",
@@ -3549,7 +3636,9 @@
       "practiceFocus": "Consumer class actions, auto, financing and sales fraud, lemon law; NACA board member",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 47,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer class actions, auto, financing and sales fraud, lemon law; NACA board member; NY, NJ, CA; not yet solar-branded."
     },
     {
       "id": "naca-17",
@@ -3603,7 +3692,9 @@
       "practiceFocus": "Auto fraud, lemon law, financing fraud, class actions",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 48,
+      "caseTakingNote": "NACA consumer-protection firm: Auto fraud, lemon law, financing fraud, class actions; MN, AZ; not yet solar-branded."
     },
     {
       "id": "naca-18",
@@ -3657,7 +3748,9 @@
       "practiceFocus": "NJ Consumer Fraud Act cases, auto fraud, financing fraud, class actions",
       "sizeSignal": "Two attorneys (site)",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 49,
+      "caseTakingNote": "NACA consumer-protection firm: NJ Consumer Fraud Act cases, auto fraud, financing fraud, class actions; NJ; not yet solar-branded."
     },
     {
       "id": "naca-19",
@@ -3711,7 +3804,9 @@
       "practiceFocus": "Auto fraud, financing and sales fraud, class actions; NACA Missouri State Chair",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 50,
+      "caseTakingNote": "NACA consumer-protection firm: Auto fraud, financing and sales fraud, class actions; NACA Missouri State Chair; MO, KS; not yet solar-branded."
     },
     {
       "id": "naca-20",
@@ -3765,7 +3860,9 @@
       "practiceFocus": "Auto dealer fraud, lemon law, financing fraud",
       "sizeSignal": "2 named partners in firm name",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 51,
+      "caseTakingNote": "NACA consumer-protection firm: Auto dealer fraud, lemon law, financing fraud; OR; not yet solar-branded."
     },
     {
       "id": "naca-21",
@@ -3819,7 +3916,9 @@
       "practiceFocus": "NC lemon law, auto fraud, financing and sales fraud",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 52,
+      "caseTakingNote": "NACA consumer-protection firm: NC lemon law, auto fraud, financing and sales fraud; NC; not yet solar-branded."
     },
     {
       "id": "naca-22",
@@ -3873,7 +3972,9 @@
       "practiceFocus": "Lemon law, auto dealer fraud and auto finance, bank fraud, elder financial abuse",
       "sizeSignal": "Site says offices throughout California",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 53,
+      "caseTakingNote": "NACA consumer-protection firm: Lemon law, auto dealer fraud and auto finance, bank fraud, elder financial abuse; CA; not yet solar-branded."
     },
     {
       "id": "naca-23",
@@ -3927,7 +4028,9 @@
       "practiceFocus": "Auto fraud, financing and sales fraud, lemon law, FCRA; NACA founding member",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 54,
+      "caseTakingNote": "NACA consumer-protection firm: Auto fraud, financing and sales fraud, lemon law, FCRA; NACA founding member; CA; not yet solar-branded."
     },
     {
       "id": "naca-24",
@@ -3981,7 +4084,9 @@
       "practiceFocus": "Georgia consumer protection and personal injury: auto, sales fraud, lemon law, class actions",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 55,
+      "caseTakingNote": "NACA consumer-protection firm: Georgia consumer protection and personal injury: auto, sales fraud, lemon law, class actions; GA; not yet solar-branded."
     },
     {
       "id": "naca-25",
@@ -4035,7 +4140,9 @@
       "practiceFocus": "Auto fraud, financing and sales fraud, lemon law, class actions",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 56,
+      "caseTakingNote": "NACA consumer-protection firm: Auto fraud, financing and sales fraud, lemon law, class actions; MI; not yet solar-branded."
     },
     {
       "id": "naca-26",
@@ -4088,8 +4195,10 @@
       "primaryAttorney": "Jeremy Golden",
       "practiceFocus": "Consumer rights: auto, lemon law, home improvement contracts, debt defense",
       "sizeSignal": "2 named partners in firm name",
-      "priorityRank": null,
-      "acquisitionWillingness": null
+      "priorityRank": 6,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 24,
+      "caseTakingNote": "California consumer-rights firm handling home-improvement contracts, lemon law and debt defense."
     },
     {
       "id": "naca-27",
@@ -4143,7 +4252,9 @@
       "practiceFocus": "Consumer protection, auto, class actions, FDCPA",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 57,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer protection, auto, class actions, FDCPA; MN; not yet solar-branded."
     },
     {
       "id": "naca-28",
@@ -4197,7 +4308,9 @@
       "practiceFocus": "Consumer protection, auto, sales fraud, class actions, military consumers",
       "sizeSignal": "2+ attorneys named on site",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 58,
+      "caseTakingNote": "NACA consumer-protection firm: Consumer protection, auto, sales fraud, class actions, military consumers; MN; not yet solar-branded."
     },
     {
       "id": "naca-29",
@@ -4251,7 +4364,9 @@
       "practiceFocus": "California lemon law, auto, class actions",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 59,
+      "caseTakingNote": "NACA consumer-protection firm: California lemon law, auto, class actions; CA; not yet solar-branded."
     },
     {
       "id": "naca-30",
@@ -4305,7 +4420,9 @@
       "practiceFocus": "Debt defense, financing and sales fraud, auto",
       "sizeSignal": "",
       "priorityRank": null,
-      "acquisitionWillingness": null
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 60,
+      "caseTakingNote": "NACA consumer-protection firm: Debt defense, financing and sales fraud, auto; TX; not yet solar-branded."
     },
     {
       "id": "naca-31",
@@ -4358,8 +4475,10 @@
       "primaryAttorney": "Joseph George",
       "practiceFocus": "Lemon law, auto fraud; site lists door-to-door solar and home-service contract cases",
       "sizeSignal": "",
-      "priorityRank": null,
-      "acquisitionWillingness": null
+      "priorityRank": 1,
+      "caseTakingFit": "maybe",
+      "caseTakingRank": 18,
+      "caseTakingNote": "Texas lemon-law/auto-fraud firm whose site already lists door-to-door solar and home-service contract cases."
     }
   ]
 }
