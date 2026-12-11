@@ -212,9 +212,30 @@ function escapeHtml(value) {
  *
  * A label that already contains an anchor is left untouched rather than nested,
  * because an anchor inside an anchor is invalid and browsers silently break it.
+ *
+ * It also converts **bold** to <strong>. Measured 11 Dec 2026: the client
+ * renderer passes article text through marked, so a reader with JavaScript sees
+ * real bold, but the static shell had no bold pass and shipped the asterisks as
+ * literal characters. Six indexable articles were affected, 92 occurrences, and
+ * two of them are money-adjacent pages. A crawler that does not execute
+ * JavaScript saw "**Identify Your State's Attorney General's Office:**" where a
+ * reader saw bold text, which is the same class of defect as the raw links above
+ * and the same reason it matters: the served HTML is what gets indexed.
+ *
+ * The bold pass runs FIRST, before links. A link label may itself be bold, and
+ * converting bold afterwards would leave the <strong> outside the anchor, so the
+ * bold pass has to see the raw markdown label. The link pass then reads the
+ * <strong> as ordinary characters inside the label. Deliberately narrow: only
+ * the ** form is handled, because a sitewide scan on 11 Dec 2026 found zero
+ * __bold__, zero *italic*, and no unbalanced markers, so no other form is
+ * claimed to work.
  */
 function linkifyMarkdownLinks(escaped) {
-  return String(escaped ?? "").replace(
+  const withBold = String(escaped ?? "").replace(
+    /\*\*([^*]+)\*\*/g,
+    (_match, inner) => `<strong>${inner}</strong>`
+  );
+  return withBold.replace(
     /\[([^\]]+)\]\(([^)\s]+)\)/g,
     (match, label, href) => {
       if (/&lt;a\b/i.test(label)) return match;

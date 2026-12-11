@@ -860,8 +860,23 @@ export const blogArticlesBatch8: BlogPost[] = [
     content: [
       { type: "p", content: "Direct answer: the Blue Raven name remains in use, but the correct support and responsibility path depends on the project date. SunPower's current acquisition FAQ says Complete Solar purchased certain Blue Raven assets from the former SunPower Corporation bankruptcy estate and obtained the right to operate under the Blue Raven name." },
       { type: "callout", content: "SunPower's FAQ says the asset purchaser did not assume ownership, benefits, or liabilities for Blue Raven or other SunPower projects completed on or before September 30, 2024. That statement makes the completion date and legal names in your documents essential." },
-      { type: "h2", content: "Is Blue Raven Solar still in business?" },
-      { type: "p", content: "The current [SunPower acquisition FAQ](https://us.sunpower.com/acquisition-announcement) says Complete Solar purchased selected Blue Raven assets and the right to continue operating a solar sales and installation business under the Blue Raven name. This is different from saying that the buyer assumed every historic project, warranty, debt, or customer obligation." },
+      // 11 Dec 2026 — multi-part answer block experiment, separate from the
+      // frozen GoodLeap page. Baseline 4-10 Dec 2026: 0 clicks, 235 impressions,
+      // 0.00% CTR, average position 10.8. The page already ranks 1.0 for
+      // "blue raven solar out of business" and 3.7 for "is blue raven solar
+      // still in business" and still earns no clicks from either, so the
+      // constraint is the shape of the answer rather than the position. The
+      // three compound H2s below are each answered in labelled parts; the FAQ
+      // keeps the short question wording verbatim. Check date 2026-12-26;
+      // target at least 2 clicks or CTR >= 1.0% and position <= 10.5. Do not
+      // stack further edits on this page before then.
+      { type: "h2", content: "Is Blue Raven Solar still in business, who owns it now, and does that change your contract?" },
+      { type: "p", content: "Three parts, and the third is the one that decides what you can actually do." },
+      { type: "list", items: [
+        "Still in business: yes, the Blue Raven name is still operating. The current [SunPower acquisition FAQ](https://us.sunpower.com/acquisition-announcement) says Complete Solar purchased selected Blue Raven assets and the right to continue operating a solar sales and installation business under the Blue Raven name.",
+        "Who owns it now: Complete Solar, and only for the assets it purchased. This is different from saying the buyer assumed every historic project, warranty, debt, or customer obligation.",
+        "Whether your contract changed: no. A change of owner is not a court order cancelling your agreement. What decides your path is the completion date and the legal names on your own documents, which is why the next section works through the records."
+      ] },
       { type: "h2", content: "Which records determine who should handle your problem?" },
       { type: "list", items: [
         "The project completion and permission-to-operate dates, especially whether completion occurred on or before September 30, 2024.",
@@ -871,8 +886,13 @@ export const blogArticlesBatch8: BlogPost[] = [
         "The lender or financier that sends statements and accepts payments.",
         "Every service ticket, inspection, permit, monitoring record, photo, and written response."
       ] },
-      { type: "h2", content: "Where should a Blue Raven customer start?" },
-      { type: "p", content: "The current SunPower FAQ lists **800-377-4480** for Blue Raven Solar. It directs customers with pre-acquisition cash or loan purchases to their lender, and customers with leases or PPAs to their financier or SunStrong Management. Verify the current routing on the official page and keep the case number and written response." },
+      { type: "h2", content: "Where should a Blue Raven customer start, who services a pre-2024 system, and what does the September 2024 date change?" },
+      { type: "p", content: "Three parts, and the second and third are where most people go to the wrong company." },
+      { type: "list", items: [
+        "Where to start: the current SunPower FAQ lists 800-377-4480 for Blue Raven Solar. Verify the current routing on the official page before you rely on it, and keep the case number and the written response.",
+        "Who services a pre-2024 system: the FAQ directs customers with pre-acquisition cash or loan purchases to their lender, and customers with leases or PPAs to their financier or SunStrong Management. Your system may therefore be serviced by a company whose name never appeared on the sales paperwork.",
+        "What 30 September 2024 changes: the FAQ says the asset purchaser did not assume ownership, benefits, or liabilities for Blue Raven or other SunPower projects completed on or before that date. So the completion date splits the customer base into two groups with different responsible parties, and it is the first fact to establish from your own records."
+      ] },
       { type: "h2", content: "What do Blue Raven Solar reviews and complaints show?" },
       { type: "p", content: "Blue Raven Solar holds an A+ BBB rating and has been BBB accredited since 23 October 2015. The same profile records 555 complaints over the last three years and 877 customer reviews, read on 25 November 2026. That combination is worth understanding: a strong letter grade alongside a substantial complaint volume is common in residential solar, because BBB ratings weigh how a company engages with complaints, not only how many are filed." },
       { type: "stat-block", stats: [
@@ -891,8 +911,14 @@ export const blogArticlesBatch8: BlogPost[] = [
       { type: "p", content: "One more thing is worth separating from a lawsuit, because it is real and it is often mistaken for one. Blue Raven Solar Holdings, LLC filed for Chapter 11 on 5 August 2024 in the District of Delaware as case 1:24-bk-11660, part of the SunPower Corporation bankruptcy. A bankruptcy is not a lawsuit against the company and it is not a settlement for customers. If you believe you hold a claim against the former SunPower Corporation, that claim runs through the bankruptcy case and its claims process, and the entity your claim belongs to depends on the purchase agreement." },
       { type: "p", content: "Separately, the Idaho Attorney General investigated Blue Raven's sales practices from spring 2020 and reached a voluntary agreement in October 2020. Blue Raven denied violating any law. The company agreed to sales-practice limits and paid $7,500 to the Attorney General's office for legal and investigative costs. That money went to the state, not to homeowners, and the agreement ran through 31 December 2025." },
       { type: "callout", content: "A change of owner is not a court order cancelling your contract. If someone offers to void your Blue Raven agreement for a fee on the strength of the bankruptcy, that is not what a bankruptcy does. Check with your lender and read your agreement before paying anyone." },
-      { type: "h2", content: "Does the SunPower bankruptcy cancel a Blue Raven contract or loan?" },
-      { type: "p", content: "Not automatically. An asset sale, company bankruptcy, installation agreement, equipment warranty, and financing obligation are separate issues. Review the contract parties and any bankruptcy or acquisition notice, and obtain qualified advice before treating one event as termination of another party's agreement." },
+      { type: "h2", content: "Does the SunPower bankruptcy cancel a Blue Raven contract or loan, and who holds the obligation now?" },
+      { type: "p", content: "Not automatically. Three parts to that answer, because the events people treat as one are actually four separate things." },
+      { type: "list", items: [
+        "What a bankruptcy does: it moves the company's assets and claims through a court process. It is not a court order cancelling customer agreements, and it does not by itself release a debt.",
+        "What the asset sale did: Complete Solar bought selected assets and the right to the name. It did not, per the FAQ, assume liabilities for projects completed on or before 30 September 2024.",
+        "Who holds your obligation now: read the parties named in each document separately. The installation agreement, the equipment warranty, and the financing obligation may now sit with three different companies, and the one collecting your payment may be none of them.",
+        "What to do about it: review the contract parties and any bankruptcy or acquisition notice, and obtain qualified advice before treating one event as termination of another party's agreement."
+      ] },
       { type: "warning", content: "Do not stop loan, lease, or PPA payments solely because the original parent company entered bankruptcy. A missed payment can create collection or credit consequences even while a service or warranty dispute is pending." },
       { type: "h2", content: "How can you escalate a documented complaint?" },
       { type: "p", content: "Send a concise written timeline and requested resolution to the party identified in the agreement or official support route. For an eligible financing issue, use the [CFPB complaint portal](https://www.consumerfinance.gov/complaint/). Suspected fraud can be reported at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/), and state attorneys general accept consumer complaints. A complaint creates a record but does not itself cancel a contract." },
