@@ -41,6 +41,7 @@ export const CLIENT_ONLY_ROUTES = new Set([
   "/admin/revenue-intel",
   "/admin/city-recovery",
   "/admin/attorneys",
+  "/admin/esr-dashboard",
   "/admin/changelog",
 ]);
 
