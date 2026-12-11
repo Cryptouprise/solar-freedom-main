@@ -19,6 +19,13 @@ import {
   ESR_OUTREACH_SUBJECT,
   ESR_COLUMNS,
   hasLowPublishedFee,
+  ESR_ACQUISITION_SOURCES,
+  ESR_ACQUISITION_WORKFLOW,
+  ESR_LEAD_STAGES,
+  furthestStage,
+  type EsrAcquisitionSource,
+  type EsrLead,
+  type EsrLeadStage,
   emptyLearning,
   ESR_PRODUCT_LINES,
   type EsrLearning,
@@ -35,6 +42,7 @@ const PREFIX = "esr:";
 const CONTACT_KEY = (id: string) => PREFIX + "contact:" + id;
 const THREAD_KEY = (id: string) => PREFIX + "thread:" + id;
 const ACTIVITY_KEY = PREFIX + "activity";
+const LEAD_PREFIX = PREFIX + "lead:";
 const MAX_ACTIVITY = 250;
 const MAX_VALUE_BYTES = 60_000;
 
@@ -86,6 +94,7 @@ function seededActivity(): EsrActivity[] {
     { at: at("17:25"), actor: "agent", kind: "status", message: "Marked avoid for now (active suits): " + avoid.join(", ") + "." },
     { at: at("18:05"), actor: "agent", kind: "intel", contactId: "internal-rob", message: "Internal counsel intel from Chase: Rob (Elite's current attorney; UT, TX + a few more liberal states) represents Elite only, so files branded Elite Solar Recovery are getting rejected. He now signals he'll put his name on files since Elite says it will switch attorneys; that means representing both Elite and the client (flagged for ethics/conflict review). Jeff is nervous about the transition. Target stays 30-50 deals/month minimum via Jackson and his team." },
     { at: at("18:06"), actor: "agent", kind: "learning", message: "Started Learning Metrics on every tracked firm: compliance structures, fee negotiations, and product-line sellability (intake portal, D2D app, AI agents, CRM builds, database reactivation, video software, leads at $150/pop)." },
+    { at: at("18:12"), actor: "agent", kind: "acquisition", message: "Channel tracking on: the " + ESR_ACQUISITION_WORKFLOW + " workflow is fed by two acquisition sources. D2D = door-to-door team on the D2D app with the permit-scan / bankruptcy-overlay red-dot map. Infinite Leads = named outside vendor. Counters start at 0 until real leads are logged." },
     { at: at("17:40"), actor: "agent", kind: "outreach", message: "Drafted 4 outreach emails from " + ESR_OUTREACH_FROM + " to Prevost, Covar, Energy Consumer Law Group and Bennett Legal. Not sent: waiting on Chase's approval." },
   ];
   return items.map((a, i) => ({ ...a, id: "seed-" + i }));
@@ -164,7 +173,18 @@ export async function getEsrDashboardState(): Promise<EsrDashboardState> {
   const stored = parse<EsrActivity[]>(rows.get(ACTIVITY_KEY)) ?? [];
   const activity = [...seededActivity(), ...stored].sort((a, b) => b.at.localeCompare(a.at));
 
-  return { persistence, sendingEnabled: false, researchDate: ESR_RESEARCH_DATE, contacts, threads, activity };
+  const leads: EsrLead[] = [];
+  rows.forEach((value, key) => {
+    if (!key.startsWith(LEAD_PREFIX)) return;
+    const l = parse<EsrLead>(value);
+    if (l) leads.push(l);
+  });
+  leads.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  return {
+    persistence, sendingEnabled: false, researchDate: ESR_RESEARCH_DATE, contacts, threads, activity,
+    acquisitionSources: ESR_ACQUISITION_SOURCES, acquisitionWorkflow: ESR_ACQUISITION_WORKFLOW, leads,
+  };
 }
 
 export async function appendEsrActivity(entry: Omit<EsrActivity, "id" | "at"> & { at?: string }): Promise<EsrActivity> {
@@ -283,4 +303,48 @@ export async function updateEsrLearning(id: string, learning: Partial<EsrLearnin
   }
   if (parts.length) await appendEsrActivity({ actor, kind: "learning", contactId: id, message: "Learning on " + contact.name + ": " + parts.join("; ") + "." });
   return { ...contact, learning: merged };
+}
+
+// ─── Acquisition leads ───────────────────────────────────────────────────────
+const sourceLabel = (k: EsrAcquisitionSource) => ESR_ACQUISITION_SOURCES.find(s => s.key === k)?.label ?? k;
+const stageLabel = (k: EsrLeadStage) => ESR_LEAD_STAGES.find(s => s.key === k)?.label ?? k;
+
+export async function addEsrLead(input: { reference: string; acquisitionSource: EsrAcquisitionSource; stage?: EsrLeadStage; appointmentAt?: string | null; revenue?: number; notes?: string }, actor: EsrActivity["actor"] = "operator") {
+  const now = new Date().toISOString();
+  const stage = input.stage ?? "lead_intake";
+  const lead: EsrLead = {
+    id: "lead-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    reference: input.reference.slice(0, 120),
+    acquisitionSource: input.acquisitionSource,
+    stage,
+    maxStage: furthestStage("lead_intake", stage),
+    appointmentAt: input.appointmentAt ?? null,
+    revenue: input.revenue ?? 0,
+    notes: (input.notes ?? "").slice(0, 2000),
+    createdAt: now,
+    updatedAt: now,
+  };
+  await writeKey(LEAD_PREFIX + lead.id, lead);
+  await appendEsrActivity({ actor, kind: "acquisition", message: "Logged a new " + sourceLabel(lead.acquisitionSource) + " lead (" + lead.reference + ") at " + stageLabel(stage) + "." });
+  return lead;
+}
+
+export async function updateEsrLead(id: string, patch: { stage?: EsrLeadStage; appointmentAt?: string | null; revenue?: number; notes?: string; acquisitionSource?: EsrAcquisitionSource }, actor: EsrActivity["actor"] = "operator") {
+  const lead = parse<EsrLead>(await readKey(LEAD_PREFIX + id));
+  if (!lead) throw new Error("Unknown ESR lead: " + id);
+  const next: EsrLead = {
+    ...lead,
+    ...patch,
+    notes: patch.notes !== undefined ? patch.notes.slice(0, 2000) : lead.notes,
+    maxStage: patch.stage ? furthestStage(lead.maxStage, patch.stage) : lead.maxStage,
+    updatedAt: new Date().toISOString(),
+  };
+  await writeKey(LEAD_PREFIX + id, next);
+  const parts: string[] = [];
+  if (patch.stage && patch.stage !== lead.stage) parts.push(stageLabel(lead.stage) + " → " + stageLabel(patch.stage));
+  if (patch.revenue !== undefined && patch.revenue !== lead.revenue) parts.push("revenue $" + patch.revenue.toLocaleString("en-US"));
+  if (patch.acquisitionSource && patch.acquisitionSource !== lead.acquisitionSource) parts.push("source → " + sourceLabel(patch.acquisitionSource));
+  if (patch.appointmentAt !== undefined && patch.appointmentAt !== lead.appointmentAt) parts.push("appointment " + (patch.appointmentAt ?? "cleared"));
+  if (parts.length) await appendEsrActivity({ actor, kind: "acquisition", message: sourceLabel(next.acquisitionSource) + " lead " + next.reference + ": " + parts.join("; ") + "." });
+  return next;
 }

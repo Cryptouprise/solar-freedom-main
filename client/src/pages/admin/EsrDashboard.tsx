@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import {
   ESR_CATEGORIES, ESR_COLUMNS, ESR_OUTCOMES, ESR_PRODUCT_FIT, ESR_PRODUCT_LINES, ESR_STATUSES, ESR_TYPES,
-  hasLowPublishedFee,
+  hasLowPublishedFee, ESR_ACQUISITION_SOURCES, ESR_LEAD_STAGES, summarizeChannels,
+  type EsrAcquisitionSource, type EsrChannelSummary, type EsrLead, type EsrLeadStage,
   type EsrActivity, type EsrCategory, type EsrColumn, type EsrContact, type EsrDashboardState,
   type EsrFollowUp, type EsrLearning, type EsrOutcome, type EsrOutreachThread, type EsrProductFit, type EsrProductLine, type EsrStatus,
 } from "@shared/esrDashboard";
@@ -126,6 +127,7 @@ export default function EsrDashboard() {
                 <TabsTrigger value="pipeline"><Columns3 className="w-4 h-4 mr-1" />Pipeline</TabsTrigger>
                 <TabsTrigger value="intel"><Database className="w-4 h-4 mr-1" />Intel Store</TabsTrigger>
                 <TabsTrigger value="outreach"><Inbox className="w-4 h-4 mr-1" />Outreach Log</TabsTrigger>
+                <TabsTrigger value="acquisition"><Send className="w-4 h-4 mr-1" />Acquisition</TabsTrigger>
                 <TabsTrigger value="learning"><BookOpen className="w-4 h-4 mr-1" />Learning Metrics</TabsTrigger>
                 <TabsTrigger value="activity"><Activity className="w-4 h-4 mr-1" />Agent Feed</TabsTrigger>
               </TabsList>
@@ -137,6 +139,9 @@ export default function EsrDashboard() {
               </TabsContent>
               <TabsContent value="outreach" className="mt-4">
                 <OutreachLog threads={data.threads} onOpen={setThreadId} />
+              </TabsContent>
+              <TabsContent value="acquisition" className="mt-4">
+                <AcquisitionPanel data={data} />
               </TabsContent>
               <TabsContent value="learning" className="mt-4">
                 <LearningMetrics contacts={contacts} onOpen={setSelectedId} />
@@ -625,5 +630,109 @@ function AddContactSheet({ open, onClose }: { open: boolean; onClose: () => void
         </div>
       </SheetContent>
     </Sheet>
+  );
+}
+
+// ─── Acquisition sources & channel attribution ───────────────────────────────
+const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const pct = (n: number | null) => (n == null ? "—" : Math.round(n * 100) + "%");
+
+function AcquisitionPanel({ data }: { data: EsrDashboardState }) {
+  const utils = trpc.useUtils();
+  const onErr = (e: { message: string }) => toast.error(e.message);
+  const blank = { reference: "", acquisitionSource: "d2d" as EsrAcquisitionSource, stage: "lead_intake" as EsrLeadStage, appointmentAt: "", revenue: "", notes: "" };
+  const [f, setF] = useState(blank);
+  const [srcFilter, setSrcFilter] = useState<"all" | EsrAcquisitionSource>("all");
+  const add = trpc.esrDashboard.addLead.useMutation({ onSuccess: () => { toast.success("Lead logged"); setF(blank); utils.esrDashboard.state.invalidate(); }, onError: onErr });
+  const update = trpc.esrDashboard.updateLead.useMutation({ onSuccess: () => utils.esrDashboard.state.invalidate(), onError: onErr });
+  const summary = summarizeChannels(data.leads);
+  const rows = data.leads.filter(l => srcFilter === "all" || l.acquisitionSource === srcFilter);
+  const metrics: { label: string; get: (s: EsrChannelSummary) => string }[] = [
+    { label: "Leads / door knocks logged", get: s => String(s.leads) },
+    { label: "Appointments", get: s => String(s.appointments) },
+    { label: "Signed contracts", get: s => String(s.signed) },
+    { label: "Paralegal handoffs", get: s => String(s.handoffs) },
+    { label: "Lost / not a fit", get: s => String(s.lost) },
+    { label: "Lead → signed", get: s => pct(s.signRate) },
+    { label: "Signed → handoff", get: s => pct(s.handoffRate) },
+    { label: "Revenue", get: s => money(s.revenue) },
+    { label: "Revenue per lead", get: s => (s.revenuePerLead == null ? "—" : money(s.revenuePerLead)) },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl bg-[#111318] border border-white/5 p-3 text-xs text-gray-300">
+        <div className="text-white text-sm font-medium mb-1">Workflow: {data.acquisitionWorkflow}</div>
+        <div className="grid sm:grid-cols-2 gap-2 mt-2">
+          {data.acquisitionSources.map(s => (
+            <div key={s.key} className="rounded-lg border border-white/5 p-2">
+              <div className="text-white">{s.label} <span className="text-gray-500">· {s.kind === "outside_vendor" ? "outside vendor" + (s.vendor ? ": " + s.vendor : "") : "internal team"}</span></div>
+              <div className="text-gray-400 mt-0.5">{s.description}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="overflow-x-auto rounded-xl border border-white/5">
+        <table className="w-full text-sm">
+          <thead className="bg-[#111318] text-gray-400 text-xs"><tr><th className="text-left px-3 py-2 font-medium">Channel attribution</th>{summary.map(s => <th key={s.source} className="text-left px-3 py-2 font-medium">{label(ESR_ACQUISITION_SOURCES, s.source)}</th>)}</tr></thead>
+          <tbody>
+            {metrics.map(m => (
+              <tr key={m.label} className="border-t border-white/5"><td className="px-3 py-2 text-gray-400 text-xs">{m.label}</td>{summary.map(s => <td key={s.source} className="px-3 py-2 text-white">{m.get(s)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {data.leads.length === 0 && <p className="text-xs text-gray-500">Awaiting live data: no leads logged yet, so every counter starts at 0. Nothing here is estimated.</p>}
+
+      <div className="rounded-xl bg-[#111318] border border-white/5 p-3 space-y-2">
+        <div className="text-sm text-white font-medium">Add lead / appointment</div>
+        <div className="grid sm:grid-cols-3 gap-2">
+          <Input value={f.reference} onChange={e => setF({ ...f, reference: e.target.value })} placeholder="Reference (e.g. GHL id or initials + city)" className={fieldCls} />
+          <select className={selectCls} value={f.acquisitionSource} onChange={e => setF({ ...f, acquisitionSource: e.target.value as EsrAcquisitionSource })}>{ESR_ACQUISITION_SOURCES.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}</select>
+          <select className={selectCls} value={f.stage} onChange={e => setF({ ...f, stage: e.target.value as EsrLeadStage })}>{ESR_LEAD_STAGES.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}</select>
+          <Input type="datetime-local" value={f.appointmentAt} onChange={e => setF({ ...f, appointmentAt: e.target.value })} className={fieldCls} />
+          <Input value={f.revenue} onChange={e => setF({ ...f, revenue: e.target.value })} placeholder="Revenue $ (only when collected)" className={fieldCls} />
+          <Input value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} placeholder="Notes" className={fieldCls} />
+        </div>
+        <Button size="sm" disabled={!f.reference.trim() || add.isPending} onClick={() => {
+          const revenue = f.revenue.trim() ? Number(f.revenue.replace(/[$,]/g, "")) : 0;
+          if (Number.isNaN(revenue)) { toast.error("Revenue must be a number"); return; }
+          add.mutate({ reference: f.reference.trim(), acquisitionSource: f.acquisitionSource, stage: f.stage, appointmentAt: f.appointmentAt || null, revenue, notes: f.notes });
+        }}><Plus className="w-4 h-4 mr-1" />Log lead</Button>
+        <p className="text-[11px] text-gray-500">Use a short reference, not full homeowner details. Logging here does not create or change anything in GoHighLevel.</p>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center gap-2">
+          <h3 className="text-sm text-white font-medium">Logged leads ({rows.length})</h3>
+          <select className={selectCls + " h-8 ml-auto"} value={srcFilter} onChange={e => setSrcFilter(e.target.value as typeof srcFilter)}>
+            <option value="all">All sources</option>
+            {ESR_ACQUISITION_SOURCES.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
+          </select>
+        </div>
+        {rows.map(l => <LeadRow key={l.id + l.updatedAt} lead={l} onSave={patch => update.mutate({ id: l.id, patch })} />)}
+      </div>
+    </div>
+  );
+}
+
+function LeadRow({ lead, onSave }: { lead: EsrLead; onSave: (patch: { stage?: EsrLeadStage; revenue?: number; notes?: string }) => void }) {
+  const [revenue, setRevenue] = useState(String(lead.revenue || ""));
+  const [notes, setNotes] = useState(lead.notes);
+  return (
+    <div className="rounded-lg bg-[#111318] border border-white/5 p-2.5 flex flex-wrap gap-2 items-center text-xs">
+      <span className="text-white text-sm min-w-[140px]">{lead.reference}</span>
+      <Badge className="text-[10px] border border-white/10 bg-white/5 text-gray-300">{label(ESR_ACQUISITION_SOURCES, lead.acquisitionSource)}</Badge>
+      <select className={selectCls + " h-8 text-xs"} value={lead.stage} onChange={e => onSave({ stage: e.target.value as EsrLeadStage })}>{ESR_LEAD_STAGES.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}</select>
+      {lead.appointmentAt && <span className="text-gray-500">Appt {lead.appointmentAt.replace("T", " ")}</span>}
+      <Input value={revenue} onChange={e => setRevenue(e.target.value)} placeholder="Revenue $" className={fieldCls + " h-8 w-28 text-xs"} />
+      <Input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Notes" className={fieldCls + " h-8 flex-1 min-w-[160px] text-xs"} />
+      <Button size="sm" variant="outline" className="h-8 border-white/10" onClick={() => {
+        const r = revenue.trim() ? Number(revenue.replace(/[$,]/g, "")) : 0;
+        if (Number.isNaN(r)) { toast.error("Revenue must be a number"); return; }
+        onSave({ revenue: r, notes });
+      }}>Save</Button>
+      <span className="text-gray-600">Logged {fmtTime(lead.createdAt)}</span>
+    </div>
   );
 }

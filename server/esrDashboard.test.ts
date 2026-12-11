@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ESR_SEED_CONTACTS, getEsrDashboardState, moveEsrContact, seedThreads, updateEsrFollowUp, updateEsrLearning, appendEsrActivity } from "./esrDashboard";
-import { ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee } from "../shared/esrDashboard";
+import { addEsrLead, updateEsrLead, ESR_SEED_CONTACTS, getEsrDashboardState, moveEsrContact, seedThreads, updateEsrFollowUp, updateEsrLearning, appendEsrActivity } from "./esrDashboard";
+import { summarizeChannels, ESR_OUTREACH_FROM, ESR_OUTREACH_SUBJECT, hasLowPublishedFee } from "../shared/esrDashboard";
 
 describe("ESR AI Agent Dashboard seed", () => {
   it("covers 36 ranked firms, 17 buyers and the internal counsel record with unique ids", () => {
@@ -55,6 +55,31 @@ describe("ESR AI Agent Dashboard store (memory fallback)", () => {
       expect(state.sendingEnabled).toBe(false);
       expect(state.activity.some(a => a.message.includes("Moved Counxel"))).toBe(true);
       expect(state.activity.some(a => a.message.includes("Rob"))).toBe(true);
+    } finally {
+      if (prev !== undefined) process.env.DATABASE_URL = prev;
+    }
+  });
+});
+
+describe("ESR acquisition channel tracking", () => {
+  it("starts every channel at zero and attributes real logged leads per source", async () => {
+    const prev = process.env.DATABASE_URL;
+    delete process.env.DATABASE_URL;
+    try {
+      const empty = summarizeChannels([]);
+      expect(empty.map(s => [s.source, s.leads, s.signed, s.revenue])).toEqual([["d2d", 0, 0, 0], ["infinite_leads", 0, 0, 0]]);
+      const before = await getEsrDashboardState();
+      expect(before.acquisitionSources.find(s => s.key === "infinite_leads")?.vendor).toBe("Infinite Leads");
+      expect(before.activity.some(a => a.kind === "acquisition" && a.message.includes("red-dot map") && a.message.includes("Infinite Leads"))).toBe(true);
+
+      const lead = await addEsrLead({ reference: "test-d2d-1", acquisitionSource: "d2d" });
+      await updateEsrLead(lead.id, { stage: "signed_contract", revenue: 2000 });
+      await updateEsrLead(lead.id, { stage: "lost" });
+      await addEsrLead({ reference: "test-il-1", acquisitionSource: "infinite_leads", stage: "appointment_set" });
+      const state = await getEsrDashboardState();
+      const [d2d, il] = summarizeChannels(state.leads);
+      expect([d2d.leads, d2d.signed, d2d.lost, d2d.revenue]).toEqual([1, 1, 1, 2000]);
+      expect([il.leads, il.appointments, il.signed]).toEqual([1, 1, 0]);
     } finally {
       if (prev !== undefined) process.env.DATABASE_URL = prev;
     }

@@ -9,8 +9,10 @@ import {
   updateEsrContact,
   updateEsrFollowUp,
   updateEsrLearning,
+  addEsrLead,
+  updateEsrLead,
 } from "./esrDashboard";
-import { ESR_PRODUCT_FIT_KEYS, ESR_PRODUCT_LINE_KEYS, ESR_CATEGORY_KEYS, ESR_COLUMN_KEYS, ESR_OUTCOME_KEYS, ESR_STATUS_KEYS, ESR_TYPE_KEYS } from "../shared/esrDashboard";
+import { ESR_ACQUISITION_SOURCE_KEYS, ESR_LEAD_STAGE_KEYS, ESR_PRODUCT_FIT_KEYS, ESR_PRODUCT_LINE_KEYS, ESR_CATEGORY_KEYS, ESR_COLUMN_KEYS, ESR_OUTCOME_KEYS, ESR_STATUS_KEYS, ESR_TYPE_KEYS } from "../shared/esrDashboard";
 
 const text = (max: number) => z.string().trim().max(max);
 const contactPatch = z.object({
@@ -89,6 +91,30 @@ export const esrDashboardRouter = router({
       at: z.string().max(40).optional(),
     }))
     .mutation(({ input }) => logEsrThreadMessage(input.threadId, input)),
+
+  addLead: adminProcedure
+    .input(z.object({
+      reference: text(120).min(1),
+      acquisitionSource: z.enum(ESR_ACQUISITION_SOURCE_KEYS),
+      stage: z.enum(ESR_LEAD_STAGE_KEYS).optional(),
+      appointmentAt: z.string().max(40).nullable().optional(),
+      revenue: z.number().nonnegative().max(10_000_000).optional(),
+      notes: text(2000).optional(),
+    }))
+    .mutation(({ input }) => addEsrLead(input)),
+
+  updateLead: adminProcedure
+    .input(z.object({
+      id: z.string().min(1).max(80),
+      patch: z.object({
+        stage: z.enum(ESR_LEAD_STAGE_KEYS).optional(),
+        acquisitionSource: z.enum(ESR_ACQUISITION_SOURCE_KEYS).optional(),
+        appointmentAt: z.string().max(40).nullable().optional(),
+        revenue: z.number().nonnegative().max(10_000_000).optional(),
+        notes: text(2000).optional(),
+      }),
+    }))
+    .mutation(({ input }) => updateEsrLead(input.id, input.patch)),
 
   postActivity: adminProcedure
     .input(z.object({

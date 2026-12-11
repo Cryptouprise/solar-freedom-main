@@ -172,10 +172,97 @@ export type EsrActivity = {
   id: string;
   at: string;
   actor: "agent" | "operator" | "system";
-  kind: "intel" | "move" | "status" | "follow_up" | "note" | "outreach" | "contact" | "learning";
+  kind: "intel" | "move" | "status" | "follow_up" | "note" | "outreach" | "contact" | "learning" | "acquisition";
   message: string;
   contactId?: string | null;
 };
+
+// ─── Acquisition sources & channel attribution ────────────────────────────────
+/** Workflow: Door Knock / Lead Intake -> Signed Contract -> Paralegal Handoff. */
+export const ESR_ACQUISITION_SOURCES = [
+  {
+    key: "d2d",
+    label: "D2D",
+    kind: "internal_team",
+    vendor: null,
+    description: "Door-to-door team using the D2D app with the permit-scan / bankruptcy-overlay red-dot map.",
+  },
+  {
+    key: "infinite_leads",
+    label: "Infinite Leads",
+    kind: "outside_vendor",
+    vendor: "Infinite Leads",
+    description: "Named outside vendor supplying leads into the same workflow.",
+  },
+] as const;
+export type EsrAcquisitionSource = (typeof ESR_ACQUISITION_SOURCES)[number]["key"];
+export const ESR_ACQUISITION_SOURCE_KEYS = ESR_ACQUISITION_SOURCES.map(s => s.key) as [EsrAcquisitionSource, ...EsrAcquisitionSource[]];
+export const ESR_ACQUISITION_WORKFLOW = "Door Knock / Lead Intake -> Signed Contract -> Paralegal Handoff";
+
+export const ESR_LEAD_STAGES = [
+  { key: "lead_intake", label: "Lead intake" },
+  { key: "appointment_set", label: "Appointment set" },
+  { key: "signed_contract", label: "Signed contract" },
+  { key: "paralegal_handoff", label: "Paralegal handoff" },
+  { key: "lost", label: "Lost / not a fit" },
+] as const;
+export type EsrLeadStage = (typeof ESR_LEAD_STAGES)[number]["key"];
+export const ESR_LEAD_STAGE_KEYS = ESR_LEAD_STAGES.map(s => s.key) as [EsrLeadStage, ...EsrLeadStage[]];
+const STAGE_ORDER: Record<EsrLeadStage, number> = { lead_intake: 0, appointment_set: 1, signed_contract: 2, paralegal_handoff: 3, lost: -1 };
+
+/** A real lead or appointment logged by the team or an agent, tagged to its channel. */
+export type EsrLead = {
+  id: string;
+  reference: string;
+  acquisitionSource: EsrAcquisitionSource;
+  stage: EsrLeadStage;
+  /** Furthest stage reached, so a lead lost after signing still counts as signed. */
+  maxStage: Exclude<EsrLeadStage, "lost">;
+  appointmentAt: string | null;
+  revenue: number;
+  notes: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export function furthestStage(prev: EsrLead["maxStage"], next: EsrLeadStage): EsrLead["maxStage"] {
+  if (next === "lost") return prev;
+  return STAGE_ORDER[next] > STAGE_ORDER[prev] ? next : prev;
+}
+
+export type EsrChannelSummary = {
+  source: EsrAcquisitionSource;
+  leads: number;
+  appointments: number;
+  signed: number;
+  handoffs: number;
+  lost: number;
+  revenue: number;
+  signRate: number | null;
+  handoffRate: number | null;
+  revenuePerLead: number | null;
+};
+
+export function summarizeChannels(leads: EsrLead[]): EsrChannelSummary[] {
+  return ESR_ACQUISITION_SOURCE_KEYS.map(source => {
+    const l = leads.filter(x => x.acquisitionSource === source);
+    const reached = (s: EsrLead["maxStage"]) => l.filter(x => STAGE_ORDER[x.maxStage] >= STAGE_ORDER[s]).length;
+    const signed = reached("signed_contract");
+    const revenue = l.reduce((sum, x) => sum + (Number.isFinite(x.revenue) ? x.revenue : 0), 0);
+    return {
+      source,
+      leads: l.length,
+      appointments: reached("appointment_set"),
+      signed,
+      handoffs: reached("paralegal_handoff"),
+      lost: l.filter(x => x.stage === "lost").length,
+      revenue,
+      signRate: l.length ? signed / l.length : null,
+      handoffRate: signed ? reached("paralegal_handoff") / signed : null,
+      revenuePerLead: l.length ? revenue / l.length : null,
+    };
+  });
+}
 
 export type EsrDashboardState = {
   persistence: "database" | "memory";
@@ -184,6 +271,9 @@ export type EsrDashboardState = {
   contacts: EsrContact[];
   threads: EsrOutreachThread[];
   activity: EsrActivity[];
+  acquisitionSources: typeof ESR_ACQUISITION_SOURCES;
+  acquisitionWorkflow: string;
+  leads: EsrLead[];
 };
 
 export const ESR_OUTREACH_FROM = "support@helpcancelsolar.com";
