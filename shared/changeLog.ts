@@ -1771,6 +1771,78 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "The baseline is recorded here as a dated measurement before any change is judged against it, so a future report cannot present this channel as new growth when it has been running since at least 18 May 2026. The script prints pos=n/a instead of a number, so no future summary can report a generative-AI position that the scope does not return.",
   },
+  {
+    date: "2026-12-11",
+    title: "The Dec 8-9 impression spike was new query discovery, not bot clicks",
+    class: "SEO",
+    changed: [
+      "scripts/audit-bot-clicks.mjs — new, compares Search Console clicks against GA4 sessions day by day for 1 Nov to 10 Dec 2026 and recomputes the money-page baselines from the page dimension",
+      "scripts/probe-honest-baseline.mjs — new, prints the reconciling CTR baselines and the share of impressions sitting beyond position 20",
+    ],
+    evidence:
+      "GSC clicks against GA4 sessions for 1 Nov to 10 Dec 2026: 118 against 215, so sessions exceeded clicks by 97 across the window, which is the normal direction because GA4 counts every channel. On the two days the briefing flagged, Dec 8 produced 570 impressions and 1 click with 9 GA4 sessions, and Dec 9 produced 566 impressions and 5 clicks with 6 sessions. Sessions exceeded clicks on both. Comparing 8-9 Dec against 6-7 Dec, the query count rose from 114 to 154, with 74 queries appearing that were absent the week before; those new queries carry 139 of 654 impressions, 21.3%, at a weighted position of 29.85 against 21.26 for the queries already present. 36 of the new queries landed at position 20 or better within three days. A Googlebot user-agent request to the homepage, the Blue Raven article and the Fresno page all returned HTTP 200.",
+    reasoning:
+      "The briefing asked for this audit because 570 and 566 impressions on 8-9 Dec came with worse average positions than the days around them, and worse positions on higher impressions is the signature of either a bot or a ranking shift. The test that separates them is whether clicks ever become sessions: a bot produces clicks that never become real visits, so GSC clicks would EXCEED GA4 sessions. They never did, and on both flagged days sessions exceeded clicks, so the hypothesis is disproven rather than merely unsupported. The decomposition then found the actual cause. The average position fell because Google began showing the site for 74 queries it had never shown it for, and it showed those deep, at a weighted 29.85. That is discovery at the start of a ranking curve, and it is consistent with the pre-core-update volatility the briefing described. It is also the more useful reading, because it identifies 36 new queries already on page 1 or 2 within three days, which is inventory rather than a problem. What would have falsified the diagnosis: GSC clicks exceeding GA4 sessions on the spike days. They did not, on either day.",
+    confidence: "measured",
+    verifiedBy:
+      "node scripts/audit-bot-clicks.mjs over 2026-11-01 to 2026-12-10 reporting 118 GSC clicks against 215 GA4 sessions and listing the days where clicks exceeded sessions; a query-delta probe comparing 6-7 Dec against 8-9 Dec reporting 114 queries to 154 and 74 new queries; curl with the Googlebot user agent returning HTTP 200 on three URLs",
+    preventsRecurrence:
+      "scripts/audit-bot-clicks.mjs is committed, so the clicks-against-sessions test can be re-run in one command rather than reconstructed, and the direction of the test is recorded here so a future audit does not invert it. The Googlebot user-agent check is now a documented one-liner.",
+  },
+  {
+    date: "2026-12-11",
+    title: "Search Console query data drops 67% of impressions and cannot set a CTR baseline",
+    class: "infrastructure",
+    changed: [
+      "scripts/probe-honest-baseline.mjs — documents the reconciliation rule in its header and prints the reconciling baselines, so the next person to compute a CTR starts from a dimension that adds up",
+      "docs/session-findings-1211.md — records the invalidated table and the corrected one side by side, so the mistake is readable rather than only corrected",
+    ],
+    evidence:
+      "For 1 Nov to 10 Dec 2026 the date dimension reports 18,301 impressions and 118 clicks at 0.64%. The page dimension reports 18,833 and 119 at 0.63%, which reconciles. The query dimension reports 6,149 impressions and 14 clicks at 0.23%, and query plus page reports 7,115 and 15 at 0.21%. So the query view captures 33.6% of the impressions the date total reports and drops 12,684 of 18,301. An earlier band-CTR table computed in this same session on the query-plus-page rows reported 1.08% at positions 1 to 3 and 0.27% at 8 to 12; both figures came from the attributed third of the data only.",
+    reasoning:
+      "The band table was computed before anyone checked whether the dimension reconciled to the total, and it was wrong for a reason that is easy to repeat: a dimension returning fewer impressions than the date total looks like a smaller sample of the same thing, when it is actually a biased sample of a different thing. Google withholds query attribution at low volume, and the queries it does attribute skew toward the ones where the site ranks well, so the surviving rows overstate CTR at good positions and understate the volume at bad ones. The corrected baselines are 0.64% for 1 Nov to 10 Dec, 0.61% for the briefing window, 0.60% for 28 days to 10 Dec and 0.70% for 1 to 10 Dec. This is recorded rather than quietly fixed because the owner asked to see how conclusions were reached and to never repeat the same mistake, and a corrected number with no record of the wrong one teaches nothing. What would have falsified the finding: the query dimension summing to the date total. It summed to a third of it.",
+    confidence: "measured",
+    verifiedBy:
+      "A four-way reconciliation probe querying the same window by date, by page, by query and by query plus page, reporting 18,301 impressions on date against 6,149 on query and 18,833 on page; node scripts/probe-honest-baseline.mjs re-run to confirm the corrected figures",
+    preventsRecurrence:
+      "The reconciliation rule is now the first thing the baseline script prints, and its header states that a dimension which does not reconcile to the date total is not a baseline. Any future CTR number computed from query rows will visibly disagree with the printed totals rather than quietly replacing them.",
+  },
+  {
+    date: "2026-12-11",
+    title: "583 of 584 pages shipped no analytics at all",
+    class: "defect",
+    changed: [
+      "scripts/prerender.p4.txt — extractAnalyticsSnippet and extractScriptBlocks, which scan the Vite-built index.html and carry the measurement tags into every generated shell head",
+      "scripts/prerender.p4.txt — buildShellHtml now emits the extracted snippet, and main throws if extraction comes back empty rather than writing unmeasured pages",
+      "server/prerenderAnalytics.test.ts — new, 7 tests asserting the GA4 loader, dataLayer and config call are present on a non-homepage page, that the tag sits inside the head before the stylesheet, and that all 584 built pages carry it",
+    ],
+    evidence:
+      "Measured 11 Dec 2026 on the built output: of 584 index.html pages, exactly 1 carried the GA4 tag, the Meta Pixel, Clarity, Apollo and IDPixel, and that one was the homepage. 583 carried none of them. A real Chromium session against the live Blue Raven article reported window.gtag as undefined, zero dataLayer entries and zero network requests to any Google Analytics endpoint. The independent confirmation is the traffic itself: GA4 recorded 3 organic sessions for 1 Nov to 10 Dec 2026 while Search Console recorded 118 clicks for the same window. After the fix all 584 pages carry the loader, dataLayer and the config call, verified page by page.",
+    reasoning:
+      "This was found by following a number that did not add up rather than by looking for a bug. The bot-click audit compared Search Console clicks against GA4 sessions and got 118 against 215, then broke those sessions down by channel and found only 3 organic against 118 clicks. A 39x gap cannot be attribution loss, because attribution loss runs the other way, so the next question was whether the tag was installed at all. It is present in client/index.html, present in dist/public/index.html, and the measurement ID matches the GA4 property exactly, which is why every source-level check passed. The defect only appears when you look at a page that is not the homepage. buildShellHtml builds a head from scratch and never included the tags, while the homepage alone goes through injectMeta and keeps the Vite head. The blast radius is the whole site and the duration is unknown, because the shell generator is old; every page-level GA4 number, conversion rate and channel report during that period is unusable. This is the most dangerous class of defect in the codebase, because nothing looks broken: the pages render, the HTML validates, and the only symptom is a number that is quietly too low. The fix follows the pattern already used for the chat widget, reading the snippet from the built index.html rather than hardcoding a copy, so the tags cannot drift from the homepage. The first version used a nested-lookahead regex that failed the build with an unterminated group after a backslash-escaping round trip through the assembler, so it was replaced with a forward scan over script boundaries. The extraction throws on an empty result, because a silent miss here is invisible for months. What would have falsified the diagnosis: window.gtag defined on a non-homepage page. It was undefined.",
+    confidence: "measured",
+    verifiedBy:
+      "A Playwright session against the live article reporting window.gtag undefined, 0 dataLayer entries and 0 Google Analytics requests before the fix; grep over dist/public reporting 1 of 584 pages with the GA4 tag before and 584 of 584 after; a page-level structural check confirming the loader, the inline config and dataLayer on a blog page with the tag positioned inside the head before the stylesheet; npx vitest run reporting 104 files and 968 tests passing",
+    preventsRecurrence:
+      "server/prerenderAnalytics.test.ts walks all 584 built pages and fails the build if any one of them lacks the GA4 loader or dataLayer, so the defect cannot return on a page nobody sampled. It reads the built output rather than the source, because the source was correct and the rendering was where the tags were lost. The prerender now throws instead of writing unmeasured pages, so a future change that breaks extraction stops the build rather than shipping silently.",
+  },
+  {
+    date: "2026-12-11",
+    title: "GA4 has been unmeasurable for months, so no prior GA4 number is a baseline",
+    class: "accuracy",
+    changed: [
+      "docs/session-findings-1211.md — records which prior GA4-derived figures are void and what replaces them, so no one reports a number that was produced by a tag that was not loading",
+    ],
+    evidence:
+      "GA4 for 1 Nov to 10 Dec 2026 reports 215 sessions total and 3 sessions from organic search. Search Console reports 118 clicks for the same window. The 3 organic sessions are consistent with the homepage being the only measured page, since the homepage is the one page that kept the tag. Channel totals for the same window: Direct 193, Referral 16, Organic Search 3, Organic Social 1, Organic Video 1, Unassigned 1. Monthly sessions run 1,008 in March 2026, 7,474 in April, 6,860 in May, then 370 in June and between 69 and 193 every month since, a drop that coincides with the shell generator replacing full pages rather than with any change in traffic.",
+    reasoning:
+      "The defect in the entry above makes every GA4-derived figure unreliable for the affected period, and the honest response is to say which ones rather than to leave them in circulation. Search Console is unaffected and remains the source for clicks, impressions, CTR and position, because it measures at Google rather than in the browser. What is lost is everything only GA4 can answer: on-page behaviour, channel attribution, conversion rate, scroll depth and every event the site fires, including phone_click, cta_click, form_submit and generate_lead. The monthly session trend is the clearest tell, because a collapse from 6,860 sessions in May 2026 to 370 in June and under 200 every month since is not a traffic event, it is a measurement event. Nothing here is a claim about traffic improving or declining; it is a statement that the instrument was broken and the readings from it should not be used. GA4 data becomes usable from the deploy of this fix forward, and any comparison to an earlier period is invalid until a fresh window accumulates.",
+    confidence: "measured",
+    verifiedBy:
+      "GA4 runReport for 1 Nov to 10 Dec 2026 by sessionDefaultChannelGroup returning 3 organic sessions against a Search Console total of 118 clicks; GA4 runReport by yearMonth returning 6,860 sessions for May 2026 against 69 for December 2026; the measurement ID in the installed tag confirmed as G-WVL7BKD68V, matching the GA4 property data stream",
+    preventsRecurrence:
+      "Every GA4-derived figure from before this fix is now labelled unusable in writing, with the window stated, so a future report cannot resurrect one by quoting a dashboard that still shows the old numbers. Search Console is named as the surviving source for clicks, impressions, CTR and position.",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */

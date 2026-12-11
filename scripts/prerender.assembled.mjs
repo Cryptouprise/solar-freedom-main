@@ -1982,6 +1982,76 @@ function extractChatWidgetSnippet(html) {
   return match ? match[0] : "";
 }
 
+// Measurement tags live in client/index.html and are compiled by Vite into the
+// built index.html. Shell pages are generated from scratch by buildShellHtml, so
+// they were shipping with NO analytics at all.
+//
+// Measured 11 Dec 2026 on the built output: 583 of 584 pages carried no GA4 tag,
+// no Meta Pixel, no Microsoft Clarity, no Apollo tracker and no IDPixel loader.
+// Only the homepage had them, because the homepage is the one page that goes
+// through injectMeta() and therefore keeps the Vite head. The consequence was
+// that GA4 recorded 3 organic sessions across 1 Nov - 10 Dec 2026 while Search
+// Console recorded 118 clicks for the same window. A 39x gap is not attribution
+// loss; it is a missing tag. Every page-level GA4 number, every conversion rate
+// and every channel report has been wrong for as long as this has been true.
+//
+// The fix extracts the tag block from the Vite-built index.html and injects it
+// into every generated shell, using the same read-once-then-carry pattern the
+// chat widget already uses above. Extraction scans the built file rather than
+// hardcoding a copy of the snippets, so the tags keep whatever configuration
+// Vite produced and cannot drift from the homepage.
+//
+// Deliberately no nested-lookahead regex here. The first version used one to
+// find "the script containing marker X" and it broke on a backslash-escaping
+// round trip through the assembler, failing the whole build with an unterminated
+// group. A forward scan over <script> boundaries does the same job with no
+// escaping to get wrong.
+let analyticsSnippet = "";
+function extractScriptBlocks(source) {
+  const blocks = [];
+  let cursor = 0;
+  while (true) {
+    const open = source.indexOf("<script", cursor);
+    if (open === -1) break;
+    const openEnd = source.indexOf(">", open);
+    if (openEnd === -1) break;
+    const close = source.indexOf("</script>", openEnd);
+    if (close === -1) break;
+    blocks.push(source.slice(open, close + "</script>".length));
+    cursor = close + "</script>".length;
+  }
+  return blocks;
+}
+function extractAnalyticsSnippet(html) {
+  const source = String(html || "");
+  const blocks = extractScriptBlocks(source);
+  const parts = [];
+
+  // GA4: the gtag loader plus the inline config block that immediately follows
+  // it. Both are needed, because the loader alone leaves dataLayer unpopulated
+  // and the inline block alone has nothing to push into.
+  const loader = blocks.find(b => b.includes("googletagmanager.com/gtag/js"));
+  if (loader) {
+    parts.push(loader);
+    const loaderIndex = blocks.indexOf(loader);
+    const inline = blocks[loaderIndex + 1];
+    if (inline && inline.includes("gtag(") && !inline.includes("src=")) parts.push(inline);
+  }
+
+  // Meta Pixel, Microsoft Clarity and Apollo: inline scripts that reference the
+  // vendor. Matched individually so one missing vendor cannot drop the others.
+  for (const marker of ["fbq(", "clarity", "apollo"]) {
+    const hit = blocks.find(b => b.includes(marker) && !b.includes("src="));
+    if (hit && !parts.includes(hit)) parts.push(hit);
+  }
+
+  // IDPixel and any other vendor loaded by a src-bearing tag rather than inline.
+  const bySrc = blocks.find(b => b.includes("cdn.idpixel.app"));
+  if (bySrc && !parts.includes(bySrc)) parts.push(bySrc);
+
+  return parts.join("\n  ");
+}
+
 function buildShellHtml(meta, jsFile, cssFile, urlPath) {
   const title = escapeHtml(fitMetaTitle(meta.title));
   const desc = escapeHtml(meta.description);
@@ -2009,6 +2079,7 @@ function buildShellHtml(meta, jsFile, cssFile, urlPath) {
   <meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}">
   <meta name="theme-color" content="#1a1a2e">
   <script type="application/ld+json">${schemaBlocks}</script>
+  ${analyticsSnippet}
   ${cssFile ? `<link rel="stylesheet" crossorigin href="/assets/${cssFile}">` : ""}
 </head>
 <body>
@@ -2052,6 +2123,14 @@ async function main() {
   console.log("🔧 Pre-rendering static HTML files...");
   const indexHtml = fs.readFileSync(path.resolve(DIST, "index.html"), "utf-8");
   chatWidgetSnippet = extractChatWidgetSnippet(indexHtml);
+  analyticsSnippet = extractAnalyticsSnippet(indexHtml);
+  if (!analyticsSnippet) {
+    // Failing loudly is the point. A silent miss here is invisible for months,
+    // because the pages still render perfectly and only the measurement is gone.
+    throw new Error(
+      "prerender: no analytics snippet found in dist/public/index.html. The measurement tags are missing from the Vite build, so every generated shell would ship unmeasured."
+    );
+  }
   if (!chatWidgetSnippet) console.warn("  ⚠️  Chat widget loader not found in index.html; shell pages will ship without chat");
 
   // Extract hashed asset filenames from the built index.html

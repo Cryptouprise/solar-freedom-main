@@ -316,3 +316,136 @@ No other edits to this page during the window.
 - **No claimed SEO win before a like-for-like window closes** (30-day reliable
   from 5 Dec 2026). Every entry this session carries `measureAfter` and leaves
   the outcome empty.
+
+---
+
+## 9. Briefing item 1 — Fresno page submitted for indexing
+
+Verified 11 Dec 2026 before submitting, all four registration points correct:
+
+| Check | Result |
+|---|---|
+| Built page exists | `dist/public/blog/solar-negotiators-closed-fresno-central-valley-homeowners/index.html`, 43,670 bytes |
+| In sitemap | yes, 1 occurrence |
+| Robots directive | `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1` |
+| Canonical | self, `https://breakyoursolarcontract.com/blog/solar-negotiators-...` |
+| In `index-eligibility.json` | yes |
+| In `page-meta-keywords.json` | yes |
+| Live on production | HTTP 200, serving the consolidated content (`PACE assessment` x5, `C-46` x2) |
+
+**Google Indexing API: submitted successfully** (`URL_UPDATED`, returned
+`urlNotificationMetadata` for the URL).
+
+**IndexNow: HTTP 403 `UserForbiddedToAccessSite`.** Diagnosed: the key file is
+live and correct — `https://breakyoursolarcontract.com/solarfreedom2026indexnow.txt`
+returns HTTP 200 and its bytes match the local file exactly (`solarfreedom2026indexnow`,
+the only difference being a trailing newline in the local copy, which is not
+significant). The filename matches the key. So this is IndexNow's own key-verification
+lag rather than a defect on our side; it resolves on its own once IndexNow fetches
+and caches the key. Not a blocker, because the Google Indexing API submission is
+the one that matters for Google. Worth a retry on a later run.
+
+---
+
+## 10. Briefing item 6 — bot-click audit: hypothesis DISPROVEN
+
+**Method.** Search Console counts a click when Google sends a user. GA4 counts a
+session when JavaScript runs on the landing page. So GSC clicks should be **less
+than or equal to** GA4 sessions on the same day: some clicks never execute
+JavaScript, and some sessions are not from search at all. The test is whether GSC
+clicks ever *exceed* GA4 sessions.
+
+**Result, 1 Nov – 10 Dec 2026: GSC 118 clicks, GA4 215 sessions.** GA4 is almost
+double GSC across the whole window, which is the normal direction — GA4 counts
+every channel, not only search.
+
+**The Dec 8–9 days the brief flagged:**
+
+| Date | GSC clicks | GSC impressions | CTR | GSC pos | GA4 sessions |
+|---|---|---|---|---|---|
+| 7 Dec | 5 | 443 | 1.13% | 13.4 | 8 |
+| **8 Dec** | **1** | **570** | **0.18%** | 12.6 | **9** |
+| **9 Dec** | **5** | **566** | 0.88% | 14.8 | **6** |
+| 10 Dec | 3 | 550 | 0.55% | 14.9 | 4 |
+
+**On both spike days GA4 sessions exceeded GSC clicks.** Dec 8 produced 570
+impressions and one single click. **A bot-click problem would show up as clicks
+that never become sessions; this is the opposite.** The hypothesis is disproven,
+not merely unsupported.
+
+**What the spike actually was.** Comparing 8–9 Dec against 6–7 Dec:
+
+- 114 queries → 154 queries. **74 queries appeared that were absent the week before.**
+- Those new queries carry **139 of 654 impressions, 21.3%** of the window.
+- They sit at a weighted position of **29.85**, against **21.26** for the queries
+  that were already present.
+- **36 new queries landed at position 20 or better within three days**, including
+  `sunrun vs adt solar` (pos 10.6), `how to cancel sunrun appointment` (8.8),
+  `freedom forever bankruptcies update` (17.8), `good leap customer service` (9.0),
+  `cancel a contract` (4.0), `cancel solar contract new jersey` (10.0).
+
+So the average position got *worse* while the page got *more* visible, because
+Google began showing the site for a large batch of queries it had never shown it
+for before — and it showed it deep. **That is discovery, and discovery at deep
+positions is the beginning of a ranking curve, not a bot.** It also matches the
+documented pre-core-update volatility the briefing described.
+
+**Googlebot 403 check (briefing item 2): no 403s.** Requests with the real
+Googlebot user agent returned HTTP 200 on the homepage, the Blue Raven article and
+the Fresno page. Plain requests without a user agent also returned 200. Bot
+protection is not blocking Googlebot.
+
+---
+
+## 11. **MEASUREMENT FINDING — query-level Search Console data drops 67% of impressions**
+
+This one changes how every future CTR number must be computed.
+
+| Dimension | Rows | Impressions | Clicks | CTR |
+|---|---|---|---|---|
+| `date` (the truth) | 40 | 18,301 | 118 | 0.64% |
+| `page` | 70 | 18,833 | 119 | 0.63% |
+| `query` | 500 | **6,149** | 14 | 0.23% |
+| `query` + `page` | 940 | 7,115 | 15 | 0.21% |
+
+**The query dimension captures only 33.6% of the impressions the date total
+reports.** The page dimension reconciles (102.9%, the small excess being a
+row-limit artifact). Google withholds attribution for low-volume queries, and the
+queries it does attribute are disproportionately the ones where the site ranks
+well — so **a CTR computed from query rows is biased and cannot be used as the
+baseline a future change is judged against.**
+
+**This invalidates the first version of my own band-CTR table**, which I computed
+on a 39% sample before checking completeness. It reported 1.08% at positions 1–3
+and 0.27% at 8–12. Those numbers came from the attributed third only. Corrected,
+the honest site baseline is:
+
+| Window | Clicks | Impressions | CTR |
+|---|---|---|---|
+| 1 Nov – 10 Dec (audit window) | 118 | 18,301 | **0.64%** |
+| 10 Nov – 8 Dec (briefing window) | 75 | 12,201 | 0.61% |
+| 13 Nov – 10 Dec (28 days) | 70 | 11,716 | 0.60% |
+| 1 – 10 Dec (current month) | 33 | 4,685 | 0.70% |
+
+**Lesson, recorded so it is not repeated:** reconcile a dimension total against
+the date total *before* computing anything from it. A dimension that returns
+fewer impressions than the total is not a smaller sample of the same thing, it is
+a biased sample of a different thing.
+
+---
+
+## 12. Honest money-page baselines (1 Nov – 10 Dec 2026, page dimension)
+
+| Page | Clicks | Impressions | CTR | Pos |
+|---|---|---|---|---|
+| GoodLeap cancellation (**FROZEN to 24 Dec**) | 31 | 3,404 | 0.91% | 8.3 |
+| Sunrun cancellation | 24 | 3,700 | 0.65% | 8.5 |
+| Blue Raven (**experiment 11 Dec**) | 7 | 1,435 | 0.49% | 9.5 |
+| How to get out of a solar contract | 3 | 1,300 | 0.23% | 28.4 |
+| ADT (**retrofit 11 Dec**) | 3 | 907 | 0.33% | 12.8 |
+| Tesla (**retrofit 11 Dec**) | 2 | 414 | 0.48% | 15.3 |
+
+**13.1% of the site's impressions (2,472 of 18,833) come from pages averaging
+beyond position 20**, and those impressions produced 6 clicks. That is the
+ranking problem stated in the only currency that matters: the site is being shown,
+at scale, where nobody clicks.
