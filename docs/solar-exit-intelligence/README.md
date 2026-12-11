@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile). Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 11, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -10,13 +10,13 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 
 | File | What it is |
 |---|---|
-| ranked-firms.md / ranked-firms.csv | One deduped nationwide ranked list of 35 real homeowner-side solar-exit law firms (30 first compile + 5 added Dec 10 PM), scored on partner fit for ESR's next ~20 deals. Watchlist, lead-gen shells, and wrong-side firms are listed separately. |
+| ranked-firms.md / ranked-firms.csv | One deduped nationwide ranked list of 36 real homeowner-side solar-exit law firms (30 first compile + 5 added Dec 10 PM + 1 added Dec 11 AM), scored on partner fit for ESR's next ~20 deals. Watchlist, lead-gen shells, and wrong-side firms are listed separately. |
 | business-models.md | The main business models (hybrid, consultant front, direct firm, law-firm-owned intake brand, lead-gen/affiliate, timeshare crossover, DIY kit), who is under each, and why it matters. |
 | players-and-routing.md | Each player and which law firm it routes cases to, marked confirmed / likely / unknown, plus a reverse firm-to-brand map. |
 | acquisition-shortlist.md | Ranked buyable companies for ESR, partnership-only law firms, and the risks - including ESR's own public claims. |
 | financial-board.md | Competitive financial board for every player found: revenue, deal volume, pricing, funding, growth signals (confirmed / estimated / unknown), and what ESR could offer each one. |
 | ad-intel.md | Only what the research actually found about ads and marketing channels, plus what the scheduled runs need to fill. |
-| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) and ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM). |
+| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), and run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh). |
 
 ## Rules for this tracker
 
@@ -24,7 +24,7 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 2. **Estimates are labeled.** Anything that is a judgment or a third-party guess says so.
 3. **Unknown stays unknown.** No revenue, deal volume, or funding number is invented. As of Dec 10, 2026, no public revenue figure was found for any player.
 4. **Nobody was contacted.** No attorney or company was emailed, called, or messaged. No GoHighLevel contacts were created or changed.
-5. **Allegations are not findings.** Lawsuits listed here (GoodLeap v. SCRC/CALG, Capital Vacations and Travel + Leisure/Wyndham v. Stonegate) are pending; nothing in them is proven.
+5. **Allegations are not findings.** Lawsuits listed here (GoodLeap v. SCRC/CALG, EnFin v. SCRC/CALG, Capital Vacations and Travel + Leisure/Wyndham v. Stonegate) are pending; nothing in them is proven.
 6. **Not legal advice.** Referral fees and fee-sharing with law firms are restricted in most states. Any money arrangement with a firm needs a licensed ethics lawyer's review first.
 
 ## Top takeaways (Dec 10, 2026)
@@ -36,6 +36,18 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
 
 ## Run log
+
+### Dec 11, 2026 - 8 AM MT run
+
+Nobody was contacted. GoHighLevel not touched. Public pages only. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) used only to brainstorm firm leads; it returned mostly big class-action firms with no verified solar page, and none were kept.
+
+- **Branch check:** local tracker matched branch research/solar-exit-intelligence at 91a3dda byte-for-byte (all 24 blob SHAs identical) before edits.
+- **Firms:** all 35 ranked firm URLs re-fetched - 34 live (HTTP 200); Perryman's solar-cancellation.com again got a 403 (perrymanlaw.com is live). **Added #36 The Kuhn Law Firm, PLLC (Edina, MN) - first Minnesota firm -> 36 ranked.** The three watchlist rows lost on Dec 10 PM were re-verified and restored: Blake Law Group (IL, general practice with a solar page), Lemon-Aid Legal (CA, lemon-law firm that also takes solar fraud), SolarDefenseGroup (FL brand naming attorney David Sackman of The Sackman Trial Group; site down with HTTP 500 on Dec 11). Milan Chatterjee row updated (NV and CA bar numbers; solar page on myrealestatelawyer.com). DeJean re-checked: the solar URL now redirects to a PI homepage, so the exclusion stands. All "not recovered" CSV cells for rows 31-35 were filled from firm pages or set to "unknown." Still no firm found in MI, WI, IA, ND, SD, NE, KS, AR, AL, TN, KY.
+- **Routing and lawsuits:** new to the tracker - **EnFin Corp. v. SCRC, CALG and Richard Fonbuena** (M.D. Fla. 6:26-cv-01885, filed Aug 26, 2026; Lanham Act, FDUTPA, tortious interference, conspiracy - allegations only). That is a second lender suit against the same pair and a second court filing confirming SCRC -> CALG routing. Also new: the Connecticut AG / Sunrun-Elevate settlement (Oct 2026), Britton v. GoodLeap (N.D. Tex., filed Dec 7, 2026; credit-reporting, solar link not verified), a Banks v. Sunrun TCPA discovery order (Dec 7). GoodLeap v. SCRC has no new docket entries since Nov 25. New players: SolarDefenseGroup -> Sackman Trial Group (confirmed by its own page) and CancelMySolar.ai (OLP.com Inc.; attorney unknown; separate from Covar's cancelmysolar.com).
+- **Business models:** lender counter-suits are now a pattern (GoodLeap and EnFin); added the law-firm-backed contingency front (SolarDefenseGroup), the intake company with an attorney network (CancelMySolar.ai) and regulator-run exits (CT settlement).
+- **Acquisition:** SCRC/CALG remain do-not-buy (two lender suits). CancelMySolar.ai added to "screen next." Buy order unchanged.
+- **Ad intel:** Google Ads Transparency browser results merged: Covar 34 -> 35, Prevost 41 unchanged, Stonegate ~300 unchanged, **Kneupper & Covey new at ~4**. **Meta Ad Library was NOT captured this run** (hand-off loss), so Meta counts are carried over from Dec 10 PM and are unverified; a merge slot is open in ad-intel.md. YouTube counts unchanged, no new press releases, still no billboard/TV/radio/podcast/native evidence.
+- **Financial board:** Google counts and the EnFin suit added to the growth column (SCRC, CALG, Stonegate, Prevost, Covar, Kneupper & Covey, Solar Relief Center, End My Solar, SES, ESR); 3 new rows (CancelMySolar.ai, SolarDefenseGroup, The Kuhn Law Firm). Still no public revenue or funding figure for anyone. Ethics caveat kept.
 
 ### Dec 10, 2026 - 6 PM MT run (web side; ad-library browser sweep to be merged separately)
 

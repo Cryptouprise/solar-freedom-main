@@ -62,3 +62,15 @@ Non-lawyers can't own or split fees with law firms in most states (Rule 5.4-type
 | Solar Exit Group, End My Solar, Solar Panel Exit: **no ads found** on Meta Ad Library or Google Ads Transparency (Dec 10 PM browser sweep; not proof of zero ads) | They appear to rely on SEO/referrals, not paid ads. Paid acquisition is an upside lever ESR could add after a buy. | sources/ad-library-sweep-2026-12-10-pm.md |
 | Screen next: Contract Exit Solutions, Unstuck Solar; plus the new small Meta advertisers (Guaranteed Solar Contract Cancellation USA, Solar Exit Advocate, Solar Release Co., etc.) | Small, unknown owners. Screen before ranking. | players-and-routing.md |
 
+
+## Dec 11, 2026 8 AM MT signals
+
+| Signal | What it means for ESR | Source |
+|---|---|---|
+| Second lender suit vs SCRC / CALG / Richard Fonbuena (EnFin, M.D. Fla. 6:26-cv-01885, ALLEGED) | SCRC and CALG now face two lender suits; stays a **do-not-buy**. It also shows lenders will sue exit marketers over guarantee language - fix ESR's own claims first. | CourtListener docket 74701639 |
+| CancelMySolar.ai (OLP.com Inc.) found | Add to "screen next": an intake company with its own content library and video. Size, owner and attorney partner unknown. | cancelmysolar.ai |
+| SolarDefenseGroup site down (HTTP 500) | Law-firm-owned (Sackman Trial Group) - partnership-only, not a buy. May be stalled. | solardefensegroup.com |
+| The Kuhn Law Firm (MN) | Partnership-only law firm; first Minnesota option. | thekuhnlawfirm.com |
+| CT AG / Sunrun settlement | Lowers paid-exit demand for some CT Sunrun customers; not an acquisition factor. | insideinvestigator.org |
+
+Buy order unchanged (Solar Exit Group, Solar Exit by PropAdvisor, End My Solar first; diligence and lawyer review before any approach).

@@ -45,3 +45,10 @@ New fronts (model 2, no firm named): Contract Exit Solutions (Palm Beach Gardens
 
 Model 4/5 updates: CALG (the firm behind SCRC) now runs its own paid social (Meta, TikTok, YouTube). Covar's new Meta ads (Nov 24, 2026) attack non-law exit companies ("Not every company offering help with a solar contract is a law firm"), and Prevost added a firm-owned microsite, solarmosaicrelief.com, that its own Meta ads point to. So direct firms are now marketing against model 1-3 players, ESR included.
 
+
+## Dec 11, 2026 8 AM MT additions
+
+- **Lender counter-suits are now a pattern, not a one-off.** Two lenders (GoodLeap, May 2026; EnFin, Aug 2026) have sued the same hybrid front (SCRC + CALG) in M.D. Fla. under the Lanham Act and FDUTPA (ALLEGED). The "non-law marketer + one law firm + upfront fee + guarantee" model is the one being targeted. ESR's own "99% resolution" / guarantee language (see acquisition-shortlist.md risks) sits in the same zone.
+- **Law-firm-backed front (model: law-firm-owned intake brand):** SolarDefenseGroup names a Florida PI firm (The Sackman Trial Group) and says "no upfront legal fees in qualifying cases" - a contingency-style variant. Site was down (HTTP 500) on Dec 11.
+- **Marketing/intake company with an attorney network (model: lead-gen/affiliate):** CancelMySolar.ai (OLP.com Inc.) says it is "not a law firm," labels pages "ATTORNEY ADVERTISING," and refers to "an independent attorney"; service fees are "clearly disclosed prior to engagement" (amount unknown).
+- **Regulator-run exits:** the Connecticut AG / Sunrun settlement (Oct 2026) forces a free complaint, removal and cancellation process for some CT customers - a substitute for paid exit services in that state.

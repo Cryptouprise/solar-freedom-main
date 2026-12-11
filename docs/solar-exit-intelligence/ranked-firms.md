@@ -1,10 +1,10 @@
 # Ranked homeowner-side solar-exit law firms (nationwide)
 
-Compiled Dec 10, 2026 from the East, Central and West firm lanes plus the direct-partnership lane. **Refreshed Dec 10, 2026 6 PM MT:** all 30 original firm pages re-fetched and live (top 10 spot-checked for solar content; Perryman's solar-cancellation.com fetch got a 403, perrymanlaw.com not re-checked); ranks 31-35 added from court filings and firm sites. Public sources only. Nobody was contacted.
+Compiled Dec 10, 2026 from the East, Central and West firm lanes plus the direct-partnership lane. **Refreshed Dec 10, 2026 6 PM MT:** all 30 original firm pages re-fetched and live (top 10 spot-checked for solar content; Perryman's solar-cancellation.com fetch got a 403, perrymanlaw.com not re-checked); ranks 31-35 added from court filings and firm sites. **Refreshed Dec 11, 2026 8 AM MT:** all 35 firm URLs re-fetched - 34 returned HTTP 200; Perryman's solar-cancellation.com again got a 403 (perrymanlaw.com returned 200). Rank 36 added (The Kuhn Law Firm, MN). Public sources only. Nobody was contacted.
 
 **How to read this.** Ranked on national partner fit for Elite Solar Recovery (ESR) next ~20 deals, not on region. Where a regional lane scored a firm low only because it sits outside that region (West rated Bennett, Prevost and Covar low for that reason), the score was reset on national fit. Viability is a judgment from public pages, not a promise any firm will take referred cases - none publishes a referral-partner program.
 
-**Honest count.** 35 real homeowner-side law firms are ranked (30 from the first compile + 5 added Dec 10 PM: #31 Dignity Law Group, #32 Elemental Law, #33 Letona Law, #34 Jacobson Phillips PLLC, #35 Normand PLLC - Jacobson Phillips and Normand are two separate firms that are co-counsel on one case). Only about the top 18 are realistic partner candidates; ranks 19-35 are real firms with low fit (single-state, side-line solar, wrong fee model, or active litigation). Lead-gen shells and wrong-side firms are excluded below, not padded in.
+**Honest count.** 36 real homeowner-side law firms are ranked (30 from the first compile + 5 added Dec 10 PM + 1 added Dec 11 AM: #36 The Kuhn Law Firm, PLLC (Minnesota); Dec 10 PM adds were #31 Dignity Law Group, #32 Elemental Law, #33 Letona Law, #34 Jacobson Phillips PLLC, #35 Normand PLLC - Jacobson Phillips and Normand are two separate firms that are co-counsel on one case). Only about the top 18 are realistic partner candidates; ranks 19-36 are real firms with low fit (single-state, side-line solar, wrong fee model, or active litigation). Lead-gen shells and wrong-side firms are excluded below, not padded in.
 
 Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 
@@ -45,6 +45,7 @@ Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 | 33 | Letona Law (Balam O. Letona) | California (phone 831-421-0200; city not captured) | California | Low | Real CA consumer lawyer with a Spanish-language solar-fraud page - fits Spanish-speaking door-to-door victims. | Solar is a side line; capacity small; HQ city and bar standing not checked. |
 | 34 | Jacobson Phillips PLLC (Joshua R. Jacobson) | 2277 Lee Rd Ste B, Winter Park, FL 32789 (court filing) | FL (pro hac vice in E.D. Va.) | Low (class model) | Homeowner-side class counsel actively suing GoodLeap in 2026. | Class-action model, not individual exits; pro hac vice pending at filing; would want class reps (military borrowers), not flat-fee exit files. |
 | 35 | Normand PLLC (Normand, Judkins & Couch, PLLC - Amy L. Judkins) | 3165 McCrory Place Ste 175, Orlando, FL 32803 (court filing) | FL (pro hac vice in E.D. Va.) | Low (class model) | Consumer class-action firm on a live 2026 GoodLeap solar class case. | Class model; no solar practice page found on homepage. |
+| 36 | The Kuhn Law Firm, PLLC | Edina, MN (5200 Willson Rd Ste 150) | Minnesota (statewide case review) | Medium-Low (MN niche) | First Minnesota firm found with a dedicated homeowner-side solar page (rescission, removal, Holder Rule loan unwind, MN 3-day notice claims). | Minnesota only; solar is one practice; fee model and capacity not published. |
 
 ## Partner-fit notes that apply to every firm
 
@@ -57,7 +58,7 @@ Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 | Firm | Why not ranked | Lane |
 |---|---|---|
 | Kania Law Office (Tulsa OK) | Real firm, but construction/contractor-dispute focus with solar articles; poor fit for lease/PPA/loan exits. | p1-central-firms |
-| Milan Legal / Milan Chatterjee (Las Vegas NV) | Real solo real-estate lawyer with a solar-litigation page (NV/CA); too small/general for a deal pipeline. | p1-west-firms, p2-direct-partnerships |
+| Milan Legal / Milan Chatterjee (Las Vegas NV) | Real solo; milanlegal.com lists State Bar of Nevada #15159 (since 2020) and State Bar of California #345165 (since 2022). Solar-litigation page lives on his practice site myrealestatelawyer.com (NV/CA solar fraud, PPA, UCC-1 fixture filings). Still a general real-estate/business practice - too small for a deal pipeline. (Re-checked Dec 11 AM.) | p1-west-firms, p2-direct-partnerships, run-2026-12-11-am |
 | Marrs Griebel Law, Ltd. (Albuquerque NM) | Real firm but says it is closed to new solar clients; principal has a solar-industry background (side-conflict question). | p1-west-firms |
 | The Farber Law Firm, P.A. (Coral Gables FL) | Real PI/insurance firm with a Florida solar page; no solar results found (thin). | p1-east-firms, p2-direct-partnerships |
 | Aida Izgelova, LLC (NJ) | Real solo; solar title/UCC/transfer work, not exit litigation. | p1-east-firms, p2-direct-partnerships |
@@ -67,8 +68,11 @@ Full detail (tenure, size, reputation, all source URLs) is in ranked-firms.csv.
 | Solar Debt Pro | Names a supervising attorney and claims all 50 states (per a competitor list); bar status unverified. | p3-acquisition |
 | Solar Exit Law (site, phone 888-918-3519) | Calls itself a law firm but no attorney, bar number or address found; shares a phone with Solar Exit Partners. Not the Covar "Solar Exit Law" page. | p3-acquisition, p3-competitors |
 | Munro Byrd P.C. (VA) - new Dec 10 PM | Local counsel with Jacobson Phillips and Normand in Dominguez & Leja v. GoodLeap (E.D. Va. 1:26-cv-1479); local-counsel role only, no solar practice page checked. | run-2026-12-10-pm (trialsva.com) |
+| Blake Law Group, P.C. (Belleville / Collinsville IL) - recovered Dec 11 AM | Real general-practice firm (founded 1983, Martindale AV per its own site) with an Illinois solar-law page (high-pressure sales, misrepresentation, arbitration clauses). Solar is one SEO page among many practice areas; representative clients include banks. Thin fit; only Illinois lead found. | run-2026-12-11-am (blakelawgrouppc.com; collinsvilleillinoisattorneys.com) |
+| Lemon-Aid Legal, APC (Irvine CA; Raphael Davis) - recovered Dec 11 AM | Real CA lemon-law/consumer firm; homepage says it "also handle[s] solar financing and installation fraud." Solar is a side line; CA already well covered. | run-2026-12-11-am (lemonaidlegal.com; Yelp business page) |
+| SolarDefenseGroup (solardefensegroup.com) - recovered Dec 11 AM | Florida solar-relief brand that names attorney David Sackman (The Sackman Trial Group, P.A., Orlando; FL corp. since 2014; personal-injury practice). Brand says "no upfront legal fees in qualifying cases." Site returned HTTP 500 (WordPress critical error) on Dec 11, 2026; content read from a search-index copy dated Sep 18, 2026. Law-firm-backed front, not ranked until the site is back and solar results exist. | run-2026-12-11-am |
 
-Dec 10 PM watchlist note: three more watchlist leads were logged in the 6 PM web pass - Blake Law Group (IL), Lemon Aid Legal, SolarDefenseGroup - plus updated notes on Milan Chatterjee and Kenneth W. DeJean (a solar-panel-fraud page exists at kwdejean.com/solar-panel-fraud, so the "no verifiable solar practice" exclusion below needs a re-check). Their row text was lost when the work box was replaced before the push; the source URLs are in sources/run-2026-12-10-pm.md. Re-verify next run before ranking anything.
+Dec 10 PM watchlist note (resolved Dec 11 AM): the three lost rows (Blake Law Group, Lemon-Aid Legal, SolarDefenseGroup) were re-verified and restored above; the Milan Chatterjee row was updated; the Kenneth W. DeJean re-check is below.
 
 ## Excluded - lead-gen shells and non-law intake brands (not law firms)
 
@@ -95,7 +99,7 @@ Dec 10 PM watchlist note: three more watchlist leads were logged in the 6 PM web
 |---|---|
 | Watkins Firm (San Diego CA) | Also represents solar providers - conflicted / wrong side. |
 | Husch Blackwell (Andrew Parker), Fredrikson & Byron energy litigation, and similar Midwest/KY energy groups | Installer/developer-side. |
-| Law Offices of Kenneth W. DeJean (Lafayette LA) | No verifiable solar practice. |
+| Law Offices of Kenneth W. DeJean (Lafayette LA) | No verifiable solar practice. Dec 11 AM re-check: kwdejean.com/solar-panel-fraud now redirects to the homepage, which lists PI/mass-tort areas and no solar content - exclusion stands. |
 | DannLaw (Marc Dann Law Firm, Cleveland OH) | Consumer firm, no solar practice found. |
 | Wilson Legal Group (Dallas TX) | Not a homeowner-solar advocate. |
 
@@ -104,3 +108,5 @@ Dec 10 PM watchlist note: three more watchlist leads were logged in the 6 PM web
 No dedicated homeowner-side solar-exit firm was found in MI, IL, WI, MN, IA, ND, SD, NE, KS, AR, AL, TN or KY (Central lane). The twice-daily runs should keep checking these states.
 
 Dec 10 PM update: Oregon now has a ranked firm (Elemental Law, #32). Illinois has one thin watchlist lead (Blake Law Group). Michigan still has no firm, but the Michigan AG sued Climax Solar (Orbit Marketing LLC) and eight finance companies on Jul 15, 2026 (W.D. Mich. 1:26-cv-02084; ~1,700 residents, ~$81M per news coverage) - a demand signal for Michigan firms. No Utah-based homeowner-side solar firm found yet (Counxel in Mesa AZ still covers UT).
+
+Dec 11 AM update: Minnesota now has a ranked firm (The Kuhn Law Firm, #36). Illinois still has only the thin Blake Law Group watchlist lead. Still no homeowner-side solar firm found in MI, WI, IA, ND, SD, NE, KS, AR, AL, TN or KY (searches this run returned only guide/lead-gen pages such as solarpanelexit.com, solaraccountability.com, unstucksolar.us and catalog.lawyer). A cheap-model brainstorm returned mostly big class-action firms with no verified solar page; none were kept.

@@ -169,3 +169,42 @@ The two measure different things (an all-topic page snapshot vs. a solar-only lo
 8. **Not found on Meta or Google:** Solar Exits/Cancel My Solar (as a page), Solar Exit Group, Solar Panel Exit, End My Solar, ESR, Break Your Solar Contract. ESR and Solar Freedom have no visible paid presence.
 9. **Market-size signal:** "cancel solar contract" returns ~2,700 active Meta keyword results. 12 new small advertisers logged (routing unknown), and My Solar Claim (already listed) was seen running ads.
 10. **Channel map added.** Billboard/TV/radio/podcast ad buys/native/Nextdoor: still no evidence.
+
+## Dec 11, 2026 8 AM MT sweep
+
+**Read first:** the browser pass's **Meta Ad Library table was lost in hand-off, so no Meta data was captured this run.** All Meta counts in this file are carried over from Dec 10 PM and are **unverified for Dec 11**. Nothing about Meta is inferred here. Google data below is **advertiser-page level only**: per-ad start dates, formats/platforms and headlines were not opened.
+
+### Google Ads Transparency Center (US) - Dec 11 AM vs Dec 10 PM
+
+| Advertiser | Dec 10 PM | Dec 11 AM | Change | Notes |
+|---|---|---|---|---|
+| The Stonegate Firm LLC (stonegatefirm.com) | ~300 (Verified) | ~300 | Unchanged | Only ~2 video ads in the loaded list; rest text/image. Likely mostly timeshare. |
+| Prevost Law Firm, PC (prevostlawfirm.com) | ~41 (Verified) | 41 (Verified) | Unchanged | About 10 video ads; rest text/image. |
+| Covar Law Group, P.A. | ~34 (Verified) | 35 | +1 | No site shown; no video among loaded cards. |
+| Kneupper & Covey PC | not checked | ~4 | **New** | First Google data for Kneupper & Covey; no site shown; no video. |
+| SCRC, CALG, All Tort Solutions, Solar Exits, Solar Exit Group, Solar Panel Exit, ESR, Break Your Solar Contract | none | none | Unchanged | No Google advertiser page. |
+| Solar Relief Center, Cancel My Solar, Solar Equity Solutions, End My Solar | none | site match only | Unchanged | Domains (solarreliefcenter.com, cancelmysolar.ai, solarequitysolutions.com, endmysolar.com) showed as site matches in search suggestions, with no advertiser entry or ad count. Note: the relayed Cancel My Solar match is **cancelmysolar.ai** (OLP.com Inc.), not Covar's cancelmysolar.com. |
+
+Limits: counts are what the Transparency Center showed, a proxy for activity, not spend. The Google tab crashed once and was reopened; no login or captcha.
+
+### Meta Ad Library - merge slot (open)
+
+**Not captured Dec 11 AM.** Next browser pass: re-run the 15 advertisers and both keyword searches ("cancel solar contract", "solar cancellation") and paste the table here. Carry-over Dec 10 PM values: SCRC ~130 keyword results; Stonegate ~6 solar ads; Solar Relief Center many since Feb 3, 2026; Prevost ~34; Covar ~14 (Nov 24, 2026 batch); CALG 30 (tracker); All Tort Solutions 32 (tracker).
+
+### Web-side signals (public pages, Dec 11 AM)
+
+| Channel | Finding | Source |
+|---|---|---|
+| YouTube | No change vs Dec 10 PM: Prevost 291 subscribers, Solar Equity Solutions 110, Bennett Legal 22, CALG 14 (video counts not parsed this run) | youtube.com channel pages fetched Dec 11 |
+| New intake brand | CancelMySolar.ai (OLP.com Inc.): 1:45 explainer video, Q&A guide library, phone (656) 254-0506, "ATTORNEY ADVERTISING" label, SMS/phone consent that lets referred law firms contact leads | cancelmysolar.ai |
+| Attorney co-branding | SolarDefenseGroup co-brands with attorney David Sackman (Sackman Trial Group); site down Dec 11 (HTTP 500) | search-index copy Sep 18, 2026 |
+| Press releases | No new solar-exit press releases found since Dec 10 (search) | EIN Presswire / StreetInsider searches |
+| Lawsuit-driven ad scrutiny | EnFin's complaint (Aug 2026) attacks SCRC's social and web advertising under the Lanham Act - ad claims ("100% guaranteed") are now litigation exhibits | CourtListener 6:26-cv-01885 |
+| Billboard / outdoor, TV, radio, podcast ad buys, native, Nextdoor, referral programs | Still **no public evidence** for any solar-exit player | Web searches Dec 11 |
+
+### Changes vs Dec 10 PM
+
+1. Covar Google ~34 -> 35; Prevost 41 and Stonegate ~300 unchanged; Kneupper & Covey appears on Google for the first time (~4 ads).
+2. Meta not re-captured (hand-off loss) - Meta trend unknown for Dec 11.
+3. New web-side players: CancelMySolar.ai (intake company) and SolarDefenseGroup (law-firm-backed, site down).
+4. ESR and Break Your Solar Contract still have no visible Google ads.
