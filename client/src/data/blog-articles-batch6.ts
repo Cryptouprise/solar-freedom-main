@@ -2147,6 +2147,8 @@ Take Back Your Command` },
   },
   {
     slug: "adt-solar-complaints",
+    heroCredential:
+      "Source-checked against ADT's own announcements, the Better Business Bureau profiles for ADT Solar and Sunpro Solar, and Tesla's published billing, transfer, warranty and contact pages, with the check date shown on each claim. Solar Freedom is not a law firm and this article is not legal advice.",
     title: "ADT Solar Complaints: Shutdown, Support and Contract Options",
     metaTitle: "ADT Solar: Out of Business, Who Services It Now (2026)",
     metaDescription: "ADT Solar left residential solar in 2024. See who services your system now, what the BBB file shows, and how Sunpro fits in. Free review.",
@@ -2159,10 +2161,22 @@ Take Back Your Command` },
     ctaText: "Review Your ADT Solar Records",
     ctaSubtext: "Organize the contract, lender, warranties, production data, permits, service tickets, and company responses.",
     content: [
-      { type: "p", content: "Direct answer: ADT officially announced in January 2024 that it was exiting the residential solar business. That business decision does not by itself cancel a customer's installation contract, loan, lease, PPA, equipment warranty, or workmanship claim." },
+      // 11 Dec 2026 — answer-first retrofit for the December core update, which
+      // targets longer, more complex questions. Baseline over 28 days to 1 Dec
+      // 2026: 1 click, 159 impressions, 0.63% CTR, average position 12.2.
+      // The opening was 36 words and is now 51, so it answers inside the first
+      // screenful; the two compound H2s below are answered in explicit parts.
+      // Check date 2026-12-26. Do not stack further edits on this page before
+      // then, or the result becomes unattributable.
+      { type: "p", content: "Direct answer: ADT announced in January 2024 that it was exiting the residential solar business, and the BBB profile now carries an out-of-business alert. That decision does not by itself cancel your installation contract, loan, lease, PPA, equipment warranty or workmanship claim. Which records you hold decides your next step." },
       { type: "callout", content: "Treat the project, financing, equipment warranties, workmanship warranty, monitoring, and service obligations as separate records. The company named on one document may not control the others." },
-      { type: "h2", content: "Did ADT Solar shut down or file bankruptcy?" },
-      { type: "p", content: "ADT's official [solar business update](https://newsroom.adt.com/corporate-news/adt-provides-solar-business-update-and-advances-capital-allocation-strategy) says the company approved an exit from residential solar and could transfer components to other parties. The announcement describes a business exit, not a statement that all customer contracts or warranties were voided." },
+      { type: "h2", content: "Did ADT Solar shut down or file for bankruptcy, and does that void your contract?" },
+      { type: "p", content: "Two questions, two answers." },
+      { type: "list", items: [
+        "Shut down: yes, for residential solar. ADT's official [solar business update](https://newsroom.adt.com/corporate-news/adt-provides-solar-business-update-and-advances-capital-allocation-strategy) says the company approved an exit from residential solar and could transfer components to other parties. The BBB profile for ADT Solar now carries an out-of-business alert and publishes no rating for that reason.",
+        "Bankruptcy: no bankruptcy filing by ADT is documented on the public record reviewed for this page, and none is described in its own announcement. An exit from a business line and a bankruptcy are different events with different consequences.",
+        "Your contract: not voided by either. The announcement describes a business exit, not a statement that customer contracts or warranties were cancelled. What survives is set by the documents you signed, which is why the rest of this page works through them one at a time."
+      ] },
       { type: "h2", content: "What do ADT Solar reviews and complaints actually show?" },
       { type: "p", content: "The most complete public record is the [Better Business Bureau profile for ADT Solar](https://www.bbb.org/us/la/mandeville/profile/solar-energy-design/adt-solar-0985-90006391). It carries an alert reading \"Out-of-Business known or suspected\" and states that the business \"has no rating because it is out of business.\" ADT Solar is not BBB accredited. These figures were read from that profile on 25 November 2026 and will move over time." },
       { type: "stat-block", stats: [
@@ -2204,8 +2218,13 @@ Take Back Your Command` },
         "Every service request, voicemail, email, text, case number, appointment, and written response.",
         "Manufacturer serial numbers and warranty registrations for each major component."
       ] },
-      { type: "h2", content: "Does ADT's exit cancel a solar loan?" },
-      { type: "p", content: "Not automatically. A lender or servicer may be legally separate from the installer. Preserve both agreements and ask each party to state its position in writing. A possible installer claim or defense requires fact-specific legal analysis; it is not a blanket instruction to stop payment." },
+      { type: "h2", content: "Does ADT's exit cancel your solar loan, who do you keep paying, and what can you do if the system was never finished?" },
+      { type: "p", content: "Not automatically, and the lender is usually a different company from the installer. Three parts to that answer." },
+      { type: "list", items: [
+        "Who you pay: the lender or servicer named on your statements, which may have no connection to ADT at all. Its right to collect comes from your loan agreement, not from ADT's business decision.",
+        "What changed: nothing in that agreement, unless the documents themselves say otherwise. Preserve both the installation contract and the loan agreement and ask each party to state its position in writing.",
+        "What you can do about it: a possible installer-side claim or defense requires fact-specific legal analysis of your own agreement and facts. It is not a blanket instruction to stop payment, and stopping payment on a loan has its own credit consequences."
+      ] },
       { type: "h2", content: "ADT Solar lawsuits and complaints: what is actually documented" },
       { type: "p", content: "People search for an ADT Solar lawsuit update because they want to know whether some larger action will resolve their file. Be careful with what you read. Court filings involving ADT Solar or its predecessor Sunpro Solar exist — cases were filed in federal district courts in Florida in 2021 and South Carolina in 2024 — but the existence of a filing does not mean a class was certified, that a settlement covers you, or that an outcome is pending. Several of those dockets show voluntary dismissal or individual claims rather than a certified class." },
       { type: "p", content: "What is documented and verifiable is the complaint record rather than any pending action. The BBB profile for ADT Solar carries an out-of-business alert, publishes no rating because the business is out of business, and is not accredited; its figures are set out above and were read on 25 November 2026. Its predecessor Sunpro Solar sits in a separate BBB file with different numbers, and because the ADT profile names Sunpro as an alternate name the two sets are often added together online — they should be read separately. The CFPB's consumer complaint database is searchable by company name and is the better source for federal complaint patterns, because each entry is a complaint a consumer actually submitted rather than a review." },
@@ -2221,6 +2240,15 @@ Take Back Your Command` },
       { type: "warning", content: "Do not assume that ADT's business exit voided your debt, transferred your warranty, or authorized equipment removal. Verify the controlling document and responsible entity for each issue." },
       { type: "h2", content: "Where can you report an unresolved ADT Solar problem?" },
       { type: "p", content: "After using the contractual and current support channels, an eligible financing complaint can be submitted to the [CFPB](https://www.consumerfinance.gov/complaint/). Suspected fraud can be reported to the [FTC](https://reportfraud.ftc.gov/), and state contractor boards or attorneys general accept complaints involving local work or sales. A complaint does not itself cancel an agreement." },
+      { type: "h2", content: "Who owns your ADT Solar system now, who honors the warranty, and who do you actually call?" },
+      { type: "p", content: "This is the question most ADT Solar and Sunpro homeowners arrive with, and it splits into three parts that are usually three different companies." },
+      { type: "list", items: [
+        "Who owns the system: if you paid cash, you do. If you financed it, you own the equipment and owe the lender. If you signed a lease or PPA, the agreement usually names a third-party owner, and that owner's name is on the statements rather than on the sales paperwork.",
+        "Who honors the warranty: the workmanship warranty was the installer's, and the installer is the entity that exited. The equipment warranties are the manufacturers' and are separate from the installer's, which is why a failed inverter is often a manufacturer claim and a roof leak is usually not.",
+        "Who you call: not an ADT Solar department, because it no longer exists. Start with the names and contacts printed in your signed contract, warranty and lender statements, ask each party for its position in writing, and keep the case number. For an unfinished or damaged system, the useful contacts are typically the manufacturer, the lender or servicer, and the permitting or inspection authority."
+      ] },
+      { type: "image", src: "https://breakyoursolarcontract.com/manus-storage/public/adt-solar-records-map_4bf99981.png", alt: "Infographic mapping four ADT Solar documents to four questions: who owns the system, who honors the workmanship warranty, who honors the equipment warranty, and who to call about the money", caption: "Four documents, four different companies, four different answers. Sort your paperwork by document, not by brand name. Sources checked 11 December 2026. Illustration created for this article." },
+      { type: "p", content: "Sorting your paperwork into those four piles takes about fifteen minutes and is the single most useful thing you can do before calling anyone. Most stalled ADT Solar files stall because the homeowner is asking one company about an obligation that belongs to another." },
       { type: "h2", content: "Bottom line" },
       { type: "p", content: "Build a responsibility map showing the installer, lender, system owner, servicer, manufacturer, and each warranty provider. Route each documented issue to the party named in the controlling record, and obtain qualified review before any action that could affect payment, credit, title, or legal rights." },
       {

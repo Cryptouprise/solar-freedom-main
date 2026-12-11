@@ -109,9 +109,19 @@ function buildBlogUniqueContent(meta) {
   const audio = meta.audioUrl && /^https?:\/\//i.test(meta.audioUrl)
     ? `<section class="article-audio" aria-label="${escapeHtml(meta.audioTitle || "Listen to this article")}"><p><strong>${escapeHtml(meta.audioTitle || "Listen to this article")}</strong> &mdash; prefer to listen? This is a reading of the article below.</p><audio controls preload="none" src="${escapeHtml(meta.audioUrl)}"></audio></section>`
     : "";
+  // Opt-in credential strip, rendered above the body copy where a reader and a
+  // crawler both meet it first. Inert for every article that does not set
+  // heroCredential, so this cannot alter an existing page. The hydrated client
+  // renders the same string in the hero; this is the static-shell half, because
+  // the shell and the React tree are separate render paths and a credential that
+  // exists in only one of them is a credential half the visitors never see.
+  const credential = meta.heroCredential
+    ? `<p class="article-credential" data-article-credential>${escapeHtml(meta.heroCredential)}</p>`
+    : "";
   return `
     ${meta.category ? `<p>${escapeHtml(meta.category)}</p>` : ""}
     ${hero}
+    ${credential}
     ${meta.excerpt ? `<p>${escapeHtml(meta.excerpt)}</p>` : ""}
     ${audio}
     ${sections}

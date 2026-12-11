@@ -58,6 +58,21 @@ export interface BlogPost {
    * leaves every existing article rendering exactly as before.
    */
   compactLayout?: boolean;
+  /**
+   * Optional one-line credential strip rendered in the article hero, above the
+   * fold and beside the case-review call to action.
+   *
+   * Opt-in per article on purpose. The December 2026 core update rewards
+   * demonstrated experience and trust signals, and an article answering a legal
+   * or contract question benefits from saying who checked it and what it is
+   * not. Defaulting to absent means an article without it renders exactly as
+   * before, so a page mid-experiment is never altered by adding the capability.
+   *
+   * Keep the wording to facts the site can stand behind: a source-check
+   * statement and a not-legal-advice boundary. Do not put a claim here that the
+   * Editorial Method block would contradict.
+   */
+  heroCredential?: string;
   canonicalUrl?: string; // Override canonical — use when this post duplicates a city/company page
   /**
    * Narration audio for the "Listen to this article" player rendered at the top

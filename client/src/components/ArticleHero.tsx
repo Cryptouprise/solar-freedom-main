@@ -8,7 +8,7 @@ export function resolveBlogHero(image: string | null | undefined, subject: strin
   return image?.trim() || (/\bsolar\b/i.test(subject) ? EXISTING_SOLAR_HERO : undefined);
 }
 
-export default function ArticleHero({ title, image, alt, category, readTime, date, excerpt }: { title: string; image?: string; alt?: string; category: string; readTime: string; date: string; excerpt?: string }) {
+export default function ArticleHero({ title, image, alt, category, readTime, date, excerpt, credential }: { title: string; image?: string; alt?: string; category: string; readTime: string; date: string; excerpt?: string; credential?: string }) {
   const [failedImage, setFailedImage] = useState<string>();
   const source = resolveBlogHero(image, `${title} ${excerpt ?? ''}`);
   const visibleImage = source && failedImage !== source;
@@ -26,6 +26,13 @@ export default function ArticleHero({ title, image, alt, category, readTime, dat
         <a href="#case-review" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-bold text-black hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">Book my free case review <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
         <p className="max-w-sm text-sm leading-5 text-zinc-200">15 minutes. Free. No obligation, just options.</p>
       </div>
+      {/* Opt-in per article. Rendered only when the article supplies one, so an
+          article without it is byte-identical to before this existed. */}
+      {credential ? (
+        <p className="mt-5 max-w-2xl border-l-2 border-amber-500/40 pl-4 text-xs leading-5 text-zinc-300" data-article-credential>
+          {credential}
+        </p>
+      ) : null}
     </div>
   </header>;
 }

@@ -669,7 +669,7 @@ export default function BlogPost() {
         </nav>
 
         {/* HERO */}
-        <ArticleHero title={dbPost.title} image={dbPost.heroImage} alt={dbPost.heroAlt} category={dbPost.category} readTime={dbPost.readTime} date={publishDate} excerpt={dbPost.excerpt} />
+        <ArticleHero title={dbPost.title} image={dbPost.heroImage} alt={dbPost.heroAlt} category={dbPost.category} readTime={dbPost.readTime} date={publishDate} excerpt={dbPost.excerpt} credential={(dbPost as any)?.heroCredential} />
 
         {/* BREADCRUMB */}
         <div className="px-6 py-4 border-b border-white/5">
@@ -899,7 +899,7 @@ export default function BlogPost() {
       </nav>
 
       {/* HERO */}
-      <ArticleHero title={post.title} image={post.heroImage} alt={post.heroAlt} category={post.category} readTime={post.readTime} date={post.publishDate} excerpt={post.excerpt} />
+      <ArticleHero title={post.title} image={post.heroImage} alt={post.heroAlt} category={post.category} readTime={post.readTime} date={post.publishDate} excerpt={post.excerpt} credential={(post as any)?.heroCredential} />
 
       {/* BREADCRUMB */}
       <div className="px-6 py-4 border-b border-white/5">

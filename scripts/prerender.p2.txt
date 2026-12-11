@@ -63,6 +63,11 @@ function loadBlogData() {
         // today, so the shell emits nothing until audio is actually attached.
         audioUrl: findStringProp(chunk, "audioUrl")?.value || "",
         audioTitle: findStringProp(chunk, "audioTitle")?.value || "",
+        // Opt-in credential strip. Same parsing trap as audioUrl: a field not
+        // read here does not reach the meta map, and a field not in the meta map
+        // does not reach the served HTML, so the capability would appear to work
+        // in the client while being absent from the static shell.
+        heroCredential: findStringProp(chunk, "heroCredential")?.value || "",
       };
     }
   }
@@ -160,6 +165,10 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       // emitted no <audio> tag at all despite the data being present.
       audioUrl: data.audioUrl,
       audioTitle: data.audioTitle,
+      // Same trap as audioUrl above: buildBlogUniqueContent only ever sees this
+      // map, so a field omitted here is silently dropped from the static shell
+      // even when the article source sets it. Opt-in per article.
+      heroCredential: data.heroCredential,
     };
   }
   const staticPages = [

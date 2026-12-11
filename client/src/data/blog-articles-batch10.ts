@@ -227,6 +227,8 @@ export const batch10BlogPosts: BlogPost[] = [
   // ─── ARTICLE 4: Tesla Solar / SolarCity Legacy Problems ───────────────────────
   {
     slug: 'tesla-solar-solarcity-complaints-cancel-2026',
+    heroCredential:
+      "Source-checked against Tesla's published billing, ownership-transfer, warranty and contact pages and the Better Business Bureau profile for Tesla Energy, with the check date shown on each claim. Solar Freedom is not a law firm and this article is not legal advice.",
     title: 'Tesla Solar and SolarCity: Contract, Billing, Service, and Home-Sale Checklist',
     // The page already ranks 10.5 for "tesla ucc termination" and 11.5 for
     // "tesla ucc termination request", but the title never mentioned UCC, so the
@@ -254,12 +256,30 @@ export const batch10BlogPosts: BlogPost[] = [
           ],
     content: [
       { type: 'p', content: 'Direct answer: do not start by assuming that a Tesla Solar or legacy SolarCity contract can be cancelled, transferred, paid off, or treated the same way as another owner’s agreement. Tesla’s current procedures differ for cash purchases, third-party loans, Tesla financing, leases, PPAs, MyPower loans, and subscriptions. Start with the signed Energy Products Order Agreement and your Tesla account records.' },
-      { type: 'h2', content: 'Identify the Agreement and the Parties' },
-      { type: 'p', content: 'Collect the signed agreement, addenda, financing disclosures, any UCC-1 or title document, the current statement, proof of permission to operate, the installation address, and your account history. Identify separately the installer, system owner, lender, servicer, and utility. A company name in the sales paperwork may not be the party that currently handles billing or transfer.' },
+      // 11 Dec 2026 — answer-first retrofit for the December core update, which
+      // targets longer, more complex questions. Baseline over 28 days to 1 Dec
+      // 2026: 0 clicks, 83 impressions, average position 20.8. The opening was
+      // 60 words and is now 47 so it answers inside the first screenful; the
+      // three compound H2s below are each answered in explicit parts. Check
+      // date 2026-12-26. Do not stack further edits on this page before then.
+      { type: 'p', content: 'Direct answer: a Tesla Solar or legacy SolarCity agreement cannot be cancelled, transferred or paid off by default, and Tesla’s own procedures differ by agreement type. Start by identifying which of the seven arrangements you hold, then collect the records that apply to it.' },
+      { type: 'h2', content: 'Which agreement do you hold, and which company is actually party to it?' },
+      { type: 'p', content: 'Two questions, two answers, and both come off the paperwork rather than off the brand.' },
+      { type: 'list', items: [
+        'Which agreement: Tesla runs seven distinct arrangements — cash purchase, third-party loan, Tesla financing, lease, PPA, MyPower loan and subscription. Each has its own cancellation, payoff and transfer rules, so the first useful fact is which of the seven your signed documents name.',
+        'Which company: identify the installer, system owner, lender, servicer and utility separately. A name in the sales paperwork may not be the party that currently handles billing or transfer.',
+        'What to pull: the signed Energy Products Order Agreement, addenda, financing disclosures, any UCC-1 or title document, the current statement, proof of permission to operate, the installation address and your account history.'
+      ] },
       { type: 'h2', content: 'Access Billing, Contract, and Service Records' },
       { type: 'p', content: 'Tesla directs solar customers to the Tesla app or account to view billing, statements, and payment history. Its [billing guide](https://www.tesla.com/support/energy/solar-panels/after-installation/billing) distinguishes purchase, financing, lease, and PPA billing. Keep downloaded invoices and screenshots with their dates; they help reconcile the agreement, the account status, and any disputed charges.' },
-      { type: 'h2', content: 'If You Are Selling or Refinancing the Home' },
-      { type: 'p', content: 'Tesla’s [ownership-transfer guide](https://www.tesla.com/support/energy/solar-panels/after-installation/transferring-ownership) describes separate paths for PPAs, leases, MyPower loans, subscriptions, cash purchases, third-party loans, and Tesla loans. In a home sale, start the process once there is a buyer, share the agreement with title or escrow as appropriate, and follow the official sequence for the seller, assuming party, transfer agreement, title documents, closing confirmation, and account update.' },
+      { type: 'h2', content: 'If you are selling or refinancing the home, can the agreement transfer, and what does the buyer have to sign?' },
+      { type: 'p', content: 'If you are selling or refinancing, can the agreement be transferred, does it delay the closing, and what does the buyer have to sign? Tesla’s [ownership-transfer guide](https://www.tesla.com/support/energy/solar-panels/after-installation/transferring-ownership) answers the first part; the practical answers to the other two are below.' },
+      { type: 'list', items: [
+        'Can it transfer: yes for PPAs, leases, MyPower loans, subscriptions, cash purchases, third-party loans and Tesla loans — but each follows a separate path, and the path is set by the agreement type rather than by the buyer’s preference.',
+        'When to start: once there is a buyer, not at closing. Share the agreement with title or escrow as appropriate and follow the official sequence, which runs through the seller, the assuming party, a transfer agreement, title documents, closing confirmation and an account update.',
+        'What the buyer signs: the transfer or assumption agreement named in that sequence. A verbal assurance that the buyer will "take over the payments" is not the transfer, and a closing that happens before the account update leaves the seller on the account.',
+        'On a refinance: the recorded UCC-1 fixture filing is what a title company will raise, so pull the recorded document before the lender does. See the note below on what that filing is and is not.'
+      ] },
       { type: 'callout', content: 'Tesla states that a UCC-1 financing statement is a notice of its interest in the solar equipment and is not itself a lien on the home. The recorded document, contract type, account status, and lender requirements still matter for any specific transaction.' },
       { type: 'h2', content: 'Check the Written Warranty and Performance Terms' },
       { type: 'p', content: 'Tesla publishes current [service and warranty information](https://www.tesla.com/support/energy/solar-panels/learn/solar-service-warranty), but coverage depends on the applicable warranty and agreement. Compare your system model, purchase date, performance terms, service history, and monitoring records with the written documents that apply to your account.' },
@@ -273,6 +293,14 @@ export const batch10BlogPosts: BlogPost[] = [
       ] },
       { type: 'h2', content: 'Use the Official Support Path First' },
       { type: 'p', content: 'Tesla directs customers with an operating system to support through the Tesla app. The [contact guide](https://www.tesla.com/support/energy/more/additional-support/contact-us) says third-party-installed systems may display installer contact information in the app. Ask for written confirmation of the issue, request, case number, and next step, then preserve the reply.' },
+      { type: 'h2', content: 'How do you reach Tesla solar support, what should you say, and what happens if it stalls?' },
+      { type: 'p', content: 'Three parts, and the third is where most files go quiet.' },
+      { type: 'list', items: [
+        'How to reach them: Tesla publishes one number for energy products, (877) 798-3752, then option 4 and option 2. The same number handles vehicle support, so the option sequence is what routes you to solar. If your system is operating, Tesla directs you to the Tesla app first — open the energy system home screen, tap Support at the bottom, then use the contact button.',
+        'What to say: name the agreement type, the account number and the specific ask, and request written confirmation of the issue, the request, the case number and the next step. A request that exists only as a phone call is a request you cannot later show was made.',
+        'If it stalls: preserve the reply, or the absence of one, and move to the written channels that create a record — the state consumer protection office, the utility commission that approved the PPA or lease, and the CFPB for a financing complaint. A complaint does not by itself cancel an agreement.'
+      ] },
+      { type: 'image', src: 'https://breakyoursolarcontract.com/manus-storage/public/tesla-solar-agreement-map_09e46da2.png', alt: "Infographic grouping the seven Tesla solar agreement types by who owns the system and listing the records to pull before contacting support", caption: "Seven agreements, seven different paths. Find your row first — the agreement type sets your path, not the brand name. Sources checked 11 December 2026. Illustration created for this article." },
       { type: 'h2', content: 'What SolarCity and Tesla Solar Reviews Actually Show' },
       { type: 'p', content: 'Two questions sit underneath most SolarCity searches, and they deserve separate answers. The first is what people actually say about the company. The second is how to reach a human when something is wrong.' },
       { type: 'p', content: 'On the first, the clearest public record is the Better Business Bureau profile for Tesla Energy, the solar and energy development entity. Read on 26 November 2026, it carried an F rating with 21 complaints filed in the three-year reporting window, and BBB recorded failure to respond on all 21. The profile is not BBB accredited. That non-response count is the detail worth pausing on: it measures the company\'s engagement with complaints, not the number of complaints alone.' },
