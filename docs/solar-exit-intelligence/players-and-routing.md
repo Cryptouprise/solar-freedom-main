@@ -37,6 +37,9 @@ From sources/p3-routing.md and p2-consultant-fronts.md. Confidence: **confirmed*
 | "Solar Cancellation Resource Center Florida" Facebook page (new Dec 10 PM) | SCRC Florida social page | CALG (as part of SCRC's funnel) | confirmed as alleged in GoodLeap's Second Amended Complaint (Oct 2, 2026) - allegation |
 | Guaranteed Solar Contract Cancellation USA (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to legalsolarrefundusa.com; most ads in the "cancel solar contract" sample (6) | routing unknown |
 | Solar Exit Advocate (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solarexitadvocate.com; video ad since Jul 31, 2026 | routing unknown |
+| Modern Financial (new Dec 11 PM, Meta advertiser) | Lead-gen (type not checked) | fb.me lead form, Oct 16, 2026 | routing unknown |
+| Solar Watch Cam (new Dec 11 PM, Meta advertiser) | Unknown | Seen in "cancel solar contract" results, Oct 8, 2026 | routing unknown |
+| "Frank Brown" persona page / American Homeowner Hub (new Dec 11 PM) | Lead-gen persona page | t.americanhomeownerhub.com, targets Sunrun customers | routing unknown |
 | Solar Dispute Resource (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Domain not captured | routing unknown |
 | cancel-your-solar.com (new Dec 10 PM; Meta page under a personal name) | Exit marketer (type not checked) | Ads go to cancel-your-solar.com | routing unknown |
 | go.cancelbadsolar.com (new Dec 10 PM; Meta page under a personal name) | Exit marketer (type not checked) | Ads go to go.cancelbadsolar.com | routing unknown |
@@ -107,3 +110,10 @@ Lawsuits and regulatory actions (allegations are not findings):
 - **Britton v. GoodLeap, LLC et al.** - N.D. Tex. 4:26-cv-01586, filed Dec 7, 2026; consumer-credit (credit-reporting) suit against GoodLeap plus Equifax, Experian and TransUnion; plaintiff counsel Taxiarchis Hatzidimitriadis. Whether it involves a solar loan is **not verified**. https://unicourt.com/case/pc-db5-casegu90f90a75a649-2731934
 - **Banks v. Sunrun (N.D. Cal., TCPA class action):** Dec 7, 2026 discovery order lets Sunrun seek the plaintiff's prior TCPA settlements (procedural; installer telemarketing, not homeowner exits). https://www.ad-hoc-news.de/boerse/news/corporate-news/sunrun-stock-court-orders-disclosure-of-prior-tcpa-settlements/70658461
 - **Michigan v. Orbit Marketing (Climax Solar), W.D. Mich. 1:26-cv-02084:** Law360 case page shows activity dated Dec 10, 2026 (details paywalled; unknown).
+
+## Dec 11, 2026 6 PM MT routing notes
+
+- **Cancel My Solar** now runs its own Meta page (~40 results; newest ad Dec 2, 2026) pointing to go.solarcontractclaims.com. The lander returned 403 to a plain fetch, so the operator behind solarcontractclaims.com is **unknown**. Cancel My Solar -> Covar Law Group stays **confirmed** from earlier evidence (Covar's own page and ads).
+- **Solar Exits** page launched ~10 new ads on Dec 10, 2026 to solarexits.com (GoHighLevel form). Link to Cancel My Solar / Covar is still **tracker-based (likely), not confirmed**.
+- **Solar Exit Group pays SolarPanelExit.com per inquiry** (SolarPanelExit's own disclosure on its companies page, Oct 2026 ranking) - already logged; re-confirmed Dec 11 PM. It shows the paid-per-inquiry lead market is open, which is the lane ESR's appointment flow would sell into.
+- Three new small Meta advertisers (Modern Financial, Solar Watch Cam, "Frank Brown") - **routing unknown**.

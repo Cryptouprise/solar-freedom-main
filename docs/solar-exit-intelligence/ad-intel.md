@@ -170,6 +170,8 @@ The two measure different things (an all-topic page snapshot vs. a solar-only lo
 9. **Market-size signal:** "cancel solar contract" returns ~2,700 active Meta keyword results. 12 new small advertisers logged (routing unknown), and My Solar Claim (already listed) was seen running ads.
 10. **Channel map added.** Billboard/TV/radio/podcast ad buys/native/Nextdoor: still no evidence.
 
+> **Dec 11, 2026 6 PM MT update:** Meta Ad Library re-captured (browser, no login). See **"Dec 11, 2026 6 PM MT sweep"** at the bottom. The Dec 11 AM Meta merge slot is now filled by that section.
+
 ## Dec 11, 2026 8 AM MT sweep
 
 **Read first:** the browser pass's **Meta Ad Library table was lost in hand-off, so no Meta data was captured this run.** All Meta counts in this file are carried over from Dec 10 PM and are **unverified for Dec 11**. Nothing about Meta is inferred here. Google data below is **advertiser-page level only**: per-ad start dates, formats/platforms and headlines were not opened.
@@ -208,3 +210,38 @@ Limits: counts are what the Transparency Center showed, a proxy for activity, no
 2. Meta not re-captured (hand-off loss) - Meta trend unknown for Dec 11.
 3. New web-side players: CancelMySolar.ai (intake company) and SolarDefenseGroup (law-firm-backed, site down).
 4. ESR and Break Your Solar Contract still have no visible Google ads.
+
+## Dec 11, 2026 6 PM MT sweep (Meta Ad Library, browser, no login)
+
+Checked Dec 11, 2026 about 6:14 PM MT. Filters: US, all ads, active ads. Method: exact-phrase keyword search per name (term 8 was an unordered keyword search). Results are sorted by impressions, so start dates come from the first ~6 ads only. Counts are Meta's approximate keyword-results numbers, **not page totals and not spend**. Platform icons were not recorded. Google Ads Transparency was not re-checked this run (Dec 11 AM values stand).
+
+| Advertiser / term | Meta keyword results (Dec 11 PM) | Dec 10 PM | Change | Start dates seen | Creative / offer | Landing |
+|---|---|---|---|---|---|---|
+| Solar Cancellation Resource Center | ~110 (phrase also matches Solar Exit Advocate and Modern Financial ads) | ~130 | Down ~20 (noisy count) | Own page: Oct 2 - **Dec 1, 2026** | Copy-heavy text + video, fixed-fee attorney-review offer: "One Signature Shouldn't Control 25 Years", "Stop Calling. Start Reviewing.", "The Tax Credit Was Part of the Pitch?", "FREE SOLAR CONTRACT CASE REVIEW" | solarcancellationrc.com |
+| The Stonegate Firm | ~77 (some from "Timeshare Exit Co.") | ~6 solar ads seen / ~71 page snapshot | Not comparable (different method) | Jun 21, 2025 - Jul 13, 2026 in sample | Mostly timeshare; solar: "Can you really cancel your solar? YES, but only with the oversight of an attorney" | go.stonegatefirm.com, quiz.stonegatefirm.com ("Solar Contract Cancellation") |
+| Solar Relief Center | ~11 | "many" (no count) | First count | All sampled ads Feb 3, 2026 | "Cancel Your Solar Contract? Yes, It's Possible..." eligibility quiz | quiz.solarreliefcenter.com |
+| Prevost Law Firm | ~33 | ~34 | Flat | Nov 5 - **Nov 30, 2026** | "Scammed by Your Solar Company?", "Did Your Solar Company Go Out of Business?", EverBright and Mosaic (bankruptcy) payment-plan hooks | solarpanelrelief.com |
+| Covar Law Group | ~14 | ~14 | Flat (same Nov 24 batch, no new ads) | Nov 24, 2026 | "SOLAR HOMEOWNERS ONLY: Your Ticket to Freedom From a Bad Solar Deal!"; "not every company offering help... is a law firm"; "Book Your FREE Solar Contract Evaluation" | fb.me (on-platform) |
+| **Cancel My Solar** (page) | **~40** | Not found as a page | **New page found** | Newest ad **Dec 2, 2026**; rest of sample = Covar Nov 24 ads | "Is Your Name On This Solar List?"; "Seven new rules" this March | go.solarcontractclaims.com (returned 403 to a plain fetch; operator not identified) |
+| **Solar Exits** (page) | **~10** | Trackers conflicted (70 live vs none) | **Fresh batch: all sampled ads started Dec 10, 2026** | Dec 10, 2026 | "There Is A Way Out Of Your Solar Contract", "Do You Qualify To Exit Your Solar Contract?", "Your Payment Went Up. Your Bill Did Not.", "Your Solar Contract Is Blocking The Sale" | solarexits.com (GoHighLevel form site), fb.me |
+| Kneupper & Covey | None | Not checked | Not on Meta (Google ~4 per Dec 11 AM) | - | - | - |
+| "cancel solar contract" (keyword) | **~3,200** | ~2,700 | **Up ~500 (~19%)** - method caveat: unordered keyword search both times is assumed, not confirmed | - | Top 8 by impressions order: Solar Exit Advocate (Jul 31, 2026), Stonegate (Apr 30, 2025), Solar Relief Center (Feb 3, 2026), "Erika Williams" -> go.cancelbadsolar.com ("Wipe Your Solar Balance To $0 Legally?", May 28, 2026), Solar Watch Cam (Oct 8, 2026, new), Guaranteed Solar Contract Cancellation USA (Aug 6, 2026; also legalsolarrefundusa.com), Modern Financial (Oct 16, 2026, new; "Check Your Solar Relief Eligibility"), Solar Exit Support (Aug 18, 2026). Also: Solar Dispute Resource (Jun 8, 2026), "Brittany Jackson" -> cancel-your-solar.com (Oct 21, 2026) | - |
+| Elite Solar Recovery | None | None | No change | - | - | - |
+| Break Your Solar Contract | None | None | No change | - | - | - |
+
+New small advertisers (routing unknown): **Modern Financial** (Oct 16, 2026, fb.me lead form), **Solar Watch Cam** (Oct 8, 2026), **"Frank Brown"** persona page (Nov 21, 2026 -> t.americanhomeownerhub.com, "Check Eligibility (60 Seconds)", targets Sunrun customers; the tracking domain redirected a plain fetch to google.com - an observation, not a finding).
+
+### Changes vs Dec 10 PM / Dec 11 AM (ads)
+
+1. **Meta re-captured** after the Dec 11 AM gap. Direction: market keyword volume up (~2,700 -> ~3,200 "cancel solar contract" results); big named advertisers mostly flat.
+2. **Covar's network is the most active new-creative shop:** "Cancel My Solar" now shows as its own Meta page (~40 results, newest Dec 2) and the "Solar Exits" page launched a fresh batch on **Dec 10, 2026** - which reverses the tracker read "0 new ads in 12 weeks." Covar's own page is still on its Nov 24 batch. (Solar Exits <-> Covar link remains tracker-based, not confirmed.)
+3. **SCRC still refreshing creative** (newest Dec 1) despite two lender lawsuits; count down slightly (noisy).
+4. **Prevost flat** (~33), newest ad Nov 30 - steady spender-by-proxy on Meta + ~41 Google.
+5. **Persona pages are a pattern:** person-named pages ("Erika Williams", "Brittany Jackson", "Frank Brown") push to tracking/lander domains. Likely lead-gen affiliates; routing unknown. Treat as lead-gen, not law firms.
+6. **ESR and Break Your Solar Contract still have zero Meta ads** - the space is getting more crowded while ESR's paid channel is empty.
+
+### Channel read (Dec 11 PM)
+
+- Best-performing signal, with limits: **Meta lead forms and quiz funnels** (longevity: Stonegate solar since Apr 2025, Solar Relief Center since Feb 2026, Solar Exit Advocate since Jul 2026 - long-running ads usually mean they pay back, but no spend or conversion data is public).
+- Google: Stonegate ~300, Prevost ~41, Covar ~35, Kneupper & Covey ~4 (Dec 11 AM; not re-checked).
+- No new public evidence this run for billboard/outdoor, podcast, native, or attorney co-branding beyond what is already logged.
