@@ -1,0 +1,128 @@
+# Players and routing - who sends cases to which law firm (Dec 10, 2026)
+
+From sources/p3-routing.md and p2-consultant-fronts.md. Confidence: **confirmed** = the brand's own page (or a court filing) names the firm; **likely** = strong public link but not stated outright; **unknown** = firm not named anywhere public.
+
+## Routing map
+
+| Player | Type | Routes to | Confidence |
+|---|---|---|---|
+| Solar Cancellation Resource Center (SCRC) | Non-law marketing/intake (WY LLC; alt. name Reservoir Funding LLC on BBB) | Consumer Advocacy Law Group (Fonbuena Law Firm, Chtd.), Las Vegas NV | confirmed |
+| Florida Solar Cancellation | Non-law intake, Florida only | Unnamed firm; wording mirrors SCRC, so possibly CALG | unknown (possible CALG, not verified) |
+| The Stonegate Firm, LLC | Non-law timeshare + solar exit marketer | Stonegate Law (Dennis Donovan, Esq.) - co-branded law arm | confirmed |
+| Solar Exit Crew | Lead/referral site | The Stonegate Firm -> Stonegate Law | confirmed (consent text names Stonegate Firm) |
+| Solar Relief Center (Canton OH; also listed Tulsa OK) | Non-law referral service | Names Dennis Donovan as in-house attorney; footer names Stonegate Law as authorized partner (acquisition lane); owner Brad Post appears in the Stonegate suit at the same address | likely Stonegate Law (shared attorney + address; same-person link not proven) |
+| National Solar Resolutions | Non-law intake | Gene Rosen's Law Firm and affiliates (NY) | confirmed |
+| Solar1Law (operated by Amloss Claims & Arbitration, LLC) | Non-law operator with law-firm branding | Jacob Pollock Law, APC (San Diego) | confirmed |
+| Cancel My Solar | Intake brand | Covar Law Group, P.A. (site says Covar reviews cases); privacy policy names Linx Legal, Inc. (Charlotte NC, timeshare cancellation) as operator | confirmed to Covar; funnel ownership unclear |
+| "Solar Exits" Meta advertiser page | Ad page | Ad copy names Cancel My Solar -> Covar | likely (page owner not confirmed). Dec 10 PM browser sweep did not find the page; "Cancel My Solar" copy appeared inside Covar Law Group's own Meta ads |
+| Titan Solar Relief / solarpanelrelief.com / solarmosaicrelief.com | Marketing sites | Prevost Law Firm (firm-owned) | confirmed (titansolarrelief.com about page); Dec 10 PM: Prevost's own Meta ads land on solarpanelrelief.com and solarmosaicrelief.com |
+| Solar Panel Exit (Strive LeadGen LLC) | Affiliate lead-gen site | Sells leads to Solar Exit Group (also lists SES as paid partner); no law firm | confirmed lead sale; firm unknown |
+| Solar Exit Group (Uso Holdings LLC, Ogden UT) | Intake/documentation engine | "Network of independent consumer-protection law firms" | unknown |
+| Solar Equity Solutions (Solar World LLC, Houston) | Non-law exit company | "Independent attorneys" | unknown |
+| SunExits | Non-law | Independent third-party firm | unknown |
+| Solar Exit Partners (Republic Financial Services) | Referral service, Phoenix | "Independent professionals" | unknown |
+| OnlyExits | Referral platform | Partner network incl. attorneys; terms mention "Referral Compensation" | unknown |
+| Onyx Law (onyxlawconnect.com) | Attorney matching | "Vetted attorney partners" | unknown |
+| Solar Resolution Center | Intake/referral | "Independent partner attorneys" | unknown |
+| Solar Exit by PropAdvisor | Review/intake | "Independent, licensed attorneys" | unknown |
+| ExitSolar, SolarCancel.org, Texas Solar Cancellation, Panacea, SolarExits, Legal Exit Associates, The Exit Firm, Solar Fraud Legal Center, CredibleLaw | Fronts / referral | Firms not named | unknown |
+| Bennett Legal, Counxel, Prevost, Clouse, Defiant | Law firms with own intake | No marketer found routing to them | unknown as a destination |
+| All Tort Solutions / ATS Lawsuits (new Dec 10 PM) | Mass-tort lead-gen marketer, "Paid Legal Advertisement - Not a law firm" (go.atslawsuits.com, alltortsolutions.com) | No firm named | unknown |
+| Contract Exit Solutions (new Dec 10 PM) | Non-law review service, Palm Beach Gardens FL (paid press release Oct 29, 2026) | No attorney or firm mentioned | unknown |
+| Unstuck Solar Consulting LLC (new Dec 10 PM) | "Advisory consultants and consumer advocates" | "Independent licensed attorneys you hire directly" - unnamed | unknown |
+| solarcontractcancel.com (new Dec 10 PM) | "Not a law firm"; placeholder phone 888-XXX-XXXX | No firm named | unknown |
+| Utah Solar Exit (utahsolarexit.com) | State-named front | Says it is "backed by an independent law firm" with a "98% success rate" (SELF) - firm unnamed | unknown |
+| My Solar Claim (new Dec 10 PM) | Solar audit / expert-report / arbitration-witness vendor to homeowners and attorneys | Sells to attorneys; which firms is not public. Its brand is a search keyword on SCRC, CALG and Cancel My Solar traffic (SimilarWeb, Nov 2026) - link unexplained. Dec 10 PM: runs its own Meta ads ("solar loan" search) -> mysolarclaim.com | unknown |
+| Consumer Advocacy Law Group direct ads (new Dec 10 PM) | Law firm's own Meta page (ID 842189732312165), TikTok and YouTube | CALG itself | confirmed (Sprites ad page; CALG YouTube/TikTok) |
+| "Solar Cancellation Resource Center Florida" Facebook page (new Dec 10 PM) | SCRC Florida social page | CALG (as part of SCRC's funnel) | confirmed as alleged in GoodLeap's Second Amended Complaint (Oct 2, 2026) - allegation |
+| Guaranteed Solar Contract Cancellation USA (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to legalsolarrefundusa.com; most ads in the "cancel solar contract" sample (6) | routing unknown |
+| Solar Exit Advocate (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solarexitadvocate.com; video ad since Jul 31, 2026 | routing unknown |
+| Modern Financial (new Dec 11 PM, Meta advertiser) | Lead-gen (type not checked) | fb.me lead form, Oct 16, 2026 | routing unknown |
+| Solar Watch Cam (new Dec 11 PM, Meta advertiser) | Unknown | Seen in "cancel solar contract" results, Oct 8, 2026 | routing unknown |
+| "Frank Brown" persona page / American Homeowner Hub (new Dec 11 PM) | Lead-gen persona page | t.americanhomeownerhub.com, targets Sunrun customers | routing unknown |
+| Solar Dispute Resource (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Domain not captured | routing unknown |
+| cancel-your-solar.com (new Dec 10 PM; Meta page under a personal name) | Exit marketer (type not checked) | Ads go to cancel-your-solar.com | routing unknown |
+| go.cancelbadsolar.com (new Dec 10 PM; Meta page under a personal name) | Exit marketer (type not checked) | Ads go to go.cancelbadsolar.com | routing unknown |
+| Solar Exit Help (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solar-exit-help.com | routing unknown |
+| Solar Cancellation Help (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solarcancellationhelp.com | routing unknown |
+| Solar Exit Support (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to priorityjusticeassist.com | routing unknown |
+| Cancel Solar Payments (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Domain not captured | routing unknown |
+| Solar Release Co. (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solarreleaseco.com | routing unknown |
+| Solar Home Advocate (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Domain not captured | routing unknown |
+| Amicus Lex Law (new Dec 10 PM, Meta advertiser) | The name suggests a law firm, but this is **not verified** (no bar or address check yet) | Domain not captured | routing unknown |
+| **Elite Solar Recovery** | Non-law (North Salt Lake UT) | No outside firm named; site shows "Internal Legal Counsel" Ryan Clay | unknown publicly (Chase knows the real answer) |
+| **Solar Freedom** (breakyoursolarcontract.com) | Non-law intake, "not a law firm" | No firm named publicly | unknown publicly |
+
+## Reverse map: firm -> brands that route to it
+
+| Law firm | Brands | Note |
+|---|---|---|
+| Consumer Advocacy Law Group (Fonbuena) | SCRC (confirmed); SCRC Florida Facebook page (alleged in court); Florida Solar Cancellation (possible); CALG's own Meta/TikTok/YouTube (confirmed, Dec 10 PM) | Co-defendant with SCRC in GoodLeap suit (allegations). Second Amended Complaint (Oct 2, 2026) says Fonbuena was earlier a managing partner at a timeshare-defense firm (allegation). |
+| Stonegate Law (Dennis Donovan) | The Stonegate Firm (confirmed); Solar Exit Crew via Stonegate Firm (confirmed); Solar Relief Center (likely) | Pending developer suits against Stonegate (allegations). |
+| Covar Law Group | Cancel My Solar (confirmed); "Solar Exits" Meta page (likely) | Also runs direct intake; own Meta page (~14 ads from Nov 24, 2026) and Google ads (Dec 10 PM). |
+| Gene Rosen's Law Firm | National Solar Resolutions (confirmed) | Claims affiliated attorneys in every state. |
+| Jacob Pollock Law | Solar1Law / Amloss (confirmed) | Reverse front: law-firm branding, non-law operator. |
+| Prevost Law Firm | Titan Solar Relief, solarpanelrelief.com, solarmosaicrelief.com (firm-owned) | Direct intake; own Meta and Google ads (Dec 10 PM). |
+| Everyone else | none named publicly | |
+
+## Patterns
+
+1. Named-firm clusters are few: SCRC -> CALG, Stonegate family -> Stonegate Law, NSR -> Rosen, Cancel My Solar -> Covar, Solar1Law -> Pollock.
+2. Most fronts hide the firm behind "independent attorneys."
+3. Lead-gen sites sit on top (homeowner -> affiliate site -> exit company -> firm).
+4. Same-name traps: Solar Cancellation Resource Center vs Solar Relief Center vs Solar Resolution Center; Solar Exit Group vs Solar Exit Partners vs Solar Exit by PropAdvisor vs Solar Exit Law. Do not merge without proof.
+
+## How to close the unknowns (public only, for the scheduled runs)
+
+- Meta Ad Library and Google Ads Transparency for the unknown brands (ads often show a "responsible attorney" line).
+- State bar advertising filings and Secretary of State records for the operating entities.
+- CourtListener/PACER for any case naming both a front and a firm.
+
+## Dec 10, 2026 6 PM MT routing notes
+
+- Five new players logged (All Tort Solutions, Contract Exit Solutions, Unstuck Solar, solarcontractcancel.com, My Solar Claim) plus routing rows for Utah Solar Exit, CALG's own ads and SCRC's Florida Facebook page. None of the five new players names its law firm, so the unnamed-network pattern (pattern 2) keeps growing.
+- New confirmed direct channel: CALG now advertises to homeowners on its own Meta page, so SCRC is no longer CALG's only visible lead source.
+- Homeowner-side class counsel found on GoodLeap (Dominguez & Leja v. GoodLeap, E.D. Va. 1:26-cv-1479, filed May 29, 2026): Jacobson Phillips PLLC, Normand PLLC, Munro Byrd P.C. (local). No marketer routes to them publicly.
+- Still to close: who is behind All Tort Solutions' solar funnel, Contract Exit Solutions, and Unstuck Solar; whether My Solar Claim supplies SCRC/CALG.
+
+## Dec 10, 2026 6 PM MT ad-library sweep: routing notes
+
+- 12 new Meta advertisers added above, plus My Solar Claim (already listed), which is now seen running ads. All are **routing unknown**: none of their ads, as seen in the list view, named a law firm. Landing pages were not opened. Source: sources/ad-library-sweep-2026-12-10-pm.md.
+- Covar's own Meta ads now carry "Cancel My Solar" copy. That strengthens the Cancel My Solar -> Covar link, which was already confirmed on Cancel My Solar's site.
+- Prevost's Meta ads land on solarpanelrelief.com and the new solarmosaicrelief.com, which adds to its firm-owned intake brands.
+- Next check: open each new advertiser's landing page for a "responsible attorney" or "not a law firm" line, and look up Amicus Lex Law in state bar records.
+
+## Dec 11, 2026 8 AM MT routing notes
+
+New players and routing rows (public pages only; nobody contacted):
+
+| Player | Type | Routes to | Confidence | Source |
+|---|---|---|---|---|
+| SolarDefenseGroup (solardefensegroup.com) | Law-firm-backed solar relief brand (FL) | The Sackman Trial Group, P.A. (David Sackman, Orlando FL; PI firm, FL corp. since 2014) | **Confirmed** (site names him as "the attorney") - but site returned HTTP 500 on Dec 11, 2026; content from a search-index copy dated Sep 18, 2026 | solardefensegroup.com (index copy); reachattorneys.com; bisprofiles.com (FL P14000019376) |
+| CancelMySolar.ai (operated by OLP.com Inc.) | Marketing and intake company; "independent attorney network" | Unknown ("an independent attorney who handles these cases"; consent text also names an unnamed "intake partner") | **Unknown** | https://www.cancelmysolar.ai/ (fetched Dec 11, 2026) |
+| CancelMySolar.ai vs Cancel My Solar (cancelmysolar.com, Covar intake brand) | Similar names, different operators on their own pages | No link found between them; "Covar" does not appear on cancelmysolar.ai | Unknown | both sites, Dec 11 |
+
+Lawsuits and regulatory actions (allegations are not findings):
+
+- **New to tracker: EnFin Corp. v. Solar Cancellation Resource Center LLC, Fonbuena Law Firm Chtd. d/b/a Consumer Advocacy Law Group, and Richard Fonbuena** - M.D. Fla. 6:26-cv-01885-PGB-DCI, filed Aug 26, 2026 (same judge, Paul G. Byron, as GoodLeap v. SCRC). Counts: Lanham Act false advertising (SCRC), contributory false advertising (CALG, Fonbuena), FDUTPA, tortious interference, civil conspiracy. ALLEGED: "100% guaranteed" exit promises, inducing non-payment, upfront fees, boilerplate demand letters; Florida is EnFin's 3rd-largest customer base; Fonbuena ran the same model in timeshare and settled two injunction cases (Wyndham v. Timeshare Exit Hotline, M.D. Fla. 6:22-cv-00674; Capital Resorts v. Fonbuena Law Firm, D.S.C. 4:24-cv-03860). Defendants moved to dismiss/transfer (Oct 22, 2026); EnFin's response was due Dec 11, 2026; Dec 9 motion for excess pages, order Dec 10. This **confirms** the SCRC -> CALG routing a second time in a court filing. Source: https://www.courtlistener.com/docket/74701639/enfin-corp-v-solar-cancellation-resource-center-llc/ ; complaint PDF https://storage.courtlistener.com/recap/gov.uscourts.flmd.465280/gov.uscourts.flmd.465280.1.0.pdf
+- **GoodLeap v. SCRC / CALG (M.D. Fla. 6:26-cv-01072):** no new docket entries since the Nov 25, 2026 stipulation (content not public on CourtListener). https://www.courtlistener.com/docket/73346825/goodleap-llc-v-solar-cancellation-resource-center-llc/
+- **New to tracker (dated Oct 2026): Connecticut AG settlement with Sunrun and Elevate Solar Solutions** - Sunrun pays $300,000 and Elevate $100,000; Elevate dissolved; Sunrun must notify affected customers, run a complaint process (60-120 days), remove systems and repair homes for validated cancellations, and pay AG-approved arbitrator costs; Bright Planet Solar still being litigated. This creates a free, in-house exit path for some CT Sunrun customers (competition for paid exit services in CT). https://insideinvestigator.org/tong-settles-deceptive-solar-sales-suit/
+- **Britton v. GoodLeap, LLC et al.** - N.D. Tex. 4:26-cv-01586, filed Dec 7, 2026; consumer-credit (credit-reporting) suit against GoodLeap plus Equifax, Experian and TransUnion; plaintiff counsel Taxiarchis Hatzidimitriadis. Whether it involves a solar loan is **not verified**. https://unicourt.com/case/pc-db5-casegu90f90a75a649-2731934
+- **Banks v. Sunrun (N.D. Cal., TCPA class action):** Dec 7, 2026 discovery order lets Sunrun seek the plaintiff's prior TCPA settlements (procedural; installer telemarketing, not homeowner exits). https://www.ad-hoc-news.de/boerse/news/corporate-news/sunrun-stock-court-orders-disclosure-of-prior-tcpa-settlements/70658461
+- **Michigan v. Orbit Marketing (Climax Solar), W.D. Mich. 1:26-cv-02084:** Law360 case page shows activity dated Dec 10, 2026 (details paywalled; unknown).
+
+## Dec 11, 2026 6 PM MT routing notes
+
+- **Cancel My Solar** now runs its own Meta page (~40 results; newest ad Dec 2, 2026) pointing to go.solarcontractclaims.com. The lander returned 403 to a plain fetch, so the operator behind solarcontractclaims.com is **unknown**. Cancel My Solar -> Covar Law Group stays **confirmed** from earlier evidence (Covar's own page and ads).
+- **Solar Exits** page launched ~10 new ads on Dec 10, 2026 to solarexits.com (GoHighLevel form). Link to Cancel My Solar / Covar is still **tracker-based (likely), not confirmed**.
+- **Solar Exit Group pays SolarPanelExit.com per inquiry** (SolarPanelExit's own disclosure on its companies page, Oct 2026 ranking) - already logged; re-confirmed Dec 11 PM. It shows the paid-per-inquiry lead market is open, which is the lane ESR's appointment flow would sell into.
+- Three new small Meta advertisers (Modern Financial, Solar Watch Cam, "Frank Brown") - **routing unknown**.
+
+## Dec 12, 2026 8 AM MT routing notes
+
+- **Emily Dawson (Meta persona page) -> solarresolutioncenter.com** ("Solar Resolution Center"). Links a persona-style ad to an existing tracker brand. Where Solar Resolution Center sends cases is still **unknown** (site returned 404 to a plain fetch).
+- **Mary White (Meta persona page, started Dec 2, 2026) -> go.escapesolardebt.com** (403 to a plain fetch). Operator and routing **unknown**.
+- **Solar Exit Support -> priorityjusticeassist.com** re-seen on Meta (already logged). Routing **unknown**.
+- **SCRC now has a "Solar Cancellation Resource Center Texas" Meta page** (in addition to the Florida page named in GoodLeap's complaint). SCRC -> CALG routing stays **confirmed** (two court filings). Google advertiser name is "Solar Cancellation Resource Center LLC" (verified, ~600 ads).
+- **New player: How to Cancel Your Solar Contract (howtocancelyoursolarcontract.com)** - state-law guide site that "automatically forward[s] your request and any attached documents to a participating independent attorney who handles solar contracts in your state" and says it does not review contracts itself. Which attorneys participate: **unknown**. Same lead-forwarding model as Solar Panel Exit / Utah Solar Exit.
+- **Legal signal:** Ortega v. Sunnova Energy International (Bankr. S.D. Tex. Adv. No. 26-3002), Oct 28, 2026 - per a secondary summary, a loan held by a Sunnova subsidiary that never filed was not sold in the bankruptcy, so the homeowner's claims and defenses survive; reconsideration pending. If confirmed on the docket, it keeps some ex-Sunnova loan cases alive for firms (a case-flow lane for ESR's firm partners).
