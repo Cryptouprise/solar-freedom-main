@@ -245,3 +245,31 @@ New small advertisers (routing unknown): **Modern Financial** (Oct 16, 2026, fb.
 - Best-performing signal, with limits: **Meta lead forms and quiz funnels** (longevity: Stonegate solar since Apr 2025, Solar Relief Center since Feb 2026, Solar Exit Advocate since Jul 2026 - long-running ads usually mean they pay back, but no spend or conversion data is public).
 - Google: Stonegate ~300, Prevost ~41, Covar ~35, Kneupper & Covey ~4 (Dec 11 AM; not re-checked).
 - No new public evidence this run for billboard/outdoor, podcast, native, or attorney co-branding beyond what is already logged.
+
+## Dec 12, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 11 PM
+
+Raw relay: sources/ad-library-sweep-2026-12-12-am.md. Counts are approximate list-view / keyword-result counts, a proxy for activity, **not spend or impressions**.
+
+| Player | Meta Dec 11 PM | Meta Dec 12 AM | Google Dec 11 AM | Google Dec 12 AM | Read |
+|---|---|---|---|---|---|
+| SCRC | ~110, newest Dec 1 | ~110, newest Dec 1; new "SCRC Texas" page seen | no advertiser page | **"Solar Cancellation Resource Center LLC", verified, ~600 ads** | Biggest Google advertiser in the space by count. Likely missed before (searched the brand, not the LLC). Geo pages now FL (from court filing) + TX |
+| The Stonegate Firm | ~77 | ~86 (mostly timeshare) | ~300 | ~300, last shown Dec 12 (text, text, video) | Volume steady; solar is a side line in its ads |
+| Prevost Law Firm | ~33, newest Nov 30 | ~33, newest Nov 30 | 41 | ~41, last shown Dec 12 (image, text, text) | Flat; hooks are Mosaic bankruptcy + EverBright |
+| Covar Law Group | ~14 (Nov 24 batch) | ~14 (Nov 24 batch) | 35 | **~37**, last shown Dec 11 (all text) | Google growing slowly; Meta batch unchanged 18 days |
+| Cancel My Solar page | ~40, newest Dec 2 | ~42, newest Dec 2 | none | website suggestion only | Flat |
+| Solar Exits page | ~10, all Dec 10 | 4 own ads seen (Dec 10) within ~16 results that also match Covar | none | not checked | New hooks: "Two questions. Under 60 seconds. Free." |
+| Solar Exit Advocate | in keyword list | ~10, Jul 31 - Nov 3 | n/a | no advertiser page | Ex-door-to-door-seller confession hook ("I sold solar loans door to door for three years"), lender-named hooks (GoodLeap, Mosaic, Sunnova) |
+| Solar Relief Center | ~11, all Feb 3 | ~11, all Feb 3 | site match only | site match only | 10+ month evergreen creative = likely profitable (inference, not proof) |
+| Kneupper & Covey | none | none | ~4 | ~4 (page 429, not opened) | Search-only |
+| Elite Solar Recovery / Break Your Solar Contract | none | none | none | none | Still zero paid presence |
+| Keyword "cancel solar contract" | ~3,200 | ~2,900 | - | - | Within noise of the counter; not a trend |
+
+**New advertisers (Meta):** "Mary White" persona (Dec 2, 2026 -> go.escapesolardebt.com, lander 403 to plain fetch); "Emily Dawson" persona -> solarresolutioncenter.com ("Stuck in a Solar Contract? Check to see if you may have grounds for cancellation!"); SCRC Texas page. Solar Cancellation Help (Oct 7) and Solar Exit Help (Nov 8) re-seen.
+
+**Creative patterns this run:**
+- Persona pages (first-name/last-name "people" like Erika Williams, Brittany Jackson, Frank Brown, Mary White, Emily Dawson) keep multiplying - a lead-gen arbitrage pattern with throwaway domains.
+- Lender/bankruptcy-named hooks are the dominant angle (Mosaic bankruptcy, EverBright, GoodLeap, Sunnova).
+- Insider-confession hook (ex-door-to-door seller) from Solar Exit Advocate - directly relevant to ESR, which has a real door-to-door team and could tell that story truthfully.
+- Law firms (Covar) keep attacking non-law exit companies in copy ("Not every company offering help with a solar contract is a law firm").
+
+**Channel read (evidence and limits):** Google Search is the heaviest by ad count (SCRC ~600, Stonegate ~300 mostly timeshare, Prevost ~41, Covar ~37). Meta is the widest by number of distinct advertisers (dozens in the keyword list). Longest-running creative is Solar Relief Center (Feb 3, 2026, still live). Spend, impressions and conversion rates are not public for any of them. Still no public evidence of billboard, TV, radio, podcast ad buys or native ads in this space.

@@ -117,3 +117,12 @@ Lawsuits and regulatory actions (allegations are not findings):
 - **Solar Exits** page launched ~10 new ads on Dec 10, 2026 to solarexits.com (GoHighLevel form). Link to Cancel My Solar / Covar is still **tracker-based (likely), not confirmed**.
 - **Solar Exit Group pays SolarPanelExit.com per inquiry** (SolarPanelExit's own disclosure on its companies page, Oct 2026 ranking) - already logged; re-confirmed Dec 11 PM. It shows the paid-per-inquiry lead market is open, which is the lane ESR's appointment flow would sell into.
 - Three new small Meta advertisers (Modern Financial, Solar Watch Cam, "Frank Brown") - **routing unknown**.
+
+## Dec 12, 2026 8 AM MT routing notes
+
+- **Emily Dawson (Meta persona page) -> solarresolutioncenter.com** ("Solar Resolution Center"). Links a persona-style ad to an existing tracker brand. Where Solar Resolution Center sends cases is still **unknown** (site returned 404 to a plain fetch).
+- **Mary White (Meta persona page, started Dec 2, 2026) -> go.escapesolardebt.com** (403 to a plain fetch). Operator and routing **unknown**.
+- **Solar Exit Support -> priorityjusticeassist.com** re-seen on Meta (already logged). Routing **unknown**.
+- **SCRC now has a "Solar Cancellation Resource Center Texas" Meta page** (in addition to the Florida page named in GoodLeap's complaint). SCRC -> CALG routing stays **confirmed** (two court filings). Google advertiser name is "Solar Cancellation Resource Center LLC" (verified, ~600 ads).
+- **New player: How to Cancel Your Solar Contract (howtocancelyoursolarcontract.com)** - state-law guide site that "automatically forward[s] your request and any attached documents to a participating independent attorney who handles solar contracts in your state" and says it does not review contracts itself. Which attorneys participate: **unknown**. Same lead-forwarding model as Solar Panel Exit / Utah Solar Exit.
+- **Legal signal:** Ortega v. Sunnova Energy International (Bankr. S.D. Tex. Adv. No. 26-3002), Oct 28, 2026 - per a secondary summary, a loan held by a Sunnova subsidiary that never filed was not sold in the bankruptcy, so the homeowner's claims and defenses survive; reconsideration pending. If confirmed on the docket, it keeps some ex-Sunnova loan cases alive for firms (a case-flow lane for ESR's firm partners).

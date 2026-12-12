@@ -37,6 +37,16 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 
 ## Run log
 
+### Dec 12, 2026 - 8 AM MT run
+
+Nobody was contacted. GoHighLevel not touched. Public pages only.
+
+- **Firms:** no new verified firms; still **36 ranked**. Cheap model: DeepSeek on OpenRouter returned 402 (out of credit); free Gemma fallback produced 9 leads that all failed spot-checks, none kept.
+- **Ad intel (biggest change):** Google Ads Transparency now shows **"Solar Cancellation Resource Center LLC" as a verified advertiser with ~600 ads**. Earlier runs found no SCRC advertiser page (only a domain suggestion), and SimilarWeb put SCRC at ~42% paid search, so this likely confirms the "different legal-entity name" hunch rather than proving a brand-new launch. All four law-firm Google advertisers were live Dec 11-12 (Stonegate ~300, Prevost ~41, Covar 35 -> ~37, Kneupper & Covey ~4). Meta: SCRC ~110 (flat, newest Dec 1, plus a new "SCRC Texas" page), Stonegate ~77 -> ~86 (mostly timeshare), Cancel My Solar ~40 -> ~42, Solar Exit Advocate ~10 (newest Nov 3). "cancel solar contract" keyword ~3,200 -> ~2,900 (noisy; not a trend). ESR / Break Your Solar Contract still zero ads on Meta and Google.
+- **Players:** +3 rows: "Mary White" persona -> go.escapesolardebt.com (Meta, Dec 2), "Emily Dawson" persona -> solarresolutioncenter.com (ties a persona ad to the Solar Resolution Center brand), How to Cancel Your Solar Contract (lead-gen site that forwards requests to a "participating independent attorney"). Routing unknown for all three.
+- **Legal signals:** Ortega v. Sunnova (Bankr., Oct 28, 2026) - loans held by a non-debtor Sunnova subsidiary kept homeowner claims alive (secondary source).
+- **Financial board:** SCRC, Covar, Stonegate, Prevost, Solar Resolution Center rows updated; 2 new rows. Still no public revenue or funding figure for anyone.
+
 ### Dec 11, 2026 - 6 PM MT run
 
 - **Branch check:** local tracker matched branch research/solar-exit-intelligence at 54d5e0a before edits.
