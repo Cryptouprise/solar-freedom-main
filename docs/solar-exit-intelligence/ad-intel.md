@@ -273,3 +273,25 @@ Raw relay: sources/ad-library-sweep-2026-12-12-am.md. Counts are approximate lis
 - Law firms (Covar) keep attacking non-law exit companies in copy ("Not every company offering help with a solar contract is a law firm").
 
 **Channel read (evidence and limits):** Google Search is the heaviest by ad count (SCRC ~600, Stonegate ~300 mostly timeshare, Prevost ~41, Covar ~37). Meta is the widest by number of distinct advertisers (dozens in the keyword list). Longest-running creative is Solar Relief Center (Feb 3, 2026, still live). Spend, impressions and conversion rates are not public for any of them. Still no public evidence of billboard, TV, radio, podcast ad buys or native ads in this space.
+
+## Dec 12, 2026 6 PM MT sweep (Meta + Google, browser, no login) - change log vs Dec 12 AM
+
+Raw relay: sources/ad-library-sweep-2026-12-12-pm.md. Counts are approximate list-view / keyword-result counts, a proxy for activity, **not spend or impressions**. Google figures this run come from search-suggestion entries (no "last shown" dates).
+
+| Player | Meta Dec 12 AM | Meta Dec 12 PM | Google Dec 12 AM | Google Dec 12 PM | Read |
+|---|---|---|---|---|---|
+| SCRC | ~110, newest Dec 1 | ~110, newest Dec 1; pages incl. SCRC, SCRC Texas, Solar Exit Advocate, Modern Financial, **Solar Cancellation Hub** (new name) | ~600 verified | ~600 verified | Flat; still the biggest Google advertiser by count |
+| The Stonegate Firm | ~86 | ~78 | ~300 | ~300 verified | Small dip, mostly timeshare ads; noise-level |
+| Prevost Law Firm | ~33, newest Nov 30 | ~33, newest Nov 30 | ~41 | ~42 verified | Flat; no new Meta creative in 12 days |
+| Covar Law Group | ~14 (Nov 24 batch) | ~14 (Nov 24 batch) | ~37 | ~37 verified | Flat; Meta batch now 18 days old |
+| "Cancel My Solar" keyword | ~42 (Cancel My Solar page seen, Dec 2) | ~39 (no page named Cancel My Solar in sample) | - | - | Possibly paused or just out of sample; recheck next run |
+| Solar Exits page | 4 ads, Dec 10 | 4 ads, Dec 10 | - | - | Flat |
+| Solar Exit Advocate | ~10 | ~10 | - | - | Flat |
+| Solar Relief Center | ~11, all Feb 3 | ~11, all Feb 3 | - | - | Evergreen creative, 10+ months |
+| Kneupper & Covey | none | none | ~4 | ~4 verified | Search-only |
+| ESR / Break Your Solar Contract | none | none | none | not checked | Still zero paid presence |
+| Keyword "cancel solar contract" | ~2,900 | ~3,000 | - | - | Noise |
+
+**New advertisers:** only "Solar Cancellation Hub" (page name in SCRC results). Solar Dispute Resource re-seen (age-gated, Jun 8 / Jul 4).
+
+**Channel read:** unchanged from the morning. Google Search heaviest by count, Meta widest by advertiser count, Solar Relief Center longest-running creative. No public evidence yet of billboard, TV, radio, podcast or native buys. Spend, impressions and conversion rates are not public for anyone.

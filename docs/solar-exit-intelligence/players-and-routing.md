@@ -40,7 +40,7 @@ From sources/p3-routing.md and p2-consultant-fronts.md. Confidence: **confirmed*
 | Modern Financial (new Dec 11 PM, Meta advertiser) | Lead-gen (type not checked) | fb.me lead form, Oct 16, 2026 | routing unknown |
 | Solar Watch Cam (new Dec 11 PM, Meta advertiser) | Unknown | Seen in "cancel solar contract" results, Oct 8, 2026 | routing unknown |
 | "Frank Brown" persona page / American Homeowner Hub (new Dec 11 PM) | Lead-gen persona page | t.americanhomeownerhub.com, targets Sunrun customers | routing unknown |
-| Solar Dispute Resource (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Domain not captured | routing unknown |
+| Solar Dispute Resource (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Domain not captured (ads age-gated, still active Dec 12 PM) | routing unknown |
 | cancel-your-solar.com (new Dec 10 PM; Meta page under a personal name) | Exit marketer (type not checked) | Ads go to cancel-your-solar.com | routing unknown |
 | go.cancelbadsolar.com (new Dec 10 PM; Meta page under a personal name) | Exit marketer (type not checked) | Ads go to go.cancelbadsolar.com | routing unknown |
 | Solar Exit Help (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solar-exit-help.com | routing unknown |
@@ -126,3 +126,8 @@ Lawsuits and regulatory actions (allegations are not findings):
 - **SCRC now has a "Solar Cancellation Resource Center Texas" Meta page** (in addition to the Florida page named in GoodLeap's complaint). SCRC -> CALG routing stays **confirmed** (two court filings). Google advertiser name is "Solar Cancellation Resource Center LLC" (verified, ~600 ads).
 - **New player: How to Cancel Your Solar Contract (howtocancelyoursolarcontract.com)** - state-law guide site that "automatically forward[s] your request and any attached documents to a participating independent attorney who handles solar contracts in your state" and says it does not review contracts itself. Which attorneys participate: **unknown**. Same lead-forwarding model as Solar Panel Exit / Utah Solar Exit.
 - **Legal signal:** Ortega v. Sunnova Energy International (Bankr. S.D. Tex. Adv. No. 26-3002), Oct 28, 2026 - per a secondary summary, a loan held by a Sunnova subsidiary that never filed was not sold in the bankruptcy, so the homeowner's claims and defenses survive; reconsideration pending. If confirmed on the docket, it keeps some ex-Sunnova loan cases alive for firms (a case-flow lane for ESR's firm partners).
+
+## Dec 12, 2026 6 PM MT routing notes
+
+- New Meta page name **Solar Cancellation Hub**, seen among ads matching "Solar Cancellation Resource Center" (could be an SCRC sub-page or a separate advertiser bidding on the name; not verified). Domain not shown. Routing unknown.
+- No new routing evidence for any other player this run.
