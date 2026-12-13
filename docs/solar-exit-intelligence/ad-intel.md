@@ -295,3 +295,27 @@ Raw relay: sources/ad-library-sweep-2026-12-12-pm.md. Counts are approximate lis
 **New advertisers:** only "Solar Cancellation Hub" (page name in SCRC results). Solar Dispute Resource re-seen (age-gated, Jun 8 / Jul 4).
 
 **Channel read:** unchanged from the morning. Google Search heaviest by count, Meta widest by advertiser count, Solar Relief Center longest-running creative. No public evidence yet of billboard, TV, radio, podcast or native buys. Spend, impressions and conversion rates are not public for anyone.
+
+## Dec 13, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 12 PM
+
+Raw relay: sources/ad-library-sweep-2026-12-13-am.md. Counts are approximate list-view / keyword-result counts, a proxy for activity, **not spend or impressions**.
+
+| Player | Meta Dec 12 PM | Meta Dec 13 AM | Google Dec 12 PM | Google Dec 13 AM | Read |
+|---|---|---|---|---|---|
+| SCRC | ~110, newest Dec 1 | ~110, newest Dec 1 (pages: SCRC, SCRC Texas, Solar Exit Advocate, Modern Financial, Solar Cancellation Hub) | ~600 verified | ~600 verified | Flat; no new SCRC creative in 12 days |
+| The Stonegate Firm | ~78 | ~86 (newest seen Nov 1) | ~300 | ~300 verified | Back to the Dec 12 AM level; mostly timeshare; noise |
+| Prevost Law Firm | ~33, newest Nov 30 | ~33, newest Nov 30 | ~42 | ~42 verified | Flat; Meta creative now 13 days old |
+| Covar Law Group | ~14 (Nov 24) | ~14 (Nov 24) | ~37 | ~37 verified | Flat; Meta batch 19 days old |
+| "Cancel My Solar" keyword | ~39 | ~48 (pages seen: Covar, Solar Exit Support, Emily Dawson; Nov 20-25) | - | - | Up ~9 but no new page or December start in sample |
+| "Solar Exits" keyword | ~16 | ~26 (Covar + Solar Exits page; Dec 10 batch of 4) | - | - | Up ~10 in keyword results; no new start date beyond Dec 10 |
+| Solar Exit Advocate | ~10 | ~10 | - | - | Flat (newest Nov 3) |
+| Solar Relief Center | ~11, all Feb 3 | ~11, all Feb 3 | - | - | Evergreen creative, 10+ months |
+| Kneupper & Covey | none | none | ~4 | ~4 verified | Search-only |
+| ESR / Break Your Solar Contract | none | none | not checked | ESR: no advertiser | Still zero paid presence |
+| Solar Exit Group / End My Solar | - | - | not checked | no advertiser (End My Solar: domain suggestion only) | No Google ads found |
+| Keyword "cancel solar contract" | ~3,000 | ~3,400 | - | - | Same 14 advertisers as Dec 12 PM; count drift is noise |
+
+**New advertisers:** none. December starts still only SCRC (Dec 1), Mary White (Dec 2), Solar Exits (Dec 10).
+
+**Channel read:** unchanged. Google Search heaviest by ad count (SCRC ~600, Stonegate ~300), Meta widest by advertiser count (14 distinct in the generic sample, many persona pages), Solar Relief Center longest-running Meta creative. New non-ad channel seen: **Florida Solar Exit Program (floridasolarexit.com)** runs an SEO content hub (permit lookup, UCC lien search, payoff guides) and a $19.95 paid records report as its front-end offer - a low-ticket tripwire, not seen elsewhere in the space. No public evidence yet of billboard, TV, radio, podcast or native buys. Spend, impressions and conversion rates are not public for anyone.
+

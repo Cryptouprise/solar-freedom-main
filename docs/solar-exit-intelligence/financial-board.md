@@ -1,4 +1,4 @@
-# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 12, 2026 6 PM MT)
+# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 13, 2026 8 AM MT)
 
 Every player found in the nine research lanes. Public sources only. **No revenue, deal volume, or funding figure has been invented.**
 
@@ -11,6 +11,8 @@ Every player found in the nine research lanes. Public sources only. **No revenue
 **Dec 12, 2026 8 AM MT refresh:** still **no public revenue, funding round or valuation for any player.** Google Ads Transparency now shows SCRC as "Solar Cancellation Resource Center LLC" (verified, ~600 ads - the largest Google ad count in the space; earlier runs found no advertiser page). Covar Google ~37 (was 35). Stonegate ~300 and Prevost ~41 flat; all four firm advertisers last shown Dec 11-12. Two new rows (How to Cancel Your Solar Contract; "Mary White"/Escape Solar Debt). Solar Resolution Center row updated (persona ad -> its domain).
 
 **Dec 12, 2026 6 PM MT refresh:** still **no public revenue, funding round or valuation for any player.** Ad counts (proxy, not spend) essentially flat vs the morning: SCRC Google ~600 / Meta ~110; Stonegate Meta ~86 -> ~78; Prevost Google ~41 -> ~42; Covar ~37 Google / ~14 Meta; Kneupper & Covey ~4 Google. New row: Solar Cancellation Hub. Energy Consumer Law Group address found.
+
+**Dec 13, 2026 8 AM MT refresh:** still **no public revenue, funding round or valuation for any player.** Ad counts (proxy, not spend) flat: SCRC Google ~600 / Meta ~110; Stonegate Meta ~78 -> ~86; Prevost ~42 Google / ~33 Meta; Covar ~37 / ~14; Kneupper & Covey ~4 Google. New row: Florida Solar Exit Program ($19.95 records report, PACE niche).
 
 **Bottom line on money: no public revenue figure was found for any player.** No funding rounds or valuations were found either. The only numbers that exist are self-claims (marked SELF), one news report, review counts, and lawsuit allegations (marked ALLEGED). The earlier chat draft had revenue unknown for everyone; that stands.
 
@@ -65,6 +67,7 @@ ESR capabilities key: **D2D** = door-to-door permit app · **PH** = phone advoca
 | How to Cancel Your Solar Contract (howtocancelyoursolarcontract.com) (new Dec 12 AM) | Lead-gen guide site; forwards requests to "participating independent attorney" | Unknown | Unknown | Free review to consumer; attorney fees unknown | Unknown | State-law guide pages (e.g., Colorado); operator not named | Appointment flow / overflow intake; compliant content | PH, IP | Partner as a lead source or compete for the same SEO terms | Forwarding sites need attorney capacity and screened files |
 | "Mary White" / Escape Solar Debt (new Dec 12 AM, Meta persona) | Lead-gen persona page | Unknown | Unknown | Unknown | Unknown | Meta ad started Dec 2, 2026 -> go.escapesolardebt.com (403) | Unknown until operator known | - | Watch | Unknown |
 | Solar Cancellation Hub (new Dec 12 PM) | Meta page name seen in SCRC keyword results; type not checked | Unknown | Unknown | Unknown | Unknown | Appeared in Meta ads matching "Solar Cancellation Resource Center" (Dec 12 PM); domain not shown | Monitor; identify operator first | PH, IP | Unknown until operator known | Unknown |
+| Florida Solar Exit Program (floridasolarexit.com) (new Dec 13 AM) | Records/documentation service, FL; "not roofers and not attorneys" | Unknown | Unknown | Free review; $19.95 records report (Confirmed, own site) | Unknown | SEO content hub (permits, UCC liens, payoffs, PACE); serves S. Florida, Treasure Coast, Orlando | Case referrals for its cases that need a lawyer route; appointment flow; intake/software | D2D, PH, IP | Partner downstream (files that need legal action) or compete in FL | Sells a $19.95 report and has no stated attorney route, so cases that need more have nowhere to go |
 
 ## Law firms
 

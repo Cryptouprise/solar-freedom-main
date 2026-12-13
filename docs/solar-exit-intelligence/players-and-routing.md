@@ -131,3 +131,11 @@ Lawsuits and regulatory actions (allegations are not findings):
 
 - New Meta page name **Solar Cancellation Hub**, seen among ads matching "Solar Cancellation Resource Center" (could be an SCRC sub-page or a separate advertiser bidding on the name; not verified). Domain not shown. Routing unknown.
 - No new routing evidence for any other player this run.
+
+## Dec 13, 2026 8 AM MT routing notes
+
+- **New player: Florida Solar Exit Program (floridasolarexit.com)**, Palm Beach County, FL; phone (561) 475-8615; contact address on a collaborativeconceptsfl.com domain (operator name beyond that domain not verified). Says "We are not roofers and not attorneys." Sells a $19.95 written records report (permits, licensing, PACE assessment, paperwork); removal and roof work by licensed local roofing contractors. Niche: failed solar plus **PACE / Ygrene / HERO** assessments in South Florida, Treasure Coast and Orlando. Routing to attorneys: **none stated, unknown**.
+- **Demand signal (secondary source):** Solar Negotiators (Solar Maintenance Pros, Inc., Fresno, CA) announced on Nov 18, 2026 that it is closing and pursuing Chapter 7; no filed case found as of Nov 24 (per solarpanelexit.com, an affiliate site citing GV Wire; it reported ~165 employees in 2025). New pool of stranded Central Valley customers.
+- GoodLeap v. SCRC (M.D. Fla. 6:26-cv-01072): PacerMonitor docket updated Dec 11, newest visible entry still #48 (Nov 25 protective order). No new routing evidence.
+- No new routing evidence for any Meta advertiser this run.
+

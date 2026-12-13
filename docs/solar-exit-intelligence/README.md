@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 12, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 13, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -16,7 +16,7 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 | acquisition-shortlist.md | Ranked buyable companies for ESR, partnership-only law firms, and the risks - including ESR's own public claims. |
 | financial-board.md | Competitive financial board for every player found: revenue, deal volume, pricing, funding, growth signals (confirmed / estimated / unknown), and what ESR could offer each one. |
 | ad-intel.md | Only what the research actually found about ads and marketing channels, plus what the scheduled runs need to fill. |
-| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes). |
+| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM). |
 
 ## Rules for this tracker
 
@@ -36,6 +36,15 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
 
 ## Run log
+
+### Dec 13, 2026 - 8 AM MT run
+
+Nobody was contacted. GoHighLevel not touched. Public pages only. Mostly quiet run.
+
+- **Firms:** still **36 ranked**. 8 gap-state / new-player searches found only tracked firms and guide/affiliate sites. DeepSeek v4.1 Flash returned no usable output again; nothing kept.
+- **Ads:** Meta and Google flat. SCRC ~110 Meta / ~600 Google; Stonegate Meta ~78 -> ~86 (noise, mostly timeshare); Prevost ~33 / ~42; Covar ~14 / ~37; Kneupper & Covey ~4 Google. Keyword counts drifted up ("Cancel My Solar" ~39 -> ~48, "Solar Exits" ~16 -> ~26, "cancel solar contract" ~3,000 -> ~3,400) with no new advertisers and no December starts beyond SCRC Dec 1, Mary White Dec 2, Solar Exits Dec 10. ESR, Break Your Solar Contract, Solar Exit Group and End My Solar: still no ads found.
+- **Players:** +1 row, **Florida Solar Exit Program** (floridasolarexit.com, Palm Beach County): not a law firm, sells a $19.95 records report, focuses on failed solar plus PACE/Ygrene liens; no attorney route stated. Demand signal: Solar Negotiators (Fresno, CA) announced Chapter 7 closure Nov 18 (secondary source).
+- **Financial board:** 1 new row; header refreshed. Still no public revenue or funding figure for anyone.
 
 ### Dec 12, 2026 - 6 PM MT run
 
