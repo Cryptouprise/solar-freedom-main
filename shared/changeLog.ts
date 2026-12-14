@@ -1916,6 +1916,24 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "The insert script locates the article by its slug, cuts the slice to the next article boundary, and asserts the anchor occurs exactly once within that slice before replacing anything. A file-wide string replace would have hit the wrong article in the same file, and the previous attempt on this section failed silently for exactly that reason, so the assertion is what turns a wrong-article edit into a failed run.",
   },
+  {
+    date: "2026-12-14",
+    title: "The Tesla page now says where the recorded document lives and what each route costs",
+    class: "content",
+    changed: [
+      "client/src/data/blog-articles-batch10.ts — new section on the Tesla article: Where does your recorded document actually live, and what does each route cost?",
+      "dist/public/blog/tesla-solar-solarcity-complaints-cancel-2026/index.html — rebuilt with the new H2, a 5-item route list, and links to the state law index and the California bond claim explainer",
+    ],
+    evidence:
+      "Measured 2026-12-14 on the built page before the edit: the Tesla article carried 38 service mentions and 8 proof mentions but zero state names and zero dollar figures, so City and Price were both absent. After the insert the rebuilt page carries 2 occurrences of county recorder, 1 of state law, 6 of cost, and the new H2 renders. The build reports 585 pages and verify-parse reports 198 posts, both unchanged by an edit that only adds body sections.",
+    reasoning:
+      "The retrofit checklist Chief set for this page is Service, City, Price and Proof. Service and Proof were already well covered. City and Price were not covered at all, and for this particular article the geographic answer is unusual: the document that follows the property is a UCC-1 fixture filing indexed at the county recorder where the home sits, not with Tesla and not with a state agency. That is a genuinely local answer, and a reader who does not know it will call Tesla to ask about a document Tesla does not hold. Price was handled the same way as on the ADT page, by describing what each route costs and naming the one thing that is free, rather than inventing a figure. No dollar amount is stated for this page because none of the routes here has a published statutory figure the way the California bond does.",
+    confidence: "measured",
+    verifiedBy:
+      "The rebuilt dist page was opened and read: the new H2 is present in the heading list, the five route items render, the state-law and bond-claim links resolve to real pages, and the credential still names Tesla rather than another company. verify-parse reports 198 posts and the build reports 585 pages. The insert script asserted the anchor occurs exactly once inside the Tesla article slice before replacing anything, so a wrong-article edit would have failed the run instead of landing.",
+    preventsRecurrence:
+      "Both retrofits on this page and the ADT page now use the same scoping pattern: locate the article by slug, cut the slice to the next article boundary, assert the anchor occurs exactly once within that slice, then replace. The anchor collision that stalled the ADT insert is what makes the assertion necessary, and it is now the default shape of any edit to an article inside a multi-article batch file.",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */

@@ -1,4 +1,23 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs
+
+**Class:** content  
+**Confidence:** measured
+
+**Changed:**
+
+- client/src/data/blog-articles-batch10.ts — new section on the Tesla article: Where does your recorded document actually live, and what does each route cost?
+- dist/public/blog/tesla-solar-solarcity-complaints-cancel-2026/index.html — rebuilt with the new H2, a 5-item route list, and links to the state law index and the California bond claim explainer
+
+**Why:**
+
+The retrofit checklist Chief set for this page is Service, City, Price and Proof. Service and Proof were already well covered. City and Price were not covered at all, and for this particular article the geographic answer is unusual: the document that follows the property is a UCC-1 fixture filing indexed at the county recorder where the home sits, not with Tesla and not with a state agency. That is a genuinely local answer, and a reader who does not know it will call Tesla to ask about a document Tesla does not hold. Price was handled the same way as on the ADT page, by describing what each route costs and naming the one thing that is free, rather than inventing a figure. No dollar amount is stated for this page because none of the routes here has a published statutory figure the way the California bond does.
+
+**Verified:**
+
+The rebuilt dist page was opened and read: the new H2 is present in the heading list, the five route items render, the state-law and bond-claim links resolve to real pages, and the credential still names Tesla rather than another company. verify-parse reports 198 posts and the build reports 585 pages. The insert script asserted the anchor occurs exactly once inside the Tesla article slice before replacing anything, so a wrong-article edit would have failed the run instead of landing.
+
+---
 ## 2026-12-14 — The ADT page now names the state routes and what each one actually costs
 
 **Class:** content  
