@@ -1,4 +1,24 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-14 — The ADT page credited Tesla's sources, and a comment silently dropped the field
+
+**Class:** defect  
+**Confidence:** measured
+
+**Changed:**
+
+- client/src/data/blog-articles-batch6.ts — the ADT heroCredential no longer names Tesla's published pages as a source
+- scripts/prerender.p1.txt — readStringAfterColon now skips line and block comments before reading a value
+- server/articleCredential.test.ts — new, 4 tests
+
+**Why:**
+
+Both defects come from the same habit, which is writing one article by adapting another. The credential is a trust statement: it tells the reader which sources were checked. A credential that names a different company's documentation than the article is about is worse than having no credential, because it makes a specific claim that is false and it is the kind of claim a careful reader or an evaluator will check. The second defect is more dangerous than the first. readStringAfterColon skipped whitespace but not comments, so a comment between a field name and its value made the parser return null and the caller treated the field as absent. Nothing failed. The typecheck passed, the build printed success, and the field simply was not there. Any field read through this path could vanish the same way, including ones nobody is watching, so the parser was fixed rather than the comment removed. The lesson worth keeping is that a silent drop is worse than a crash: a crash names the problem, and a missing field looks exactly like a field that was never set.
+
+**Verified:**
+
+A scan of all 198 built pages returning one offender before the fix and zero after; the rebuilt ADT page carrying the corrected credential with zero occurrences of Tesla; the rebuilt Tesla page unchanged; the guard failing when the Tesla clause is put back and naming adt-solar-complaints, failing when the comment skipping is removed, and failing when the credential is stripped from the built page; 106 test files and 979 tests passing
+
+---
 ## 2026-12-11 — The analytics fix is confirmed live and pageviews are being recorded
 
 **Class:** infrastructure  

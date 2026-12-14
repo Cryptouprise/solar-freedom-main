@@ -315,7 +315,26 @@ function readStringLiteralAt(content, startIndex) {
 
 function readStringAfterColon(content, colonEndIndex) {
   let i = colonEndIndex;
-  while (i < content.length && /\s/.test(content[i])) i++;
+  // Skip whitespace AND comments. Without the comment handling, a `//` note
+  // between a field name and its value makes this return null, and the caller
+  // silently treats the field as absent. That is how the ADT heroCredential
+  // vanished on 14 Dec 2026: a comment added above the string made the field
+  // disappear from the built page with no error anywhere, while the source
+  // still looked correct. A silent field drop is worse than a parse failure,
+  // because nothing tells you it happened.
+  for (;;) {
+    while (i < content.length && /\s/.test(content[i])) i++;
+    if (content[i] === "/" && content[i + 1] === "/") {
+      while (i < content.length && content[i] !== "\n") i++;
+      continue;
+    }
+    if (content[i] === "/" && content[i + 1] === "*") {
+      const close = content.indexOf("*/", i + 2);
+      i = close === -1 ? content.length : close + 2;
+      continue;
+    }
+    break;
+  }
   return readStringLiteralAt(content, i);
 }
 

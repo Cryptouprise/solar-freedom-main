@@ -1879,6 +1879,25 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "scripts/probe-ga4-fire.mjs keeps the full URL and the full POST body for its verdict and truncates only for display, and it searches both fields for the event name, because GA4 puts the measurement ID in the URL and the event name in either place depending on payload size. It now prints the measurement ID it saw, so a wrong property is visible.",
   },
+  {
+    date: "2026-12-14",
+    title: "The ADT page credited Tesla's sources, and a comment silently dropped the field",
+    class: "defect",
+    changed: [
+      "client/src/data/blog-articles-batch6.ts — the ADT heroCredential no longer names Tesla's published pages as a source",
+      "scripts/prerender.p1.txt — readStringAfterColon now skips line and block comments before reading a value",
+      "server/articleCredential.test.ts — new, 4 tests",
+    ],
+    evidence:
+      "Measured 14 Dec 2026. The built ADT page carried a credential reading Source-checked against ADT's own announcements, the Better Business Bureau profiles for ADT Solar and Sunpro Solar, and Tesla's published billing, transfer, warranty and contact pages. A scan of all 198 built blog pages for a credential naming a company the page is not about returned exactly one page, adt-solar-complaints, and its own source string confirmed the Tesla clause was present in client/src/data/blog-articles-batch6.ts. The Tesla article's credential was correct. Separately, adding a comment above the corrected string made the credential disappear from the built page entirely: the rebuilt ADT page had zero occurrences of data-article-credential while the source still declared the field and the build reported success.",
+    reasoning:
+      "Both defects come from the same habit, which is writing one article by adapting another. The credential is a trust statement: it tells the reader which sources were checked. A credential that names a different company's documentation than the article is about is worse than having no credential, because it makes a specific claim that is false and it is the kind of claim a careful reader or an evaluator will check. The second defect is more dangerous than the first. readStringAfterColon skipped whitespace but not comments, so a comment between a field name and its value made the parser return null and the caller treated the field as absent. Nothing failed. The typecheck passed, the build printed success, and the field simply was not there. Any field read through this path could vanish the same way, including ones nobody is watching, so the parser was fixed rather than the comment removed. The lesson worth keeping is that a silent drop is worse than a crash: a crash names the problem, and a missing field looks exactly like a field that was never set.",
+    confidence: "measured",
+    verifiedBy:
+      "A scan of all 198 built pages returning one offender before the fix and zero after; the rebuilt ADT page carrying the corrected credential with zero occurrences of Tesla; the rebuilt Tesla page unchanged; the guard failing when the Tesla clause is put back and naming adt-solar-complaints, failing when the comment skipping is removed, and failing when the credential is stripped from the built page; 106 test files and 979 tests passing",
+    preventsRecurrence:
+      "server/articleCredential.test.ts checks the built output, not the source, for two separate failures: a credential that names a company the page is not about, and a declared heroCredential that does not reach the built page. It also asserts the comment handling still exists in the part file AND in the assembled prerender, because the assembler only regenerates when a part is newer than the assembled copy and a stale assembled file would undo the fix quietly.",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */

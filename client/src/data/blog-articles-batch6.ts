@@ -2148,7 +2148,13 @@ Take Back Your Command` },
   {
     slug: "adt-solar-complaints",
     heroCredential:
-      "Source-checked against ADT's own announcements, the Better Business Bureau profiles for ADT Solar and Sunpro Solar, and Tesla's published billing, transfer, warranty and contact pages, with the check date shown on each claim. Solar Freedom is not a law firm and this article is not legal advice.",
+      // Corrected 14 Dec 2026. This credential named Tesla's published pages as a
+      // source on the ADT article. It was adapted from the Tesla article's
+      // credential during the 11 Dec retrofit and the source list was carried
+      // over with it, so the page told readers it had been checked against a
+      // different company's documentation than the one it is about. The Tesla
+      // article's own credential was correct; only this copy was wrong.
+      "Source-checked against ADT's own announcements and the Better Business Bureau profiles for ADT Solar and Sunpro Solar, with the check date shown on each claim. Solar Freedom is not a law firm and this article is not legal advice.",
     title: "ADT Solar Complaints: Shutdown, Support and Contract Options",
     metaTitle: "ADT Solar: Out of Business, Who Services It Now (2026)",
     metaDescription: "ADT Solar left residential solar in 2024. See who services your system now, what the BBB file shows, and how Sunpro fits in. Free review.",
