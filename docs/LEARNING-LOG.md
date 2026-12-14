@@ -19,6 +19,49 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-14 — Two tracking pixels are shipping dead, and the HTML looks fine
+
+**Finding.** Meta Pixel and Microsoft Clarity are both present in the built HTML
+and **neither one loads.** `window.fbq` and `window.clarity` are both
+`undefined` on the live homepage.
+
+**Measured 2026-12-14** in a real browser against
+`https://breakyoursolarcontract.com/`: **zero** requests to
+`connect.facebook.net` or `clarity.ms`, and both globals `undefined`. The built
+`dist/public/index.html` contains 6 occurrences of `fbq`, 1 of
+`connect.facebook.net` and 1 of `clarity.ms` — the code is all there.
+
+**The mechanism.** Both snippets are guarded by a placeholder check and return
+early:
+
+```js
+var pixelId = "%VITE_META_PIXEL_ID%";
+if (!pixelId || pixelId.indexOf("%") === 0) return;
+```
+
+The environment variables `VITE_META_PIXEL_ID` and `VITE_CLARITY_PROJECT_ID`
+are unset, so the literal placeholder string `%VITE_…%` survives into the built
+file and the guard fires. **This is a well-built guard**: the page does not
+break, no error is thrown, and the console is clean.
+
+**Why this one is dangerous.** It fails **silently and looks correct**. Any
+review that greps the HTML for `fbq` or `connect.facebook.net` finds them and
+concludes the pixels are installed. The only way to catch it is to open the page
+in a browser and look for the actual network request or the actual global.
+**Presence of a script tag is not evidence that a script ran.**
+
+**The practical consequence:** there is no Meta Pixel data and no Clarity
+session recording for this property. Anyone reading Meta Ads reporting, retargeting
+audiences, or Clarity heatmaps for this domain is reading an empty set, and
+may believe otherwise. This needs a decision from Chase — it is a
+configuration gap, not a code defect, and no code change can fix it.
+
+**Standing method this reinforces:** *prove a thing fires; do not infer it from
+source.* The same discipline that caught the analytics defect in commit
+`8442cff` caught this one.
+
+---
+
 ## 2026-12-14 — Generative-AI pre-core-update baseline, and the rule that keeps it honest
 
 **Why this entry exists.** Chief's 14 Dec briefing (item 4) asked for the
