@@ -1,4 +1,23 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-14 — The ADT page now names the state routes and what each one actually costs
+
+**Class:** content  
+**Confidence:** measured
+
+**Changed:**
+
+- client/src/data/blog-articles-batch6.ts — new section on the ADT article: Where the ADT Solar files are concentrated, and what each route actually costs
+- dist/public/blog/adt-solar-complaints/index.html — rebuilt with the new H2, a 4-item route list, and the $25,000 California bond figure stated with its source
+
+**Why:**
+
+The retrofit checklist Chief set for this page is Service, City, Price and Proof. Service and Proof were already covered. City and Price were not, and those are the two the reader needs in order to decide whether their own file is worth pursuing. A complaints page that never says where the disputes are concentrated reads as a national story about a brand, when what a homeowner actually faces is a state regulator, a state licence bond and a state cancellation window. Price was handled by refusing to quote a number and instead describing the shape of the cost per route, because any specific figure for someone else's file would be invented. The one number stated is the $25,000 California licence bond, which is a published statutory figure with a source, not an estimate. The list deliberately ends on the loan payoff, because the most common misunderstanding on this page is that a loan payoff is a recovery. It is not, and saying so plainly is more useful than another paragraph about the shutdown.
+
+**Verified:**
+
+The rebuilt dist page was opened and read, not assumed: the new H2 is present in the heading list, the four route items render, and the credential contains zero occurrences of Tesla. verify-parse reports 198 posts and the build reports 585 pages, so no article was lost or duplicated by the insert. The edit was scoped to the ADT article's own slice because the anchor string Bottom line appears twice in blog-articles-batch6.ts; the script asserts the anchor occurs exactly once inside the slice and would have failed rather than edited the wrong article.
+
+---
 ## 2026-12-14 — The ADT page credited Tesla's sources, and a comment silently dropped the field
 
 **Class:** defect  

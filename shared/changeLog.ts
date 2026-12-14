@@ -1898,6 +1898,24 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "server/articleCredential.test.ts checks the built output, not the source, for two separate failures: a credential that names a company the page is not about, and a declared heroCredential that does not reach the built page. It also asserts the comment handling still exists in the part file AND in the assembled prerender, because the assembler only regenerates when a part is newer than the assembled copy and a stale assembled file would undo the fix quietly.",
   },
+  {
+    date: "2026-12-14",
+    title: "The ADT page now names the state routes and what each one actually costs",
+    class: "content",
+    changed: [
+      "client/src/data/blog-articles-batch6.ts — new section on the ADT article: Where the ADT Solar files are concentrated, and what each route actually costs",
+      "dist/public/blog/adt-solar-complaints/index.html — rebuilt with the new H2, a 4-item route list, and the $25,000 California bond figure stated with its source",
+    ],
+    evidence:
+      "Measured 2026-12-14 on the built page: the ADT article carried 16 mentions of service and 17 of BBB with a lawsuit reference, and the word Florida once with no city names at all, while pay appeared 10 times and owe 3 times with no dollar figure anywhere in the article. After the insert the rebuilt page carries the new H2, 3 occurrences of solar contract law pointing at the state guides, the $25,000 California licence bond figure, 2 occurrences of small claims, and zero occurrences of Tesla in the credential. The build reports 585 pages and verify-parse reports 198 posts, both unchanged by an edit that only adds body sections.",
+    reasoning:
+      "The retrofit checklist Chief set for this page is Service, City, Price and Proof. Service and Proof were already covered. City and Price were not, and those are the two the reader needs in order to decide whether their own file is worth pursuing. A complaints page that never says where the disputes are concentrated reads as a national story about a brand, when what a homeowner actually faces is a state regulator, a state licence bond and a state cancellation window. Price was handled by refusing to quote a number and instead describing the shape of the cost per route, because any specific figure for someone else's file would be invented. The one number stated is the $25,000 California licence bond, which is a published statutory figure with a source, not an estimate. The list deliberately ends on the loan payoff, because the most common misunderstanding on this page is that a loan payoff is a recovery. It is not, and saying so plainly is more useful than another paragraph about the shutdown.",
+    confidence: "measured",
+    verifiedBy:
+      "The rebuilt dist page was opened and read, not assumed: the new H2 is present in the heading list, the four route items render, and the credential contains zero occurrences of Tesla. verify-parse reports 198 posts and the build reports 585 pages, so no article was lost or duplicated by the insert. The edit was scoped to the ADT article's own slice because the anchor string Bottom line appears twice in blog-articles-batch6.ts; the script asserts the anchor occurs exactly once inside the slice and would have failed rather than edited the wrong article.",
+    preventsRecurrence:
+      "The insert script locates the article by its slug, cuts the slice to the next article boundary, and asserts the anchor occurs exactly once within that slice before replacing anything. A file-wide string replace would have hit the wrong article in the same file, and the previous attempt on this section failed silently for exactly that reason, so the assertion is what turns a wrong-article edit into a failed run.",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */
