@@ -139,3 +139,10 @@ Lawsuits and regulatory actions (allegations are not findings):
 - GoodLeap v. SCRC (M.D. Fla. 6:26-cv-01072): PacerMonitor docket updated Dec 11, newest visible entry still #48 (Nov 25 protective order). No new routing evidence.
 - No new routing evidence for any Meta advertiser this run.
 
+## Dec 13, 2026 6 PM MT routing notes
+
+- **New player: Solar EXIT IQ (solarexitiq.com)** - DBA of Elohim Marketing LLC, 7400 Southland Blvd, Orlando, FL 32809; phone (302) 309-8256. Not a law firm. Privacy policy (Sep 24, 2026) says it may share files with "independent attorneys" - **which attorneys: unknown**.
+- **New player: SC Solar Cancel Group LLC (solarcancel.com)** - non-law advocacy shop on GoHighLevel, claims to be an "official partner of CYS Inc." (CYS not identified); attorney referrals "through independent, qualified legal professionals" - **unknown**.
+- **New Meta-advertised domains:** solarcancellation.com (persona "Jennifer Hall", Dec 8-9; operator not named) and solar.smartconsumerhub.com (quiz funnel; operator not named). Routing unknown for both.
+- **Prevost Law Firm** now also runs Meta ads straight to prevostlawfirm.com (Dec 8), alongside its solarpanelrelief.com and solarmosaicrelief.com microsites.
+- **Market signal (secondary):** In re Dividend Solar Finance / Fifth Third, MDL No. 3128 (D. Minn.) - 47 actions pending per the JPML Dec 1, 2026 report; TILA and fraud claims survived Aug 22, 2025; no class certified. Firms filing Dividend cases are a pool of homeowner-side counsel to identify in a later run.
