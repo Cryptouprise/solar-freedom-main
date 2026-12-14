@@ -19,6 +19,32 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-14 — The whole site returns 404 during a deploy, and that is normal
+
+**Finding.** While a checkpoint publish is in flight, **every URL on every
+domain returns HTTP 404**, including the homepage, `robots.txt`, `sitemap.xml`
+and `favicon.ico`. The 404 body is a Manus Space placeholder page, not this
+site's own error page.
+
+**Measured 14 Dec 2026:** apex, `www`, and `solarfreed-46qo2awg.manus.space` all
+returned 404 from **14:41 to 14:48 UTC**; the site returned 200 again at
+**14:48:12 UTC**. The authoritative signal is
+`webdev.config GET infra/overview`, which reported
+`runtime.deployStatus: "deploying"` with `deployRevision` equal to the commit
+just pushed. **The local build was intact the whole time** — 585 pages,
+109 sitemap URLs in `dist/public`.
+
+**Why this is worth writing down.** It looks exactly like a catastrophic outage
+and it is not one. The natural reactions are all wrong: rebuilding, rolling
+back, or hunting for a content defect. The distinguishing evidence is that
+**`robots.txt` and `favicon.ico` also 404** — files no content change can break —
+and that `infra/overview` reports `deploying`.
+
+**The check to run first:** `webdev.config GET infra/overview` and read
+`runtime.deployStatus`. If it says `deploying`, wait. Do not rebuild.
+
+---
+
 ## 2026-12-14 — Two tracking pixels are shipping dead, and the HTML looks fine
 
 **Finding.** Meta Pixel and Microsoft Clarity are both present in the built HTML
