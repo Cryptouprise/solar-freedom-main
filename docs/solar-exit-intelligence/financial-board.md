@@ -1,4 +1,4 @@
-# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 13, 2026 6 PM MT)
+# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 14, 2026 8 AM MT)
 
 Every player found in the nine research lanes. Public sources only. **No revenue, deal volume, or funding figure has been invented.**
 
@@ -15,6 +15,8 @@ Every player found in the nine research lanes. Public sources only. **No revenue
 **Dec 13, 2026 8 AM MT refresh:** still **no public revenue, funding round or valuation for any player.** Ad counts (proxy, not spend) flat: SCRC Google ~600 / Meta ~110; Stonegate Meta ~78 -> ~86; Prevost ~42 Google / ~33 Meta; Covar ~37 / ~14; Kneupper & Covey ~4 Google. New row: Florida Solar Exit Program ($19.95 records report, PACE niche).
 
 **Dec 13, 2026 6 PM MT refresh:** still **no public revenue, funding round or valuation for any player.** Ad counts (proxy, not spend): SCRC ~110 Meta / ~600 Google flat but newest SCRC ad now Dec 4; Prevost new Dec 8 Meta ads; Solar Exits page ~21 ads started Dec 10-13; Stonegate Meta ~86 -> ~66. Four new rows: Solar EXIT IQ (Elohim Marketing LLC, Orlando), Solar Cancellation (solarcancellation.com), SC Solar Cancel Group LLC (solarcancel.com), Smart Consumer Hub. Market signal: Dividend/Fifth Third MDL 3128 has 47 pending actions (JPML Dec 1 report, secondary source).
+
+**Dec 14, 2026 8 AM MT refresh:** still **no public revenue, funding round or valuation for any player.** Ad counts (proxy, not spend) flat: SCRC ~110 Meta / ~600 Google (newest SCRC-family ad Dec 9); Prevost Google ~42 -> ~43; Covar ~14 / ~37 (no refresh since Nov 24); Stonegate Meta ~66 -> ~75 (noise). Solar Exits added at least 6 more Meta ads on Dec 13. Two new rows: "Melinda Doolittle" / Everyday American Offers (persona lead-gen) and Migliaccio & Rathod LLP (watchlist firm, Montana investigation).
 
 **Bottom line on money: no public revenue figure was found for any player.** No funding rounds or valuations were found either. The only numbers that exist are self-claims (marked SELF), one news report, review counts, and lawsuit allegations (marked ALLEGED). The earlier chat draft had revenue unknown for everyone; that stands.
 
@@ -74,6 +76,7 @@ ESR capabilities key: **D2D** = door-to-door permit app · **PH** = phone advoca
 | Solar Cancellation (solarcancellation.com) (new Dec 13 PM) | Attorney-style intake site, operator not named | Unknown | Unknown | Unknown | Unknown | Meta persona "Jennifer Hall" ads started Dec 8-9, 2026, in SCRC keyword results | Unknown until operator known | PH, IP | Watch; identify operator first | Unknown |
 | SC Solar Cancel Group LLC (solarcancel.com) (new Dec 13 PM) | Non-law "consumer advocacy and agreement analysis" firm; GoHighLevel site; "official partner of CYS Inc." (SELF) | Unknown | Unknown | Says "no hidden fees" (SELF); amount unpublished | Unknown | Landing domain seen in "Cancel My Solar" Meta results Dec 13 PM; attorney referrals via "independent, qualified legal professionals" (routing unknown) | Appointment flow, phone advocacy, GHL/intake build | PH, IP, D2D | Partner as overflow or compete; same GHL stack ESR knows | Small GHL-based shop; more qualified files and better intake help it grow |
 | Smart Consumer Hub (solar.smartconsumerhub.com) (new Dec 13 PM) | Quiz-funnel lead-gen ("60-second quiz"), operator not named | Unknown | Unknown | Free to consumer | Unknown | Landing domain seen in "Cancel My Solar" Meta results Dec 13 PM; built on a Lovable-style template | Lead exchange / buy leads only after operator verified | PH | Watch | Lead-gen funnels sell volume to whoever closes |
+| "Melinda Doolittle" / Everyday American Offers (here.everydayamericanoffers.com) (new Dec 14 AM) | Persona-named Meta page on a generic offers domain; operator not named | Unknown | Unknown | Unknown | Unknown | Meta ads matching "cancel solar contract" since Nov 11, 2026; site refused fetch | Lead exchange only after operator verified | PH | Watch; identify operator first | Unknown |
 
 ## Law firms
 
@@ -106,6 +109,7 @@ All law-firm revenue, deal volume and funding: **Unknown** unless noted. Ranked 
 | Letona Law (new Dec 10 PM) | CA consumer-credit firm, bilingual | Unknown | Unknown | Free consultation | Unknown | Spanish solar-fraud page | Spanish-speaking D2D appointments | D2D, PH | Partner in CA (small) | Bilingual intake matches D2D victims |
 | Jacobson Phillips PLLC / Normand PLLC (new Dec 10 PM; two separate firms, ranks 34 and 35) | FL class-action counsel | Unknown | Unknown | Class contingency (typical; not published) | Unknown | Dominguez & Leja v. GoodLeap filed May 29, 2026 (E.D. Va.) | Identify servicemember solar borrowers as potential class members (no per-case fee) | D2D, PH | Partner on class cases only | Class cases need affected borrowers to come forward |
 | The Kuhn Law Firm, PLLC (new Dec 11 AM, rank 36) | Minnesota consumer firm | Unknown | Unknown | Free statewide case review; fee-shifting statutes cited | Unknown | Dedicated MN solar page (Aug 2025) | Minnesota case referrals (ethics review first) | PH, IP | Partner in MN | Only MN firm found; MN AG already sued Utah D2D sellers (2022) |
+| Migliaccio & Rathod LLP (Washington, DC) (new Dec 14 AM, watchlist) | National consumer class-action firm; Nov 19, 2026 Montana solar-cancellation investigation (Bridger Renewables named) | Unknown | Unknown | Unknown (class actions are typically contingency; their fee for this not published) | Unknown | First public Montana solar-cancellation signal; investigation stage only | Class-member intake/appointment flow for MT homeowners (ethics review first); marketing services | D2D, PH, IP | Partner on intake if a case is filed; no competition (class work) | Needs affected homeowners to come forward, which is what ESR door and phone teams find |
 
 ## Ad-library merge slot
 

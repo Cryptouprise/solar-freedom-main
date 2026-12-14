@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 13, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 14, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -16,7 +16,7 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 | acquisition-shortlist.md | Ranked buyable companies for ESR, partnership-only law firms, and the risks - including ESR's own public claims. |
 | financial-board.md | Competitive financial board for every player found: revenue, deal volume, pricing, funding, growth signals (confirmed / estimated / unknown), and what ESR could offer each one. |
 | ad-intel.md | Only what the research actually found about ads and marketing channels, plus what the scheduled runs need to fill. |
-| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM), run-2026-12-13-pm.md / ad-library-sweep-2026-12-13-pm.md (Dec 13 PM). |
+| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM), run-2026-12-13-pm.md / ad-library-sweep-2026-12-13-pm.md (Dec 13 PM), run-2026-12-14-am.md / ad-library-sweep-2026-12-14-am.md (Dec 14 AM). |
 
 ## Rules for this tracker
 
@@ -36,6 +36,15 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
 
 ## Run log
+
+### Dec 14, 2026 - 8 AM MT run
+
+Nobody was contacted. GoHighLevel not touched. Public pages only. Mostly quiet run.
+
+- **Firms:** still **36 ranked**. 8 searches plus a DeepSeek v4.1 Flash lead list (25 names, mostly generic "Law Offices of..." guesses; the two with URLs - Lemberg Law and Agruss Law - returned HTTP 500 and 404 on the solar pages; nothing kept). Watchlist +1: **Migliaccio & Rathod LLP** (Washington, DC class-action firm) posted a Nov 19, 2026 investigation into Montana residential solar cancellation practices (Bridger Renewables named) - first Montana signal, but an investigation, not an exit practice.
+- **Ads:** Meta and Google mostly flat: SCRC ~110 Meta / ~600 Google (newest SCRC-family ad still Jennifer Hall, Dec 9); Prevost ~33 Meta / Google ~42 -> ~43; Covar ~14 / ~37 (batch now 20 days old); Stonegate Meta ~66 -> ~75 (mostly timeshare, noise). **Solar Exits keeps pushing:** keyword ~32 -> ~42, at least 6 more ads started Dec 13 (page now running Nov 11 - Dec 13). "cancel solar contract" keyword ~3,300 -> ~2,000 with the same advertisers (this count has swung 2,000-3,400 across runs; treat as noise). ESR and Break Your Solar Contract: "No ads match" on Meta, no Google advertiser.
+- **Players:** +1 Meta persona page, **"Melinda Doolittle"** -> here.everydayamericanoffers.com (started Nov 11; generic offers domain; site refused fetch; operator and routing unknown). Chloe Bennett and HeretoSave (seen Dec 13 PM) did not show this run.
+- **Financial board:** 2 new rows (Melinda Doolittle / Everyday American Offers; Migliaccio & Rathod). Still no public revenue or funding figure for anyone.
 
 ### Dec 13, 2026 - 6 PM MT run
 

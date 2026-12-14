@@ -146,3 +146,10 @@ Lawsuits and regulatory actions (allegations are not findings):
 - **New Meta-advertised domains:** solarcancellation.com (persona "Jennifer Hall", Dec 8-9; operator not named) and solar.smartconsumerhub.com (quiz funnel; operator not named). Routing unknown for both.
 - **Prevost Law Firm** now also runs Meta ads straight to prevostlawfirm.com (Dec 8), alongside its solarpanelrelief.com and solarmosaicrelief.com microsites.
 - **Market signal (secondary):** In re Dividend Solar Finance / Fifth Third, MDL No. 3128 (D. Minn.) - 47 actions pending per the JPML Dec 1, 2026 report; TILA and fraud claims survived Aug 22, 2025; no class certified. Firms filing Dividend cases are a pool of homeowner-side counsel to identify in a later run.
+
+## Dec 14, 2026 8 AM MT routing notes
+
+- **New Meta persona page: "Melinda Doolittle"** -> here.everydayamericanoffers.com (seen in unquoted "cancel solar contract" results, earliest start Nov 11, 2026). Generic offers domain; the site refused fetch and the root domain returns 404. Operator and routing **unknown**.
+- **Solar Exit Support** still points ads at priorityjusticeassist.com (root URL now redirects to a Google page when fetched; operator unknown).
+- **Migliaccio & Rathod LLP (DC)** - homeowner-side class-action firm investigating Montana solar cancellation practices (Nov 19, 2026 post naming Bridger Renewables). Not tied to any exit brand; watchlist only.
+

@@ -339,3 +339,24 @@ Raw relay: sources/ad-library-sweep-2026-12-13-pm.md. Counts are approximate lis
 **New advertisers:** "Jennifer Hall" (solarcancellation.com), Savings Watcher, Chloe Bennett, HeretoSave; new landing domains solarcancel.com (SC Solar Cancel Group LLC, a GoHighLevel site) and solar.smartconsumerhub.com (60-second quiz). December starts now: SCRC (to Dec 4), SCRC Texas (Nov 30-Dec 2), Mary White (Dec 2), Jennifer Hall (Dec 8-9), Prevost (Dec 8), HeretoSave (Dec 8), Emily Dawson (to Dec 10), Solar Exits (Dec 10-13).
 
 **Channel read:** unchanged at the top - Google Search heaviest by ad count (SCRC ~600, Stonegate ~300), Meta widest by advertiser count and the place new entrants show up first (persona pages + quiz funnels). The pattern this run: small operators keep launching **persona-named Meta pages pointing at fresh single-purpose domains**. Solar EXIT IQ (Orlando) is SEO/content-led ("best services" listicle that ranks itself #1) with no ads found in this sweep. Still no public evidence of billboard, TV, radio, podcast or native buys. Spend, impressions and conversion rates are not public for anyone.
+
+## Dec 14, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 13 PM
+
+Raw relay: sources/ad-library-sweep-2026-12-14-am.md. Counts are approximate keyword-result / suggestion counts, a proxy for activity, **not spend or impressions**. Dates come from the first ~3 scrolls per search.
+
+| Player | Meta Dec 13 PM | Meta Dec 14 AM | Google Dec 13 PM | Google Dec 14 AM | Read |
+|---|---|---|---|---|---|
+| SCRC | ~110; main page newest Dec 4 | ~110; main page newest Dec 4; SCRC Texas (Nov 30-Dec 2); Jennifer Hall newest Dec 9 | ~600 verified | ~600 verified | Flat; no SCRC-family ad newer than Dec 9 |
+| The Stonegate Firm | ~66 | ~75 (Apr 30, 2025 - Nov 23, 2026; incl. "Timeshare Exit Co.") | ~300 | ~300 verified | Noise; mostly timeshare |
+| Prevost Law Firm | ~33 (Dec 8 newest) | ~33 (Nov 5 - Dec 8) | ~42 | ~43 verified | +1 Google; Meta flat |
+| Covar Law Group | ~14 (Nov 24) | ~14 (all Nov 24) | ~37 | ~37 verified | Flat; batch 20 days old, no refresh |
+| "Cancel My Solar" keyword | ~53 | ~36; pages Covar, Emily Dawson (newest Dec 11), Solar Exit Support (priorityjusticeassist.com), Savings Watcher (solarcancel.com) | - | - | Chloe Bennett and HeretoSave not seen; Emily Dawson still adding |
+| "Solar Exits" keyword | ~32 | **~42; Solar Exits page Nov 11 - Dec 13, at least 6 ads started Dec 13** | - | - | Still the most active creative push in the space |
+| Solar Exit Advocate | ~10 | ~10 (newest Nov 3) | - | - | Flat, going stale |
+| ESR / Break Your Solar Contract | none | "No ads match" (both) | no advertiser | no advertiser | Still zero paid presence |
+| Keyword "cancel solar contract" | ~3,300 | ~2,000 | - | - | Same advertisers; this count swings run to run (2,000-3,400), not a trend |
+
+**New advertisers:** "Melinda Doolittle" persona page -> here.everydayamericanoffers.com (earliest start Nov 11, 2026; generic offers domain, fetch refused; operator unknown). No other new page names in the unquoted search.
+
+**Channel read:** unchanged. Google Search is heaviest by ad count (SCRC ~600, Stonegate ~300, Prevost ~43, Covar ~37); Meta is where new small entrants and persona pages show up. Solar Exits is the only operator adding fresh creative daily (Dec 10-13). The law firms (Covar, Prevost) are not refreshing creative this week. Still no public evidence of billboard, TV, radio, podcast or native buys. Spend, impressions and conversion rates are not public for anyone.
+
