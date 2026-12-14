@@ -1,0 +1,205 @@
+# Learning Log — Solar Freedom / breakyoursolarcontract.com
+
+**What this file is.** An append-only record of measured baselines, findings and
+lessons that must survive a session. Nothing here is a plan or a wish; every
+number is a measurement with its window and its source named, and every lesson
+came from something that actually went wrong.
+
+**Rules for adding an entry.**
+
+1. Newest entries go at the **top**, under the header, above the previous entry.
+2. Every number carries its **window** and its **source**.
+3. A measurement whose instrument was later found to be broken is marked
+   **VOID** rather than deleted, because knowing what was wrong is itself the
+   lesson.
+4. Never record a ranking, traffic or appointment improvement before a
+   like-for-like window closes.
+5. If an entry contradicts an earlier one, say so in the new entry and leave the
+   old one standing. A log that quietly rewrites itself cannot be learned from.
+
+---
+
+## 2026-12-14 — Generative-AI pre-core-update baseline, and the rule that keeps it honest
+
+**Why this entry exists.** Chief's 14 Dec briefing (item 4) asked for the
+`scope=generativeAi` Search Console pull and for the pre-core-update baseline to
+be saved here before the December 2026 core update starts. The core update had
+**not started as of 14 Dec 2026**, verified against Google's own status feed at
+`status.search.google.com/incidents.json` — the only December 2026 entries are
+the preannouncement of 24 Nov and the spam update of 8–9 Dec, which completed on
+9 Dec. So this is a genuine pre-update reading.
+
+**Window:** 18 May 2026 – 10 Dec 2026. **Source:** Google Search Console,
+`searchanalytics.query` with `scope=generativeAi`, property
+`sc-domain:breakyoursolarcontract.com`, pulled 11 Dec 2026 14:31 UTC by
+`scripts/gsc-generative-ai-baseline.mjs`. Raw output preserved at
+`/tmp/gsc-genai-baseline.json` (53,745 bytes) and reproduced below.
+
+### The headline
+
+**241 clicks / 8,977 impressions / 2.68% CTR.**
+
+For scale: the ordinary organic page-dimension reading for 1 Nov – 10 Dec 2026
+was 118 clicks / 18,301 impressions / **0.64%** CTR. The generative-AI surface
+therefore converts at roughly **4× the site's ordinary organic CTR**.
+
+### THE RULE THAT MATTERS MOST
+
+**These clicks are NOT additive.** They are already inside the ordinary organic
+totals that Search Console reports. Generative-AI traffic is a *categorisation*
+of organic traffic, not a separate channel sitting beside it. Any dashboard that
+adds the two together double-counts the same clicks and inflates the result.
+Categorise; never sum.
+
+**The scope returns no position field.** This is a property of the scope, not
+missing data. Nothing measured here can be ranked, and no average-position
+figure should ever be derived from it. Any tool that reports a position for
+generative-AI rows is inventing it.
+
+### Monthly trend
+
+| Month | Clicks | Impressions | CTR |
+|---|---|---|---|
+| 2026-05 (from 18th) | 4 | 45 | 8.89% |
+| 2026-06 | 45 | 1,364 | 3.30% |
+| **2026-07** | **1** | **2** | **50.00%** |
+| 2026-08 | 24 | 703 | 3.41% |
+| 2026-09 | 52 | 2,140 | 2.43% |
+| 2026-10 | 59 | 2,534 | 2.33% |
+| 2026-11 | 38 | 1,702 | 2.23% |
+| 2026-12 (to 10th) | 18 | 487 | 3.70% |
+
+**July 2026 is excluded from trend statements**, consistent with the standing
+rule. The 50.00% CTR is 1 click on 2 impressions and is not a signal.
+
+### Device
+
+| Device | Clicks | Impressions | CTR (computed) |
+|---|---|---|---|
+| Mobile | 190 | 4,476 | 4.24% |
+| Desktop | 47 | 4,373 | 1.07% |
+| Tablet | 4 | 128 | 3.13% |
+
+Mobile carries **79% of generative-AI clicks on 51% of the impressions**, and
+converts at roughly **4× desktop**. That is the strongest device split this
+property has shown anywhere, and it is the reason the mobile rendering of an
+article matters more than the desktop one.
+
+### Country
+
+USA 239 clicks / 8,691 impressions. Canada 1/21. Puerto Rico 1/58. Everything
+else is single-digit impressions. The generative-AI surface is effectively a
+domestic audience.
+
+### Concentration — where the clicks actually are
+
+95 page rows. The **top 5 pages hold 149 of 241 clicks = 61.8%**.
+
+| Clicks | Impressions | Page |
+|---|---|---|
+| 50 | 1,699 | `/blog/sunrun-solar-contract-cancellation-2026` |
+| 41 | 2,641 | `/blog/goodleap-solar-loan-cancellation-hidden-fees-2026` |
+| 28 | 1,588 | `/blog/blue-raven-solar-complaints` |
+| 18 | 700 | `/blog/how-to-get-out-of-a-solar-contract` |
+| 12 | 282 | `/blog/adt-solar-complaints` |
+| 12 | 250 | `/blog/new-jersey-solar-contract-rights` |
+| 10 | 121 | `/` |
+| 10 | 292 | `/blog/cancel-sunrun-solar-contract-before-installation` |
+| 5 | 179 | `/blog/sunrun-complaints-california` |
+| 5 | 18 | `/cancel-solar-contract/cincinnati-oh` |
+
+**Note that the ranking is different from ordinary organic.** `how-to-get-out-of-a-solar-contract`
+sits 4th here on 700 impressions while its ordinary organic position is **28.4** —
+it is nearly invisible in classic search and clearly visible in AI answers. That
+is the single most useful thing in this baseline: **a page can be a strong
+AI-answer page and a weak classic-search page at the same time**, and the two
+sets of pages are not the same set.
+
+### What this baseline is for
+
+It is the "before" reading for the December 2026 core update. When the update
+lands, the comparison is this file against a fresh pull over the same
+`scope=generativeAi` query. Two cautions carry forward:
+
+- **Do not compare it to the ordinary organic total.** Different instrument,
+  different question.
+- **Do not read a drop as damage without checking the ordinary organic numbers
+  for the same pages.** If ordinary organic held and generative-AI fell, the
+  answer surface changed, not the page.
+
+**Instrument note for future readers.** Before this baseline, the analytics
+defect fixed in commit `8442cff` meant 583 of 584 pages shipped no analytics at
+all, so **every GA4-derived figure from before that fix is void**. Search Console
+was unaffected throughout and remains the source for clicks, impressions, CTR
+and position. GA4 is the source for sessions, engagement and events only.
+
+---
+
+## 2026-12-14 — The measurement that was wrong: the GSC query dimension
+
+**Finding.** The Search Console **query** dimension returns only **33.6%** of the
+impressions that the same request's date total reports for the same window. The
+gap is not an error; it is how the API behaves. But it means **any CTR computed
+from query rows is biased**, because the rows that are missing are not a random
+sample — they are disproportionately the rare and long-tail queries, which are
+exactly the ones with the lowest CTR.
+
+**Measured 2026-12-14** by reconciling the dimension total against the date total
+for the same window before computing anything from either.
+
+**The rule this produces, which must be applied before any future calculation:**
+**reconcile a dimension total against the date total before computing anything
+from it.** If the two do not agree, say so and use the page dimension. This is
+why the honest site baseline is stated from the **page** dimension (0.64% for
+1 Nov – 10 Dec 2026) and never from a query average.
+
+**Why this one is worth remembering.** The failure mode is silent. A query-derived
+CTR looks completely plausible; it is simply wrong by a factor that varies with
+the mix. Nothing crashes and no test fails. The only defence is the reconciliation
+step, done deliberately, every time.
+
+---
+
+## 2026-12-14 — Standing baselines at the time of writing
+
+Honest readings, page dimension, **1 Nov – 10 Dec 2026**, measured 11 Dec 2026.
+These are the figures any future claim must be compared against like-for-like.
+
+| Scope | Clicks | Impressions | CTR | Avg position |
+|---|---|---|---|---|
+| Site | 118 | 18,301 | 0.64% | — |
+| GoodLeap (`goodleap-solar-loan-cancellation-hidden-fees-2026`) | 31 | 3,404 | 0.91% | 8.3 |
+| Sunrun (`sunrun-solar-contract-cancellation-2026`) | 24 | 3,700 | 0.65% | 8.5 |
+| Blue Raven (`blue-raven-solar-complaints`) | 7 | 1,435 | 0.49% | 9.5 |
+| how-to-get-out-of-a-solar-contract | 3 | 1,300 | 0.23% | 28.4 |
+| ADT (`adt-solar-complaints`) | 3 | 907 | 0.33% | 12.8 |
+| Tesla (`tesla-solar-solarcity-complaints-cancel-2026`) | 2 | 414 | 0.48% | 15.3 |
+
+**Also measured:** **13.1% of all impressions come from pages averaging beyond
+position 20, and those pages produce 6 clicks.** Volume at deep positions is
+where the impressions are, and it is not where the clicks are.
+
+**Near-winners:** 28 pages rank on page 1 or 2 and hold **15,490 impressions for
+104 clicks** (0.67% CTR, against the 0.64% site average). Moving page-2 pages to
+the top 5 and page-1-lower pages to the top 3 is worth **+740 to +1,386 clicks a
+month** against the documented CTR bands.
+
+**Frozen or under test — do not disturb:**
+
+- **GoodLeap is frozen until 24 Dec 2026.**
+- **Blue Raven is under test until the 26 Dec 2026 read** (KPI: 2+ clicks or
+  1.0%+ CTR). First click landed: 1 click / 210 impressions / 0.48% / position 10.2.
+- **ADT and Tesla are read on 26 Dec 2026** (`measureAfter: 2026-12-26`).
+
+**Standing measurement rules.**
+
+- **No ranking, traffic or appointment improvement may be claimed before a
+  like-for-like window closes.** 30-day comparison reliable from 5 Dec 2026;
+  90-day from 3 Feb 2027.
+- **GHL appointment attribution stays "feed unavailable", never zero.** The
+  connected GHL sub-account is Elite Solar Recovery, Dallas TX — not this domain.
+- **Exclude July 2026 from trend statements.**
+- **Use per-query position, never a page average, for any CTR-curve calculation.**
+  Bands: (1,3)=0.110, (3,5)=0.070, (5,8)=0.025, (8,12)=0.010, (12,20)=0.004,
+  (20,1000)=0.001.
+- **AI clicks are categorised, never added.**
