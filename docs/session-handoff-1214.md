@@ -53,8 +53,14 @@ window open, practitioner read ~16–17 Dec. Honest dates only; no mass publishi
 |---|---|
 | `e50c84a` | **Deploy the CSLB bond-claim explainer** |
 | `06182ed` | **The ADT page credited Tesla's sources, and a comment silently dropped the field** |
+| `969abcc` | **ADT City + Price section** (briefing item 3, ADT half) |
+| `d06564a` | **Tesla City + Price section** (briefing item 3, Tesla half) |
+| `e3c7822` | **The learning log**, with the generative-AI pre-core-update baseline |
+| `5b1bbdc` | **Learning log: the Meta Pixel and Clarity finding** |
 
-Both pushed to `origin` and the GitHub mirror. Both checkpoints auto-published.
+All pushed to `origin` and the GitHub mirror. All checkpoints auto-published.
+
+**Change log is now 94 entries. 106 test files, 979 passing + 3 skipped. `tsc` clean.**
 
 ---
 
@@ -142,24 +148,103 @@ fix quietly.
 
 ---
 
-## 3. In progress when this handoff was written
+## 3. ADT and Tesla City + Price — DONE
 
-**Briefing item 3 — ADT Service + City + Price + Proof.** The ADT page already
-has Service (16 mentions) and Proof (BBB 17, lawsuit, docket, 2024, January) and
-the compound-question H2s from the 11 Dec retrofit. It is **missing City/Geo and
-Price**. A new section was being inserted before the `Bottom line` H2:
+**Briefing item 3.** Both pages needed the same thing and got it, in two commits.
 
-> `{ type: "h2", content: "Where the ADT Solar files are concentrated, and what each route actually costs" }`
+### ADT (`adt-solar-complaints`, commit `969abcc`)
 
-**The insertion FAILED on an anchor collision**: `      { type: "h2", content: "Bottom line" },`
-appears **twice** in `blog-articles-batch6.ts` (two different articles). The
-insert must be scoped to the ADT article's own slice, e.g. locate
-`slug: "adt-solar-complaints"`, then find the next `\n  {\n` and search for the
-anchor only within that slice.
+The gap analysis found Service (16 mentions) and Proof (17 BBB, 2 lawsuit) well
+covered, and **City/Geo and Price absent**: the article named Florida **once**,
+had **no city names**, and carried **no dollar figure anywhere** while saying
+"pay" 10 times and "owe" 3 times.
 
-Backup of the pre-insert file is at `/tmp/b6.ins.bak`.
+New section: *"Where the ADT Solar files are concentrated, and what each route
+actually costs"* — a four-item list covering the state-first framing, the
+$25,000 California licence bond as a **ceiling on one route rather than a
+valuation of a case**, the small-claims ceiling, and the point that **a loan
+payoff is not a dispute resolution**. Plus a paragraph on why no generic cost
+number exists.
 
----
+**The only figure stated is the $25,000 California bond**, because it is a
+published statutory amount with a source. No cost estimate is invented for
+anyone's file.
+
+### Tesla (`tesla-solar-solarcity-complaints-cancel-2026`, commit `d06564a`)
+
+Same gap analysis: Service (38) and Proof (8) covered; **City/Geo zero state
+names, Price zero dollar figures**.
+
+The geographic answer for this page is genuinely different and worth having:
+**the UCC-1 fixture filing is indexed at the county recorder where the home
+sits**, not with Tesla and not with a state agency. A reader who does not know
+that calls Tesla to ask about a document Tesla does not hold.
+
+New section: *"Where does your recorded document actually live, and what does
+each route cost?"* — five items covering the county recorder, the termination
+statement (filed by the secured party, not the homeowner), the fact that support
+is free, the payoff being a written figure rather than a negotiation, and what
+is priced by whoever you engage. Links to `/solar-contract-laws` and the CSLB
+bond explainer.
+
+**No dollar figure is stated on this page** — unlike the California bond, none
+of these routes has a published statutory amount, so cost is described by route
+instead.
+
+### The anchor collision, and the fix that generalises
+
+The first ADT attempt failed: the anchor
+`{ type: "h2", content: "Bottom line" }` appears **twice** in
+`blog-articles-batch6.ts` (two different articles). The insert script now
+**locates the article by slug, cuts the slice to the next article boundary, and
+asserts the anchor occurs exactly once within that slice** before replacing
+anything. A wrong-article edit now fails the run instead of landing. Both
+inserts used the same shape.
+
+### Answer-first and above-the-fold CTA — checked, not assumed
+
+- **Answer-first opening:** both pages already open this way. ADT opens
+  *"Did ADT Solar shut down or file for bankruptcy, and does that void your
+  contract?"* → *"Two questions, two answers."* Tesla opens *"Which agreement do
+  you hold, and which company is actually party to it?"* → *"Two questions, two
+  answers, and both come off the paperwork rather than off the brand."*
+- **Above-the-fold CTA:** verified in a **real browser** on the live site, not
+  inferred. Both pages carry **4 `#case-review` links with one above the fold at
+  y=20px**, and the `#case-review` target section exists.
+
+### The static shell has no CTA — deliberate finding, not a defect
+
+The **static shell** (the prerendered HTML that non-JS crawlers read) has **no
+CTA at all** on article pages. It ends on a "Next Steps" link list.
+
+**A shell CTA was evaluated and rejected, and the reason is now measured:**
+`<div id="root">` is **fully replaced by React on hydration**. Proven 14 Dec by
+testing a shell-only element (`<h2>Editorial method</h2>`) after hydration: it
+is **gone**, while the React-rendered "Editorial method" text and the
+`[data-article-credential]` node are both present. **So a CTA added to the shell
+would be visible only to crawlers and never to a human** — it would not move a
+single conversion, and building it would risk the 585-page prerender for no
+return.
+
+The shell CTA is a genuine AI/GEO optimisation (a crawler-visible conversion
+path), but it is **not** what Chief's "CTA above the fold" item asks for. That
+item is **already met** in the hydrated page. Recorded here so nobody rebuilds
+it by accident.
+
+## 3b. The insert that failed on 11 Dec, and why it is worth reading
+
+The ADT insert was attempted on 11 Dec and **failed without writing anything**,
+because the anchor string appeared twice in the same file. The backup taken
+before the attempt (`/tmp/b6.ins.bak`) and the untouched file were both correct,
+so nothing was lost.
+
+**The lesson generalises past this one edit.** In a repo where one `.ts` file
+holds several whole articles, **any literal string is a candidate to appear in
+more than one of them**. A file-wide replace does not fail loudly; it edits
+whichever match it finds. The guard that prevents this — locate the article by
+slug, cut to the next article boundary, assert the anchor occurs exactly once in
+that slice — is now the standard shape for every article-body edit, and it is
+what both of today's inserts used.
 
 ## Other findings this session
 
