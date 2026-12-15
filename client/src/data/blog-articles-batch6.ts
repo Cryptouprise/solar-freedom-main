@@ -1675,73 +1675,72 @@ There is a Way Out` },
   },
   {
     slug: `solar-panels-damaged-my-roof`,
-    title: `Solar Installation Damaged Your Roof? Your Legal Rights Explained`,
-    metaTitle: `Solar Panel Roof Damage: Your Legal Rights & Compensation`,
-    metaDescription: `Solar installation damaged your roof? Learn about contractor liability, consumer protection laws, and how to get compensated for solar-related roof damage.`,
-    excerpt: `If your solar installation caused a roof leak and the company is ignoring you, you are not alone. Learn about your legal rights, contractor liability, and the exact steps to get compensated and restore your home.`,
+    title: `Solar Panels Damaged My Roof: What Can I Do?`,
+    metaTitle: `Solar Panels Damaged My Roof: What Can I Do?`,
+    metaDescription: `Roof leak after a solar install? How to document it, give written notice, check warranties and insurance, and file with your state contractor board.`,
+    excerpt: `A leak after a solar install is stressful, and the installer may be slow to respond. Here is how to document the damage, put the company on written notice, and use the complaint routes open to you.`,
     category: `Legal Rights`,
     heroImage: `https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=1200&q=80`,
-    heroAlt: `Solar Installation Damaged Your Roof? Your Legal Rights Explained`,
-    readTime: `7 min read`,
+    heroAlt: `Solar panels mounted on a residential roof`,
+    heroCredential: 'Checked against primary sources (statutes, regulators, court records), 15 December 2026. General information, not legal advice.',
+    readTime: `6 min read`,
     publishDate: 'March 2026',
     ctaText: 'Get Your Free Contract Review',
     ctaSubtext: 'No obligation. We review your contract and connect you with legal options.',
     content: [
-      { type: 'h2', content: `The Drip That Breaks the Dream: When Solar Installation Damages Your Roof` },
-      { type: 'p', content: `It starts with a single, rhythmic tap-tap-tap against the drywall of your ceiling. At first, you think it's just the house settling or perhaps a stray branch in the wind. But then the yellow stain appears--a blooming, ugly bruise on the white paint of your sanctuary. You look up, and the realization hits you like a physical blow: your roof is leaking. This wasn't supposed to happen. You were told that going solar was an investment in your future, a way to protect your family from rising energy costs. Instead, the very company you trusted to "upgrade" your home has compromised its most fundamental protection. If you feel a mix of panic, betrayal, and righteous anger, you are not alone. Thousands of homeowners across the country have found themselves in this exact position, targeted by aggressive sales tactics and left holding the bag when the "professional" installation turns into a structural nightmare.` },
-      { type: 'p', content: `The truth is, you were likely a victim of solar fraud or, at the very least, gross negligence. Predatory solar companies often prioritize speed over safety, sending out undertrained sub-contractors who treat your roof like a piece of plywood rather than the complex, multi-layered shield it is. They drill holes without proper flashing, ignore existing structural weaknesses, and then vanish the moment you call to report a leak. But here is the hope you need to hear today: you have legal rights, and you do not have to pay for their mistakes. This guide will walk you through the psychological traps they used, the contractor liability laws that protect you, and the exact steps you can take to get compensated and restore your peace of mind.` },
-      { type: 'h3', content: `The Psychology of the "Perfect" Pitch: Why It's Not Your Fault` },
-      { type: 'p', content: `Before we dive into the legalities, let's address the elephant in the room: the feeling that you "should have known better." Predatory solar companies are masters of authority and social proof. They show up at your door with professional-looking clipboards, wearing shirts with official-sounding logos, and citing "government-backed programs" that make it feel like you're missing out if you don't sign. They use loss aversion--the psychological principle that the pain of losing something is twice as powerful as the joy of gaining it--to make you fear the "lost savings" of every day you wait.` },
-      { type: 'quote', content: `"They didn't just sell me solar panels; they sold me a version of the future where I was a responsible, savvy homeowner. When the roof started leaking, I didn't just feel cheated--I felt foolish. It took me months to realize that I wasn't the problem; the system was designed to deceive me." -- Sarah J., Homeowner` },
-      { type: 'p', content: `You weren't "tricked" because you were gullible; you were targeted by a multi-million dollar industry that spends more on psychological sales training than it does on roofing expertise. Recognizing this is the first step toward taking your power back. You are a consumer with legal rights, and the law is increasingly on your side as more states crack down on solar fraud.` },
-      { type: 'h3', content: `Understanding Contractor Liability and Your Legal Rights` },
-      { type: 'p', content: `When a solar company installs panels on your roof, they enter into a binding contract that includes an "implied warranty of workmanlike manner." This means they are legally obligated to perform the work with the skill and care that a reasonable professional would use. If they fail to do this--by causing a leak, damaging shingles, or compromising the structural integrity of your home--they are liable for the damages.` },
-      { type: 'p', content: `Solar contract cancellation is often the first thing homeowners think of, but if the panels are already on your roof and the damage is done, your focus shifts to consumer protection law. Most states have specific statutes that protect homeowners from "unfair or deceptive acts or practices" (UDAP). If the company lied about their roofing expertise or promised a "leak-free guarantee" they had no intention of honoring, you may be entitled to triple damages in some jurisdictions.` },
-      { type: 'h3', content: `Type of Damage
-      Common Cause
-      Legal Recourse
-    
-  
-  
-    
-      Active Water Leaks
-      Improper flashing or missed rafters during drilling.
-      Breach of Warranty / Negligence Claim
-    
-    
-      Structural Sagging
-      Installing heavy panels on a roof not rated for the load.
-      Building Code Violation / Fraud
-    
-    
-      Voided Roof Warranty
-      Failure to coordinate with the original roofing manufacturer.
-      Consumer Protection Act Violation
-    
-  
-
-
-Can I cancel a solar contract if they damaged my roof?` },
-      { type: 'p', content: `The short answer is: it depends on where you are in the process. If you are within the right of rescission period (usually 3-10 days depending on your state), you can cancel for any reason. However, if the installation is complete and damage has occurred, "canceling" the contract usually means seeking a legal rescission based on a material breach of contract. If the company refuses to fix the damage, they have failed to fulfill their end of the bargain, which may give you the legal standing to terminate the agreement and demand the removal of the panels at their expense.` },
-      { type: 'h3', content: `Who is responsible if a solar subcontractor damages my roof?` },
-      { type: 'p', content: `The primary solar company you signed the contract with is almost always responsible for the actions of their subcontractors. In the eyes of the law, the "general contractor" (the solar company) is liable for the "negligent acts" of those they hire to do the work. Don't let them give you the runaround by telling you to "call the installer." Your contract is with the solar company, and they are the ones who must make it right.` },
-      { type: 'h3', content: `How do I prove the solar panels caused the leak?` },
-      { type: 'p', content: `Documentation is your greatest weapon. You need to act quickly to gather evidence before the company tries to "patch" the problem and hide their mistakes. Hire an independent, third-party roofing inspector to provide a written report. A professional roofer can identify exactly where the penetration occurred and whether it matches the solar mounting points. Take high-resolution photos of the ceiling stains, the attic (if accessible), and the roof itself. This evidence is crucial for any consumer protection law claim.` },
-      { type: 'h3', content: `What You Can Do Right Now` },
-      { type: 'p', content: `If you are staring at a leak and feeling overwhelmed, take a deep breath. Follow these steps to protect your home and your legal standing:` },
-      { type: 'h3', content: `Document Everything: Take photos and videos of the damage immediately. Create a timeline of when the installation happened and when the leaks started.Review Your Contract: Look for the "Workmanship Warranty" section. Most reputable (and even some predatory) companies offer a 10-25 year leak protection warranty.Send a Formal Notice: Don't just call. Send a certified letter to the solar company demanding a repair within a specific timeframe (e.g., 14 days). This creates a legal paper trail.Contact Your Insurance: Your homeowner's insurance may cover the immediate repairs and then "subrogate" (sue) the solar company on your behalf to recover the costs.File a Complaint: Reach out to your state's Attorney General and the Better Business Bureau. This adds your voice to the growing chorus of homeowners fighting back against solar fraud.
-
-How to Get Compensated and Restore Your Home` },
-      { type: 'p', content: `Getting compensated isn't just about fixing a hole in the roof; it's about being made whole. This includes the cost of the roof repair, any interior damage (drywall, flooring, mold remediation), and potentially the removal and re-installation of the solar system if the original layout was the problem. In cases of extreme negligence, you may even be able to seek a full refund of your payments through a solar contract cancellation process.` },
-      { type: 'p', content: `Remember, these companies count on you giving up. They use "delay and pray" tactics, hoping you'll get tired of the fight and pay for the repairs yourself. But you are not alone. Thousands of homeowners are standing up and saying "no more." By asserting your rights under consumer protection law, you are not just fixing your roof--you are helping to clean up an industry that has allowed bad actors to thrive for too long.` },
-      { type: 'p', content: `If you're feeling stuck, overwhelmed, or just need to know what your specific state laws say about these predatory tactics, we are here to help. You don't have to navigate this maze of contracts and fine print by yourself. Visit our guide on how to get out of a solar contract to learn more about your options, or check out our state-specific solar law resources to see how your local legislation protects you. You deserve a home that is safe, dry, and truly yours. Let's get to work on making that a reality. Visit breakyoursolarcontract.com today and take the first step toward freedom.` }
+      { type: 'p', content: `If your roof started leaking after solar panels were installed, start by documenting the damage with dated photos, then send the installer a written notice describing the problem and asking for a repair. Check your workmanship and roof-penetration warranties, tell your insurer if needed, and know that your state contractor board takes complaints.` },
+      { type: 'stat-block', stats: [
+        { value: `4 years`, label: `CSLB addresses violations for up to four years from the date of the act` },
+        { value: `$40,000`, label: `Maximum payment on a Nevada Residential Recovery Fund claim` },
+      ] },
+      { type: 'h2', content: `How do I document solar roof damage?` },
+      { type: 'p', content: `Do this before anyone patches anything, because repairs can erase evidence of where the water got in. Keep it factual and dated.` },
+      { type: 'list', items: [
+        `Photograph and video the ceiling stains, the attic underside near the panel rows (if you can reach it safely), and any visible roof damage. Keep the original files, which carry dates.`,
+        `Write a leak timeline: the install date, the first time you noticed water, and each rain or event since.`,
+        `Save the contract, proposal, permit paperwork, invoices, and every text, email, and service ticket with the installer.`,
+        `Ask an independent roofer, not the installer's roofer, for a written report that says where water is entering and whether it lines up with the mounting points. Cause is a professional's judgment, so get it in writing.`,
+        `Take reasonable steps to limit further damage, such as a tarp, and keep receipts.`,
+      ] },
+      { type: 'h2', content: `What warranties might cover the leak?` },
+      { type: 'p', content: `Pull your contract and look for two things: the installer's workmanship warranty and any warranty or promise that covers roof penetrations (the holes where mounting hardware is attached). Note how long each lasts, what has to be reported and how, and whether the warranty requires the installer to do the repair.` },
+      { type: 'p', content: `Also check your roof's own warranty. Roofing manufacturers and roofers sometimes set conditions on work that penetrates the roof, so it is worth checking with whoever installed or warranted your roof whether the solar mounting affects it. Do not assume it does or does not. Ask, and get the answer in writing.` },
+      { type: 'h2', content: `Who is responsible if a subcontractor caused the damage?` },
+      { type: 'p', content: `Your contract is with the company you signed with. If that company used a subcontractor, start by directing your written notice to the company named in your contract, and ask who is doing the repair. State rules on contractor responsibility differ, so if you are told to take it up with someone else, say that your contract is with the company and ask for its answer in writing.` },
+      { type: 'h2', content: `How do I put the installer on written notice?` },
+      { type: 'p', content: `Phone calls leave no record. Send a dated letter or email, and keep proof it was sent, ideally by a delivery method that tracks receipt. Include your name, address, and contract number, what you found and when, photos, the independent roofer's report if you have it, and the repair you are asking for, with a reasonable date to respond. Check the contract for a required notice method or address, and follow it.` },
+      { type: 'p', content: `Our [templates and options](/free-cancellation-letter) include letters you can adapt for a written notice, and the [how it works](/how-it-works) page explains how a case review looks at a contract.` },
+      { type: 'h2', content: `Can I cancel the solar contract because of roof damage?` },
+      { type: 'p', content: `It depends on timing. If the sale happened at your home, the FTC rule at [16 CFR 429.1](https://www.law.cornell.edu/cfr/text/16/429.1) lets a buyer cancel through midnight of the third business day after the transaction, and the seller must state that in the contract. Some states set their own windows, so check the notice in your contract rather than assuming a number. Once that window has passed, cancellation is not a matter of changing your mind. It would depend on your contract's terms and whether the company's failure to perform gives you a basis to end it, which is a question for a consumer-protection attorney in your state.` },
+      { type: 'h2', content: `Where can I file a complaint or make a claim?` },
+      { type: 'list', items: [
+        `California: the Contractors State License Board takes complaints and has a [separate solar complaint form](https://www.cslb.ca.gov/consumers/filing_a_complaint/). The CSLB says it can address violations for up to four years from the date of the act, but notes that its purpose is public protection, not restitution, so an investigation does not guarantee you will recover money. If the contractor's bond may apply, see our guide to a [CSLB bond claim](/blog/cslb-bond-claim-solar-contractor-california).`,
+        `Nevada: the Nevada State Contractors Board runs the [Residential Recovery Fund](https://www.nvcontractorsboard.com/residential-recovery-fund/), which is funded by licensed contractors. Per the Board, you must have used a licensed residential contractor, live in a single-family home, and have exhausted other means of recovery, such as bonds. The maximum payment is $40,000, and a complaint must be filed within four years after the work is completed.`,
+        `Any state: your state contractor licensing board and your state attorney general's consumer protection office. Ask each what they handle and what deadlines apply.`,
+      ] },
+      { type: 'h2', content: `Should I call my homeowner's insurance?` },
+      { type: 'p', content: `Possibly. Policies differ on water damage, and many require prompt notice. If the leak is damaging your ceiling or belongings, read your policy and ask your insurer whether the loss is covered and what they need from you. Some insurers seek reimbursement from the party at fault afterward, but that is up to the insurer and your policy, so ask rather than assume. Keep every receipt and claim number.` },
+      { type: 'h2', content: `What if the roof has to be repaired or replaced?` },
+      { type: 'p', content: `If the roofer finds that part of the roof must be opened up, the panels in that area may have to be removed and reinstalled. Ask the installer in writing who will do the removal and reinstall, who pays, and how the system's warranty and production monitoring are handled during the work. Get a written scope before anything is taken apart, and photograph the area before and after.` },
+      { type: 'h2', content: `What can you do this week on your own?` },
+      { type: 'list', items: [
+        `Take dated photos and write a leak timeline today.`,
+        `Get an independent roofer's written report on the cause.`,
+        `Find your workmanship and roof-penetration warranties and read the claim steps.`,
+        `Send the installer a written notice with photos and a response date.`,
+        `Notify your homeowner's insurer if there is damage to the home.`,
+        `File with your state contractor board and ask your state attorney general about consumer complaints.`,
+      ] },
+      { type: 'p', content: `Next question for many homeowners: what if the installer will not respond at all? Read [what to do when your solar installer can no longer be reached](/blog/solar-installer-out-of-business).` },
     ],
     faq: [
-          { q: `If Sunrun installed solar panels on my house in Texas and they caused roof damage, who is liable and how do I prove it?`, a: `Liability often falls on the solar installer when damage is caused by improper flashing, roof penetrations, or poor mounting, and the installer's contract and workmanship warranty are key. To prove it, photograph the damage, keep the original installation paperwork, and obtain an independent roofer’s inspection and written report linking the damage to the installation. With that documentation you may have grounds to seek repairs from the company, file an insurance claim, or lodge a complaint with your state contractor licensing board or consumer protection agency.` },
-          { q: `If SunPower panels leaked and rotted my roof in California, can the solar company or the manufacturer be held responsible?`, a: `Responsibility depends on cause: a manufacturing defect points to the panel maker, while failed flashings or improper installation point to the installer, and both parties’ warranties and California consumer laws will affect remedies. Collect warranty documents, independent inspection reports, and installation records to establish cause; a legal review can determine which party is more likely responsible and whether warranty, insurance, or consumer protection claims apply. If the installer is at fault, you can also file a complaint with the California Contractors State License Board.` },
-          { q: `What steps should I take if Tesla (SolarCity) damaged my roof in Florida and the company denies responsibility?`, a: `Immediately document the damage with date-stamped photos, get an independent roofer’s written estimate and cause report, and send a formal written notice to Tesla (SolarCity) describing the damage and requesting remediation. If they deny responsibility, notify your homeowner’s insurance carrier, keep all communication records, and consider filing a complaint with Florida’s consumer protection office or the contractor licensing authority. You may have grounds to pursue repairs or compensation based on the inspection and warranty evidence, and a legal review can help clarify next steps.` },
-        ],
-    relatedSlugs: ['solar-panels-not-working-legal-options', 'solar-contract-rescission-rights', 'solar-fraud-report-to-attorney-general'],
+      { q: `Who is responsible if solar panels cause a roof leak?`, a: `It depends on the cause and your contract. A failed seal around a roof penetration points to the installer, while a defect in the panel itself may point to the manufacturer. Collect the contract, warranties, and an independent roofer's written report, then send written notice to the company you signed with.` },
+      { q: `How do I prove the solar install caused the leak?`, a: `Dated photos, a leak timeline, and a written report from an independent roofer that says where water enters and whether it matches the mounting points. Do not let anyone patch the area before it is documented.` },
+      { q: `Can I file a complaint with a contractor board about roof damage?`, a: `Often, yes, if the installer is a licensed contractor. In California the Contractors State License Board takes complaints, and Nevada has the State Contractors Board and its Residential Recovery Fund. Elsewhere, contact your state licensing board and attorney general.` },
+      { q: `Will solar panels void my roof warranty?`, a: `It depends on your roof's warranty terms. Check with the roofer or manufacturer who warrants your roof, and ask whether the solar mounting affects coverage. Get the answer in writing.` },
+      { q: `Should I tell my insurance company about the leak?`, a: `If there is damage to your home, it is usually worth reading your policy and asking your insurer about notice requirements and coverage. Keep receipts and claim numbers either way.` },
+    ],
+    relatedSlugs: ['solar-installer-out-of-business', 'cslb-bond-claim-solar-contractor-california', 'how-to-file-a-complaint-against-solar-company-attorney-general'],
   },
   {
     slug: `solar-company-went-out-of-business`,
