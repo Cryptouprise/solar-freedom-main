@@ -371,8 +371,9 @@ describe("pre-render source parity", () => {
         expect(sitemap, `${url} is missing from sitemap.xml`).toContain(url);
         expect(llmsFull, `${url} is missing from llms-full.txt`).toContain(url);
       } else {
-        expect(sitemap, `${url} should not be in sitemap.xml`).not.toContain(url);
-        expect(llmsFull, `${url} should not be in llms-full.txt`).not.toContain(url);
+        // Match the full <loc> so a slug that prefixes another slug is not a false hit.
+        expect(sitemap, `${url} should not be in sitemap.xml`).not.toContain(`<loc>${url}</loc>`);
+        expect(llmsFull, `${url} should not be in llms-full.txt`).not.toContain(`${url} — `);
       }
     }
   });

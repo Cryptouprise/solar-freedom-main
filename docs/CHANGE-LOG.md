@@ -1,4 +1,14 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Ten rewritten articles unhidden and added to the sitemap
+
+**Class:** SEO
+
+**Changed:** 10 rewritten slugs appended to `blogSlugs` in `shared/index-eligibility.json`; sitemap and llms files regenerated; three tests updated for the flip.
+
+**Why:** Chase approved unhiding the 10 rewritten articles at 3:51 PM MT on 15 Dec 2026. Only those 10 changed indexability.
+
+**Verified:** tsc clean; pnpm build exit 0; vitest 1000 passed, 4 skipped; all 10 ship index, follow and are in the sitemap; FL/NV robots unchanged; frozen pages unchanged.
+
 ## 2026-12-15 — Copy-rule fixes and the Texas cancellation window correction
 
 **Class:** accuracy
