@@ -615,7 +615,7 @@ export const blogArticlesBatch5: BlogPost[] = [
         a: 'Most Atlanta-area cases reach a resolution within 30 to 90 days once the formal dispute process begins.',
       },
     ],
-    relatedSlugs: ['solar-panel-scam-signs-and-solutions', 'cancel-solar-contract-after-installation', 'solar-payments-too-high-help'],
+    relatedSlugs: ['solar-fraud-warning-signs', 'how-to-get-out-of-a-solar-contract', 'solar-payment-shock-help'],
   },
 
   // ─── CHARLOTTE ─────────────────────────────────────────────────────────────
@@ -986,7 +986,7 @@ export const blogArticlesBatch5: BlogPost[] = [
         a: 'A formal legal dispute is not a default. Challenging the legal validity of the contract is the professional way to resolve a debt without a no-pay mark on your history.',
       },
     ],
-    relatedSlugs: ['cancel-solar-contract-after-installation', 'solar-panel-scam-signs-and-solutions', 'solar-company-went-bankrupt'],
+    relatedSlugs: ['how-to-get-out-of-a-solar-contract', 'solar-fraud-warning-signs', 'solar-installer-out-of-business'],
   },
 
   // ─── SEATTLE ───────────────────────────────────────────────────────────────

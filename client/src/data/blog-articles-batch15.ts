@@ -21,7 +21,7 @@ export const batch15BlogPosts: BlogPost[] = [
     heroAlt: 'Solar panels on a residential roof in the Nevada desert',
     ctaText: 'Find Out Where Your Titan Solar Contract Stands',
     ctaSubtext: 'A no-obligation review identifies the parties still on the hook and what your documents actually say.',
-    relatedSlugs: ['solar-company-went-out-of-business-what-to-do', 'cancel-solar-contract-las-vegas-nv', 'solar-payments-too-high-help', 'how-to-get-out-of-a-solar-contract'],
+    relatedSlugs: ['solar-installer-out-of-business', 'las-vegas-solar-contract-trouble', 'solar-payment-shock-help', 'how-to-get-out-of-a-solar-contract'],
     faq: [
       { q: 'Is Titan Solar still in business in Nevada?', a: 'No. Titan Solar Power NV ceased operations on 13 June 2024. The Nevada State Contractors Board suspended its licence on 18 June 2024 and revoked it on 17 July 2024 after a hearing the company did not attend. There is no successor entity that took over its residential contracts.' },
       { q: 'Does my Titan Solar warranty still work?', a: 'The workmanship warranty generally did not survive the licence revocation, because there is no company left to perform it. Manufacturer warranties on the panels and inverter are separate and are often still valid, but they cover equipment defects rather than roof leaks or poor installation. If a leak or installation defect appears, a different licensed contractor usually has to fix it at your cost unless another party is liable.' },
@@ -32,7 +32,7 @@ export const batch15BlogPosts: BlogPost[] = [
     ],
     content: [
       { type: 'p', content: 'Titan Solar Power was one of the largest residential solar installers in the country, and Las Vegas was one of its biggest markets. Then it stopped. The company ceased operations on 13 June 2024, and about a month later the Nevada State Contractors Board revoked its licence after a hearing the company did not bother to attend.' },
-      { type: 'p', content: 'What that left behind is a specific and uncomfortable situation: thousands of Nevada homeowners with solar systems on their roofs, no installer to call, a workmanship warranty that no longer has anyone behind it, and a financing payment that still comes out every month.' },
+      { type: 'p', content: 'What that left behind is a specific and uncomfortable situation: thousands of Nevada homeowners with solar systems on their roofs, no installer to call, a workmanship warranty that no longer has anyone behind it, and a financing payment that still comes out every month. If your system was never switched on, it is also worth reading about [Nevada\'s cap on payments before permission to operate](/blog/nevada-solar-payment-before-permission-to-operate).' },
       { type: 'callout', content: 'This page is an explainer, not legal advice. Whether any particular contract can be cancelled or renegotiated is a fact-specific legal question. What follows is what the public record actually shows, so you can ask better questions.' },
       { type: 'h2', content: 'What the public record shows about Titan Solar in Nevada' },
       { type: 'list', items: [
@@ -94,7 +94,7 @@ export const batch15BlogPosts: BlogPost[] = [
     heroAlt: 'Senior homeowner reviewing contract paperwork at a kitchen table',
     ctaText: 'Check Whether the Longer Window Applies to You',
     ctaSubtext: 'A no-obligation review looks at your signing date, your age at signing, and your contract documents.',
-    relatedSlugs: ['cancel-solar-contract-las-vegas-nv', 'how-to-get-out-of-a-solar-contract', 'titan-solar-nevada-out-of-business-contract-help', 'solar-contract-rescission-rights'],
+    relatedSlugs: ['las-vegas-solar-contract-trouble', 'how-to-get-out-of-a-solar-contract', 'titan-solar-nevada-out-of-business-contract-help', 'solar-contract-rescission-rights'],
     faq: [
       { q: 'How long do I have to cancel a solar contract in Nevada?', a: 'Three business days is the standard window under NRS 598.98216. But under NRS 598.982149(1), a borrower who was 60 years of age or older at the time of signing has ten business days. The longer window applies to the borrower\'s age at signing, not their age now.' },
       { q: 'How do I cancel a Nevada solar contract?', a: 'NRS 598.98216 allows written notice delivered, mailed, telegraphed or emailed no later than midnight of the final day of the window. Notably, email is an accepted method, and notice may be sent to the email address printed on the contract cover page. Keep proof of when you sent it.' },

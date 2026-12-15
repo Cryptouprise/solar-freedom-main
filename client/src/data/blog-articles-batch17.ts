@@ -30,7 +30,7 @@ export const batch17BlogPosts: BlogPost[] = [
     heroAlt: 'Solar installer reviewing plans on a tablet at a residential property',
     ctaText: 'Was Your Price Changed After You Signed?',
     ctaSubtext: 'A no-obligation review compares the agreement you signed against the survey results you were later given.',
-    relatedSlugs: ['nevada-solar-contract-10-day-cancellation-seniors', 'cancel-solar-contract-las-vegas-nv', 'titan-solar-nevada-out-of-business-contract-help', 'solar-payments-too-high-help'],
+    relatedSlugs: ['nevada-solar-contract-10-day-cancellation-seniors', 'las-vegas-solar-contract-trouble', 'titan-solar-nevada-out-of-business-contract-help', 'solar-payments-too-high-help'],
     faq: [
       { q: 'Does a price increase after I signed restart my cancellation window in Nevada?', a: 'It can, and this is a separate right rather than a restart. Under SB 379 (2025), section 23.2, if a physical survey performed after your agreement was executed reveals a condition that would require raising the price or changing the type of equipment, you may rescind within 3 business days after you receive the survey results. That window runs from receipt of the results, not from the original signing date.' },
       { q: 'I signed months ago. Is it too late to use this?', a: 'The original three-day window is measured from signing, so yes, that one has closed. The survey-triggered window is measured from a different event entirely: the date you received the survey results. If the survey happened recently, the clock for that right may still be running regardless of how long ago you signed the agreement.' },
@@ -57,7 +57,7 @@ export const batch17BlogPosts: BlogPost[] = [
         'The window is measured from receipt of the survey results, which is a different date from the signing date.',
         'Notice may be delivered, mailed, telegraphed, or sent by email to the address in the agreement.',
       ] },
-      { type: 'p', content: 'This right is written into the same statute that gives you the standard three-business-day cancellation period, NRS 598.98216, as a separate and additional trigger. It is not a favour the company extends. It is a right that runs on its own clock.' },
+      { type: 'p', content: 'This right is written into the same statute that gives you the standard three-business-day cancellation period, NRS 598.98216, as a separate and additional trigger. It is not a favour the company extends. It is a right that runs on its own clock. Homeowners who were 60 or older at signing should also read about [Nevada\'s 10-day cancellation window for seniors](/blog/nevada-solar-contract-10-day-cancellation-seniors).' },
       { type: 'h2', content: 'The narrow exception worth knowing' },
       { type: 'p', content: 'There is one carve-out, and it is narrower than it sounds. A substitution of equipment does not trigger the right if all three of these are true at once: the substituted equipment is of equal or superior quality, the substitution does not make you incur any additional cost, and it does not reduce the estimated first-year production by more than 5 percent.' },
       { type: 'p', content: 'All three. Not one of them. If the substitution costs you money, or downgrades the equipment, or trims first-year production by more than 5 percent, the exception does not apply and the right stands.' },
