@@ -1719,7 +1719,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     readTime: "10 min read",
     publishDate: "March 2026",
     excerpt:
-      "Discover exactly what to do if your solar installer goes out of business. Learn how to protect your warranties, manage your loan, and keep your system running without the original company.",
+      "If your solar company went out of business, your loan, lease or PPA usually stays in force with the lender or system owner. Confirm who services the account, save your contract and monitoring data, contact the panel and inverter manufacturers about equipment warranties, and line up a licensed installer for repairs. The workmanship warranty usually ends with the installer.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",
@@ -1727,6 +1727,15 @@ export const blogArticlesBatch8: BlogPost[] = [
     ctaSubtext:
       "We review your agreement at no cost. Find out your options in 48 hours.",
     content: [
+      { type: "h2", content: "Solar company went out of business? What to do, in order" },
+      { type: "list", items: [
+        "Save everything now: the signed contract, system design, interconnection agreement, and screenshots of your monitoring app before the portal goes dark.",
+        "Find out who holds your agreement. The lender, lease owner or PPA owner is named on your latest statement. Ask in writing who services the account now.",
+        "Go straight to the panel and inverter manufacturers for equipment warranty claims, using the serial numbers on your paperwork.",
+        "Check for a bankruptcy case on [PACER](https://pacer.uscourts.gov/). A lost deposit or an unfinished job may mean filing a proof of claim in that case.",
+        "In California, a contractor's license bond can be a separate route: see [how a CSLB bond claim works](/blog/cslb-bond-claim-solar-contractor-california). In other states, ask the contractor licensing board or Attorney General which route applies.",
+        "Hire a licensed installer for repairs and verify the license before any work starts.",
+      ] },
       {
         type: "h2",
         content: "The Nightmare Scenario: When Your Solar Installer Vanishes",
