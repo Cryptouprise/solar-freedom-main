@@ -298,6 +298,7 @@ const KNOWN_TOKEN_OVERLAPS: Record<string, string> = {
     "can-i-report-a-solar-salesman-for-lying targets salesperson misconduct; solar-fraud-report-to-attorney-general is the attorney-general filing process; different intents",
   contractor:
     "cslb-bond-claim-solar-contractor-california is the bond-claim route; how-to-check-if-solar-contractor-is-licensed is a licence lookup; different intents",
+    "solar-fraud-report-to-attorney-general (reporting fraud to the AG) and how-to-dispute-solar-loan-on-credit-report (FCRA credit report dispute) share the word only; different queries",
 };
 
 const SHARED_TOKEN_EXCLUSIONS = new Set([
