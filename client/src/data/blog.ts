@@ -30,6 +30,7 @@ import { batch26BlogPosts } from './blog-articles-batch26';
 import { batch27BlogPosts } from './blog-articles-batch27';
 import { batch28BlogPosts } from './blog-articles-batch28';
 import { batch29BlogPosts } from './blog-articles-batch29';
+import { batch30BlogPosts } from './blog-articles-batch30';
 import type { QuoteVerification } from '@shared/contentGovernance';
 
 export interface BlogSection {
@@ -1014,6 +1015,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
   ...batch27BlogPosts,
   ...batch28BlogPosts,
   ...batch29BlogPosts,
+  ...batch30BlogPosts,
 ]);
 // ─── Helper functions ──────────────────────────────────────────────────────────
 
