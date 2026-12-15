@@ -19,7 +19,8 @@ export async function actionExecutorHandler(req: Request, res: Response) {
     const binding = await readAutonomousScheduleBinding(user.taskUid);
     if (!binding || binding.binding.kind !== "execute") return res.status(403).json({ error: "Unbound executor schedule" });
     const job = await enqueueAutonomousWork({ workKey: `scheduled:execute:${autonomousHourKey()}`, kind: "execute", priority: 20 });
-    await ensureAutonomousWorkerStarted();
+    // Work is already saved; a bootstrap/repair failure must not turn this acknowledgement into a 500.
+    await ensureAutonomousWorkerStarted().catch(error => console.warn("[Autonomous] worker bootstrap deferred:", String(error?.message || error).slice(0, 200)));
     return res.status(202).json({ ok: true, jobId: job.id, status: job.status,
       summary: "Bounded execution saved durably. No live change is claimed by this acknowledgement." });
   } catch (error: any) {

@@ -129,6 +129,15 @@ const WORKER_JOBS: HeartbeatJob[] = (Object.entries(AGENT_CRON_CONFIGS) as [Agen
  */
 export const DESIRED_AGENT_JOBS = [...DAILY_MANAGER_JOBS, ...WORKER_JOBS, ...EXECUTOR_JOBS, ...ATTORNEY_RESEARCH_JOBS];
 
+/**
+ * Schedules that share the "agent-" prefix but are owned by other modules and
+ * must never be treated as obsolete by the reconcile below. The autonomous
+ * worker ("agent-autonomous-worker", see autonomousActivation.ts) is the
+ * five-minute tick that actually executes saved work; deleting it silently
+ * kills the whole loop while the dashboard still reports "configured".
+ */
+export const PROTECTED_AGENT_JOB_NAMES: readonly string[] = ["agent-autonomous-worker"];
+
 /** List all project-owned agent schedules. */
 export async function listAgentCrons(userSession = "") {
   try {
@@ -154,6 +163,7 @@ export async function reconcileDailyOperatingCycle(userSession = ""): Promise<{ 
     const desired = desiredByName.get(job.name);
     try {
       if (!desired) {
+        if (PROTECTED_AGENT_JOB_NAMES.includes(job.name)) continue;
         await deleteHeartbeatJob(job.taskUid, userSession);
         updated.push(`${job.name}: removed obsolete schedule`);
         continue;

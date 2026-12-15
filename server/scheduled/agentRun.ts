@@ -24,7 +24,8 @@ export async function agentRunHandler(req: Request, res: Response) {
     if (!agentSlug) return res.status(422).json({ error: "Persisted agent binding is invalid" });
     if (binding.binding.scheduleMode === "mountain_8" && !isEightAmMountain()) return res.json({ ok: true, skipped: "Outside 8:00 AM America/Denver window" });
     const job = await queueAutonomousRole(agentSlug, `heartbeat:${user.taskUid}`);
-    await ensureAutonomousWorkerStarted();
+    // Work is already saved; a bootstrap/repair failure must not turn this acknowledgement into a 500.
+    await ensureAutonomousWorkerStarted().catch(error => console.warn("[Autonomous] worker bootstrap deferred:", String(error?.message || error).slice(0, 200)));
     return res.status(202).json({ ok: true, agent: agentSlug, jobId: job.id, status: job.status,
       summary: "Work saved durably. This acknowledgement is not a completed draft, publication or live SEO change." });
   } catch (error: any) {

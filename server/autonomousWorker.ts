@@ -27,6 +27,22 @@ export async function queueDailyAutonomousCycle(now = new Date()) {
     enqueueAutonomousWork({ workKey: `daily:content:${day}`, kind: "content_plan", priority: 30 }),
   ]);
 }
+/**
+ * The daily cycle was previously queued only by activation and by the separate
+ * seo-scorecard schedule. When that schedule is missing or paused the worker
+ * drained day one and then idled forever. The worker now self-seeds today's
+ * cycle exactly once per UTC day (the daily measure key is the marker; all
+ * keys are insert-ignore, so concurrent ticks cannot duplicate work). Seeding
+ * only saves work items; it performs no publication or outreach.
+ */
+export async function ensureDailyAutonomousCycle(now = new Date()): Promise<{ queued: boolean }> {
+  const db = await getDb(); if (!db) return { queued: false };
+  const marker = `daily:measure:${now.toISOString().slice(0, 10)}`;
+  const [existing] = await db.select({ id: autonomousWorkItems.id }).from(autonomousWorkItems).where(eq(autonomousWorkItems.workKey, marker)).limit(1);
+  if (existing) return { queued: false };
+  await queueDailyAutonomousCycle(now);
+  return { queued: true };
+}
 async function dispatchContentPlan(canonicalItemId?: number) {
   const db = await getDb(); if (!db) throw new Error("Content progression database unavailable");
   const closed = canonicalItemId ? [] : await db.select({ state: autonomousWorkItems.stateJson }).from(autonomousWorkItems)
@@ -99,6 +115,7 @@ async function processJob(job: NonNullable<Awaited<ReturnType<typeof claimAutono
   throw new Error("Unknown work kind; no execution performed");
 }
 export async function runAutonomousTick() {
+  try { await ensureDailyAutonomousCycle(); } catch (error) { console.warn("[Autonomous] daily cycle seed skipped:", String(error instanceof Error ? error.message : error).slice(0, 200)); }
   const job = await claimAutonomousWork();
   if (!job) return { ok: true, status: "idle", summary: "No due persisted work; no model called." };
   if (!await reserveDailyAutonomousStep()) {
