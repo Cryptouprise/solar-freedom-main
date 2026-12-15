@@ -153,3 +153,11 @@ Lawsuits and regulatory actions (allegations are not findings):
 - **Solar Exit Support** still points ads at priorityjusticeassist.com (root URL now redirects to a Google page when fetched; operator unknown).
 - **Migliaccio & Rathod LLP (DC)** - homeowner-side class-action firm investigating Montana solar cancellation practices (Nov 19, 2026 post naming Bridger Renewables). Not tied to any exit brand; watchlist only.
 
+## Dec 14, 2026 6 PM MT routing notes
+
+- **Solar Cancellation Group LLC** (solarcancellationgroup.com, North Miami, FL): states it is not a law firm and "retain[s] an independent national law firm on your behalf." Firm **unknown** (not named on the site).
+- **Solar Cancellation Associates LLC** (Phoenix, AZ): BBB lists it as a marketing consultant; ~2 Google ads. Site and routing **unknown**.
+- **HeretoSave** Meta page -> solarcancel.com (SC Solar Cancel Group, tracked Dec 13 PM): new ads Dec 14. Routing still unknown.
+- **Emily Dawson** persona -> solarresolutioncenter.com: new ads Dec 14 (persona feeding the Solar Resolution Center brand, as logged Dec 12).
+- **EnFin v. SCRC / CALG / Fonbuena** (M.D. Fla. 6:26-cv-01885): EnFin filed oppositions to the motions to dismiss Dec 11, 2026 (Docs 45-46). Text not on RECAP. No new routing evidence. GoodLeap v. SCRC: no entries since Nov 25.
+

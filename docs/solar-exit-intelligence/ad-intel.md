@@ -360,3 +360,27 @@ Raw relay: sources/ad-library-sweep-2026-12-14-am.md. Counts are approximate key
 
 **Channel read:** unchanged. Google Search is heaviest by ad count (SCRC ~600, Stonegate ~300, Prevost ~43, Covar ~37); Meta is where new small entrants and persona pages show up. Solar Exits is the only operator adding fresh creative daily (Dec 10-13). The law firms (Covar, Prevost) are not refreshing creative this week. Still no public evidence of billboard, TV, radio, podcast or native buys. Spend, impressions and conversion rates are not public for anyone.
 
+## Dec 14, 2026 6 PM MT sweep (Meta + Google, browser, no login) - change log vs Dec 14 AM
+
+Raw relay: sources/ad-library-sweep-2026-12-14-pm.md. Counts are approximate keyword-result / suggestion counts, a proxy for activity, **not spend or impressions**.
+
+| Player | Meta Dec 14 AM | Meta Dec 14 PM | Google Dec 14 AM | Google Dec 14 PM | Read |
+|---|---|---|---|---|---|
+| SCRC | ~110; newest Dec 9 | ~110; newest Dec 9 | ~600 | ~600 verified | Flat; no new SCRC-family creative for 5 days |
+| The Stonegate Firm | ~75 | ~75 (newest Nov 23) | ~300 | ~300 verified | Flat |
+| Prevost Law Firm | ~33 (newest Dec 8) | **~26; 2 new ads started Dec 14** (solarpanelrelief.com, solarmosaicrelief.com, prevostlawfirm.com) | ~43 | ~43 verified | Creative refresh; older ads rotated off |
+| Covar Law Group | ~14 (all Nov 24) | ~14 (all Nov 24) | ~37 | ~37 verified | Flat; batch now 20 days old |
+| Kneupper & Covey | none | - | ~4 | ~4 verified | Flat |
+| "Cancel My Solar" keyword | ~36 | **~55; Dec 14 starts from HeretoSave (solarcancel.com) and Emily Dawson (solarresolutioncenter.com); Chloe Bennett (solar.smartconsumerhub.com) back** | - | - | Persona/lead-gen pages most active today |
+| "Solar Exits" keyword | ~42 | ~32 (newest Dec 13) | - | - | Daily push paused on Dec 14 |
+| Solar Exit Advocate | ~10 | ~10 (newest Nov 3) | - | - | Stale |
+| Solar Relief Center | - | ~11 (Feb 3, 2026 start) | - | not found | Long-running quiz funnel |
+| Solar Exit Partners | none | - | none | **~13 (suggestion)** | First Google ad signal |
+| Solar Cancellation Associates | - | - | - | **~2 (suggestion, new)** | New small Google advertiser |
+| ESR / Break Your Solar Contract | none | none | none | none | Still zero paid presence |
+| Keyword "cancel solar contract" | ~2,000 | ~3,400 | - | - | Swings run to run; not a trend |
+
+**New page names (unquoted search):** Solar Exit Help (solar-exit-help.com, Nov 8; site now "Launching Soon"), Candid Yak (candidyak.com, Dec 9; likely unrelated). No other new advertisers.
+
+**Channel read:** Google Search still carries the biggest ad counts (SCRC ~600, Stonegate ~300). Meta is where fresh creative and persona pages appear; today's new starts came from Prevost and persona lead-gen pages (HeretoSave, Emily Dawson), while Solar Exits paused. Solar Exit Partners moving onto Google is the one channel shift. Still no public evidence of billboard, TV, radio, podcast or native buys in this space. Spend, impressions and conversion rates are not public.
+
