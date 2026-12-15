@@ -1861,6 +1861,10 @@ Reclaiming Your Home and Your Future` },
         content: `The correct California body for a contractor complaint is the Contractors State License Board. The CSLB runs a dedicated solar complaint form and can act against a contractor's license. CSLB also states a four-year window for filing a construction complaint, so the date on your contract matters. Before you file, pull the contract, the payment record, any change orders and your written demand letter, because the board asks for documents rather than a narrative. A complaint to CSLB runs on a different track from a civil claim, and filing one does not by itself cancel your agreement.`,
       },
       {
+        type: 'p',
+        content: `It helps to put the facts in writing before you file anywhere. If your agreement is with Sunrun, our sister site Sunrun Solar Relief has a [Sunrun complaint letter template and evidence checklist](https://sunrun-relief.vibepreview.app/resources/sunrun-complaint-letter) that lays out the dates, bill amounts and attachments in order. A letter does not cancel an agreement on its own, but it gives the CSLB, the Attorney General or anyone reviewing your file a clean record to start from.`,
+      },
+      {
         type: 'h3',
         content: `NEM 2.0, NEM 3.0 and What Actually Changed in California`,
       },

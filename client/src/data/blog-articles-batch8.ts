@@ -626,6 +626,11 @@ export const blogArticlesBatch8: BlogPost[] = [
         content:
           "Because a Chapter 7 filing liquidates the business, there is no Titan customer service line to call and no Titan technician coming to repair a fault. That is the part homeowners most often misunderstand. The financing is usually owed to a separate lender rather than to Titan, so a Titan shutdown does not by itself stop a payment obligation, and missing payments is the fastest way to turn a service dispute into a credit problem. What does change is who can perform the work, who can honour a workmanship warranty, and what arguments are available about how the system was sold. The court docket is public and reported between 5,001 and 10,000 creditors. A separate affiliate case, Titan Solar Power IL Inc., was filed as 2:24-bk-05230 with a claims deadline of 11 March 2025, which has now passed.",
       },
+      {
+        type: "p",
+        content:
+          "If your Titan system was financed, our sister site Elite Solar Recovery explains [how a solar loan is handled after the installer files Chapter 7](https://elitesolarrecovery.com/resources/solar-loan-after-installer-bankruptcy/), including how to tell the installer and the lender apart and how to put a dispute to the lender in writing.",
+      },
       { type: "h2", content: "Common Titan Solar Power Complaints and Issues" },
       {
         type: "p",
@@ -1733,6 +1738,11 @@ export const blogArticlesBatch8: BlogPost[] = [
         type: "p",
         content:
           "The moment you confirm your installer is out of business, you need to go into 'documentation mode.' Gather every scrap of paper related to your project, including the original signed contract, the system design schematics, and your interconnection agreement with the utility company. If your installer provided a proprietary monitoring app, log in immediately and take screenshots of your system's historical performance and current status. Often, these portals are the first things to go dark when a company liquidates its digital assets, and having that data is crucial for any future service provider.",
+      },
+      {
+        type: "p",
+        content:
+          "To check you have everything, our sister site Elite Solar Recovery keeps a [solar contract document checklist](https://elitesolarrecovery.com/resources/solar-contract-document-checklist/) of the six records it asks homeowners to gather before any dispute: the agreement, the Truth in Lending disclosure, the utility's permission-to-operate letter, the salesperson's texts and emails, utility bills from before and after installation, and monitoring-app screenshots.",
       },
       {
         type: "callout",
