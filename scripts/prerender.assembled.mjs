@@ -1597,7 +1597,10 @@ function buildHomeUniqueContent() {
   const faq = HOME_FAQS
     .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(item.a))}</p>`)
     .join("");
-  return `<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
+  // 15 Dec 2026 (§C snippet sprint): answer-first line for "break solar contract",
+  // the same sentence the hydrated hero renders under the H1.
+  const answer = `<p>Breaking a solar contract usually runs through one of four routes: a written cancellation window, a payoff or buyout, a transfer when you sell, or a documented dispute. Which one is open depends on your signed agreement and its dates.</p>`;
+  return `${answer}<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
 }
 
 function buildBlogUniqueContent(meta) {

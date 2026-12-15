@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
     category: "Contract Guide",
     readTime: "10 min read",
     publishDate: "August 16, 2026",
-    excerpt: "There is no universal solar-contract exit. The right process depends on the transaction, contract type, timing, parties, installation status, written terms, and applicable law.",
+    excerpt: "To get out of a solar contract, first identify what you signed: a loan, a lease or a PPA. Then check whether the written cancellation deadline in your documents has passed. If it has closed, the usual routes are a payoff or buyout, a transfer when you sell, or a documented dispute. There is no universal exit.",
     heroImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80",
     heroAlt: "Homeowner organizing a solar contract, proposal, bills, and service records",
     ctaText: "Review Your Solar Contract",

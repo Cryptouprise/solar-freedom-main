@@ -1,4 +1,54 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Featured-snippet answers on seven pages and three CTR title tests (plan §C/§D)
+
+**Class:** SEO  
+**Confidence:** verified (build, tests and primary sources); ranking and CTR effect **not yet measured**
+**measureAfter:** 2027-01-12 for every page below (28 days). No ranking or CTR claim before then.
+
+**Changed:**
+
+- client/src/data/blog-articles-batch6.ts: `sunrun-complaints-california` (lead + where-to-file list), `new-jersey-solar-contract-rights` (lead + window list + **title test**)
+- client/src/data/blog-articles-batch9.ts: `how-to-file-a-complaint-against-solar-company-attorney-general` (lead + 8-step list + **title test**)
+- client/src/data/blog.ts: `how-to-get-out-of-a-solar-contract` (lead only)
+- client/src/data/blog-articles-batch8.ts: `sunlight-financial-solar-loan-complaints` (lead + who-services section + **title test**), `solar-installer-out-of-business` (lead + step list)
+- client/src/data/blog-articles-batch5.ts: `cancel-solar-contract-boston-ma` (lead + two-statute list)
+- client/src/pages/Home.tsx, scripts/prerender.p4.txt, scripts/prerender.assembled.mjs: homepage, one added answer sentence (hero and static shell)
+
+**Not touched, on purpose:** GoodLeap (frozen to 24 Dec); Blue Raven, ADT and Tesla (measured to 26 Dec); `cancel-sunrun-solar-contract-before-installation` and `sunrun-solar-contract-cancellation-2026` (the plan says to wait for Chase's Sunrun decision). No slug, redirect, noindex, robots or sitemap change. No metaDescription changed.
+
+**Why:**
+
+The "lead" is the article `excerpt`. Both the React page and the static shell render it as the first body paragraph under the H1, so it is the text a snippet, a text-message preview and an AI answer pick up first. Each one now answers the target query in 55–59 words. Every fact in it was already on the page or comes from the primary source linked in the new list. The new lists are the list-format snippet targets, and each item links its primary source.
+
+The leads avoid the phrases the shell's trust-claim rewriter changes (`qualifyVisibleTrustClaims` in scripts/prerender.mjs). A first draft of the how-to-get-out lead said a "window is still open", and the rewriter would have turned that into "timing depends on the documents and jurisdiction" mid-sentence. Rephrase rather than fight the rewriter.
+
+**Confound:** on the three title-test pages the lead and the title changed in the same window, so a CTR move on those pages can't be credited to the title alone. On these pages the shell `<h1>` also comes from `metaTitle` (`stripBrand(meta.title)` in buildSemanticShellContent). The React H1 (`title`) is unchanged.
+
+**Before → after:**
+
+| Page | Field | Before | After |
+|---|---|---|---|
+| sunrun-complaints-california | excerpt | Discover the most common Sunrun complaints in California and how state consumer protection laws can help you escape a predatory solar contract. From deceptive sales tactics to roof leaks, learn your rights and the steps you can take to reclaim your financial freedom. | Where you complain about Sunrun in California depends on the problem. Installation, workmanship and how the system was sold go to the Contractors State License Board, which has a dedicated solar complaint form and a four-year window. Deceptive sales practices can also go to the Attorney General. The CPUC handles utility issues, not the solar contract. |
+| new-jersey-solar-contract-rights | metaTitle | New Jersey Solar Contract Rights & Complaints | Can You Cancel a Solar Contract in New Jersey? Your Rights (2026) |
+| new-jersey-solar-contract-rights | excerpt | New Jersey homeowners should start with the signed cancellation notice, contractor registration, financing documents, and official complaint procedures—not a universal promise that every solar deal can be canceled. | New Jersey law gives homeowners a short window. Under N.J.S.A. 56:8-151, a home improvement contract can be cancelled for any reason before midnight of the third business day after you receive a copy. Whether that covers your solar deal depends on the signed agreement, how it was sold, and any separate loan, lease or PPA. |
+| how-to-file-a-complaint-…-attorney-general | metaTitle | Complaint Against a Solar Company: Does It Actually Work? | How to File a Solar Company Complaint (AG, CSLB, CFPB): Step by Step |
+| how-to-file-a-complaint-…-attorney-general | excerpt | If you're struggling with a predatory solar contract or deceptive solar sales tactics, filing a complaint against a solar company with your state's Attorney General can be a crucial step. This guide outlines the process, your legal rights, and what to expect in 2026. | To file a complaint against a solar company, gather your contract and records, then file with the office that matches the problem: your state Attorney General for deceptive sales, the state contractor board (in California, the CSLB) for installation, the CFPB for a solar loan, and the FTC for fraud. A complaint does not cancel the contract. |
+| how-to-get-out-of-a-solar-contract | excerpt | There is no universal solar-contract exit. The right process depends on the transaction, contract type, timing, parties, installation status, written terms, and applicable law. | To get out of a solar contract, first identify what you signed: a loan, a lease or a PPA. Then check whether the written cancellation deadline in your documents has passed. If it has closed, the usual routes are a payoff or buyout, a transfer when you sell, or a documented dispute. There is no universal exit. |
+| sunlight-financial-solar-loan-complaints | metaTitle | Sunlight Financial Solar Loan Complaints & Reviews (2026) | Sunlight Financial Went Bankrupt: Who Services Your Solar Loan Now? |
+| sunlight-financial-solar-loan-complaints | excerpt | Struggling with a Sunlight Financial solar loan? Learn about common complaints, predatory lending tactics, and your legal options for canceling unfair contracts today. | Sunlight Financial filed Chapter 11 in Delaware on 30 October 2023 (Case No. 23-11794) and emerged under new ownership in December 2023. The bankruptcy did not cancel any loan. The company servicing your loan today is the one named on your latest statement; ask it in writing for the current owner, servicer and a payoff quote. |
+| solar-installer-out-of-business | excerpt | Discover exactly what to do if your solar installer goes out of business. Learn how to protect your warranties, manage your loan, and keep your system running without the original company. | If your solar company went out of business, your loan, lease or PPA usually stays in force with the lender or system owner. Confirm who services the account, save your contract and monitoring data, contact the panel and inverter manufacturers about equipment warranties, and line up a licensed installer for repairs. The workmanship warranty usually ends with the installer. |
+| cancel-solar-contract-boston-ma | excerpt | Massachusetts Chapter 93A allows for triple damages against deceptive solar companies. If your Boston-area contract was sold on outdated SMART incentives, you have a strong case. | Massachusetts gives you three business days to cancel a solar contract signed at your home: under M.G.L. c. 93, § 48 the deadline is midnight of the third business day, and it may not start until you receive the required Notice of Cancellation. After that, Chapter 93A covers unfair or deceptive sales, starting with a written demand letter. |
+| / (homepage) | hero sub-line | Gather the agreement, disclosures, financing records, proposals, bills, and communications needed for a fact-specific review. | *Added before it:* Breaking a solar contract usually runs through one of four routes: a written cancellation window, a payoff or buyout, a transfer when you sell, or a documented dispute. (The static shell adds the same sentence plus "Which one is open depends on your signed agreement and its dates.") |
+
+The old Boston excerpt ("you have a strong case") was an outcome claim, and the new lead drops it.
+
+**Primary sources used (each checked 15 Dec 2026):** N.J.S.A. 56:8-151 via P.L.2004, c.155 (pub.njleg.gov); M.G.L. c. 93 § 48 and c. 93A § 9 (malegislature.gov); CSLB Filing a Construction Complaint (four-year window, solar form); 16 CFR Part 429 (eCFR); Sunlight Financial Holdings Inc., Case No. 23-11794 (MFW), Bankr. D. Del., from the company's SEC exhibit; CFPB, FTC ReportFraud, CA AG and CPUC complaint pages (all returned HTTP 200). **No primary source named Sunlight's current servicer**, so the page tells the reader how to confirm it instead of naming one.
+
+**Verified:**
+
+`npx tsc --noEmit` clean. `pnpm build`: 585 pages, 198 blog posts. `npx vitest run`: 105 files passed, 1 skipped; 978 tests passed, 4 skipped. In the built dist, `<title>` matches the new metaTitle on all three test pages (65–68 chars, under the 70 cap). The new lead and list render under the H1 on every page. Zero new occurrences of the trust-rewriter's replacement text.
+
+---
 ## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs
 
 **Class:** content  
