@@ -914,7 +914,7 @@ export const blogArticlesBatch5: BlogPost[] = [
     category: 'City Guides',
     readTime: '9 min read',
     publishDate: '2026-03-22',
-    excerpt: 'Massachusetts Chapter 93A allows for triple damages against deceptive solar companies. If your Boston-area contract was sold on outdated SMART incentives, you have a strong case.',
+    excerpt: "Massachusetts gives you three business days to cancel a solar contract signed at your home: under M.G.L. c. 93, § 48 the deadline is midnight of the third business day, and it may not start until you receive the required Notice of Cancellation. After that, Chapter 93A covers unfair or deceptive sales, starting with a written demand letter.",
     heroImage: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80',
     heroAlt: 'Boston Massachusetts neighborhood home with solar panels on roof',
     ctaText: 'Get Your Free Boston Case Review',
@@ -924,6 +924,12 @@ export const blogArticlesBatch5: BlogPost[] = [
         type: 'p',
         content: 'In the Greater Boston area, from the triple-deckers of Dorchester to the suburbs of Newton and Framingham, homeowners are used to high energy costs. This makes the solar pitch incredibly tempting: "Stop paying Eversource\'s winter spikes" and "Get paid by the state\'s SMART program." But as we hit 2026, many Bostonians are finding that the Green Dream they signed up for has some gray reality.',
       },
+      { type: "h2", content: "Cancelling a solar contract in Massachusetts: the two statutes" },
+      { type: "list", items: [
+        "Signed at your home: cancel by midnight of the third business day after signing ([M.G.L. c. 93, § 48](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93/Section48)). The agreement must come with a completed Notice of Cancellation form in duplicate. If the required terms were missing or you never got a signed copy, the window may not have started.",
+        "Unfair or deceptive sales: Chapter 93A requires a written demand for relief at least 30 days before you sue. For a willful or knowing violation, a court may award two to three times the damages ([M.G.L. c. 93A, § 9](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93A/Section9)).",
+        "A separate loan or lease: cancelling the installer's contract does not by itself end financing from another company. Ask the lender in writing for its cancellation or payoff procedure.",
+      ] },
       {
         type: 'h2',
         content: 'Why Massachusetts Homeowners Are Regretting Solar',
