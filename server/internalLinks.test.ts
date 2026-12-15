@@ -292,6 +292,12 @@ const KNOWN_TOKEN_OVERLAPS: Record<string, string> = {
     "orlando-solar-regret is city-specific and solar-contract-regret-what-to-do is general; different intents",
   fraud:
     "solar-fraud-report-to-attorney-general is an action page and solar-fraud-warning-signs is a detection page; different intents",
+  warranty:
+    "freedom-forever-warranty-problems is company-specific; solar-warranty-if-installer-goes-out-of-business answers a general closure question; different intents",
+  report:
+    "can-i-report-a-solar-salesman-for-lying targets salesperson misconduct; solar-fraud-report-to-attorney-general is the attorney-general filing process; different intents",
+  contractor:
+    "cslb-bond-claim-solar-contractor-california is the bond-claim route; how-to-check-if-solar-contractor-is-licensed is a licence lookup; different intents",
 };
 
 const SHARED_TOKEN_EXCLUSIONS = new Set([

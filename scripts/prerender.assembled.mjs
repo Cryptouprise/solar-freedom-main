@@ -658,7 +658,7 @@ function loadBlogData() {
     "blog-articles-batch19.ts",
     "blog-articles-batch20.ts",
     "blog-articles-batch21.ts",
-    "blog-articles-batch22.ts",
+    "blog-articles-batch22.ts", "blog-articles-batch25.ts",
   ];
   const blogEntries = {};
   for (const filename of blogFiles) {
