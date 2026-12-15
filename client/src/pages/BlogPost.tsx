@@ -19,6 +19,8 @@ import { hasVerifiedQuoteEvidence, suppressUnverifiedFirstPartyClaims, suppressU
 import { ArticleContent, ArticleOutline } from '@/components/ArticlePresentation';
 import ArticleHero from '@/components/ArticleHero';
 import FAQ_POLICY from '@shared/faq-policy.json';
+import SCHEMA_ENTITIES from '@shared/schema-entities.json';
+import { resolveSchemaEntities } from '@shared/schema-entities.mjs';
 import SocialLinks from "@/components/SocialLinks";
 const SITE_URL = 'https://breakyoursolarcontract.com';
 const ORGANIZATION_ENTITY = {
@@ -621,6 +623,12 @@ export default function BlogPost() {
         citation: dbCitations.length ? dbCitations : undefined,
         inLanguage: 'en-US',
         isAccessibleForFree: true,
+        // about/mentions, gated on this post's visible text (shared/schema-entities.json).
+        ...resolveSchemaEntities(
+          SCHEMA_ENTITIES,
+          `/blog/${slug}`,
+          [dbPost.title, dbPost.excerpt, JSON.stringify(dbPost.content ?? ''), ...faq.flatMap(item => [item.q, item.a])].join(' ')
+        ),
       },
       {
         '@context': 'https://schema.org',
@@ -828,6 +836,12 @@ export default function BlogPost() {
       citation: staticCitations.length ? staticCitations : undefined,
       inLanguage: 'en-US',
       isAccessibleForFree: true,
+      // about/mentions, gated on this post's visible text (shared/schema-entities.json).
+      ...resolveSchemaEntities(
+        SCHEMA_ENTITIES,
+        `/blog/${params.slug}`,
+        [post.title, post.excerpt, JSON.stringify(post.content ?? ''), ...(post.faq ?? []).flatMap(item => [item.q, item.a])].join(' ')
+      ),
     },
     {
       '@context': 'https://schema.org',

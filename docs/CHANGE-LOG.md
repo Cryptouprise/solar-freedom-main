@@ -46,7 +46,29 @@ The old Boston excerpt ("you have a strong case") was an outcome claim, and the 
 
 **Verified:**
 
+
 `npx tsc --noEmit` clean. `pnpm build`: 585 pages, 198 blog posts. `npx vitest run`: 105 files passed, 1 skipped; 978 tests passed, 4 skipped. In the built dist, `<title>` matches the new metaTitle on all three test pages (65–68 chars, under the 70 cap). The new lead and list render under the H1 on every page. Zero new occurrences of the trust-rewriter's replacement text.
+## 2026-12-15 — Articles and company pages now name their company, regulator or statute in structured data
+
+**Class:** schema (additive JSON-LD only)  
+**Confidence:** verified in build; impact unmeasured  
+**measureAfter:** 2027-01-12 (28 days after publish; read AI-engine citations and GSC `scope=generativeAi`, not rich results)
+
+**Changed:**
+
+- shared/schema-entities.json (new) — one catalog of entities (FTC, CFPB, CSLB, FTC Cooling-Off Rule, TILA, Regulation Z, FCRA, E-SIGN Act, UCC, Bankruptcy Code, plus installer and lender companies) with sameAs only where a Wikipedia or official URL was link-checked on Dec 15. Slug rules decide each page's `about` topic.
+- shared/schema-entities.mjs (new) — the resolver. It emits an entity only if its name appears in the page's own visible text. Companies are only ever `about`, never auto-mentioned. Paths matching goodleap, blue-raven, adt-, tesla and solarcity get nothing.
+- scripts/prerender.p1.txt, prerender.p3.txt, prerender.assembled.mjs — the Article block on blog posts and the WebPage block on company pages carry `about`/`mentions`.
+- client/src/pages/BlogPost.tsx, server/seo-meta.ts — the same resolver on the hydrated client and on DB-published posts.
+- server/schemaEntities.test.ts (new) — guards: exclusion of the frozen and measured pages, the visible-text gate, no alias leaks, sameAs hosts.
+
+**Why:**
+
+Plan §G. AI answer engines resolve a page's subject from entities. Before this, every Article said only "Solar Freedom" and nothing about who or what the page covers.
+
+**Verified:**
+
+Full build. 67 pages get `about`, 155 get `mentions`. No GoodLeap, Blue Raven, ADT or Tesla URL carries an entity. FAQPage was already present on all 198 blog posts that render an FAQ (198/198). verify-jsonld-faq.mjs and trust-governance-audit.mjs pass, tsc is clean, and vitest passes (985 tests). No slug, redirect, robots, noindex, sitemap or visible-copy change.
 
 ---
 ## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs

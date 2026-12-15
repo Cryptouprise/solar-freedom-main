@@ -20,6 +20,8 @@
  */
 
 import * as cheerio from "cheerio";
+import SCHEMA_ENTITIES from "../shared/schema-entities.json";
+import { resolveSchemaEntities } from "../shared/schema-entities.mjs";
 import { suppressUnverifiedFirstPartyClaims, suppressUnverifiedQuoteMarkup } from "@shared/contentGovernance";
 import { cities } from "../client/src/data/cities";
 import { companies } from "../client/src/data/companies";
@@ -454,6 +456,12 @@ export function renderDbBlogPost(
     citation: citations.length ? citations : undefined,
     inLanguage: "en-US",
     isAccessibleForFree: true,
+    // about/mentions, gated on this post's visible text (shared/schema-entities.json).
+    ...resolveSchemaEntities(
+      SCHEMA_ENTITIES,
+      pagePath,
+      [post.title, post.excerpt ?? "", post.content, ...faq.flatMap(item => [item.q, item.a])].join(" ")
+    ),
   };
   const schemas: object[] = [articleSchema];
   if (faq.length) {
