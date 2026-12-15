@@ -1,4 +1,116 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Sprint 1215 integration: 16 branches merged, one duplicate draft removed, question hub added
+
+**Class:** SEO  
+**Confidence:** verified (build, tests, primary sources for corrected rows); no ranking claim before measureAfter 2027-01-12
+
+**Changed:**
+
+- Merged 16 sprint branches into `seo/sprint-1215-integration`. Generated files (sitemap, llms, prerender.assembled) were regenerated, not hand-merged.
+- Removed the unpublished draft `regret-signing-solar-contract-this-week-what-to-do-first`: it duplicated the indexed `solar-contract-regret-what-to-do` and `solar-contract-rescission-rights`.
+- New hub `/blog/solar-contract-questions-answered` (batch31), linked from `/blog`, `/solar-contract-help` and `how-to-get-out-of-a-solar-contract`.
+- Governance fixes in new drafts: "stop paying" anchors relabelled, one non-indexable link repointed, adjacent drafts cross-linked, one sentence reworded to avoid the shell trust rewriter.
+- State table: Illinois, Colorado and Georgia rows corrected against the statutes.
+
+**Why:** Two pages on one query compete; the weaker new draft goes, never an existing page. The hub gives the new question cluster one crawl entry point (plan §E).
+
+**Verified:** `pnpm build`, `npx tsc --noEmit`, full `npx vitest run`, verify-link-graph (0 orphans), verify-jsonld-faq and trust-governance-audit.
+
+## 2026-12-15 — Eight indexable city pages now answer three local questions with official sources
+
+**Class:** content + render (additive)  
+**Confidence:** verified sources; no ranking claim before the measure window
+
+**Changed:**
+
+- shared/priority-city-content.json — optional `localQuestions` (3 each, with per-answer sources), `localQuestionsHeading` and `localQuestionsCheckedOn` for Cincinnati, Los Angeles, Dallas, Houston, Phoenix, Denver and San Diego
+- shared/city-faq.json — three sourced rows appended to Austin (5 → 8, cap is 10)
+- shared/priority-city-render.mjs — `priorityCityFaqItems` / `priorityCityCitations`; local questions render inside `#city-faq` and join the FAQPage and WebPage `citation`
+- client/src/components/PriorityCityGuide.tsx, client/src/pages/CityPage.tsx — visible block with source links
+- scripts/prerender.p1–p3.txt (+ assembled) — shell reads the same helpers; templated-city FAQ rows print their sources
+- server/priorityCityContent.test.ts — pins 3 general + ≤3 local, length limits, https sources, FAQPage = visible
+
+**Why:** Plan §F. Each city answers its state's cooling-off rule, its license check, and its own utility's interconnection/PTO steps, so no two blocks read alike. Facts that could not be confirmed on a primary page were left out (e.g. Duke Energy Ohio's own steps, Colorado's statute text, Oncor's portal name).
+
+**Verified:** `npx tsc --noEmit` clean; `pnpm build` 585 pages; full `npx vitest run` 978 passed / 0 failed. Built HTML checked: FAQPage count equals visible questions (6 on priority cities, 8 on Austin); robots, slugs and sitemap untouched.
+
+---
+
+## 2026-12-15 — Articles and company pages now name their company, regulator or statute in structured data
+
+**Class:** schema (additive JSON-LD only)  
+**Confidence:** verified in build; impact unmeasured  
+**measureAfter:** 2027-01-12 (28 days after publish; read AI-engine citations and GSC `scope=generativeAi`, not rich results)
+
+**Changed:**
+
+- shared/schema-entities.json (new) — one catalog of entities (FTC, CFPB, CSLB, FTC Cooling-Off Rule, TILA, Regulation Z, FCRA, E-SIGN Act, UCC, Bankruptcy Code, plus installer and lender companies) with sameAs only where a Wikipedia or official URL was link-checked on Dec 15. Slug rules decide each page's `about` topic.
+- shared/schema-entities.mjs (new) — the resolver. It emits an entity only if its name appears in the page's own visible text. Companies are only ever `about`, never auto-mentioned. Paths matching goodleap, blue-raven, adt-, tesla and solarcity get nothing.
+- scripts/prerender.p1.txt, prerender.p3.txt, prerender.assembled.mjs — the Article block on blog posts and the WebPage block on company pages carry `about`/`mentions`.
+- client/src/pages/BlogPost.tsx, server/seo-meta.ts — the same resolver on the hydrated client and on DB-published posts.
+- server/schemaEntities.test.ts (new) — guards: exclusion of the frozen and measured pages, the visible-text gate, no alias leaks, sameAs hosts.
+
+**Why:**
+
+Plan §G. AI answer engines resolve a page's subject from entities. Before this, every Article said only "Solar Freedom" and nothing about who or what the page covers.
+
+**Verified:**
+
+Full build. 67 pages get `about`, 155 get `mentions`. No GoodLeap, Blue Raven, ADT or Tesla URL carries an entity. FAQPage was already present on all 198 blog posts that render an FAQ (198/198). verify-jsonld-faq.mjs and trust-governance-audit.mjs pass, tsc is clean, and vitest passes (985 tests). No slug, redirect, robots, noindex, sitemap or visible-copy change.
+
+---
+
+## 2026-12-15 — Featured-snippet answers on seven pages and three CTR title tests (plan §C/§D)
+
+**Class:** SEO  
+**Confidence:** verified (build, tests and primary sources); ranking and CTR effect **not yet measured**
+**measureAfter:** 2027-01-12 for every page below (28 days). No ranking or CTR claim before then.
+
+**Changed:**
+
+- client/src/data/blog-articles-batch6.ts: `sunrun-complaints-california` (lead + where-to-file list), `new-jersey-solar-contract-rights` (lead + window list + **title test**)
+- client/src/data/blog-articles-batch9.ts: `how-to-file-a-complaint-against-solar-company-attorney-general` (lead + 8-step list + **title test**)
+- client/src/data/blog.ts: `how-to-get-out-of-a-solar-contract` (lead only)
+- client/src/data/blog-articles-batch8.ts: `sunlight-financial-solar-loan-complaints` (lead + who-services section + **title test**), `solar-installer-out-of-business` (lead + step list)
+- client/src/data/blog-articles-batch5.ts: `cancel-solar-contract-boston-ma` (lead + two-statute list)
+- client/src/pages/Home.tsx, scripts/prerender.p4.txt, scripts/prerender.assembled.mjs: homepage, one added answer sentence (hero and static shell)
+
+**Not touched, on purpose:** GoodLeap (frozen to 24 Dec); Blue Raven, ADT and Tesla (measured to 26 Dec); `cancel-sunrun-solar-contract-before-installation` and `sunrun-solar-contract-cancellation-2026` (the plan says to wait for Chase's Sunrun decision). No slug, redirect, noindex, robots or sitemap change. No metaDescription changed.
+
+**Why:**
+
+The "lead" is the article `excerpt`. Both the React page and the static shell render it as the first body paragraph under the H1, so it is the text a snippet, a text-message preview and an AI answer pick up first. Each one now answers the target query in 55–59 words. Every fact in it was already on the page or comes from the primary source linked in the new list. The new lists are the list-format snippet targets, and each item links its primary source.
+
+The leads avoid the phrases the shell's trust-claim rewriter changes (`qualifyVisibleTrustClaims` in scripts/prerender.mjs). A first draft of the how-to-get-out lead said a "window is still open", and the rewriter would have turned that into "timing depends on the documents and jurisdiction" mid-sentence. Rephrase rather than fight the rewriter.
+
+**Confound:** on the three title-test pages the lead and the title changed in the same window, so a CTR move on those pages can't be credited to the title alone. On these pages the shell `<h1>` also comes from `metaTitle` (`stripBrand(meta.title)` in buildSemanticShellContent). The React H1 (`title`) is unchanged.
+
+**Before → after:**
+
+| Page | Field | Before | After |
+|---|---|---|---|
+| sunrun-complaints-california | excerpt | Discover the most common Sunrun complaints in California and how state consumer protection laws can help you escape a predatory solar contract. From deceptive sales tactics to roof leaks, learn your rights and the steps you can take to reclaim your financial freedom. | Where you complain about Sunrun in California depends on the problem. Installation, workmanship and how the system was sold go to the Contractors State License Board, which has a dedicated solar complaint form and a four-year window. Deceptive sales practices can also go to the Attorney General. The CPUC handles utility issues, not the solar contract. |
+| new-jersey-solar-contract-rights | metaTitle | New Jersey Solar Contract Rights & Complaints | Can You Cancel a Solar Contract in New Jersey? Your Rights (2026) |
+| new-jersey-solar-contract-rights | excerpt | New Jersey homeowners should start with the signed cancellation notice, contractor registration, financing documents, and official complaint procedures—not a universal promise that every solar deal can be canceled. | New Jersey law gives homeowners a short window. Under N.J.S.A. 56:8-151, a home improvement contract can be cancelled for any reason before midnight of the third business day after you receive a copy. Whether that covers your solar deal depends on the signed agreement, how it was sold, and any separate loan, lease or PPA. |
+| how-to-file-a-complaint-…-attorney-general | metaTitle | Complaint Against a Solar Company: Does It Actually Work? | How to File a Solar Company Complaint (AG, CSLB, CFPB): Step by Step |
+| how-to-file-a-complaint-…-attorney-general | excerpt | If you're struggling with a predatory solar contract or deceptive solar sales tactics, filing a complaint against a solar company with your state's Attorney General can be a crucial step. This guide outlines the process, your legal rights, and what to expect in 2026. | To file a complaint against a solar company, gather your contract and records, then file with the office that matches the problem: your state Attorney General for deceptive sales, the state contractor board (in California, the CSLB) for installation, the CFPB for a solar loan, and the FTC for fraud. A complaint does not cancel the contract. |
+| how-to-get-out-of-a-solar-contract | excerpt | There is no universal solar-contract exit. The right process depends on the transaction, contract type, timing, parties, installation status, written terms, and applicable law. | To get out of a solar contract, first identify what you signed: a loan, a lease or a PPA. Then check whether the written cancellation deadline in your documents has passed. If it has closed, the usual routes are a payoff or buyout, a transfer when you sell, or a documented dispute. There is no universal exit. |
+| sunlight-financial-solar-loan-complaints | metaTitle | Sunlight Financial Solar Loan Complaints & Reviews (2026) | Sunlight Financial Went Bankrupt: Who Services Your Solar Loan Now? |
+| sunlight-financial-solar-loan-complaints | excerpt | Struggling with a Sunlight Financial solar loan? Learn about common complaints, predatory lending tactics, and your legal options for canceling unfair contracts today. | Sunlight Financial filed Chapter 11 in Delaware on 30 October 2023 (Case No. 23-11794) and emerged under new ownership in December 2023. The bankruptcy did not cancel any loan. The company servicing your loan today is the one named on your latest statement; ask it in writing for the current owner, servicer and a payoff quote. |
+| solar-installer-out-of-business | excerpt | Discover exactly what to do if your solar installer goes out of business. Learn how to protect your warranties, manage your loan, and keep your system running without the original company. | If your solar company went out of business, your loan, lease or PPA usually stays in force with the lender or system owner. Confirm who services the account, save your contract and monitoring data, contact the panel and inverter manufacturers about equipment warranties, and line up a licensed installer for repairs. The workmanship warranty usually ends with the installer. |
+| cancel-solar-contract-boston-ma | excerpt | Massachusetts Chapter 93A allows for triple damages against deceptive solar companies. If your Boston-area contract was sold on outdated SMART incentives, you have a strong case. | Massachusetts gives you three business days to cancel a solar contract signed at your home: under M.G.L. c. 93, § 48 the deadline is midnight of the third business day, and it may not start until you receive the required Notice of Cancellation. After that, Chapter 93A covers unfair or deceptive sales, starting with a written demand letter. |
+| / (homepage) | hero sub-line | Gather the agreement, disclosures, financing records, proposals, bills, and communications needed for a fact-specific review. | *Added before it:* Breaking a solar contract usually runs through one of four routes: a written cancellation window, a payoff or buyout, a transfer when you sell, or a documented dispute. (The static shell adds the same sentence plus "Which one is open depends on your signed agreement and its dates.") |
+
+The old Boston excerpt ("you have a strong case") was an outcome claim, and the new lead drops it.
+
+**Primary sources used (each checked 15 Dec 2026):** N.J.S.A. 56:8-151 via P.L.2004, c.155 (pub.njleg.gov); M.G.L. c. 93 § 48 and c. 93A § 9 (malegislature.gov); CSLB Filing a Construction Complaint (four-year window, solar form); 16 CFR Part 429 (eCFR); Sunlight Financial Holdings Inc., Case No. 23-11794 (MFW), Bankr. D. Del., from the company's SEC exhibit; CFPB, FTC ReportFraud, CA AG and CPUC complaint pages (all returned HTTP 200). **No primary source named Sunlight's current servicer**, so the page tells the reader how to confirm it instead of naming one.
+
+**Verified:**
+
+`npx tsc --noEmit` clean. `pnpm build`: 585 pages, 198 blog posts. `npx vitest run`: 105 files passed, 1 skipped; 978 tests passed, 4 skipped. In the built dist, `<title>` matches the new metaTitle on all three test pages (65–68 chars, under the 70 cap). The new lead and list render under the H1 on every page. Zero new occurrences of the trust-rewriter's replacement text.
+
+---
+
 ## 2026-12-15 — The agent system is switched on, and the switch is owner-only
 
 **Class:** infrastructure  
@@ -22,6 +134,26 @@ The owner approved turning the agent system on, and the honest reason this merge
 Reviewed all 19 changed files before merging rather than trusting the commit messages, including the protected-content guard, the internal-only schedule assertion, the executor mode default and the owner-only router middleware. Confirmed the press-release schedule is outside the agent job list entirely, so activation cannot disable it, and that server/cron/pressRelease.ts is untouched by the diff. Read the production database directly: schedule_enabled has no override row, so it falls back to the default true, and last_run_week is 2026-W51, the current week, meaning the weekly cycle already ran this week. Confirmed the GSC credential fallback works in practice by querying Search Console with the configured GA4 service account and receiving real rows, so the missing dedicated GSC secret name does not break the search-console path. Verified after publish that the homepage, blog, state-law index and admin agent page all return HTTP 200 and the sitemap is unchanged at 109 URLs.
 
 ---
+## 2026-12-15 — Copy-rule fixes and the Texas cancellation window correction
+
+**Class:** accuracy
+
+**Changed:** copy on 94 built pages reworded so no page says "stop paying" or "stop payments" (slug unchanged); "debt wiped" softened; "free cancellation letter" anchor/labels now "cancellation letter templates"; Texas state page cooling-off note and badge now say 5 business days (Tex. Occ. Code 1806.156).
+
+**Why:** Chase approved "Yes, fix them all" on 15 Dec 2026. Owner copy rules ban "stop payments", free cancellation letters and outcome guarantees. Frozen GoodLeap, Blue Raven, ADT and Tesla pages were not edited.
+
+**Verified:** tsc clean; pnpm build exit 0; vitest 990 passed, 4 skipped; robots meta identical on all 620 built pages; sitemap and robots.txt byte-identical.
+
+## 2026-12-15 — Ten rewritten articles unhidden and added to the sitemap
+
+**Class:** SEO
+
+**Changed:** 10 rewritten slugs appended to `blogSlugs` in `shared/index-eligibility.json`; sitemap and llms files regenerated; three tests updated for the flip.
+
+**Why:** Chase approved unhiding the 10 rewritten articles at 3:51 PM MT on 15 Dec 2026. Only those 10 changed indexability.
+
+**Verified:** tsc clean; pnpm build exit 0; vitest 1000 passed, 4 skipped; all 10 ship index, follow and are in the sitemap; FL/NV robots unchanged; frozen pages unchanged.
+
 ## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs
 
 **Class:** content  

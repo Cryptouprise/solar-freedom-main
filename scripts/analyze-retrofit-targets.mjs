@@ -27,7 +27,10 @@ const SOURCES = [
   "blog-articles-batch13.ts", "blog-articles-batch14.ts", "blog-articles-batch15.ts",
   "blog-articles-batch16.ts", "blog-articles-batch17.ts", "blog-articles-batch18.ts",
   "blog-articles-batch19.ts", "blog-articles-batch20.ts", "blog-articles-batch21.ts",
-  "blog-articles-batch22.ts", "blog-extra.ts", "blog.ts",
+  "blog-articles-batch22.ts", "blog-articles-batch23.ts", "blog-articles-batch24.ts",
+  "blog-articles-batch25.ts", "blog-articles-batch26.ts", "blog-articles-batch27.ts",
+  "blog-articles-batch28.ts", "blog-articles-batch29.ts", "blog-articles-batch30.ts", "blog-articles-batch31.ts",
+  "blog-extra.ts", "blog.ts",
 ];
 
 /** Grab a single top-level record for a slug by brace matching. */

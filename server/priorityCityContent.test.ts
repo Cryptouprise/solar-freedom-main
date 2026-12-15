@@ -4,7 +4,8 @@ import * as cheerio from 'cheerio';
 import pageKeywords from '../shared/page-meta-keywords.json';
 import eligibility from '../shared/index-eligibility.json';
 import { getPageMetaKeywords } from '../shared/pageMetaKeywords';
-import { PRIORITY_CITY_PATHS,getPriorityCityContent,renderPriorityCityBody,buildPriorityCitySchemas } from '../shared/priorityCityContent';
+import { PRIORITY_CITY_PATHS,getPriorityCityContent,renderPriorityCityBody,buildPriorityCitySchemas,priorityCityFaqItems } from '../shared/priorityCityContent';
+import faqPolicy from '../shared/faq-policy.json';
 import { applyPriorityCityGuide } from './priorityCityDelivery';
 import { injectPageMetaKeywords } from './seo-meta';
 
@@ -61,12 +62,24 @@ describe('Priority city keywords and answer delivery',()=>{
     expect($('h1')).toHaveLength(1);expect($('[data-priority-city-guide]')).toHaveLength(1);
     expect($('link[rel="canonical"]').attr('href')).toBe(`https://breakyoursolarcontract.com${path}`);
     expect($('title').text()).toBe(data.title);expect($('meta[name="robots"]').attr('content')).toBe('index, follow');
+    // 2026-12-15 (sprint §F): the FAQPage now also carries the city's optional
+    // localQuestions, which render inside #city-faq. The general FAQ stays at 3.
+    const local=data.localQuestions??[];
+    expect(local.length).toBeLessThanOrEqual(3);
+    for(const item of local){
+      expect(item.q.length).toBeLessThanOrEqual(100);expect(item.a.split(/\s+/).length).toBeLessThanOrEqual(90);
+      expect(item.sources.length).toBeGreaterThan(0);
+      for(const source of item.sources) expect(source.url).toMatch(/^https:\/\//);
+      expect(item.a).not.toMatch(/stop pay|guarantee/i);
+    }
+    const allFaq=priorityCityFaqItems(data);
+    expect(allFaq.length).toBeLessThanOrEqual(faqPolicy.maxRenderedItems);
     const schema=buildPriorityCitySchemas(data,path).find((schema:any)=>schema['@type']==='FAQPage') as any;
-    expect(schema.mainEntity).toHaveLength(3);
-    data.faq.forEach((faq,index)=>{expect($('main').text()).toContain(faq.q);expect($('main').text()).toContain(faq.a);expect(schema.mainEntity[index].acceptedAnswer.text).toBe(faq.a);});
+    expect(schema.mainEntity).toHaveLength(3+local.length);
+    allFaq.forEach((faq,index)=>{expect($('main').text()).toContain(faq.q);expect($('main').text()).toContain(faq.a);expect(schema.mainEntity[index].acceptedAnswer.text).toBe(faq.a);});
     expect($('main').text()).not.toMatch(/\$40-55|\$45-55|3x damages|up to 3 years|you typically have 2-4/);
     expect(data.sources.some(source=>source.url.includes('ftc.gov'))).toBe(true);
-    const shared=cheerio.load(renderPriorityCityBody(data));expect(shared('#city-faq details')).toHaveLength(3);
+    const shared=cheerio.load(renderPriorityCityBody(data));expect(shared('#city-faq details')).toHaveLength(3+local.length);
   });
   it('does not change unselected pages, noindex cities, or a published owner recovery',()=>{
     expect(applyPriorityCityGuide(template,'/blog/example')).toBe(template);
@@ -100,7 +113,7 @@ describe('Priority city keywords and answer delivery',()=>{
       expect($('meta[name="keywords"]').attr('content')).toBe(getPageMetaKeywords(path));
       expect($('title').text()).toBe(data.title);expect($('main').text()).toContain(data.localNote);
       const schema=JSON.parse($('script[type="application/ld+json"]').text()).find((item:any)=>item['@type']==='FAQPage');
-      expect(schema.mainEntity.map((q:any)=>q.name)).toEqual(data.faq.map(item=>item.q));
+      expect(schema.mainEntity.map((q:any)=>q.name)).toEqual(priorityCityFaqItems(data).map(item=>item.q));
     }
     const source=fs.readFileSync('client/src/pages/CityPage.tsx','utf8');expect(source).toContain('getPriorityCityContent');
   });

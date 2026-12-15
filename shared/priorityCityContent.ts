@@ -10,6 +10,10 @@ export interface PriorityCityContent {
   reviewSteps: Array<{heading:string;body:string}>;
   links: Array<{label:string;url:string}>;
   ctaHeading: string; ctaCopy: string;
+  /** Optional city-specific questions with per-answer primary sources (sprint §F, 15 Dec 2026). */
+  localQuestions?: Array<{q:string;a:string;sources:Array<{label:string;url:string}>}>;
+  localQuestionsHeading?: string;
+  localQuestionsCheckedOn?: string;
 }
 const registry = cityContent as Record<string, PriorityCityContent>;
 export const PRIORITY_CITY_PATHS = Object.keys(registry);
@@ -17,4 +21,4 @@ export function getPriorityCityContent(pagePath:string): PriorityCityContent | u
   const path = pagePath.split(/[?#]/,1)[0].replace(/\/+$/, '') || '/';
   return Object.prototype.hasOwnProperty.call(registry,path) ? registry[path] : undefined;
 }
-export { renderPriorityCityBody, buildPriorityCitySchemas, getStateLawPath } from './priority-city-render.mjs';
+export { renderPriorityCityBody, buildPriorityCitySchemas, getStateLawPath, priorityCityFaqItems, priorityCityCitations } from './priority-city-render.mjs';

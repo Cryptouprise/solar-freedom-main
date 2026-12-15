@@ -285,8 +285,22 @@ function plainTextAnswer(value) {
   return String(value ?? "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
 }
 
+/**
+ * Entities for a blog post or company page, resolved against the same body text
+ * the shell renders, so nothing is marked up that the page does not show.
+ */
+function pageSchemaEntities(meta, urlPath, pageType) {
+  if (pageType !== "blog_post" && pageType !== "company_page") return {};
+  const visibleMeta = qualifyTrustTree(meta);
+  const body = pageType === "blog_post"
+    ? `${visibleMeta.description || ""} ${buildBlogUniqueContent(visibleMeta)}`
+    : buildCompanyUniqueContent(visibleMeta, urlPath);
+  return resolveSchemaEntities(schemaEntities, urlPath, `${stripBrand(visibleMeta.title)} ${body}`);
+}
+
 function buildSchemaBlocks(meta, urlPath, pageType) {
   const pageName = stripBrand(meta.title);
+  const entities = pageSchemaEntities(meta, urlPath, pageType);
   const organizationId = `${BASE_URL}/#organization`;
   const websiteId = `${BASE_URL}/#website`;
   const blocks = [
@@ -305,6 +319,8 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         publisher: { "@id": organizationId },
       },
       inLanguage: "en-US",
+      // Articles carry their entities on the Article block instead.
+      ...(pageType === "company_page" ? entities : {}),
     },
     {
       "@context": "https://schema.org",
@@ -398,9 +414,15 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
       citation: Array.isArray(meta.citations) && meta.citations.length ? meta.citations : undefined,
       inLanguage: "en-US",
       isAccessibleForFree: true,
+      ...entities,
     };
     if (meta.datePublished) article.datePublished = meta.datePublished;
     if (meta.dateModified) article.dateModified = meta.dateModified;
+    // Same hero the shell renders as <img>, so the JSON-LD only describes an
+    // image the page actually shows.
+    const articleImage = String(meta.heroImage || "");
+    if (/^https?:\/\//i.test(articleImage)) article.image = [articleImage];
+    else if (/^\/[a-z0-9/_.-]+$/i.test(articleImage)) article.image = [`${BASE_URL}${articleImage}`];
     blocks.push(article);
   }
 
@@ -484,7 +506,13 @@ function buildCityUniqueContent(meta, urlPath) {
    */
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
+    .map(item => {
+      // Optional per-answer primary sources from shared/city-faq.json (sprint §F).
+      const sources = Array.isArray(item.sources) && item.sources.length > 0
+        ? `<p>Source${item.sources.length > 1 ? "s" : ""}: ${item.sources.map(source => `<a href="${escapeHtml(source.url)}" rel="noopener noreferrer">${escapeHtml(source.label)}</a>`).join("; ")}</p>`
+        : "";
+      return `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>${sources}`;
+    })
     .join("");
 
   return `

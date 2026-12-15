@@ -23,6 +23,15 @@ import { batch19BlogPosts } from './blog-articles-batch19';
 import { batch20BlogPosts } from './blog-articles-batch20';
 import { batch21BlogPosts } from './blog-articles-batch21';
 import { batch22BlogPosts } from './blog-articles-batch22';
+import { batch23BlogPosts } from './blog-articles-batch23';
+import { batch24BlogPosts } from './blog-articles-batch24';
+import { batch25BlogPosts } from './blog-articles-batch25';
+import { batch26BlogPosts } from './blog-articles-batch26';
+import { batch27BlogPosts } from './blog-articles-batch27';
+import { batch28BlogPosts } from './blog-articles-batch28';
+import { batch29BlogPosts } from './blog-articles-batch29';
+import { batch30BlogPosts } from './blog-articles-batch30';
+import { batch31BlogPosts } from './blog-articles-batch31';
 import type { QuoteVerification } from '@shared/contentGovernance';
 
 export interface BlogSection {
@@ -117,7 +126,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
     category: "Contract Guide",
     readTime: "10 min read",
     publishDate: "August 16, 2026",
-    excerpt: "There is no universal solar-contract exit. The right process depends on the transaction, contract type, timing, parties, installation status, written terms, and applicable law.",
+    excerpt: "To get out of a solar contract, first identify what you signed: a loan, a lease or a PPA. Then check whether the written cancellation deadline in your documents has passed. If it has closed, the usual routes are a payoff or buyout, a transfer when you sell, or a documented dispute. There is no universal exit.",
     heroImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80",
     heroAlt: "Homeowner organizing a solar contract, proposal, bills, and service records",
     ctaText: "Review Your Solar Contract",
@@ -126,11 +135,11 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       { q: "Can you get out of a solar contract?", a: "Sometimes, but no universal rule applies. The answer depends on the signed documents, transaction channel, timing, contract type, installation status, facts, and law. Start with the written cancellation, termination, payoff, purchase, transfer, default, and dispute provisions." },
       { q: "Can you cancel a solar contract before installation?", a: "Act quickly and follow any written Notice of Cancellation or contract procedure exactly. The FTC Cooling-Off Rule covers certain sales made at a home or temporary location, but it excludes other transactions, including some completed entirely online, by mail, or by telephone." },
       { q: "Can you cancel a solar contract after installation?", a: "Installation usually makes the issue more complex. Possible paths may include a contractual buyout or prepayment, transfer, documented service or performance dispute, negotiated resolution, or legal claim. The available path is agreement- and fact-specific." },
-      { q: "What happens if I stop paying a solar loan?", a: "Missed payments can create default, collection, credit, and other consequences. A complaint or dispute does not necessarily pause the payment obligation. Review the documents and obtain qualified advice before withholding payment." },
+      { q: "What happens if I fall behind on a solar loan?", a: "Missed payments can create default, collection, credit, and other consequences. A complaint or dispute does not necessarily pause the payment obligation. Review the documents and obtain qualified advice before withholding payment." },
       { q: "Can a solar lease or PPA be transferred when I sell my home?", a: "Some agreements provide a transfer or prepayment process, often with company approval and buyer requirements. Start early, request the current procedure and amounts in writing, and coordinate with the buyer, lender, title company, and escrow professional." },
       { q: "Where can I report a solar loan or sales problem?", a: "Depending on the issue, consumers can contact the company, submit an eligible financial-product complaint to the CFPB, report suspected fraud to the FTC, and use a state attorney general or local consumer-protection channel. A complaint does not itself cancel an agreement." },
     ],
-    relatedSlugs: ["solar-contract-rescission-rights", "cancel-solar-contract-after-installation", "sunrun-solar-contract-cancellation-2026", "goodleap-solar-loan-cancellation-hidden-fees-2026", "solar-payments-too-high-help"],
+    relatedSlugs: ["solar-contract-rescission-rights", "solar-contract-regret-what-to-do", "sunrun-solar-contract-cancellation-2026", "goodleap-solar-loan-cancellation-hidden-fees-2026", "solar-payments-too-high-help"],
     content: [
       { type: "p", content: "Direct answer: you may have an exit, cancellation, payoff, transfer, purchase, or dispute option, but the correct path depends on the written agreement and facts. The most efficient approach is to identify the contract type and parties, check every notice and deadline, preserve evidence, and avoid actions that could create a default." },
       { type: "callout", content: "This guide is a document-review framework, not a determination that a contract is cancelable or that a legal violation occurred. A qualified attorney should review any consequential legal step." },
@@ -180,7 +189,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       { type: "h2", content: "Step 7: How should you contact the company or a regulator?" },
       { type: "p", content: "Send a concise factual timeline, identify the account and requested response, attach only relevant documents, and keep the complete submission and confirmation. Ask the company to state its position, procedure, amount, and contract basis in writing." },
       { type: "p", content: "For an eligible financial-product issue, use the [CFPB complaint portal](https://www.consumerfinance.gov/complaint/). The FTC accepts suspected fraud reports at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). State attorneys general and local consumer-protection offices also accept complaints. These channels create records and may prompt responses, but filing alone does not cancel a contract or suspend payments." },
-      { type: "warning", content: "Do not stop payments, remove or disable equipment, sign a release, transfer property, or accept new terms based only on general online advice. Check the agreement and obtain qualified advice because those actions can affect credit, collections, title, warranties, and legal rights." },
+      { type: "warning", content: "Keep your payments current, and do not remove or disable equipment, sign a release, transfer property, or accept new terms based only on general online advice. Check the agreement and obtain qualified advice because those actions can affect credit, collections, title, warranties, and legal rights." },
       { type: "h2", content: "When is professional review most useful?" },
       { type: "p", content: "Seek qualified review when a deadline is close, installation or funding status is unclear, the contract and sales presentation conflict, a payoff or transfer blocks a home sale, a creditor threatens collection, a lien or fixture filing affects closing, or you are considering withholding payment or asserting a legal claim." },
       { type: "h2", content: "Bottom line" },
@@ -294,7 +303,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       },
       {
         type: 'callout',
-        content: 'Do not stop making payments without legal advice. While it may feel unfair to keep paying for a system with no support, stopping payments without a legal strategy can damage your credit and limit your options. Get a case review first.',
+        content: 'Keep making payments unless you have legal advice otherwise. While it may feel unfair to keep paying for a system with no support, missing payments without a legal strategy can damage your credit and limit your options. Get a case review first.',
       },
       {
         type: 'h2',
@@ -621,7 +630,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       },
       {
         type: 'warning',
-        content: 'Do not stop making payments, contact your solar company, or sign any documents before getting a legal review. Actions taken without legal guidance can limit your options or create new liabilities. The review is free — protect your position first.',
+        content: 'Do not miss payments, contact your solar company, or sign any documents before getting a legal review. Actions taken without legal guidance can limit your options or create new liabilities. The review is free — protect your position first.',
       },
       {
         type: 'quote',
@@ -1000,6 +1009,15 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
   ...batch20BlogPosts,
   ...batch21BlogPosts,
   ...batch22BlogPosts,
+  ...batch23BlogPosts,
+  ...batch24BlogPosts,
+  ...batch25BlogPosts,
+  ...batch26BlogPosts,
+  ...batch27BlogPosts,
+  ...batch28BlogPosts,
+  ...batch29BlogPosts,
+  ...batch30BlogPosts,
+  ...batch31BlogPosts,
 ]);
 // ─── Helper functions ──────────────────────────────────────────────────────────
 

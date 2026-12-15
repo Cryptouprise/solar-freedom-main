@@ -21,7 +21,7 @@ export const batch15BlogPosts: BlogPost[] = [
     heroAlt: 'Solar panels on a residential roof in the Nevada desert',
     ctaText: 'Find Out Where Your Titan Solar Contract Stands',
     ctaSubtext: 'A no-obligation review identifies the parties still on the hook and what your documents actually say.',
-    relatedSlugs: ['solar-company-went-out-of-business-what-to-do', 'cancel-solar-contract-las-vegas-nv', 'solar-payments-too-high-help', 'how-to-get-out-of-a-solar-contract'],
+    relatedSlugs: ['solar-installer-out-of-business', 'las-vegas-solar-contract-trouble', 'solar-payment-shock-help', 'how-to-get-out-of-a-solar-contract'],
     faq: [
       { q: 'Is Titan Solar still in business in Nevada?', a: 'No. Titan Solar Power NV ceased operations on 13 June 2024. The Nevada State Contractors Board suspended its licence on 18 June 2024 and revoked it on 17 July 2024 after a hearing the company did not attend. There is no successor entity that took over its residential contracts.' },
       { q: 'Does my Titan Solar warranty still work?', a: 'The workmanship warranty generally did not survive the licence revocation, because there is no company left to perform it. Manufacturer warranties on the panels and inverter are separate and are often still valid, but they cover equipment defects rather than roof leaks or poor installation. If a leak or installation defect appears, a different licensed contractor usually has to fix it at your cost unless another party is liable.' },
@@ -32,7 +32,7 @@ export const batch15BlogPosts: BlogPost[] = [
     ],
     content: [
       { type: 'p', content: 'Titan Solar Power was one of the largest residential solar installers in the country, and Las Vegas was one of its biggest markets. Then it stopped. The company ceased operations on 13 June 2024, and about a month later the Nevada State Contractors Board revoked its licence after a hearing the company did not bother to attend.' },
-      { type: 'p', content: 'What that left behind is a specific and uncomfortable situation: thousands of Nevada homeowners with solar systems on their roofs, no installer to call, a workmanship warranty that no longer has anyone behind it, and a financing payment that still comes out every month.' },
+      { type: 'p', content: 'What that left behind is a specific and uncomfortable situation: thousands of Nevada homeowners with solar systems on their roofs, no installer to call, a workmanship warranty that no longer has anyone behind it, and a financing payment that still comes out every month. If your system was never switched on, it is also worth reading about [Nevada\'s cap on payments before permission to operate](/blog/nevada-solar-payment-before-permission-to-operate).' },
       { type: 'callout', content: 'This page is an explainer, not legal advice. Whether any particular contract can be cancelled or renegotiated is a fact-specific legal question. What follows is what the public record actually shows, so you can ask better questions.' },
       { type: 'h2', content: 'What the public record shows about Titan Solar in Nevada' },
       { type: 'list', items: [
@@ -63,7 +63,7 @@ export const batch15BlogPosts: BlogPost[] = [
         'Check your permit record with your local building department. It tells you who pulled the permit, which is not always the company that sold you the system.',
         'Check whether a Notice of Cancellation form was ever provided and what deadline it stated.',
       ] },
-      { type: 'warning', content: 'Do not stop making payments based on general advice. Missing payments can create default, collection and credit consequences, and a dispute does not automatically pause the obligation. Review your documents and get qualified advice before withholding anything.' },
+      { type: 'warning', content: 'Keep making payments rather than acting on general advice. Missing payments can create default, collection and credit consequences, and a dispute does not automatically pause the obligation. Review your documents and get qualified advice before withholding anything.' },
       { type: 'h2', content: 'Where complaints actually go in Nevada' },
       { type: 'p', content: 'Nevada\'s complaint routing is genuinely confusing, and the agencies point at each other. The Attorney General\'s consumer FAQ directs solar complaints to the Public Utilities Commission. The Commission describes its role as facilitating complaints and routing them onward to the Contractors Board, the Attorney General\'s Bureau of Consumer Protection, the Consumer Fraud Division of Business and Industry, and the Better Business Bureau. The Contractors Board operates its own Solar Investigations Unit and maintains a public Solar Watch List of companies it is tracking.' },
       { type: 'p', content: 'The Attorney General\'s own guidance adds a note almost nobody repeats: it recommends that purchasers of a solar system act quickly to void their contract. That is not a guarantee, but it is a signal about how these matters are treated when they are raised early rather than late.' },
@@ -94,7 +94,7 @@ export const batch15BlogPosts: BlogPost[] = [
     heroAlt: 'Senior homeowner reviewing contract paperwork at a kitchen table',
     ctaText: 'Check Whether the Longer Window Applies to You',
     ctaSubtext: 'A no-obligation review looks at your signing date, your age at signing, and your contract documents.',
-    relatedSlugs: ['cancel-solar-contract-las-vegas-nv', 'how-to-get-out-of-a-solar-contract', 'titan-solar-nevada-out-of-business-contract-help', 'solar-contract-rescission-rights'],
+    relatedSlugs: ['las-vegas-solar-contract-trouble', 'how-to-get-out-of-a-solar-contract', 'titan-solar-nevada-out-of-business-contract-help', 'solar-contract-rescission-rights'],
     faq: [
       { q: 'How long do I have to cancel a solar contract in Nevada?', a: 'Three business days is the standard window under NRS 598.98216. But under NRS 598.982149(1), a borrower who was 60 years of age or older at the time of signing has ten business days. The longer window applies to the borrower\'s age at signing, not their age now.' },
       { q: 'How do I cancel a Nevada solar contract?', a: 'NRS 598.98216 allows written notice delivered, mailed, telegraphed or emailed no later than midnight of the final day of the window. Notably, email is an accepted method, and notice may be sent to the email address printed on the contract cover page. Keep proof of when you sent it.' },
@@ -130,7 +130,7 @@ export const batch15BlogPosts: BlogPost[] = [
         'Whether any post-signing survey changed your price or equipment, and the date you received those results.',
         'Whether a recorded verification call was made at signing or within 48 hours, as NRS 598.98213 requires before installation may begin.',
       ] },
-      { type: 'warning', content: 'Do not stop making payments while you look into this. Missing payments can create default, collection and credit consequences, and raising a dispute does not automatically pause your obligation. Review your documents and get qualified advice first.' },
+      { type: 'warning', content: 'Keep making payments while you look into this. Missing payments can create default, collection and credit consequences, and raising a dispute does not automatically pause your obligation. Review your documents and get qualified advice first.' },
       { type: 'h2', content: 'If the window has closed, there are still separate questions' },
       { type: 'p', content: 'A closed rescission window does not end the matter, because Nevada has independent grounds that do not depend on the three-or-ten-day clock at all. NRS 598.982148 makes a power purchase agreement voidable for three years where the installer was unlicensed or acting outside the monetary limit of its licence at signing. That does not require proof that anyone lied — only the licence record on your signing date, which is publicly checkable. The scope matters, though: that provision is written for power purchase agreements, so if you signed a lease or financed a purchase, whether an equivalent argument reaches your agreement is a legal question rather than a settled one.' },
       { type: 'p', content: 'Separately, NRS 598.9822 makes a knowing failure to comply with the state\'s distributed-generation disclosure rules render the agreement voidable, and provides that a violation constitutes consumer fraud for the purposes of NRS 41.600. And NRS 598.0903, the Deceptive Trade Practices Act, prohibits knowingly making false representations in a consumer transaction.' },
@@ -186,8 +186,8 @@ export const batch15BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'One thing the Attorney General says that nobody repeats' },
       { type: 'p', content: 'Buried in the Attorney General\'s own solar guidance is a line worth quoting: it recommends that purchasers of a solar system act quickly to void their contract. That is not a promise about your case. It is a signal that timing matters, and that the parties involved treat early action differently from late action.' },
       { type: 'h2', content: 'A complaint is not a cancellation' },
-      { type: 'p', content: 'This distinction causes real damage when it is misunderstood. Filing a complaint creates a dated record and may prompt a response, an investigation, or disciplinary action against a licence. It does not cancel your agreement, and it does not suspend your payment obligation. People who assume otherwise sometimes stop paying while a complaint is pending and then face default, collection and credit consequences that are much harder to undo than the original problem.' },
-      { type: 'warning', content: 'Do not stop making payments while a complaint is pending unless a qualified attorney advises you to. Default and collection consequences can arrive faster than any agency response.' },
+      { type: 'p', content: 'This distinction causes real damage when it is misunderstood. Filing a complaint creates a dated record and may prompt a response, an investigation, or disciplinary action against a licence. It does not cancel your agreement, and it does not suspend your payment obligation. People who assume otherwise sometimes fall behind on payments while a complaint is pending and then face default, collection and credit consequences that are much harder to undo than the original problem.' },
+      { type: 'warning', content: 'Keep making payments while a complaint is pending unless a qualified attorney advises otherwise. Default and collection consequences can arrive faster than any agency response.' },
       { type: 'h2', content: 'How to assemble a complaint that gets taken seriously' },
       { type: 'list', items: [
         'A one-page chronology. Dates only, in order, with what happened on each date. This is the single most useful document you can produce.',

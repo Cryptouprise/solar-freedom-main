@@ -30,7 +30,8 @@ import * as cheerio from "cheerio";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
-import { renderPriorityCityBody } from "../shared/priority-city-render.mjs";
+import { renderPriorityCityBody, priorityCityFaqItems, priorityCityCitations } from "../shared/priority-city-render.mjs";
+import { resolveSchemaEntities } from "../shared/schema-entities.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -38,6 +39,11 @@ const DIST = path.resolve(ROOT, "dist", "public");
 const BASE_URL = "https://breakyoursolarcontract.com";
 const indexEligibility = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/index-eligibility.json"), "utf-8")
+);
+// about/mentions entities for company pages and articles (plan §G). Gated on
+// visible text and excluded on the frozen/measured pages; see the JSON comment.
+const schemaEntities = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/schema-entities.json"), "utf-8")
 );
 const pageMetaKeywords = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/page-meta-keywords.json"), "utf-8")
@@ -133,12 +139,15 @@ const CITY_FAQS = JSON.parse(
  * block from being emitted at all, which is what the JSON-LD emitter tests for.
  */
 function cityFaqFor(slug, guide) {
-  if (Array.isArray(guide?.faq) && guide.faq.length > 0) return guide.faq;
+  if (Array.isArray(guide?.faq) && guide.faq.length > 0) return priorityCityFaqItems(guide);
   const rows = CITY_FAQS.cities?.[slug];
   if (!Array.isArray(rows) || rows.length === 0) return undefined;
   return rows.slice(0, MAX_FAQ_ITEMS).map(item => ({
     q: item.q,
     a: suppressUnverifiedFirstPartyClaims(item.a),
+    // Optional per-answer primary sources (sprint §F). Rendered as links under
+    // the answer; never part of the FAQPage answer text.
+    ...(Array.isArray(item.sources) && item.sources.length > 0 ? { sources: item.sources } : {}),
   }));
 }
 /**
@@ -536,6 +545,15 @@ function toIsoDate(value) {
   if (!raw) return null;
   const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  // "November 3, 2026" — the most common form in the newer article batches.
+  // Before this branch it fell through to null, so those articles shipped
+  // Article JSON-LD with no datePublished or dateModified at all.
+  const monthDayYear = raw.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (monthDayYear) {
+    const month = MONTH_INDEX[monthDayYear[1].toLowerCase()];
+    const day = Number(monthDayYear[2]);
+    if (month && day >= 1 && day <= 31) return `${monthDayYear[3]}-${month}-${String(day).padStart(2, "0")}`;
+  }
   const monthYear = raw.match(/([A-Za-z]+)\s+(\d{4})/);
   if (monthYear) {
     const month = MONTH_INDEX[monthYear[1].toLowerCase()];
@@ -659,6 +677,15 @@ function loadBlogData() {
     "blog-articles-batch20.ts",
     "blog-articles-batch21.ts",
     "blog-articles-batch22.ts",
+    "blog-articles-batch23.ts",
+    "blog-articles-batch24.ts",
+    "blog-articles-batch25.ts",
+    "blog-articles-batch26.ts",
+    "blog-articles-batch27.ts",
+    "blog-articles-batch28.ts",
+    "blog-articles-batch29.ts",
+    "blog-articles-batch30.ts",
+    "blog-articles-batch31.ts",
   ];
   const blogEntries = {};
   for (const filename of blogFiles) {
@@ -738,7 +765,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       heroImage: cityHeroFor(city.slug),
       heroAlt: `Solar contract help for homeowners in ${cityLabel}`,
       faq: cityFaqFor(city.slug, guide),
-      citations: guide?.sources.map(source => source.url),
+      citations: guide ? priorityCityCitations(guide) : undefined,
       cityData: { state: city.state, stateCode: city.stateCode, stateLaw: city.stateLaw, population: city.population, solarActivity: city.solarActivity, companies: city.companies },
     };
   }
@@ -818,7 +845,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     // The templates are free starting points; done-for-you letters are attorney-
     // prepared inside the paid service. Title and description now say that, so the
     // served snippet no longer promises a letter Solar Freedom does not send.
-    { path: "/free-cancellation-letter", title: "Solar Cancellation Letter Templates & Options | Solar Freedom", desc: "Free cancellation letter templates for cooling-off, pre-installation, and post-installation situations. See how done-for-you letters work." },
+    { path: "/free-cancellation-letter", title: "Solar Cancellation Letter Templates & Options | Solar Freedom", desc: "Cancellation letter templates for cooling-off, pre-installation, and post-installation situations. See how done-for-you letters work." },
     { path: "/calculator", title: "Solar Contract Cancellation Calculator | Solar Freedom", desc: "Estimate remaining payments, escalator growth, and buyout questions on a solar lease, PPA, or loan. Results are informational, not a quote or legal advice." },
     { path: "/compare", title: "Compare Solar Company Contract Issues | Solar Freedom", desc: "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review." },
   ];
@@ -1238,8 +1265,22 @@ function plainTextAnswer(value) {
   return String(value ?? "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
 }
 
+/**
+ * Entities for a blog post or company page, resolved against the same body text
+ * the shell renders, so nothing is marked up that the page does not show.
+ */
+function pageSchemaEntities(meta, urlPath, pageType) {
+  if (pageType !== "blog_post" && pageType !== "company_page") return {};
+  const visibleMeta = qualifyTrustTree(meta);
+  const body = pageType === "blog_post"
+    ? `${visibleMeta.description || ""} ${buildBlogUniqueContent(visibleMeta)}`
+    : buildCompanyUniqueContent(visibleMeta, urlPath);
+  return resolveSchemaEntities(schemaEntities, urlPath, `${stripBrand(visibleMeta.title)} ${body}`);
+}
+
 function buildSchemaBlocks(meta, urlPath, pageType) {
   const pageName = stripBrand(meta.title);
+  const entities = pageSchemaEntities(meta, urlPath, pageType);
   const organizationId = `${BASE_URL}/#organization`;
   const websiteId = `${BASE_URL}/#website`;
   const blocks = [
@@ -1258,6 +1299,8 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         publisher: { "@id": organizationId },
       },
       inLanguage: "en-US",
+      // Articles carry their entities on the Article block instead.
+      ...(pageType === "company_page" ? entities : {}),
     },
     {
       "@context": "https://schema.org",
@@ -1351,9 +1394,15 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
       citation: Array.isArray(meta.citations) && meta.citations.length ? meta.citations : undefined,
       inLanguage: "en-US",
       isAccessibleForFree: true,
+      ...entities,
     };
     if (meta.datePublished) article.datePublished = meta.datePublished;
     if (meta.dateModified) article.dateModified = meta.dateModified;
+    // Same hero the shell renders as <img>, so the JSON-LD only describes an
+    // image the page actually shows.
+    const articleImage = String(meta.heroImage || "");
+    if (/^https?:\/\//i.test(articleImage)) article.image = [articleImage];
+    else if (/^\/[a-z0-9/_.-]+$/i.test(articleImage)) article.image = [`${BASE_URL}${articleImage}`];
     blocks.push(article);
   }
 
@@ -1437,7 +1486,13 @@ function buildCityUniqueContent(meta, urlPath) {
    */
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
+    .map(item => {
+      // Optional per-answer primary sources from shared/city-faq.json (sprint §F).
+      const sources = Array.isArray(item.sources) && item.sources.length > 0
+        ? `<p>Source${item.sources.length > 1 ? "s" : ""}: ${item.sources.map(source => `<a href="${escapeHtml(source.url)}" rel="noopener noreferrer">${escapeHtml(source.label)}</a>`).join("; ")}</p>`
+        : "";
+      return `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>${sources}`;
+    })
     .join("");
 
   return `
@@ -1583,7 +1638,10 @@ function buildHomeUniqueContent() {
   const faq = HOME_FAQS
     .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(item.a))}</p>`)
     .join("");
-  return `<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
+  // 15 Dec 2026 (§C snippet sprint): answer-first line for "break solar contract",
+  // the same sentence the hydrated hero renders under the H1.
+  const answer = `<p>Breaking a solar contract usually runs through one of four routes: a written cancellation window, a payoff or buyout, a transfer when you sell, or a documented dispute. Which one is open depends on your signed agreement and its dates.</p>`;
+  return `${answer}<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
 }
 
 function buildBlogUniqueContent(meta) {
@@ -1644,7 +1702,7 @@ function buildServiceUniqueContent(urlPath) {
         <li>Service tickets, warranty claims, and any UCC-1 or title documents.</li>
       </ul>
       <p>How-it-works is the map, not the destination. Related topics on this site include solar contract help, exit options, loan questions, lien filings, and selling a house with solar. Company-specific complaint themes live in the blog, including Sunrun, GoodLeap, Sunnova, Freedom Forever, ADT, and Tesla guides. City pages cover only the published allowlist; Florida and Nevada state-law pages are not currently published as indexable resources.</p>
-      <p>Outcomes depend on the agreement, the documents, the facts, and current law. Request an individual review if you want a specialist to organize the file with you. Do not stop payments, remove equipment, or sign a release based only on this page.</p>
+      <p>Outcomes depend on the agreement, the documents, the facts, and current law. Request an individual review if you want a specialist to organize the file with you. Keep your payments current, and do not remove equipment or sign a release based only on this page.</p>
 
       <h2>What intake is not</h2>
       <p>Intake does not create an attorney-client relationship and does not start a lawsuit. It is a records conversation. A specialist may flag missing pages, mismatched legal names, or a deadline that appears on a notice you already have. Those flags are questions for you and, if you choose, for a qualified professional you retain separately. Solar Freedom can prepare an individual case review from the documents you provide. It cannot promise how a company, lender, or court will respond. If a referral is discussed, it is because the file appears to need a type of review this site does not perform, not because a result has been predicted.</p>`,
@@ -1683,7 +1741,7 @@ function buildServiceUniqueContent(urlPath) {
       <p>Keep a two-column note: what was said, and where it appears in the signed set. If a production number, tax-credit story, or dealer-fee explanation exists only in the left column, preserve the source (text, voicemail, witness, screenshot) without editing it. Consumer agencies and any later reviewer will ask for that comparison. Do not inflate the left column with conclusions such as fraud; stick to quotations and dates. Request an individual review when the columns disagree and you want help assembling the packet. Whether a mismatch matters legally depends on the agreement, the facts, and the jurisdiction.</p>`,
     "/solar-exit-options": `      <h2>Possible paths, all qualified</h2>
       <p>People search for a single exit. In practice, several different procedures may be relevant, and none of them applies to every homeowner. A rescission or cooling-off window, if one existed, is usually short and tied to how the sale was made. A contractual buyout or prepayment is a math-and-paper exercise, not a penalty you must accept without reading the schedule. Transfer on sale depends on the company process and the buyer. A complaint to an attorney general or the CFPB may create a record. Negotiation with the named party may or may not change terms. All of those are "may," not "will."</p>
-      <p>Solar Freedom is not a law firm. This hub exists so you can see the menu and the documents each item usually requires. Stopping payment, removing equipment, or signing a release because a blog post sounded confident can create separate credit, safety, and contract problems. Individual review looks at which path, if any, is even on the table for your file.</p>
+      <p>Solar Freedom is not a law firm. This hub exists so you can see the menu and the documents each item usually requires. Missing a payment, removing equipment, or signing a release because a blog post sounded confident can create separate credit, safety, and contract problems. Individual review looks at which path, if any, is even on the table for your file.</p>
       <h2>Records that match each path</h2>
       <ul>
         <li>Notice of Cancellation, contract date, signing location, and delivery proof.</li>

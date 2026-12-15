@@ -136,7 +136,7 @@ export const stateLaws: StateLaw[] = [
       },
       {
         type: 'p',
-        content: 'One distinction matters more than any other, and it is where most people get stuck: cancelling the agreement does not remove the equipment. A lease or PPA exit and a system removal are two separate transactions. If the panels are already on your roof and you stop paying, the third-party owner\'s remedy is against you, not the roof — and a lien or a credit hit is a worse outcome than the payment you were trying to escape. That is why the order of operations matters: establish your grounds first, then negotiate the agreement, then deal with the hardware.',
+        content: 'One distinction matters more than any other, and it is where most people get stuck: cancelling the agreement does not remove the equipment. A lease or PPA exit and a system removal are two separate transactions. If the panels are already on your roof and you fall behind on payments, the third-party owner\'s remedy is against you, not the roof — and a lien or a credit hit is a worse outcome than the payment you were trying to escape. That is why the order of operations matters: establish your grounds first, then negotiate the agreement, then deal with the hardware.',
       },
       {
         type: 'p',
@@ -165,8 +165,8 @@ export const stateLaws: StateLaw[] = [
     heroSubhook: 'The Lone Star State\'s Deceptive Trade Practices Act has real teeth. If a solar rep lied to you — about anything — you have legal options most homeowners never explore.',
     primaryStatute: 'Tex. Bus. & Com. Code § 17.46 (DTPA)',
     primaryStatuteTitle: 'Texas Deceptive Trade Practices Act',
-    coolingOffDays: 3,
-    coolingOffNote: 'Under the FTC Cooling-Off Rule. Texas does not have a state-specific extended window, but DTPA violations can create independent grounds for cancellation regardless of when you signed.',
+    coolingOffDays: 5,
+    coolingOffNote: 'Five business days for a residential solar sale or lease under Texas Occupations Code Section 1806.156 (SB 1036, effective September 1, 2025), excluding Saturdays, Sundays and legal holidays; the contract must state the last calendar date to cancel. DTPA violations can create independent grounds for cancellation regardless of when you signed.',
     aggressivenessRating: 5,
     content: [
       {

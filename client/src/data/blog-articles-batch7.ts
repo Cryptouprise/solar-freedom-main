@@ -7,58 +7,52 @@ import { BlogPost } from "./blog";
 export const blogArticlesBatch7: BlogPost[] = [
   {
   slug: "sunpower-bankruptcy-solar-contract",
-  title: "SunPower Bankruptcy Solar Contract: What Happens Now?",
-  metaTitle: "SunPower Bankruptcy Solar Contract: Your Legal Rights",
-  metaDescription: "Worried about your sunpower bankruptcy solar contract? Learn what happens to your loan and warranty. Call (904) 921-4971 for a free case review.",
+  title: "SunPower Customers: Who Services Your Solar System Now?",
+  metaTitle: "SunPower Solar Contract After Chapter 11: Who to Call Now",
+  metaDescription: "Own or lease a SunPower system? Find out whose contract you hold, who services it after the 2024 Chapter 11 case, and how to document problems and get repairs.",
   category: "Company Issues",
-  readTime: "12 min read",
+  readTime: "9 min read",
   publishDate: "2026-03-26",
-  excerpt: "The sunpower bankruptcy solar contract crisis has left 600,000 homeowners in limbo. Discover how to protect your home and escape predatory solar agreements today.",
+  excerpt: "SunPower filed Chapter 11 in August 2024. Whether you lease, finance or paid cash decides who now services your system. Here is how to find out and what to do next.",
   heroImage: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80",
   heroAlt: "homeowner reviewing solar contract paperwork",
-  ctaText: "Get a Free Solar Contract Review",
-  ctaSubtext: "We review your agreement at no cost. Find out your options in 48 hours.",
+  heroCredential: "Checked against primary sources (statutes, regulators, court records), 15 December 2026. General information, not legal advice.",
+  ctaText: "Talk Through Your SunPower Contract",
+  ctaSubtext: "A free 15-minute case review. Bring your contract and latest bill.",
   content: [
-    { type: 'p', content: "The news of the sunpower bankruptcy solar contract crisis has sent shockwaves through the residential solar industry, leaving nearly 600,000 homeowners in a state of deep uncertainty. If you are one of the many families who invested in a SunPower system, you might be waking up at 11 PM, staring at your monitoring app, and wondering if the thousands of dollars you committed to are now tied to a sinking ship. The reality of a Chapter 11 filing is complex, but you are not alone, and you are not without options. Many homeowners feel like they are shouting into a void, but there are legal pathways to protect your home and your financial future. The collapse of a giant like SunPower is a symptom of a larger, more systemic issue in the residential solar market, where aggressive sales tactics and unsustainable financial models have left consumers holding the bag. Understanding the nuances of your specific agreement is the first step toward regaining control." },
-    { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" },
-    { type: 'h2', content: "The Reality of the SunPower Chapter 11 Filing" },
-    { type: 'p', content: "On August 5, 2024, SunPower Corporation officially filed for Chapter 11 bankruptcy protection in the District of Delaware. This wasn't just another corporate restructuring; it was the collapse of a 39-year-old industry pioneer. The company reported over $2 billion in debt, a staggering figure that highlights the 'severe liquidity crisis' that led to this moment. For the average homeowner, the term 'Chapter 11' can be misleading. While it technically allows a company to reorganize, SunPower's path has been more about liquidation. They have already sold significant assets, including Blue Raven Solar and their New Homes business, to Complete Solaria for approximately $45 million. This means the SunPower you signed a contract with is effectively being dismantled piece by piece." },
-    { type: 'h2', content: "What Happens to Your SunPower Bankruptcy Solar Contract?" },
-    { type: 'p', content: "The most pressing question for homeowners is: 'Is my contract still valid?' The answer depends heavily on how you financed your system and what stage of the installation process you are in. If you are currently in a Power Purchase Agreement (PPA) or a lease, your contract is considered an 'asset' of the bankruptcy estate. These assets are typically sold to other financial entities. Currently, SunPower is still servicing these through a partnership with Launch Servicing and SunStrong Management. You will likely continue to receive bills, and you are still legally obligated to pay them. However, the level of service and maintenance you were promised is now in serious jeopardy. This is a critical distinction: while the financial obligation to pay for the power generated (or the lease of the equipment) remains, the reciprocal obligation of the company to maintain that equipment is often the first thing to fail during a bankruptcy. If your system stops producing power, you could find yourself paying for a 'dead' asset on your roof. This is why many homeowners are now seeking legal counsel to determine if the company's failure to provide maintenance constitutes a breach of contract that could allow for a termination of the agreement." },
-    { type: 'h3', content: "If You Purchased with a Loan" },
-    { type: 'p', content: "If you used a lender like GoodLeap, Mosaic Solar, Sunlight Financial, or Dividend Finance, your loan is a separate legal agreement from your SunPower installation contract. You still owe the money to the bank, even if SunPower is no longer around to fix your panels. This is the 'trap' many homeowners find themselves in--paying for a system that may not be performing as promised with no one to call for repairs. Lenders like GoodLeap and Mosaic often argue that they are merely the 'bank' and have no responsibility for the performance of the solar panels. However, consumer protection laws and the specific language in your loan documents may provide leverage, especially if the solar company and the lender had a close, integrated relationship. In many cases, these loans were marketed as a 'package deal,' and when the installation side of that deal collapses, the financial side should not be immune to the consequences. We have seen cases where homeowners were promised significant tax credits or utility savings that never materialized, and now they are stuck with a 25-year loan that costs more than their original electric bill." },
-    { type: 'quote', content: "The SunPower bankruptcy has left hundreds of thousands of homeowners without the comprehensive warranty coverage they were promised. Many are now paying for systems that they cannot get serviced.", author: "Industry Analyst" },
-    { type: 'h2', content: "Understanding the Impact on Your Warranty" },
-    { type: 'p', content: "SunPower was famous for its 'Complete Confidence' warranty, which covered everything from the panels to the labor for 25 years. With the bankruptcy, that labor warranty is effectively gone. While the manufacturers of the components (like Enphase for inverters or Maxeon for panels) may still honor their individual product warranties, they will not cover the cost of a technician coming to your house to do the work. This 'labor gap' is where most homeowners get hit the hardest. A warranty on a panel is useless if you have to pay $500 to $1,000 for a specialized technician to climb onto your roof, diagnose the issue, and handle the shipping and installation of the replacement part. Furthermore, some manufacturers may require proof of professional installation and maintenance to honor their warranties--records that might be difficult to obtain if SunPower's portals are offline or if your original dealer has also gone out of business. It is vital to download every document, every email, and every performance report you can find right now, before the digital infrastructure of the company is completely shut down." },
-    { type: 'h2', content: "The Broader Solar Industry Crisis" },
-    { type: 'p', content: "SunPower is not the only giant to fall. The industry has seen a wave of failures, including ADT Solar, Titan Solar, Lumio, Pink Energy, and Vision Solar. Even companies like Sunnova have faced significant financial scrutiny. This systemic failure often leaves homeowners with 'zombie' systems--panels on the roof that work, but no corporate entity to support them. If you feel you were misled during the sales process or if your system was never properly installed before the bankruptcy, you may have legal grounds to challenge your contract." },
-    { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" },
-    { type: 'h2', content: "Realistic Statistics of the SunPower Collapse" },
-    { type: 'stat-block', stats: [
-      { value: "$2.01 Billion", label: "Total Debt Reported" },
-      { value: "600,000", label: "Affected Customers" },
-      { value: "$45 Million", label: "Asset Sale Price (Partial)" },
-      { value: "100+", label: "Solar Bankruptcies (2024-2025)" }
-    ]},
-    { type: 'h2', content: "Frequently Asked Questions" },
-    { type: 'h3', content: "What happens if my SunPower system stops working?" },
-    { type: 'p', content: "Since SunPower has ceased most of its service operations, you will likely need to find a third-party solar repair company. If your system is a lease or PPA, you must be careful not to void your contract by allowing unauthorized repairs, though the bankruptcy may provide some leeway if the servicer fails to respond." },
-    { type: 'h3', content: "Do I still have to pay my solar loan?" },
-    { type: 'p', content: "Yes. Your loan with GoodLeap, Mosaic, or Sunlight Financial is a separate financial obligation. Failure to pay can damage your credit score and lead to a lien on your home. However, if the system was never finished or is defective, there may be legal avenues to pursue." },
-    { type: 'h3', content: "Can I cancel my SunPower contract now?" },
-    { type: 'p', content: "Canceling a contract after a bankruptcy filing is difficult but not impossible, especially if the company has defaulted on its obligations to you (like providing maintenance). This is where legal expertise is essential to ensure you don't face penalties." },
-    { type: 'h3', content: "Who is Complete Solaria?" },
-    { type: 'p', content: "Complete Solaria is the company that purchased SunPower's 'stalking horse' assets. They have taken over the Blue Raven Solar brand and some dealer networks, but they have not assumed all of SunPower's previous warranty obligations for existing customers." },
-    { type: 'warning', content: "Do not sign any new agreements with 'recovery' companies that claim they can fix your SunPower system for a large upfront fee without verifying their credentials. Many predatory actors are targeting stressed SunPower customers." },
-    { type: 'p', content: "The sunpower bankruptcy solar contract situation is evolving daily. Don't let a corporate failure become your personal financial disaster. You have rights as a consumer, and there are ways to break free from predatory contracts that are no longer serving you. For a complete evaluation of your solar contract and to see if you qualify for a contingency-based legal exit, contact us today." },
-    { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" }
+    {"type": "p", "content": "If you own or lease a SunPower system, the company filed Chapter 11 in August 2024, but your panels and any payment obligation did not vanish. What matters now is whose contract you hold: a lease or PPA, a lender's loan, or a cash purchase. This guide shows how to find out and what to document."},
+    {"type": "stat-block", "stats": [{"value": "Aug. 5, 2024", "label": "Stalking-horse agreement signed with Complete Solaria"}, {"value": "$45 million", "label": "Cash price in that agreement"}, {"value": "Oct. 18, 2024", "label": "Davis Polk dates the sale closing"}, {"value": "Nov. 14, 2024", "label": "Plan effective date"}]},
+    {"type": "h2", "content": "What happened in the SunPower Chapter 11 case?"},
+    {"type": "p", "content": "SunPower Corporation and certain subsidiaries filed Chapter 11 petitions in the U.S. Bankruptcy Court for the District of Delaware in early August 2024. On August 5, 2024, Complete Solaria signed a stalking-horse agreement to buy assets tied to the Blue Raven Solar business, the New Homes business and a non-installing dealer network for $45 million in cash ([Complete Solaria 8-K, filed August 6, 2024](https://www.sec.gov/Archives/edgar/data/1838987/000121390024065369/ea0210606-8k_complete.htm)). Counsel for a lender describes the sale of the main businesses as closing on October 18, 2024, with the plan effective November 14, 2024 ([Davis Polk summary](https://davispolk.com/experience/sunpower-confirms-and-consummates-chapter-11-plan))."},
+    {"type": "p", "content": "The claims agent's docket site could not be opened when this page was checked, so read the court docket directly if you need the exact terms of the sale. For a related company that acquired SunPower assets, see our article on [Complete Solaria complaints](/blog/complete-solaria-complaints)."},
+    {"type": "h2", "content": "Whose contract do I have: lease or PPA, loan, or cash?"},
+    {"type": "p", "content": "This single fact decides most of the rest. Look at the first page of your signed paperwork and at where your monthly payment goes."},
+    {"type": "list", "items": ["Lease or PPA: you pay a monthly amount for the equipment or the power it produces, and someone else owns the system. SunStrong Management says it manages accounts that transitioned from SunPower originators ([SunStrong support](https://sunstrongmanagement.com/support/)). Its help center states that its billing can cover a lease, loan or PPA payment to SunStrong, so check which one your bill describes.", "Loan from a third-party lender: the lender is a separate company from the installer. The loan stays with the lender whatever happened to the installer, and your statements show the lender and servicer.", "Cash purchase: you own the system and have no monthly obligation to SunPower, but you also have no one at SunPower to call for repairs."]},
+    {"type": "h2", "content": "Who monitors and services my system now?"},
+    {"type": "p", "content": "SunStrong says its monitoring app, SunStrong Connect, is currently accessible only to former SunPower customers, and that its web portal is no longer supported, so the mobile app is the monitoring route ([SunStrong support](https://sunstrongmanagement.com/sunpowersupport/)). If you cannot log in, SunStrong's page points users to a support request form. For uncovered repairs or for customers who are not SunStrong customers, the same page refers people to a third-party services option."},
+    {"type": "p", "content": "Whether your lease, PPA or loan is managed by SunStrong should be confirmed from your own bill or account letters. Do not assume from forum posts."},
+    {"type": "h2", "content": "Is my SunPower warranty still valid?"},
+    {"type": "p", "content": "There is no single verified answer: the SunStrong pages checked for this article do not state warranty coverage for former SunPower customers. Warranty terms depend on your contract, your installation date, and whether the warranty came from SunPower, a dealer, or an equipment maker. What to do: pull your signed agreement and any warranty certificate, note who is named as the warrantor, and then ask that company, and the manufacturers of your panels and inverter, in writing whether and how they honor claims on your serial numbers. Keep the replies."},
+    {"type": "h2", "content": "How do I find my lender or servicer?"},
+    {"type": "list", "items": ["Check your bank or card statements for the name receiving your monthly payment.", "Read the loan agreement or lease; the lender's name and notice address are on the first and last pages.", "Look at your credit reports for an open installment loan that matches the date of installation.", "Look for a fixture filing or lien on your property record at the county recorder; the secured party's name is usually the lender or lessor."]},
+    {"type": "h2", "content": "How do I find a new installer, and what if a licensing issue comes up?"},
+    {"type": "p", "content": "Ask for a licensed local installer to inspect the system and give you a written diagnosis. Before agreeing to repairs on a lease or PPA system, read your contract: some require the owner's approval for work, and unauthorized repairs can create disputes. Verify any contractor's license with your state board. In California, the Contractors State License Board accepts [homeowner complaints](https://www.cslb.ca.gov/consumers/filing_a_complaint/), asks whether you notified the contractor first, and addresses violations for up to four years from the date of the act. Elsewhere, start with your state licensing board or attorney general; see our guide on [filing a complaint with the attorney general](/blog/how-to-file-a-complaint-against-solar-company-attorney-general)."},
+    {"type": "warning", "content": "Be cautious of unsolicited calls or ads from companies promising to fix your SunPower system or erase your contract for an up-front fee. Verify licenses and read anything before signing."},
+    {"type": "h2", "content": "How do I document a production shortfall?"},
+    {"type": "list", "items": ["Screenshot monitoring data monthly, showing production by day.", "Keep utility bills from before the system and for each month after.", "Check your contract for any production guarantee and the method it uses.", "Photograph visible damage, error lights and inverter screens, with dates.", "Write a dated letter describing the issue to your servicer, and keep proof of delivery."]},
+    {"type": "h2", "content": "What can you do this week on your own?"},
+    {"type": "list", "items": ["Identify whether you hold a lease, PPA, loan or cash purchase.", "Save your contract, warranty papers and recent statements in one folder.", "Confirm from your bill or account letters who services the system.", "Ask in writing about warranty coverage for your specific equipment.", "Start the production log and keep it monthly.", "Get a licensed local inspection if output has dropped.", "Use our [cancellation letter templates](/free-cancellation-letter) only if your contract's timing and terms support a notice; otherwise talk to a consumer-protection attorney in your state."]},
+    {"type": "p", "content": "Your next question may be what to do if your lender keeps billing for a system that is not working: see our guide to [what happens if payments fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan)."}
   ],
     faq: [
-      { q: "Can I get out of my solar contract?", a: "Yes, in many cases. Our team reviews your specific agreement to identify legal grounds including misrepresentation, TILA violations, and state consumer protection laws. The review is completely free." },
-      { q: "How long does the process take?", a: "Most cases are resolved within 3-12 months depending on the company and contract type. We handle everything -- you just need to take the first step and get a free review." },
-      { q: "Does it cost anything?", a: "No. Solar Freedom works on contingency -- you pay nothing unless we win. Our team only gets paid when you do." }
+      {"q": "Did SunPower file Chapter 11?", "a": "Yes. SunPower Corporation and certain subsidiaries filed Chapter 11 cases in the U.S. Bankruptcy Court for the District of Delaware in August 2024, according to a [Complete Solaria SEC filing](https://www.sec.gov/Archives/edgar/data/1838987/000121390024065369/ea0210606-8k_complete.htm) that referred to those cases."},
+      {"q": "Who services a former SunPower lease or PPA?", "a": "SunStrong Management says it manages accounts that transitioned from SunPower originators and runs the SunStrong Connect monitoring app ([SunStrong](https://sunstrongmanagement.com/support/)). Confirm from your own billing."},
+      {"q": "Do I still owe my solar loan?", "a": "A loan from a third-party lender is a separate agreement with that lender. Check your statements for the lender and servicer, and keep the account current while you dispute anything in writing."},
+      {"q": "Is my SunPower warranty still valid?", "a": "It depends on your contract, install date and who issued the warranty. Ask the named warrantor and your equipment makers in writing, and keep the answers."},
+      {"q": "Who do I call if my SunPower system stops working?", "a": "Start with your servicer if you have a lease or PPA, otherwise a licensed local installer for a written diagnosis. SunStrong's page refers non-covered repairs to third-party services ([SunStrong](https://sunstrongmanagement.com/sunpowersupport/))."},
+      {"q": "Where can I complain about an installer?", "a": "In California, file with the [CSLB](https://www.cslb.ca.gov/consumers/filing_a_complaint/); elsewhere, with your state licensing board or attorney general."}
     ],
-    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-company-went-bankrupt", "solar-panel-scam-signs-what-to-do"]
+    relatedSlugs: ["complete-solaria-complaints", "how-to-get-out-of-a-solar-contract", "solar-installer-out-of-business", "solar-system-underperforming"]
 },
   {
   slug: "sunnova-bankruptcy-solar-contract",
@@ -81,7 +75,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     { type: 'p', content: "Reports from across the country indicate that Sunnova customers are being 'left in the dark' as the company's servicing platform, ServiceCo, was sold off to third parties like Omnidian. This fragmentation of services often leads to a 'blame game' where the financier, the new asset owner, and the service provider all point fingers at each other while your solar panels sit idle on your roof. This is a common outcome of the sunnova bankruptcy process, where corporate restructuring takes priority over consumer satisfaction." },
     { type: 'h2', content: "Are You Still Obligated to Pay Your Solar Loan or Lease?" },
     { type: 'p', content: "One of the most common questions we hear is: 'If Sunnova is bankrupt, do I still have to pay?' The short answer is that your financial obligation is often separate from the company that installed the panels. Most Sunnova customers signed agreements with third-party lenders such as GoodLeap, Mosaic, Sunlight Financial, or Dividend Finance. These lenders typically claim that their right to collect payment remains intact regardless of Sunnova's operational status." },
-    { type: 'p', content: "However, there are legal avenues to challenge these payments, especially if the system was sold under fraudulent pretenses or if the promised energy savings have failed to materialize. If your system is broken and the warranty is not being honored due to the sunnova bankruptcy, you may have grounds to stop payments or even rescind the contract entirely. Our team specializes in identifying these breaches of contract to help you find a way out." },
+    { type: 'p', content: "However, there are legal avenues to challenge these payments, especially if the system was sold under fraudulent pretenses or if the promised energy savings have failed to materialize. If your system is broken and the warranty is not being honored due to the sunnova bankruptcy, you may have grounds to dispute payments or even rescind the contract entirely. Our team specializes in identifying these breaches of contract to help you find a way out." },
     { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review. Our team works on contingency, meaning you pay nothing unless we win." },
     { type: 'h2', content: "The 'Zombie' Solar Company Trend" },
     { type: 'p', content: "Sunnova is not alone in its financial collapse. The residential solar industry has seen a wave of failures that have left consumers stranded. Companies like SunPower, Pink Energy, ADT Solar, Lumio, Titan Solar, and Vision Solar have all faced similar fates, either filing for bankruptcy or exiting the solar market entirely. This trend highlights a systemic issue within the industry where aggressive sales tactics and unsustainable debt loads lead to corporate failure, leaving the homeowner to pick up the pieces." },
@@ -95,7 +89,7 @@ export const blogArticlesBatch7: BlogPost[] = [
       { value: "Thousands", label: "Homeowners Seeking Legal Help" }
     ]},
     { type: 'p', content: "The sunnova bankruptcy has made it harder to get direct support, but it has also opened doors for legal challenges. Because Sunnova's assets were sold, the new owners must often adhere to the original terms of the contract--including the performance guarantees. If they fail to do so, the contract may be considered breached. This breach can be the key to unlocking your freedom from a predatory agreement." },
-    { type: 'warning', content: "Do not simply stop making payments without legal counsel. Doing so can severely damage your credit score. Instead, seek a professional review of your contract to determine the best legal strategy for exit." },
+    { type: 'warning', content: "Keep making payments unless you have legal counsel otherwise. Doing so can severely damage your credit score. Instead, seek a professional review of your contract to determine the best legal strategy for exit." },
     { type: 'h2', content: "Frequently Asked Questions" },
     { type: 'h3', content: "What happens to my Sunnova warranty after the bankruptcy?" },
     { type: 'p', content: "While Solaris Assets acquired the contracts, the actual fulfillment of warranties has become a major point of contention. Many customers find that getting a technician to their home is nearly impossible. If your warranty is not being honored, this is a significant breach of contract that should be reviewed by a legal professional. The sunnova bankruptcy has effectively fragmented the support network that homeowners relied upon." },
@@ -215,7 +209,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       "type": "p",
-      "content": "The \"solar graveyard\" is growing rapidly. When a massive installation company goes bankrupt, homeowners are often left with \"zombie systems\"--panels that don't work, roof leaks that aren't repaired, and warranties that are now completely worthless. Yet, the lenders still demand their monthly payments, threatening foreclosure or ruined credit if you stop paying."
+      "content": "The \"solar graveyard\" is growing rapidly. When a massive installation company goes bankrupt, homeowners are often left with \"zombie systems\"--panels that don't work, roof leaks that aren't repaired, and warranties that are now completely worthless. Yet, the lenders still demand their monthly payments, threatening foreclosure or ruined credit if you fall behind."
     },
     {
       "type": "p",
@@ -280,7 +274,7 @@ export const blogArticlesBatch7: BlogPost[] = [
         "Stop Communicating with the Salesperson: They are trained to handle objections and will likely lie further to keep you in the deal.",
         "Gather Your Documents: Find your original contract, your loan agreement with GoodLeap or Mosaic, and any emails or texts from the sales rep.",
         "Document the Issues: Take photos of poor installation, roof leaks, or screenshots of your monitoring app showing the system isn't producing what was promised.",
-        "Do Not Just Stop Paying: Simply stopping payments can ruin your credit and lead to aggressive collection efforts. You need a legal strategy to terminate the contract properly.",
+        "Do Not Just Fall Behind: Simply missing payments can ruin your credit and lead to aggressive collection efforts. You need a legal strategy to terminate the contract properly.",
         "Seek Legal Help: Predatory contracts often have arbitration clauses designed to prevent you from suing. You need experienced attorneys who know how to navigate these hurdles."
       ]
     },
@@ -420,7 +414,7 @@ export const blogArticlesBatch7: BlogPost[] = [
   "category": "Financial Issues",
   "readTime": "8 min read",
   "publishDate": "2026-03-26",
-  "excerpt": "If you are facing GoodLeap solar loan problems, you are not alone. Discover your legal options to escape predatory solar contracts and stop paying for a system that doesn't work.",
+  "excerpt": "If you are facing GoodLeap solar loan problems, you are not alone. Discover your legal options to escape predatory solar contracts and stop being billed for a system that doesn't work.",
   "heroImage": "https://images.unsplash.com/photo-1504814532849-cff240bbc503?w=1200&q=80",
   "heroAlt": "homeowner reviewing solar contract paperwork",
   "ctaText": "Get a Free Solar Contract Review",
@@ -450,9 +444,9 @@ export const blogArticlesBatch7: BlogPost[] = [
     { "type": "h2", "content": "Legal Rights and Consumer Protection" },
     { "type": "p", "content": "Many homeowners don't realize that they have significant protections under federal and state laws. The Truth in Lending Act (TILA) requires lenders like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance to provide clear and accurate disclosures about the cost of credit. If these disclosures were missing, inaccurate, or buried in fine print, the entire loan agreement may be voidable. TILA violations are a powerful tool in our legal arsenal, allowing us to challenge the validity of the contract and demand cancellation." },
     { "type": "p", "content": "Furthermore, the FTC's \"Cooling-Off Rule\" provides a three-day right of rescission for many door-to-door sales. If the salesperson failed to properly notify you of this right or made it difficult to exercise, you may have a strong case for cancellation. Our team at Solar Freedom has helped over 3,000 homeowners identify these violations and break free from predatory contracts. We know how to hold these companies accountable and force them to the negotiating table." },
-    { "type": "warning", "content": "Do not simply stop making payments without legal representation. This can lead to severe credit damage and potential foreclosure on your home." },
+    { "type": "warning", "content": "Keep making payments unless you have legal representation otherwise. This can lead to severe credit damage and potential foreclosure on your home." },
     { "type": "h2", "content": "What to Do If You Can't Afford Your Payments" },
-    { "type": "p", "content": "If you've reached the point where you can no longer afford your GoodLeap payments, do not wait for the situation to escalate to foreclosure or severe credit damage. Taking proactive legal steps is much more effective than simply stopping payments. Ignoring the problem will only make it worse, as late fees and interest continue to accrue, and the lender may eventually take legal action against you." },
+    { "type": "p", "content": "If you've reached the point where you can no longer afford your GoodLeap payments, do not wait for the situation to escalate to foreclosure or severe credit damage. Taking proactive legal steps is much more effective than simply missing payments. Ignoring the problem will only make it worse, as late fees and interest continue to accrue, and the lender may eventually take legal action against you." },
     { "type": "list", "items": [
       "Gather your original contract, all marketing materials, and any correspondence with the salesperson or GoodLeap. These documents are crucial evidence in building your case.",
       "Check your utility bills against the \"guaranteed\" savings promised in your contract. If there is a significant discrepancy, this can be strong evidence of misrepresentation.",
@@ -486,71 +480,53 @@ export const blogArticlesBatch7: BlogPost[] = [
 },
   {
   slug: "mosaic-solar-loan-problems-bankruptcy-guide",
-  title: "Mosaic Solar Loan Problems: What Happens After Bankruptcy?",
-  metaTitle: "Mosaic Solar Loan Problems: Bankruptcy & Your Rights",
-  metaDescription: "Struggling with Mosaic solar loan problems after their bankruptcy? Learn how to cancel your loan. Call (904) 921-4971 for a free case review.",
+  title: "Mosaic Solar Loan After Its Chapter 11 Case: What Homeowners Should Do",
+  metaTitle: "Mosaic Solar Loan After Chapter 11: Who Services It Now",
+  metaDescription: "Have a Mosaic solar loan? See what its 2025 Chapter 11 case changed, who services the loan, how to request a payoff and history, and how to file a complaint.",
   category: "Company Issues",
-  readTime: "12 min read",
+  readTime: "8 min read",
   publishDate: "2026-03-26",
-  excerpt: "Are you trapped by Mosaic solar loan problems following their 2025 bankruptcy? Discover how the Holder Rule protects you from paying for broken or unfinished solar systems.",
+  excerpt: "Mosaic's 2025 Chapter 11 case did not erase solar loans. Here is who services your loan now, how to get a payoff figure and account history, and where to complain.",
   heroImage: "https://images.unsplash.com/photo-1546156929-a4c0ac411f47?w=1200&q=80",
   heroAlt: "homeowner reviewing solar contract paperwork",
-  ctaText: "Get a Free Solar Contract Review",
-  ctaSubtext: "We review your agreement at no cost. Find out your options in 48 hours.",
+  heroCredential: "Checked against primary sources (statutes, regulators, court records), 15 December 2026. General information, not legal advice.",
+  ctaText: "Talk Through Your Mosaic Loan",
+  ctaSubtext: "A free 15-minute case review. Bring your latest statement.",
   content: [
-    { type: 'p', content: "Are you staring at a set of solar panels that don't work, while a monthly bill from Mosaic or Solar Servicing LLC drains your bank account? You aren't alone. Thousands of homeowners are currently trapped in mosaic solar loan problems following the company's 2025 Chapter 11 bankruptcy filing. If you feel like you've been scammed by a solar installer and left holding the bag by a lender that doesn't care, there is a way out." },
-    { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" },
-    { type: 'h2', content: "The Reality of Mosaic Solar Loan Problems in 2026" },
-    { type: 'p', content: "For years, Mosaic was a titan in the residential solar financing space, originating over $15 billion in loans for more than 360,000 homes. However, as interest rates rose and the residential solar market shrank by approximately 31% in 2024, the company's aggressive business model began to crumble. In June 2025, Solar Mosaic LLC filed for Chapter 11 bankruptcy protection in the Southern District of Texas. While the company has since transitioned its loan servicing to Solar Servicing LLC (backed by Forbright Bank), the fallout for homeowners has been catastrophic." },
-    { type: 'list', items: [
-      "Unfinished Installations: Mosaic stopped making 'milestone payments' to installers in May 2025, leaving thousands of projects half-finished.",
-      "Zombie Loans: Homeowners are being forced to pay for solar systems that were never turned on or don't produce the promised energy.",
-      "Credit Damage: Solar Servicing LLC has been reported to aggressively report 'missed' payments to credit bureaus, even when the homeowner is disputing the loan due to fraud or breach of contract.",
-      "Installer Disappearance: Many of the companies Mosaic partnered with--including Pink Energy, Titan Solar, and Vision Solar--have also filed for bankruptcy, leaving homeowners with no one to honor warranties."
-    ]},
-    { type: 'quote', content: "The collapse of major lenders like Mosaic and Sunnova highlights a systemic failure in the solar industry where the consumer is always the one left paying the price for corporate mismanagement.", author: "Solar Consumer Advocate" },
-    { type: 'h2', content: "Can You Stop Paying Your Mosaic Loan?" },
-    { type: 'p', content: "One of the most frequent mosaic solar loan problems we hear about is the fear of stopping payments. While it is true that simply stopping payments can damage your credit score, you have legal rights that may allow you to cancel the loan entirely. Under the Federal Trade Commission's 'Holder Rule,' you have the right to assert the same legal claims against your lender (Mosaic/Solar Servicing) that you have against your installer. If your installer lied to you, failed to finish the job, or committed fraud, you may not be legally obligated to pay the loan." },
-    { type: 'stat-block', stats: [
-      { value: "$15 Billion+", label: "Total Mosaic Loan Originations" },
-      { value: "360,000+", label: "Total Homes Financed by Mosaic" },
-      { value: "31%", label: "2024 Residential Solar Market Decline" },
-      { value: "22", label: "State AGs Intervening in Mosaic Bankruptcy" }
-    ]},
-    { type: 'h2', content: "The Solar Servicing LLC Transition Mess" },
-    { type: 'p', content: "If your loan was recently moved from Mosaic to Solar Servicing LLC, you might be experiencing new headaches. Homeowners have reported double-billing, autopay failures, and a complete lack of customer service. This transition was part of Mosaic's bankruptcy exit strategy, but for many, it has only amplified their mosaic solar loan problems. Lenders like GoodLeap, Sunlight Financial, and Dividend Finance are also under scrutiny as more installers like SunPower, ADT Solar, and Lumio face financial distress. If your installer was Freedom Forever or another large firm that is now struggling, your Mosaic loan could become a 'zombie loan' overnight." },
-    { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" },
-    { type: 'h2', content: "Why Mosaic Solar Loan Problems Are Different" },
-    { type: 'p', content: "Unlike a traditional mortgage or car loan, solar loans are often sold on the promise of 'offsetting' your electric bill. When the system fails to produce energy, the financial math that sold you on the deal collapses. Mosaic's bankruptcy has made it even harder for homeowners to get repairs or service, as the company no longer has the same relationships with installers. Many homeowners were told that their Mosaic loan was 'government-backed' or part of a 'special program.' These are often deceptive sales tactics used by installers like Vision Solar or Titan Solar to get people to sign 25-year contracts. If you were lied to during the sales process, those mosaic solar loan problems are actually legal grounds for a contract cancellation." },
-    { type: 'h2', content: "The Role of Installers in Your Mosaic Loan" },
-    { type: 'p', content: "It's important to understand that Mosaic didn't install your panels; they just provided the money. However, they are legally tied to the installer's performance. If your installer was Pink Energy (formerly Power Home Solar) and they went bankrupt, Mosaic still holds your loan. This creates a 'gap' where you have a loan but no service provider. We have seen cases where homeowners are paying $200 a month to Mosaic while also paying a $300 electric bill because their panels are dead. This is the definition of a predatory situation. Companies like Sunnova and SunPower have also faced similar issues, but Mosaic's specific bankruptcy filing in 2025 created a unique legal landscape that we are currently navigating for our clients." },
-    { type: 'h2', content: "How the Holder Rule Protects You" },
-    { type: 'p', content: "The FTC Holder Rule is your strongest weapon against mosaic solar loan problems. It essentially says that the lender 'steps into the shoes' of the seller. If the seller (the solar installer) committed fraud or breached the contract, the lender is also liable. During the Mosaic bankruptcy, the company tried to argue that this rule shouldn't apply to them anymore. Thankfully, 22 State Attorneys General stepped in to ensure that homeowners' rights were protected. This means that even if Mosaic is gone and Solar Servicing LLC is in charge, you can still fight the loan based on the installer's bad behavior." },
-    { type: 'h2', content: "Frequently Asked Questions" },
-    { type: 'h3', content: "What happens to my Mosaic loan if the company is bankrupt?" },
-    { type: 'p', content: "Even though Mosaic filed for bankruptcy, your debt was likely sold or transferred to a new servicer like Solar Servicing LLC. You still technically owe the money, but the bankruptcy may have opened legal windows for us to challenge the validity of the contract, especially if your solar system is defective." },
-    { type: 'h3', content: "Can I sue Mosaic for a system that doesn't work?" },
-    { type: 'p', content: "Yes. Thanks to the intervention of 22 State Attorneys General during the bankruptcy proceedings, your 'Holder Rule' protections were preserved. This means you can hold the lender responsible for the failures of the installer (like Titan Solar or Pink Energy)." },
-    { type: 'h3', content: "Will my credit be ruined if I dispute the loan?" },
-    { type: 'p', content: "Not necessarily. If we file a formal legal dispute, we can often prevent or reverse negative credit reporting while the case is pending. Our goal is to get the loan cancelled and your credit restored." },
-    { type: 'h3', content: "Why should I use an attorney instead of just calling Mosaic?" },
-    { type: 'p', content: "Mosaic and Solar Servicing LLC are billion-dollar entities. They have no incentive to let you out of a 25-year contract just because you're unhappy. A contingency-based attorney from Solar Freedom has the leverage to force them to the table and demand a resolution." },
-    { type: 'h3', content: "What if my installer is also bankrupt?" },
-    { type: 'p', content: "This is a very common scenario with companies like Pink Energy or Titan Solar. Even if the installer is gone, the 'Holder Rule' allows us to pursue the lender (Mosaic/Solar Servicing) for the full amount of the loan. You are not stuck just because the installer disappeared." },
-    { type: 'h3', content: "How long does it take to cancel a Mosaic loan?" },
-    { type: 'p', content: "Every case is different, but the process typically takes several months. We start by reviewing your contract and the history of your system's performance. Once we have the evidence of breach or fraud, we move aggressively against the lender." },
-    { type: 'h2', content: "Don't Let a Predatory Loan Ruin Your Future" },
-    { type: 'p', content: "You shouldn't have to pay for a mistake made by a billion-dollar finance company and a fly-by-night solar installer. If you are struggling with mosaic solar loan problems, the time to act is now. The longer you wait, the more interest accrues and the harder it becomes to untangle the web of bankruptcy and contract transfers." },
-    { type: 'warning', content: "Do not sign any new 'settlement' agreements with Solar Servicing LLC without having an attorney review them first. These documents often contain 'release of claims' clauses that strip away your right to sue for the original fraud." },
-    { type: 'p', content: "At Solar Freedom, we believe in holding these companies accountable. We've seen the damage these predatory contracts do to families, and we're here to help you fight back. We understand the stress of being trapped in a 25-year commitment that isn't delivering what was promised. Our team has the experience and the resources to take on the biggest names in solar finance." },
-    { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review today." }
+    {"type": "p", "content": "If you have a Mosaic solar loan, the company's Chapter 11 case did not erase your debt. Mosaic told borrowers to keep paying on their existing schedules, and Forbright Bank took over servicing for the loan trusts. What changed is who you deal with. This guide shows how to confirm your servicer, request a payoff, and dispute problems."},
+    {"type": "stat-block", "stats": [{"value": "June 6, 2025", "label": "Mosaic Chapter 11 petition, S.D. Texas"}, {"value": "Sept. 5, 2025", "label": "Court confirmed the plan"}, {"value": "Sept. 22, 2025", "label": "Mosaic emerged from Chapter 11"}]},
+    {"type": "h2", "content": "Did Mosaic's Chapter 11 case cancel my solar loan?"},
+    {"type": "p", "content": "No. Solar Mosaic filed a Chapter 11 petition on June 6, 2025 in the Southern District of Texas ([Solar Power World report](https://www.solarpowerworldonline.com/2025/06/solar-finance-platform-mosaic-files-for-bankruptcy/)). At the time, the company said it expected to keep its servicing platform running and that borrowers should keep making payments on their existing schedules. The court confirmed the plan on September 5, 2025, and the company emerged on September 22, 2025 ([Davis Polk deal summary](https://www.davispolk.com/experience/solar-mosaic-emerges-chapter-11))."},
+    {"type": "p", "content": "A reorganization changes who owns or manages a business. It does not, by itself, change what you owe or cancel the contract you signed. Whether you have a separate claim against the lender or the installer depends on your own paperwork and what happened at the sale."},
+    {"type": "h2", "content": "Who services my Mosaic loan now, and where do I send payments?"},
+    {"type": "p", "content": "According to the same summary, Forbright Bank, the reorganized company's equity holder, agreed to become administrator and servicer to the securitization trusts that hold many Mosaic loans. Whether your own loan sits in one of those trusts is something only your account records can tell you, so do not assume."},
+    {"type": "list", "items": ["Read your most recent statement or autopay email. The remitting name and payment address printed there are the ones to use.", "If the servicer name changed, look for a written transfer notice (a \"notice of servicing transfer\" or \"welcome letter\"). Keep it.", "Before changing where you send money, call the number on a recent statement and ask for the change in writing. Scammers target confused borrowers after a servicing transfer.", "Check that autopay still points to the right account and that each payment posts on the date you made it."]},
+    {"type": "callout", "content": "The court's claims-agent site could not be opened when this page was checked, so the servicing details above come from the company's statements and the deal summary linked. Confirm the current servicer from your own statement."},
+    {"type": "h2", "content": "What happens if you fall behind on a Mosaic loan?"},
+    {"type": "p", "content": "A missed payment can be reported to the credit bureaus and can lead to late fees or collection calls, whatever the status of any dispute. If you believe the loan is wrong, the safer pattern is to keep the account current while you dispute it, in writing, and ask the servicer to note the dispute on your account. If money is truly tight, call the servicer and ask what hardship options exist before a payment is missed. You can read more in our guide to [what happens if payments fall behind](/blog/what-happens-if-i-stop-paying-solar-loan)."},
+    {"type": "h2", "content": "What if the installer is gone or the system is not working?"},
+    {"type": "p", "content": "Your loan and your installation contract are separate documents, so an installer that closed does not automatically end the loan. But some consumer credit contracts carry a federal notice, the FTC Holder Rule, which says any holder of the contract is subject to the claims and defenses you could raise against the seller, with recovery limited to the amounts you paid ([16 CFR 433.2](https://www.law.cornell.edu/cfr/text/16/433.2)). Look in your loan agreement for that notice in capital letters. If it is there, it may matter. If it is not, other state-law routes may exist, and that is a question for a consumer-protection attorney in your state."},
+    {"type": "list", "items": ["Photograph the system, the inverter display and any error codes, with dates.", "Save production data from the monitoring app and your utility bills before and after installation.", "Write to the installer (if it still exists) describing each defect and keep proof of delivery.", "Send the same description, with copies of your documents, to the servicer, and ask them to log it."]},
+    {"type": "h2", "content": "Can I cancel a Mosaic loan under the federal rescission rule?"},
+    {"type": "p", "content": "Sometimes, but not for every loan. The federal right of rescission in [12 CFR 1026.23](https://www.law.cornell.edu/cfr/text/12/1026.23) applies to a credit transaction in which a security interest is retained or acquired in your principal dwelling. It generally lets you rescind until midnight of the third business day after the transaction, after delivery of the notice, or after delivery of the material disclosures, whichever is last. If the notice or disclosures were never delivered, the right expires three years after the transaction. It does not apply to a residential mortgage transaction, and many solar loans are not secured by the home at all."},
+    {"type": "p", "content": "So the question to answer first is whether your loan documents create a lien or security interest on your house, such as a deed of trust or a fixture filing. If they do not, this rule is unlikely to apply. If they do, a late or missing right-to-cancel notice is worth raising with a consumer-protection attorney, because the procedure is technical. If you signed at home within the last three business days, the notice on your documents will state your deadline, and you can look at [cancellation letter templates](/free-cancellation-letter)."},
+    {"type": "h2", "content": "How do I request a payoff figure and my account history?"},
+    {"type": "p", "content": "Ask in writing, by email or certified mail, to the servicer named on your latest statement. Request four things: a payoff amount with a good-through date and per-day interest, an itemized history of every payment and fee since the first payment, the name of the current owner of the loan if the servicer will disclose it, and a copy of your signed loan agreement and disclosures. A payoff request is not an admission that you want to leave the loan; it simply gives you numbers. Compare the history against your own bank records."},
+    {"type": "h2", "content": "How do I file a CFPB complaint about a solar loan?"},
+    {"type": "p", "content": "You can submit a complaint online or by phone at the [CFPB's complaint page](https://www.consumerfinance.gov/complaint/). The CFPB sends it to the company, which generally responds within 15 days, and in some cases gives a final response within 60. You can also browse what others have reported in the public [Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/). Your state attorney general also takes complaints about lenders and installers."},
+    {"type": "h2", "content": "What can you do this week on your own?"},
+    {"type": "list", "items": ["Pull your loan agreement, truth-in-lending disclosure, and last three statements into one folder.", "Confirm the servicer and payment address from your most recent statement and any transfer notice.", "Send a written request for a payoff figure, itemized account history, and current loan owner.", "Check the agreement for a Holder Rule notice and for any lien or fixture filing on your home.", "Log every defect with photos and production data, and send it in writing to the installer and servicer.", "File a CFPB complaint if the servicer will not correct an error."]},
+    {"type": "p", "content": "If your next question is what to do when the company that installed your panels no longer exists, read [what to do when your solar installer is out of business](/blog/solar-installer-out-of-business). For a walk-through of your options with a human, see our [solar loan help page](/solar-loan-help)."}
   ],
     faq: [
-      { q: "Can I get out of my solar contract?", a: "Yes, in many cases. Our team reviews your specific agreement to identify legal grounds including misrepresentation, TILA violations, and state consumer protection laws. The review is completely free." },
-      { q: "How long does the process take?", a: "Most cases are resolved within 3-12 months depending on the company and contract type. We handle everything -- you just need to take the first step and get a free review." },
-      { q: "Does it cost anything?", a: "No. Solar Freedom works on contingency -- you pay nothing unless we win. Our team only gets paid when you do." }
+      {"q": "Do I still have to pay my Mosaic loan after the Chapter 11 case?", "a": "Generally yes. The case reorganized the company; it did not cancel borrowers' loans. Mosaic said borrowers should keep paying on existing schedules, and the court confirmed its plan on September 5, 2025 ([Davis Polk summary](https://www.davispolk.com/experience/solar-mosaic-emerges-chapter-11)). Check your own statement for the servicer and payment address."},
+      {"q": "Who services my Mosaic loan?", "a": "Forbright Bank agreed to serve as administrator and servicer to the securitization trusts that hold many Mosaic loans. Your loan may or may not be in one of them. Your latest statement or a written transfer notice shows who to pay."},
+      {"q": "What happens if I fall behind on a Mosaic loan?", "a": "Late payments can be reported to credit bureaus and can bring fees or collection attempts. If you are disputing the loan, keep the account current while you dispute it in writing, and ask about hardship options before a payment is missed."},
+      {"q": "Does the FTC Holder Rule apply to my solar loan?", "a": "Only if your loan agreement contains the required notice. If it does, you may raise against the lender claims and defenses you have against the seller, with recovery limited to what you paid ([16 CFR 433.2](https://www.law.cornell.edu/cfr/text/16/433.2))."},
+      {"q": "Can I rescind my Mosaic loan under federal law?", "a": "Only if the loan created a security interest in your principal dwelling and no exemption applies ([12 CFR 1026.23](https://www.law.cornell.edu/cfr/text/12/1026.23)). Check your documents for a deed of trust or fixture filing, and ask a consumer-protection attorney about timing."},
+      {"q": "Where can I complain about my Mosaic loan?", "a": "File with the [CFPB](https://www.consumerfinance.gov/complaint/) and your state attorney general. Keep copies of everything you send."}
     ],
-    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-company-went-bankrupt", "solar-panel-scam-signs-what-to-do"]
+    relatedSlugs: ["solar-loan-document-checklist", "solar-installer-out-of-business", "how-to-get-out-of-a-solar-contract", "solar-contract-rescission-rights"]
 },
   {
   slug: "cancel-solar-contract-rescission-rights",
@@ -655,7 +631,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: 'p',
-      content: "If your installer is bankrupt, you may feel like you have no one to hold accountable. However, the 'Holder in Due Course' rule often allows you to assert the same legal defenses against the lender that you would have against the installer. This means if the installer defrauded you, you might be able to stop paying the loan."
+      content: "If your installer is bankrupt, you may feel like you have no one to hold accountable. However, the 'Holder in Due Course' rule often allows you to assert the same legal defenses against the lender that you would have against the installer. This means if the installer defrauded you, you might be able to dispute the loan."
     },
     {
       type: 'p',
@@ -671,11 +647,11 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: 'h2',
-      content: "Warning: Do Not Stop Paying Without Legal Counsel"
+      content: "Warning: Keep Paying Unless Legal Counsel Advises Otherwise"
     },
     {
       type: 'warning',
-      content: "It is tempting to simply stop paying your Mosaic Solar or GoodLeap bill when your panels stop working. However, doing so without a legal strategy can lead to rapid drops in your credit score, property liens, and even lawsuits for the full balance of the loan."
+      content: "It is tempting to simply fall behind on your Mosaic Solar or GoodLeap bill when your panels stop working. However, doing so without a legal strategy can lead to rapid drops in your credit score, property liens, and even lawsuits for the full balance of the loan."
     },
     {
       type: 'p',
@@ -860,19 +836,19 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: "h3",
-      content: "Step 4: Stop Automatic Payments (With Caution)"
+      content: "Step 4: Review Automatic Payments (With Caution)"
     },
     {
       type: "p",
-      content: "If your solar company went out of business and left you with a non-functional system, your first instinct might be to stop paying the loan. This is a natural reaction to feeling scammed, but it can be incredibly dangerous to your financial health."
+      content: "If your solar company went out of business and left you with a non-functional system, your first instinct might be to fall behind on the loan. This is a natural reaction to feeling scammed, but it can be incredibly dangerous to your financial health."
     },
     {
       type: "warning",
-      content: "Stopping payments without legal guidance can lead to a default, which will severely damage your credit score and may result in a lien being placed on your property or even foreclosure proceedings."
+      content: "Missing payments without legal guidance can lead to a default, which will severely damage your credit score and may result in a lien being placed on your property or even foreclosure proceedings."
     },
     {
       type: "p",
-      content: "Instead of simply stopping payments, you should seek a legal Notice of Dispute. This formal document informs the lender that the contract has been breached and that you are withholding payment pending a resolution. This is where a legal service like Solar Freedom becomes essential to protect your rights."
+      content: "Instead of simply missing payments, you should seek a legal Notice of Dispute. This formal document informs the lender that the contract has been breached and that you are withholding payment pending a resolution. This is where a legal service like Solar Freedom becomes essential to protect your rights."
     },
     {
       type: "h2",
@@ -928,7 +904,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: "p",
-      content: "Technically, yes. Your loan is a separate contract with a lender like GoodLeap or Mosaic Solar. However, if the system was never finished or was misrepresented during the sales process, you may have grounds to cancel the contract. You should never stop payments without consulting a legal professional first to avoid credit damage."
+      content: "Technically, yes. Your loan is a separate contract with a lender like GoodLeap or Mosaic Solar. However, if the system was never finished or was misrepresented during the sales process, you may have grounds to cancel the contract. You should never miss payments without consulting a legal professional first to avoid credit damage."
     },
     {
       type: "h3",
@@ -989,7 +965,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     { type: "callout", content: "At Solar Freedom, we help homeowners escape these traps. Our team works on contingency, meaning you don't pay unless we win. If you're facing a solar lien, call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review." },
     { type: "h2", content: "What is a Solar UCC Lien?" },
     { type: "p", content: "A UCC-1 financing statement (often called a 'solar lien') is a legal notice filed under the Uniform Commercial Code. It's not technically a lien on your entire house, but rather a 'fixture filing' on the solar equipment itself. However, because the panels are bolted to your roof, title companies treat it as a cloud on the title." },
-    { type: "p", content: "Lenders like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance use these filings to protect their collateral. If you stop paying, the UCC filing gives them the legal right to repossess the panels--or, more commonly, to prevent you from selling the property until they get paid." },
+    { type: "p", content: "Lenders like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance use these filings to protect their collateral. If you fall behind on payments, the UCC filing gives them the legal right to repossess the panels--or, more commonly, to prevent you from selling the property until they get paid." },
     { type: "h2", content: "How a Solar Lien on House Affects Your Sale" },
     { type: "p", content: "When you sell a home, you are typically required to provide a 'clear title.' A solar lien on house records is a red flag for several reasons:" },
     { type: "list", items: [
@@ -1078,15 +1054,15 @@ export const blogArticlesBatch7: BlogPost[] = [
     { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" },
     { type: 'h2', content: "The Role of Solar Lenders: GoodLeap, Mosaic, and More" },
     { type: 'p', content: "It is a common misconception that if the solar company goes bankrupt, the loan goes away. In reality, companies like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance are third-party lenders. They provided the capital for your system and expect to be repaid regardless of whether the panels work or if Lumio still exists." },
-    { type: 'p', content: "However, these lenders are not entirely immune to legal challenges. Under the FTC Holder Rule, consumers may have the right to assert the same legal claims against the lender that they have against the seller (the solar installer). This is a critical tool for homeowners seeking to stop payments on a 'zombie' solar system that provides no benefit. If the installer committed fraud or breached the contract, the lender may be legally prevented from collecting on the debt." },
-    { type: 'warning', content: "Stopping loan payments without legal guidance can severely damage your credit score. Always consult with an attorney before halting payments to lenders like GoodLeap or Mosaic." },
+    { type: 'p', content: "However, these lenders are not entirely immune to legal challenges. Under the FTC Holder Rule, consumers may have the right to assert the same legal claims against the lender that they have against the seller (the solar installer). This is a critical tool for homeowners seeking to end payments on a 'zombie' solar system that provides no benefit. If the installer committed fraud or breached the contract, the lender may be legally prevented from collecting on the debt." },
+    { type: 'warning', content: "Missing loan payments without legal guidance can severely damage your credit score. Always consult with an attorney before pausing payments to lenders like GoodLeap or Mosaic." },
     { type: 'h2', content: "The Hidden Costs of a Bankrupt Solar Installer" },
     { type: 'p', content: "Beyond the monthly loan payments, homeowners face several hidden costs when their installer goes bankrupt. These include the loss of SRECs and incentives, potential roof damage and leaks, system monitoring fees, and decreased property value. A non-functioning solar system with a massive lien attached is a major red flag for potential home buyers." },
     { type: 'h2', content: "Frequently Asked Questions" },
     { type: 'h3', content: "What happens to my Lumio warranty now?" },
     { type: 'p', content: "While manufacturer warranties on the panels and inverters (from companies like Enphase or SolarEdge) usually remain valid, the workmanship warranty provided by Lumio is likely unenforceable. You will likely need to hire a third-party service provider for any repairs, which can be costly. This is a common issue for customers of other failed companies like Pink Energy and Vision Solar." },
     { type: 'h3', content: "Do I still have to pay my solar loan?" },
-    { type: 'p', content: "Yes, in most cases, you are legally required to continue making payments to your lender. Stopping payments unilaterally can severely damage your credit score. Instead, you should seek legal assistance to negotiate a settlement or contract termination. Lenders like GoodLeap and Mosaic are known for their aggressive collection tactics." },
+    { type: 'p', content: "Yes, in most cases, you are legally required to continue making payments to your lender. Missing payments unilaterally can severely damage your credit score. Instead, you should seek legal assistance to negotiate a settlement or contract termination. Lenders like GoodLeap and Mosaic are known for their aggressive collection tactics." },
     { type: 'h3', content: "Can I sell my house with a Lumio solar lien?" },
     { type: 'p', content: "Selling a home with a solar lien from a bankrupt company is extremely difficult. Most buyers and lenders will require the lien to be paid off or the contract to be cleared before closing. This is why resolving your contract issues now is essential for protecting your home's equity." },
     { type: 'h3', content: "How can Solar Freedom help me?" },

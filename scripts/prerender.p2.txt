@@ -29,6 +29,15 @@ function loadBlogData() {
     "blog-articles-batch20.ts",
     "blog-articles-batch21.ts",
     "blog-articles-batch22.ts",
+    "blog-articles-batch23.ts",
+    "blog-articles-batch24.ts",
+    "blog-articles-batch25.ts",
+    "blog-articles-batch26.ts",
+    "blog-articles-batch27.ts",
+    "blog-articles-batch28.ts",
+    "blog-articles-batch29.ts",
+    "blog-articles-batch30.ts",
+    "blog-articles-batch31.ts",
   ];
   const blogEntries = {};
   for (const filename of blogFiles) {
@@ -108,7 +117,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       heroImage: cityHeroFor(city.slug),
       heroAlt: `Solar contract help for homeowners in ${cityLabel}`,
       faq: cityFaqFor(city.slug, guide),
-      citations: guide?.sources.map(source => source.url),
+      citations: guide ? priorityCityCitations(guide) : undefined,
       cityData: { state: city.state, stateCode: city.stateCode, stateLaw: city.stateLaw, population: city.population, solarActivity: city.solarActivity, companies: city.companies },
     };
   }
@@ -188,7 +197,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     // The templates are free starting points; done-for-you letters are attorney-
     // prepared inside the paid service. Title and description now say that, so the
     // served snippet no longer promises a letter Solar Freedom does not send.
-    { path: "/free-cancellation-letter", title: "Solar Cancellation Letter Templates & Options | Solar Freedom", desc: "Free cancellation letter templates for cooling-off, pre-installation, and post-installation situations. See how done-for-you letters work." },
+    { path: "/free-cancellation-letter", title: "Solar Cancellation Letter Templates & Options | Solar Freedom", desc: "Cancellation letter templates for cooling-off, pre-installation, and post-installation situations. See how done-for-you letters work." },
     { path: "/calculator", title: "Solar Contract Cancellation Calculator | Solar Freedom", desc: "Estimate remaining payments, escalator growth, and buyout questions on a solar lease, PPA, or loan. Results are informational, not a quote or legal advice." },
     { path: "/compare", title: "Compare Solar Company Contract Issues | Solar Freedom", desc: "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review." },
   ];

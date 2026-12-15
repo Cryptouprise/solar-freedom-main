@@ -8,7 +8,7 @@
     "description": "Solar contract help in Phoenix, AZ. Review lease, loan or PPA terms, gather records, and explore fact-specific options. No guaranteed outcome.",
     "question": "Can I cancel a solar contract in Phoenix?",
     "answer": "Possibly, but cancellation is not automatic. For Phoenix homeowners, the answer depends on the signed agreement, sale circumstances, installation status and applicable law. A loan, lease and power purchase agreement can have different obligations. Review notice, early-termination and transfer terms and preserve written communications. Do not assume that a dispute with the installer ends a separate financing agreement.",
-    "localNote": "Arizona's Department of Insurance and Financial Institutions directs consumers reporting unfair business practices to the Attorney General Consumer Protection Office. Use the official directory to find the current route. Reporting a concern does not itself cancel your agreement or establish a right to stop payments.",
+    "localNote": "Arizona's Department of Insurance and Financial Institutions directs consumers reporting unfair business practices to the Attorney General Consumer Protection Office. Use the official directory to find the current route. Reporting a concern does not itself cancel your agreement or establish a right to withhold payments.",
     "faq": [
       {
         "q": "Can I cancel a solar contract in Phoenix?",
@@ -72,7 +72,53 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "Phoenix: Arizona's cancellation rule, ROC licenses, and APS or SRP",
+    "localQuestions": [
+      {
+        "q": "What does Arizona law say about cancelling a solar sale made at my Phoenix home?",
+        "a": "For home solicitation sales, A.R.S. § 44-5004 requires a notice telling the buyer they may cancel without penalty or obligation within three business days from the transaction date. The notice says to cancel by mailing or delivering a signed and dated copy of the cancellation notice or any other written notice. Keep proof of how and when you sent it.",
+        "sources": [
+          {
+            "label": "Arizona Revised Statutes § 44-5004 — Buyer's right to cancel",
+            "url": "https://www.azleg.gov/ars/44/05004.htm"
+          }
+        ]
+      },
+      {
+        "q": "Does a Phoenix solar installer need an Arizona contractor license?",
+        "a": "Yes. A.R.S. § 32-1170.01 makes it unlawful for a contractor to install, alter or repair a solar device without qualifying as a solar contractor under that article. Look up the company on the Arizona Registrar of Contractors contractor search and compare the license number and business name with your contract. SRP's own preferred-installer rules also require a current ROC solar contractor's license.",
+        "sources": [
+          {
+            "label": "Arizona Revised Statutes § 32-1170.01 — Solar contractors",
+            "url": "https://www.azleg.gov/ars/32/01170-01.htm"
+          },
+          {
+            "label": "Arizona Registrar of Contractors — Contractor search",
+            "url": "https://azroc.my.site.com/AZRoc/s/contractor-search"
+          },
+          {
+            "label": "SRP — Solar interconnection process for contractors",
+            "url": "https://srpnet.com/environment/solar/home/electriccontractor.aspx"
+          }
+        ]
+      },
+      {
+        "q": "Is my Phoenix home on APS or SRP, and how does each approve rooftop solar?",
+        "a": "Check the utility on your bill. APS lists the solar company submitting an application, APS review and approval for installation, then a city or county site inspection, APS meter installation and APS issuing permission to operate. SRP requires the contractor to submit a complete application before installation; after install, the local permitting authority sends clearance, SRP schedules final inspection and commissioning, and SRP sends a permission-to-operate letter to the installer.",
+        "sources": [
+          {
+            "label": "APS — Distributed generation (rooftop solar) process",
+            "url": "https://www.aps.com/DG"
+          },
+          {
+            "label": "SRP — Solar interconnection process for contractors",
+            "url": "https://srpnet.com/environment/solar/home/electriccontractor.aspx"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/las-vegas-nv": {
     "slug": "las-vegas-nv",
@@ -307,7 +353,49 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "Denver: the federal cooling-off rule, permits and Xcel's PTO",
+    "localQuestions": [
+      {
+        "q": "Which cooling-off rule covers a solar contract signed at my Denver home?",
+        "a": "The FTC Cooling-Off Rule (16 CFR Part 429) covers door-to-door sales of $25 or more made at the buyer's residence. The seller must give a written statement that you may cancel before midnight of the third business day after the transaction, plus two copies of a notice-of-cancellation form showing the seller's address and the deadline. Check whether your paperwork included those forms.",
+        "sources": [
+          {
+            "label": "16 CFR Part 429 — FTC Cooling-Off Rule (eCFR)",
+            "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429"
+          }
+        ]
+      },
+      {
+        "q": "What permit and license should a Denver solar job have had?",
+        "a": "Denver says all solar systems require an electrical permit, and licensed electricians can apply for a quick permit through SolarAPP+ after registering for an account. Ask the installer for the permit number, and look up the electrician's Colorado license in the Division of Professions and Occupations License Lookup, choosing Electrical. Save both results with your contract.",
+        "sources": [
+          {
+            "label": "City and County of Denver — Solar Permits for Photovoltaic and Hot Water Panels",
+            "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Plan-Review-Permits-and-Inspections/Single-Family-and-Duplex-Projects/Solar-Permits"
+          },
+          {
+            "label": "Colorado Division of Professions and Occupations — License Lookup",
+            "url": "https://apps2.colorado.gov/dora/licensing/Lookup/LicenseLookup.aspx"
+          }
+        ]
+      },
+      {
+        "q": "How does Xcel Energy grant permission to operate in Colorado?",
+        "a": "Xcel's Colorado portal guide (2022) says the final electrical inspection is uploaded to the application portal, Xcel then requests solar meters, and meter installation can take up to 20 business days. A meter technician leaves a door hanger giving permission to operate, followed by an automated email. Xcel's FAQ says it does not authorize turning the system on before the net meter is installed.",
+        "sources": [
+          {
+            "label": "Xcel Energy (Colorado) — DER Interconnection Portal Process Guide (2022, PDF)",
+            "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Working%20With%20Us/Renewable%20Developers/CO_DER%20Interconnection%20Portal_Process%20Guide_2022-05.pdf"
+          },
+          {
+            "label": "Xcel Energy — Colorado Solar*Rewards new customer FAQ (PDF)",
+            "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Programs%20and%20Rebates/Residential/CO-SR-New-Customer-FAQ.pdf"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/houston-tx": {
     "slug": "houston-tx",
@@ -382,7 +470,49 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "Three Houston questions, answered from Texas law and CenterPoint",
+    "localQuestions": [
+      {
+        "q": "I signed a Houston solar agreement after Sept. 1, 2025. How many days did I have to cancel?",
+        "a": "Texas Occupations Code § 1806.156 lets a buyer or lessee cancel a residential solar agreement without penalty by written notice on or before the fifth business day after signing. TDLR says this has applied since September 1, 2025. The agreement itself must print the last calendar date of that period and the mailing or email address for the notice, so check the first pages of your copy for both.",
+        "sources": [
+          {
+            "label": "Texas Occupations Code ch. 1806 — Residential Solar Retailer Regulatory Act",
+            "url": "https://tcss.legis.texas.gov/Docs/OC/htm/OC.1806.htm"
+          },
+          {
+            "label": "TDLR — Residential Solar Retailers: What's in Effect When",
+            "url": "https://www.tdlr.texas.gov/residential-solar-retailers/effect.htm"
+          }
+        ]
+      },
+      {
+        "q": "How do I check the electrician named on my Houston solar contract?",
+        "a": "Under § 1806.155 the agreement must say the installation will be performed by an electrical contractor and must conspicuously state that contractor's name and license number. Copy that number from your contract and enter it in TDLR's License Search to confirm the license exists and is current. If no number appears, note that as a question for the seller in writing.",
+        "sources": [
+          {
+            "label": "Texas Occupations Code ch. 1806 — Residential Solar Retailer Regulatory Act",
+            "url": "https://tcss.legis.texas.gov/Docs/OC/htm/OC.1806.htm"
+          },
+          {
+            "label": "TDLR — License Search",
+            "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+          }
+        ]
+      },
+      {
+        "q": "What does CenterPoint do before my Houston system can export power?",
+        "a": "CenterPoint lists three stages: customer inquiry and application, CenterPoint design and review, then permission to operate (PTO). CenterPoint approves the interconnection agreement and PTO and reprograms its meter to measure power sent to the grid. Buyback credits are a separate question: CenterPoint says your retail electric provider supplies billing information on any buyback program, so ask your provider, not the installer.",
+        "sources": [
+          {
+            "label": "CenterPoint Energy — Solar energy (interconnection and permission to operate)",
+            "url": "https://www.centerpointenergy.com/en-us/our-services/electric-utility/technology/solar-energy"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/los-angeles-ca": {
     "slug": "los-angeles-ca",
@@ -462,7 +592,53 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "Los Angeles: cancellation days, CSLB licenses and LADWP's permission to operate",
+    "localQuestions": [
+      {
+        "q": "I signed for solar at home in Los Angeles. How long did I have to cancel?",
+        "a": "California generally allows three business days to cancel a home solicitation contract, and CSLB says seniors aged 65 and older get five days on contracts from 2021 onward. Every solar contract must also carry CSLB's solar disclosure document on its front or cover page in boldface 16-point type, including the total cost and payments and your applicable cancellation right. Compare that page with the date you signed.",
+        "sources": [
+          {
+            "label": "CSLB — Solar Smart consumer guide",
+            "url": "https://www.cslb.ca.gov/consumers/solar_smart/"
+          },
+          {
+            "label": "CSLB — Home Improvement Contracts: Warnings and Exceptions (five-day right for 65+)",
+            "url": "https://www.cslb.ca.gov/Consumers/Hire_a_Contractor/Home_Improvement_Contracts/Warnings_And_Exceptions.aspx"
+          },
+          {
+            "label": "CSLB — Solar Energy System Disclosure Requirements",
+            "url": "https://www.cslb.ca.gov/Consumers/Solar_Requirements.aspx"
+          }
+        ]
+      },
+      {
+        "q": "Which CSLB license should a Los Angeles solar installer hold?",
+        "a": "CSLB lists three classifications that can install solar: C-46 Solar, C-10 Electrical, and B General Building within the limits of the code. Solar sales representatives generally must be registered with CSLB as Home Improvement Salespersons. Enter the license number from your contract in CSLB's Check a License tool, and look up the salesperson's HIS registration too.",
+        "sources": [
+          {
+            "label": "CSLB — Solar Smart consumer guide",
+            "url": "https://www.cslb.ca.gov/consumers/solar_smart/"
+          },
+          {
+            "label": "CSLB — Check a License or HIS Registration",
+            "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+          }
+        ]
+      },
+      {
+        "q": "How does LADWP approve a rooftop system before it can operate?",
+        "a": "Under LADWP's Guide to Electric Service, the net-meter application starts at ladwp.com/NEM. For a typical Fast Track system under 10 kW with no panel upgrade or battery, the contractor gets approval from the Los Angeles Department of Building and Safety, an LADWP crew installs the net meter, and LADWP then emails permission to operate. Larger systems, panel upgrades and batteries add a site visit by an LADWP representative.",
+        "sources": [
+          {
+            "label": "LADWP — Guide to Electric Service (March 2024, PDF)",
+            "url": "https://www.ladwp.com/sites/default/files/2024-03/Guide%20to%20Electric%20Service%203.12.24.pdf"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/dallas-tx": {
     "slug": "dallas-tx",
@@ -537,7 +713,57 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "Dallas: the cancellation clock, the TDLR check and the Oncor steps",
+    "localQuestions": [
+      {
+        "q": "Texas has a 3-day and a 5-day cancellation rule. Which one applies to a Dallas solar deal?",
+        "a": "Possibly both, depending on the facts. Business & Commerce Code ch. 601 gives three business days for many home-solicitation sales. Occupations Code § 1806.156 separately gives five business days to cancel a residential solar sale or lease signed from September 1, 2025. Under § 1806.155, if the seller's affiliated or referred lender financed it, the agreement must require that lender to cancel the accompanying loan when you cancel under § 1806.156.",
+        "sources": [
+          {
+            "label": "Texas Business & Commerce Code ch. 601 — Home Solicitation Transactions",
+            "url": "https://tcss.legis.texas.gov/Docs/BC/htm/BC.601.htm"
+          },
+          {
+            "label": "Texas Occupations Code ch. 1806 — Residential Solar Retailer Regulatory Act",
+            "url": "https://tcss.legis.texas.gov/Docs/OC/htm/OC.1806.htm"
+          },
+          {
+            "label": "TDLR — Residential Solar Retailers: What's in Effect When",
+            "url": "https://www.tdlr.texas.gov/residential-solar-retailers/effect.htm"
+          }
+        ]
+      },
+      {
+        "q": "Does the person who sold me solar in Dallas have to be registered with the state?",
+        "a": "Since September 1, 2026, TDLR says residential solar retailers and solar salespersons must be registered with TDLR under Occupations Code ch. 1806. Electrical contractors who employ their own salespeople are exempt from that registration, but their agreements must still meet the contract and cancellation sections. Use TDLR's License Search to look up the retailer, the salesperson and the electrical contractor by name or number.",
+        "sources": [
+          {
+            "label": "TDLR — Residential Solar Retailers: What's in Effect When",
+            "url": "https://www.tdlr.texas.gov/residential-solar-retailers/effect.htm"
+          },
+          {
+            "label": "Texas Occupations Code ch. 1806 — Residential Solar Retailer Regulatory Act",
+            "url": "https://tcss.legis.texas.gov/Docs/OC/htm/OC.1806.htm"
+          },
+          {
+            "label": "TDLR — License Search",
+            "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+          }
+        ]
+      },
+      {
+        "q": "My Dallas panels are installed. What is Oncor's part before they can run?",
+        "a": "Oncor says the process starts with an application, which Oncor reviews before the parties sign an interconnection agreement. Oncor then programs your meter to measure surplus power, and its installer portal tracks the job through final permission to operate. Oncor also says customers negotiate any surplus-energy agreement with the retail electric provider of their choice, so a buyback rate is not set by Oncor.",
+        "sources": [
+          {
+            "label": "Oncor — Distributed generation information for installers",
+            "url": "https://www.oncor.com/us/en/home/smart-energy/renewables-solar-and-more/for-installers.html"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/north-las-vegas-nv": {
     "slug": "north-las-vegas-nv",
@@ -867,12 +1093,12 @@
     "title": "Cancel a Solar Contract in Shreveport, LA | Solar Freedom",
     "description": "Solar contract help in Shreveport, LA. Review lease, loan or PPA terms, gather records, and explore fact-specific options. No guaranteed outcome.",
     "question": "Can I cancel a solar contract in Shreveport?",
-    "answer": "Possibly, but there is no one-size-fits-all answer. It depends on your agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable law. Review cancellation, financing, and dispute terms, then contact the company in writing and keep records. Do not stop payments without understanding your contract and obligations.",
+    "answer": "Possibly, but there is no one-size-fits-all answer. It depends on your agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable law. Review cancellation, financing, and dispute terms, then contact the company in writing and keep records. Keep payments current until you understand your contract and obligations.",
     "localNote": "Louisiana’s Attorney General accepts consumer disputes about unfair or deceptive business practices. You can submit its online form or supporting documents; the office may refer the matter or seek the company’s response. A complaint is not the same as contract cancellation, and the office is not your attorney or legal advisor.",
     "faq": [
       {
         "q": "Can I cancel a solar contract in Shreveport?",
-        "a": "Possibly, but there is no one-size-fits-all answer. It depends on your agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable law. Review cancellation, financing, and dispute terms, then contact the company in writing and keep records. Do not stop payments without understanding your contract and obligations."
+        "a": "Possibly, but there is no one-size-fits-all answer. It depends on your agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable law. Review cancellation, financing, and dispute terms, then contact the company in writing and keep records. Keep payments current until you understand your contract and obligations."
       },
       {
         "a": "Gather the signed contract, financing or payment paperwork, proposals, messages, receipts, and installation records. Write a dated summary of what happened and submit relevant copies with a Louisiana Attorney General consumer-dispute form.",
@@ -1097,7 +1323,53 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "Cincinnati: Ohio's cancellation notice, city registration and PUCO's interconnection rule",
+    "localQuestions": [
+      {
+        "q": "What if the Cincinnati seller never told me about my right to cancel?",
+        "a": "Ohio's Home Solicitation Sales Act (R.C. 1345.23) gives three business days to cancel, requires a written notice in the agreement and a separate notice-of-cancellation form, and makes it an unfair practice not to tell the buyer orally of the right at signing. Until the seller complies with those notice requirements, the statute says the buyer may cancel. R.C. 1345.22 also requires the notice on any note signed in the sale.",
+        "sources": [
+          {
+            "label": "Ohio Revised Code § 1345.23 — Home solicitation sale agreement and right to cancel",
+            "url": "https://codes.ohio.gov/ohio-revised-code/section-1345.23"
+          },
+          {
+            "label": "Ohio Revised Code § 1345.22 — Notice on notes and evidence of indebtedness",
+            "url": "https://codes.ohio.gov/ohio-revised-code/section-1345.22"
+          }
+        ]
+      },
+      {
+        "q": "How do I check whether my Cincinnati solar contractor was allowed to work here?",
+        "a": "The City of Cincinnati requires all contractors working within city limits to keep a current contractor registration, renewed every year, under Municipal Code Chapter 1106. Start from the city's Contractor Registration page to confirm the installer's registration. Electrical contractor licensing in Ohio sits with the Ohio Construction Industry Licensing Board's electrical section under R.C. 4740.02, so ask the installer for that license number too.",
+        "sources": [
+          {
+            "label": "City of Cincinnati — Contractor Registration",
+            "url": "https://www.cincinnati-oh.gov/buildings/building-permit-forms-applications/contractor-registration/"
+          },
+          {
+            "label": "Ohio Revised Code § 4740.02 — Construction industry licensing board sections",
+            "url": "https://codes.ohio.gov/ohio-revised-code/section-4740.02"
+          }
+        ]
+      },
+      {
+        "q": "How long can the utility take to review a small Cincinnati rooftop system?",
+        "a": "PUCO's rule 4901:1-22-06 sets a Level 1 review for certified inverter-based systems exporting 25 kW or less. The utility must review within 21 calendar days after telling the applicant the short-form application is complete, and must send a standard interconnection agreement within 10 calendar days of approval. Under rule 4901:1-10-28, each Ohio electric utility must also offer a standard net metering tariff.",
+        "sources": [
+          {
+            "label": "Ohio Adm. Code 4901:1-22-06 — Level 1 interconnection review (PUCO)",
+            "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-22-06"
+          },
+          {
+            "label": "Ohio Adm. Code 4901:1-10-28 — Net metering (PUCO)",
+            "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-10-28"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/miami-fl": {
     "slug": "miami-fl",
@@ -1257,7 +1529,57 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestionsHeading": "San Diego: senior cancellation rights, license checks and SDG&E's PTO",
+    "localQuestions": [
+      {
+        "q": "Is the cancellation window longer for San Diego homeowners 65 or older?",
+        "a": "Yes, under California law as CSLB describes it: since 2021, seniors 65 and older have five days to cancel home solicitation and home improvement contracts, against the general three business days. CSLB publishes separate solar disclosure documents for contracts with a 3-day and a 5-day right, so the cover page of your solar contract should show which one the seller used.",
+        "sources": [
+          {
+            "label": "CSLB — Home Improvement Contracts: Warnings and Exceptions (five-day right for 65+)",
+            "url": "https://www.cslb.ca.gov/Consumers/Hire_a_Contractor/Home_Improvement_Contracts/Warnings_And_Exceptions.aspx"
+          },
+          {
+            "label": "CSLB — Solar Smart consumer guide",
+            "url": "https://www.cslb.ca.gov/consumers/solar_smart/"
+          },
+          {
+            "label": "CSLB — Solar Energy System Disclosure Requirements",
+            "url": "https://www.cslb.ca.gov/Consumers/Solar_Requirements.aspx"
+          }
+        ]
+      },
+      {
+        "q": "How do I verify the San Diego company and salesperson on my solar contract?",
+        "a": "Use CSLB's Check a License tool. A solar installer should hold a C-46 Solar, C-10 Electrical or qualifying B General Building license, and CSLB says solar sales representatives generally must be registered as Home Improvement Salespersons. Check both the company license on the contract and the salesperson's HIS registration, and save a dated screenshot of each result.",
+        "sources": [
+          {
+            "label": "CSLB — Solar Smart consumer guide",
+            "url": "https://www.cslb.ca.gov/consumers/solar_smart/"
+          },
+          {
+            "label": "CSLB — Check a License or HIS Registration",
+            "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+          }
+        ]
+      },
+      {
+        "q": "What is SDG&E's Permission to Operate, and which billing plan did I get?",
+        "a": "SDG&E says your system must be installed, permitted and approved for interconnection, and that its authorization is called Permission to Operate, or PTO. The CPUC says the Net Billing Tariff applies to customers who submit an interconnection application on or after April 15, 2023. That date, not the date you signed, decides the tariff, so ask your installer for the application submission date in writing.",
+        "sources": [
+          {
+            "label": "SDG&E — Getting started with solar",
+            "url": "https://www.sdge.com/residential/solar/getting-started-with-solar"
+          },
+          {
+            "label": "CPUC — Net Billing Tariff",
+            "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/demand-side-management/customer-generation/nem-revisit/net-billing-tariff"
+          }
+        ]
+      }
+    ],
+    "localQuestionsCheckedOn": "2026-12-15"
   },
   "/cancel-solar-contract/west-valley-city-ut": {
     "slug": "west-valley-city-ut",
@@ -1267,12 +1589,12 @@
     "title": "West Valley City, UT Solar Contract Help | Solar Freedom",
     "description": "Solar contract help in West Valley City, UT. Review lease, loan or PPA terms, gather records, and explore fact-specific options. No guaranteed outcome.",
     "question": "Can I cancel a solar contract in West Valley City, Utah?",
-    "answer": "Possibly, but there is no single answer for every West Valley City contract. It depends on the agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable Utah law. Review the contract’s cancellation, notice, financing, and dispute terms, then ask the solar company in writing what options apply. Do not assume cancellation is available or stop payments without a clear contractual or legal basis.",
+    "answer": "Possibly, but there is no single answer for every West Valley City contract. It depends on the agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable Utah law. Review the contract’s cancellation, notice, financing, and dispute terms, then ask the solar company in writing what options apply. Do not assume cancellation is available or pause payments without a clear contractual or legal basis.",
     "localNote": "Utah’s Division of Consumer Protection accepts complaints about purchases and services, including situations where a business will not allow a consumer to cancel a contract. You can submit a complaint with company and transaction details. A complaint may prompt review or investigation; it is not the same as cancellation and is not legal representation.",
     "faq": [
       {
         "q": "Can I cancel a solar contract in West Valley City, Utah?",
-        "a": "Possibly, but there is no single answer for every West Valley City contract. It depends on the agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable Utah law. Review the contract’s cancellation, notice, financing, and dispute terms, then ask the solar company in writing what options apply. Do not assume cancellation is available or stop payments without a clear contractual or legal basis."
+        "a": "Possibly, but there is no single answer for every West Valley City contract. It depends on the agreement, how and where it was signed or sold, whether installation has begun or finished, and applicable Utah law. Review the contract’s cancellation, notice, financing, and dispute terms, then ask the solar company in writing what options apply. Do not assume cancellation is available or pause payments without a clear contractual or legal basis."
       },
       {
         "a": "Gather the signed agreement, financing or lease papers, sales materials, installation records, invoices, and written communications. Keep dates and a concise timeline, and ask for the company’s response in writing.",

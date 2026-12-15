@@ -106,11 +106,19 @@ describe('pages with measured demand name the words carrying it', () => {
     const html = fs.readFileSync(f, 'utf8');
     for (const slug of [
       'blog/how-to-get-out-of-solar-lease-2026',
-      'blog/how-to-get-out-of-solar-lease-2026-complete-guide',
     ]) {
       if (!fs.existsSync(path.join(PUB, slug, 'index.html'))) continue;
       expect(isIndexable(slug)).toBe(false); // still noindex
       expect(html).not.toContain(`/${slug}`);
+    }
+    // 15 Dec 2026: Chase approved unhiding the rewritten complete lease guide.
+    // It is indexable now, but the California state page still does not link it.
+    {
+      const slug = 'blog/how-to-get-out-of-solar-lease-2026-complete-guide';
+      if (fs.existsSync(path.join(PUB, slug, 'index.html'))) {
+        expect(isIndexable(slug)).toBe(true);
+        expect(html).not.toContain(`/${slug}`);
+      }
     }
   });
 });

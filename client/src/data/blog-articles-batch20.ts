@@ -38,7 +38,7 @@ export const batch20BlogPosts: BlogPost[] = [
     heroAlt: 'Rooftop solar array above a suburban Nevada neighbourhood at sunset',
     ctaText: 'Was Your Savings Projection Built on the Wrong Tier?',
     ctaSubtext: 'A no-obligation review compares what your proposal assumed about net metering against the tier you were actually assigned.',
-    relatedSlugs: ['nv-energy-demand-charge-solar-savings-2027', 'cancel-solar-contract-las-vegas-nv', 'solar-payments-too-high-help', 'nevada-solar-complaint-timeline-and-cost'],
+    relatedSlugs: ['nv-energy-demand-charge-solar-savings-2027', 'las-vegas-solar-contract-trouble', 'solar-payment-shock-help', 'nevada-solar-complaint-timeline-and-cost'],
     faq: [
       { q: 'How is my Nevada net metering tier decided?', a: 'By when your net metering application was received, not when your system was installed. NV Energy states this directly: for NMR-405 customers the credit amount is based on their tier, which is assigned based on when their net metering application was received. That is why two homes that installed in the same month can sit in different tiers.' },
       { q: 'What are the Nevada net metering tiers and their credit rates?', a: 'NMR-405 has four tiers: Tier 1 at 95 percent of the consumption charge, Tier 2 at 88 percent, Tier 3 at 81 percent, and Tier 4 at 75 percent. Each tier closed to new customers once 80 megawatts of solar capacity had been applied for, with Tier 4 remaining open for all future net metering customers.' },
@@ -87,7 +87,7 @@ export const batch20BlogPosts: BlogPost[] = [
       { type: 'p', content: 'A savings projection is arithmetic. It takes your usage, the system\'s expected production, and the credit rate you will receive for exported power, and it produces a number. If the credit rate used was 95 percent and the system was actually placed in Tier 4 at 75 percent, the projection was wrong before a single panel was installed.' },
       { type: 'p', content: 'That is not a complaint about the weather or about rates changing. It is a checkable discrepancy between a document you were given and a rate class you were assigned, and both are things you can obtain.' },
       { type: 'p', content: 'Nevada also requires that any agreement referencing utility electricity prices carry a 12-point disclaimer stating that rates may go up or down and that savings may vary, and it prohibits a financier from advertising a false or misleading statement about a utility\'s rate. So the question is not simply whether the projection turned out to be optimistic. It is whether the numbers used to build it were the ones that actually applied.' },
-      { type: 'warning', content: 'Do not stop making payments while you check any of this. A dispute does not pause your obligation, and default creates collection and credit consequences that are worse than the problem you are trying to solve. Gather the documents and get qualified advice first.' },
+      { type: 'warning', content: 'Keep making payments while you check any of this. A dispute does not pause your obligation, and default creates collection and credit consequences that are worse than the problem you are trying to solve. Gather the documents and get qualified advice first.' },
       { type: 'h2', content: 'How to find your tier, in order' },
       { type: 'list', items: [
         'Find the net metering application receipt date — PowerClerk records, interconnection paperwork, or the utility directly. This is the date that decides your tier.',

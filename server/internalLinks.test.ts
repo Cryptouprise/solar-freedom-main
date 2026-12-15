@@ -292,6 +292,8 @@ const KNOWN_TOKEN_OVERLAPS: Record<string, string> = {
     "orlando-solar-regret is city-specific and solar-contract-regret-what-to-do is general; different intents",
   fraud:
     "solar-fraud-report-to-attorney-general is an action page and solar-fraud-warning-signs is a detection page; different intents",
+  complete:
+    "complete-solaria-complaints is a company page; how-to-get-out-of-solar-lease-2026-complete-guide (made indexable 15 Dec 2026, approved by Chase) is a lease-exit guide; different intents",
 };
 
 const SHARED_TOKEN_EXCLUSIONS = new Set([
