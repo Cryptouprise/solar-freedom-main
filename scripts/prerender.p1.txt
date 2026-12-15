@@ -31,6 +31,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { renderPriorityCityBody } from "../shared/priority-city-render.mjs";
+import { resolveSchemaEntities } from "../shared/schema-entities.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -38,6 +39,11 @@ const DIST = path.resolve(ROOT, "dist", "public");
 const BASE_URL = "https://breakyoursolarcontract.com";
 const indexEligibility = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/index-eligibility.json"), "utf-8")
+);
+// about/mentions entities for company pages and articles (plan §G). Gated on
+// visible text and excluded on the frozen/measured pages; see the JSON comment.
+const schemaEntities = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/schema-entities.json"), "utf-8")
 );
 const pageMetaKeywords = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/page-meta-keywords.json"), "utf-8")

@@ -1,0 +1,172 @@
+{
+  "_comment": "Single source of truth for schema.org about/mentions entities on company pages and blog articles (40-hour plan §G, Dec 15 2026). Read by shared/schema-entities.mjs, which is used by the pre-render shell (scripts/prerender.assembled.mjs), the hydrated client (client/src/pages/BlogPost.tsx) and the DB-post server renderer (server/seo-meta.ts). Rules: (1) an entity is emitted ONLY if one of its aliases appears in the page's own visible text, so the markup never describes something the reader cannot see; (2) sameAs lists only Wikipedia or official URLs verified to exist (link-checked Dec 15 2026; ftc.gov returns 404 to scripted clients but is the official site; CSLB has no Wikipedia article, so it has url only), and is omitted when none is known; (3) paths matching excludedPathPattern get no entities at all, which keeps the frozen GoodLeap page (until Dec 24) and the measured Blue Raven, ADT and Tesla pages (until Dec 26) byte-identical for measurement. Adding an entity: add it under entities, give it aliases that only match that entity, and add a slug rule if it should be a page's primary 'about' topic.",
+  "excludedPathPattern": "goodleap|blue-raven|(^|[/-])adt-|tesla|solarcity",
+  "maxMentions": 6,
+  "entities": {
+    "ftc": {
+      "@type": "GovernmentOrganization",
+      "name": "Federal Trade Commission",
+      "url": "https://www.ftc.gov/",
+      "sameAs": ["https://en.wikipedia.org/wiki/Federal_Trade_Commission"],
+      "aliases": ["Federal Trade Commission", "FTC"]
+    },
+    "cfpb": {
+      "@type": "GovernmentOrganization",
+      "name": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/",
+      "sameAs": ["https://en.wikipedia.org/wiki/Consumer_Financial_Protection_Bureau"],
+      "aliases": ["Consumer Financial Protection Bureau", "CFPB"]
+    },
+    "cslb": {
+      "@type": "GovernmentOrganization",
+      "name": "Contractors State License Board",
+      "url": "https://www.cslb.ca.gov/",
+      "aliases": ["Contractors State License Board", "CSLB"]
+    },
+    "cooling-off-rule": {
+      "@type": "Legislation",
+      "name": "FTC Cooling-Off Rule (16 CFR Part 429)",
+      "legislationIdentifier": "16 CFR Part 429",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429",
+      "aliases": ["Cooling-Off Rule", "Cooling Off Rule", "16 CFR Part 429", "16 CFR 429"]
+    },
+    "tila": {
+      "@type": "Legislation",
+      "name": "Truth in Lending Act",
+      "legislationIdentifier": "15 U.S.C. 1601 et seq.",
+      "url": "https://www.law.cornell.edu/uscode/text/15/chapter-41/subchapter-I",
+      "sameAs": ["https://en.wikipedia.org/wiki/Truth_in_Lending_Act"],
+      "aliases": ["Truth in Lending Act", "Truth-in-Lending Act", "TILA"]
+    },
+    "regulation-z": {
+      "@type": "Legislation",
+      "name": "Regulation Z (12 CFR Part 1026)",
+      "legislationIdentifier": "12 CFR Part 1026",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+      "aliases": ["Regulation Z", "12 CFR 1026", "12 CFR Part 1026", "Reg Z"]
+    },
+    "fcra": {
+      "@type": "Legislation",
+      "name": "Fair Credit Reporting Act",
+      "legislationIdentifier": "15 U.S.C. 1681 et seq.",
+      "url": "https://www.law.cornell.edu/uscode/text/15/chapter-41/subchapter-III",
+      "sameAs": ["https://en.wikipedia.org/wiki/Fair_Credit_Reporting_Act"],
+      "aliases": ["Fair Credit Reporting Act", "FCRA"]
+    },
+    "esign": {
+      "@type": "Legislation",
+      "name": "Electronic Signatures in Global and National Commerce Act (E-SIGN Act)",
+      "legislationIdentifier": "15 U.S.C. 7001",
+      "url": "https://www.law.cornell.edu/uscode/text/15/7001",
+      "sameAs": ["https://en.wikipedia.org/wiki/Electronic_Signatures_in_Global_and_National_Commerce_Act"],
+      "aliases": ["E-SIGN Act", "E-Sign Act", "ESIGN Act", "15 U.S.C. 7001"]
+    },
+    "ucc": {
+      "@type": "Legislation",
+      "name": "Uniform Commercial Code",
+      "sameAs": ["https://en.wikipedia.org/wiki/Uniform_Commercial_Code"],
+      "aliases": ["Uniform Commercial Code", "UCC-1", "UCC 1", "UCC"]
+    },
+    "bankruptcy-code": {
+      "@type": "Legislation",
+      "name": "United States Bankruptcy Code (Title 11, U.S. Code)",
+      "legislationIdentifier": "11 U.S.C.",
+      "url": "https://www.law.cornell.edu/uscode/text/11",
+      "sameAs": ["https://en.wikipedia.org/wiki/Title_11_of_the_United_States_Code"],
+      "aliases": ["Bankruptcy Code", "Chapter 11", "Chapter 7", "Chapter 13", "11 U.S.C."]
+    },
+    "sunrun": {
+      "@type": "Organization",
+      "name": "Sunrun",
+      "url": "https://www.sunrun.com/",
+      "sameAs": ["https://en.wikipedia.org/wiki/Sunrun"],
+      "aliases": ["Sunrun"]
+    },
+    "sunpower": {
+      "@type": "Organization",
+      "name": "SunPower",
+      "sameAs": ["https://en.wikipedia.org/wiki/SunPower"],
+      "aliases": ["SunPower"]
+    },
+    "vivint-solar": {
+      "@type": "Organization",
+      "name": "Vivint Solar",
+      "sameAs": ["https://en.wikipedia.org/wiki/Vivint_Solar"],
+      "aliases": ["Vivint Solar", "Vivint"]
+    },
+    "nrg": {
+      "@type": "Organization",
+      "name": "NRG Energy",
+      "url": "https://www.nrg.com/",
+      "sameAs": ["https://en.wikipedia.org/wiki/NRG_Energy"],
+      "aliases": ["NRG Energy", "NRG"]
+    },
+    "sungevity": {
+      "@type": "Organization",
+      "name": "Sungevity",
+      "sameAs": ["https://en.wikipedia.org/wiki/Sungevity"],
+      "aliases": ["Sungevity"]
+    },
+    "nv-energy": {
+      "@type": "Organization",
+      "name": "NV Energy",
+      "url": "https://www.nvenergy.com/",
+      "sameAs": ["https://en.wikipedia.org/wiki/NV_Energy"],
+      "aliases": ["NV Energy"]
+    },
+    "sunnova": { "@type": "Organization", "name": "Sunnova", "aliases": ["Sunnova"] },
+    "pink-energy": { "@type": "Organization", "name": "Pink Energy", "aliases": ["Pink Energy"] },
+    "freedom-forever": { "@type": "Organization", "name": "Freedom Forever", "aliases": ["Freedom Forever"] },
+    "momentum-solar": { "@type": "Organization", "name": "Momentum Solar", "aliases": ["Momentum Solar"] },
+    "titan-solar": { "@type": "Organization", "name": "Titan Solar Power", "aliases": ["Titan Solar"] },
+    "palmetto-solar": { "@type": "Organization", "name": "Palmetto", "aliases": ["Palmetto"] },
+    "everbright-solar": { "@type": "Organization", "name": "EverBright", "aliases": ["EverBright", "Everbright"] },
+    "mosaic-solar": { "@type": "Organization", "name": "Mosaic", "aliases": ["Mosaic"] },
+    "sunlight-financial": { "@type": "Organization", "name": "Sunlight Financial", "aliases": ["Sunlight Financial"] },
+    "dividend-finance": { "@type": "Organization", "name": "Dividend Finance", "aliases": ["Dividend Finance"] },
+    "loanpal": { "@type": "Organization", "name": "LoanPal", "aliases": ["LoanPal", "Loanpal"] },
+    "greensky": { "@type": "Organization", "name": "GreenSky", "aliases": ["GreenSky", "Green Sky"] },
+    "service-finance": { "@type": "Organization", "name": "Service Finance Company", "aliases": ["Service Finance"] },
+    "ion-solar": { "@type": "Organization", "name": "ION Solar", "aliases": ["ION Solar"] },
+    "lumio": { "@type": "Organization", "name": "Lumio", "aliases": ["Lumio"] },
+    "trinity-solar": { "@type": "Organization", "name": "Trinity Solar", "aliases": ["Trinity Solar"] },
+    "verengo": { "@type": "Organization", "name": "Verengo Solar", "aliases": ["Verengo"] },
+    "complete-solaria": { "@type": "Organization", "name": "Complete Solaria", "aliases": ["Complete Solaria"] },
+    "solar-negotiators": { "@type": "Organization", "name": "Solar Negotiators", "aliases": ["Solar Negotiators"] }
+  },
+  "_rulesComment": "Each rule: if the page path matches 'match' (case-insensitive regex), the listed entities become the page's primary 'about' topics (still subject to the visible-text check). Every other non-company entity whose alias appears in the visible text becomes a 'mention', up to maxMentions. Company entities are never auto-mentioned; they appear only as an 'about' topic, so a passing comparison does not mark up a company the page is not about.",
+  "aboutRules": [
+    { "match": "sunrun", "about": ["sunrun"] },
+    { "match": "sunpower", "about": ["sunpower"] },
+    { "match": "vivint", "about": ["vivint-solar"] },
+    { "match": "nrg", "about": ["nrg"] },
+    { "match": "sungevity", "about": ["sungevity"] },
+    { "match": "sunnova", "about": ["sunnova"] },
+    { "match": "pink-energy", "about": ["pink-energy"] },
+    { "match": "freedom-forever", "about": ["freedom-forever"] },
+    { "match": "momentum-solar", "about": ["momentum-solar"] },
+    { "match": "titan-solar", "about": ["titan-solar"] },
+    { "match": "palmetto", "about": ["palmetto-solar"] },
+    { "match": "everbright", "about": ["everbright-solar"] },
+    { "match": "mosaic", "about": ["mosaic-solar"] },
+    { "match": "sunlight-financial", "about": ["sunlight-financial"] },
+    { "match": "dividend-finance", "about": ["dividend-finance"] },
+    { "match": "loanpal", "about": ["loanpal"] },
+    { "match": "green-?sky", "about": ["greensky"] },
+    { "match": "service-finance", "about": ["service-finance"] },
+    { "match": "ion-solar", "about": ["ion-solar"] },
+    { "match": "lumio", "about": ["lumio"] },
+    { "match": "trinity-solar", "about": ["trinity-solar"] },
+    { "match": "verengo", "about": ["verengo"] },
+    { "match": "solaria", "about": ["complete-solaria"] },
+    { "match": "solar-negotiators", "about": ["solar-negotiators"] },
+    { "match": "nv-energy", "about": ["nv-energy"] },
+    { "match": "cslb", "about": ["cslb"] },
+    { "match": "cfpb", "about": ["cfpb"] },
+    { "match": "cooling-off|ftc-", "about": ["cooling-off-rule"] },
+    { "match": "(^|[/-])tila([/-]|$)|truth-in-lending", "about": ["tila"] },
+    { "match": "fcra|credit-report", "about": ["fcra"] },
+    { "match": "e-?sign|tablet", "about": ["esign"] },
+    { "match": "ucc", "about": ["ucc"] }
+  ]
+}

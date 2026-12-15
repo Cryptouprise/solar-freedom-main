@@ -31,6 +31,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { renderPriorityCityBody } from "../shared/priority-city-render.mjs";
+import { resolveSchemaEntities } from "../shared/schema-entities.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -38,6 +39,11 @@ const DIST = path.resolve(ROOT, "dist", "public");
 const BASE_URL = "https://breakyoursolarcontract.com";
 const indexEligibility = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/index-eligibility.json"), "utf-8")
+);
+// about/mentions entities for company pages and articles (plan §G). Gated on
+// visible text and excluded on the frozen/measured pages; see the JSON comment.
+const schemaEntities = JSON.parse(
+  fs.readFileSync(path.resolve(ROOT, "shared/schema-entities.json"), "utf-8")
 );
 const pageMetaKeywords = JSON.parse(
   fs.readFileSync(path.resolve(ROOT, "shared/page-meta-keywords.json"), "utf-8")
@@ -1238,8 +1244,22 @@ function plainTextAnswer(value) {
   return String(value ?? "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
 }
 
+/**
+ * Entities for a blog post or company page, resolved against the same body text
+ * the shell renders, so nothing is marked up that the page does not show.
+ */
+function pageSchemaEntities(meta, urlPath, pageType) {
+  if (pageType !== "blog_post" && pageType !== "company_page") return {};
+  const visibleMeta = qualifyTrustTree(meta);
+  const body = pageType === "blog_post"
+    ? `${visibleMeta.description || ""} ${buildBlogUniqueContent(visibleMeta)}`
+    : buildCompanyUniqueContent(visibleMeta, urlPath);
+  return resolveSchemaEntities(schemaEntities, urlPath, `${stripBrand(visibleMeta.title)} ${body}`);
+}
+
 function buildSchemaBlocks(meta, urlPath, pageType) {
   const pageName = stripBrand(meta.title);
+  const entities = pageSchemaEntities(meta, urlPath, pageType);
   const organizationId = `${BASE_URL}/#organization`;
   const websiteId = `${BASE_URL}/#website`;
   const blocks = [
@@ -1258,6 +1278,8 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         publisher: { "@id": organizationId },
       },
       inLanguage: "en-US",
+      // Articles carry their entities on the Article block instead.
+      ...(pageType === "company_page" ? entities : {}),
     },
     {
       "@context": "https://schema.org",
@@ -1351,6 +1373,7 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
       citation: Array.isArray(meta.citations) && meta.citations.length ? meta.citations : undefined,
       inLanguage: "en-US",
       isAccessibleForFree: true,
+      ...entities,
     };
     if (meta.datePublished) article.datePublished = meta.datePublished;
     if (meta.dateModified) article.dateModified = meta.dateModified;
