@@ -108,7 +108,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       heroImage: cityHeroFor(city.slug),
       heroAlt: `Solar contract help for homeowners in ${cityLabel}`,
       faq: cityFaqFor(city.slug, guide),
-      citations: guide?.sources.map(source => source.url),
+      citations: guide ? priorityCityCitations(guide) : undefined,
       cityData: { state: city.state, stateCode: city.stateCode, stateLaw: city.stateLaw, population: city.population, solarActivity: city.solarActivity, companies: city.companies },
     };
   }

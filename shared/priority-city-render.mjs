@@ -34,6 +34,35 @@ export function getStateLawPath(state) {
   return slug ? `/solar-contract-laws/${slug}` : null;
 }
 
+
+/**
+ * Local questions (added 15 Dec 2026, sprint §F). Each priority guide may carry
+ * up to three city-specific questions: the state's home-solicitation cooling-off
+ * rule, the state licence board and how to look a licence up, and the local
+ * utility's interconnection / permission-to-operate process. Every answer cites
+ * the statute, agency or utility page it rests on.
+ *
+ * They are rendered inside #city-faq and appended to the FAQPage mainEntity,
+ * so the structured data always describes exactly the questions a reader can
+ * see (server/cityFaqCoverage.test.ts counts <summary> in #city-faq against
+ * FAQPage). Both the pre-render shell and the React guide read this helper.
+ */
+export function priorityCityFaqItems(data) {
+  const local = Array.isArray(data.localQuestions) ? data.localQuestions : [];
+  return [...data.faq, ...local.map(item => ({ q: item.q, a: item.a }))];
+}
+/** Every source URL the page cites, local-question sources included, de-duplicated. */
+export function priorityCityCitations(data) {
+  const urls = [...data.sources.map(source => source.url)];
+  for (const item of data.localQuestions ?? []) for (const source of item.sources ?? []) urls.push(source.url);
+  return [...new Set(urls)];
+}
+function renderLocalQuestions(data, esc) {
+  const local = Array.isArray(data.localQuestions) ? data.localQuestions : [];
+  if (local.length === 0) return '';
+  return `<div id="city-local-questions"><p><strong>${esc(data.localQuestionsHeading ?? `${data.city} questions, answered from official sources`)}</strong></p>${local.map(item=>`<details open><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p><p>Source${item.sources.length>1?'s':''}: ${item.sources.map(source=>`<a href="${esc(source.url)}" rel="noopener noreferrer">${esc(source.label)}</a>`).join('; ')}</p></details>`).join('')}</div>`;
+}
+
 export function renderPriorityCityBody(data) {
   const esc=escapeHtml;
   const stateLawPath = getStateLawPath(data.state);
@@ -45,13 +74,13 @@ export function renderPriorityCityBody(data) {
 <section><h2>What to gather before requesting help</h2><ul>${data.documents.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></section>
 ${data.reviewSteps.map(section=>`<section><h2>${esc(section.heading)}</h2><p>${esc(section.body)}</p></section>`).join('')}
 <section id="city-local-resources"><h2>${esc(data.state)} consumer resources</h2><p>${esc(data.localNote)}</p><p>Sources checked: ${esc(data.sourceCheckedOn)}. Official guidance can change.</p><ul>${data.sources.map(source=>`<li><a href="${esc(source.url)}" rel="noopener noreferrer">${esc(source.label)}</a></li>`).join('')}</ul>${stateLawLink}</section>
-<section id="city-faq"><h2>Frequently asked questions</h2>${data.faq.map(item=>`<details open><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`).join('')}</section>
+<section id="city-faq"><h2>Frequently asked questions</h2>${renderLocalQuestions(data, esc)}${data.faq.map(item=>`<details open><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`).join('')}</section>
 <section><h2>${esc(data.ctaHeading)}</h2><p>${esc(data.ctaCopy)}</p><a href="#city-form">Request a case review</a></section>
 <p>Educational information—not legal advice. Solar Freedom provides educational resources and intake, not a finding that a contract can be cancelled.</p>`;
 }
 export function buildPriorityCitySchemas(data,pagePath) {
   const canonical=`https://breakyoursolarcontract.com${pagePath}`;
-  return [{ '@context':'https://schema.org','@type':'WebPage','@id':`${canonical}#webpage`,name:data.title,description:data.description,url:canonical,inLanguage:'en-US',about:{'@type':'Place',name:`${data.city}, ${data.state}`},citation:data.sources.map(source=>source.url)},
+  return [{ '@context':'https://schema.org','@type':'WebPage','@id':`${canonical}#webpage`,name:data.title,description:data.description,url:canonical,inLanguage:'en-US',about:{'@type':'Place',name:`${data.city}, ${data.state}`},citation:priorityCityCitations(data)},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://breakyoursolarcontract.com/'},{'@type':'ListItem',position:2,name:`${data.city} solar contract help`,item:canonical}]},
-    {'@context':'https://schema.org','@type':'FAQPage',mainEntity:data.faq.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))}];
+    {'@context':'https://schema.org','@type':'FAQPage',mainEntity:priorityCityFaqItems(data).map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))}];
 }

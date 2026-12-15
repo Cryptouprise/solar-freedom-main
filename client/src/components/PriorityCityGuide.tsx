@@ -52,6 +52,7 @@ export default function PriorityCityGuide({ data, heroImage, form }: { data: Pri
           <a href="#city-answer" className="underline underline-offset-4">The short answer</a>
           <a href="#city-documents" className="underline underline-offset-4">Document checklist</a>
           <a href="#city-local-resources" className="underline underline-offset-4">Consumer resources</a>
+          {data.localQuestions && data.localQuestions.length > 0 && <a href="#city-local-questions" className="underline underline-offset-4">{data.city} questions</a>}
           <a href="#city-faq" className="underline underline-offset-4">Common questions</a>
         </div>
       </nav>
@@ -93,6 +94,18 @@ export default function PriorityCityGuide({ data, heroImage, form }: { data: Pri
           </section>
           <section id="city-faq" className="scroll-mt-24">
             <h2 className="font-display text-3xl leading-tight">Frequently asked questions</h2>
+            {/* Local questions (sprint §F, 15 Dec 2026): answer-first, each with its
+                primary source. They are also in the FAQPage via priorityCityFaqItems. */}
+            {data.localQuestions && data.localQuestions.length > 0 && <div id="city-local-questions" className="mt-5 rounded-2xl border border-amber-500/25 bg-amber-500/5 p-5 sm:p-7">
+              <p className="mb-1 text-xs font-mono uppercase tracking-wider text-amber-400">Local to {data.city}</p>
+              <h3 className="font-display text-2xl leading-tight">{data.localQuestionsHeading ?? `${data.city} questions, answered from official sources`}</h3>
+              <div className="mt-5 space-y-4">{data.localQuestions.map((item, index) => <details key={item.q} open className="rounded-xl border border-white/10 bg-[#0D0F14]/60 p-5">
+                <summary className="cursor-pointer font-medium leading-7"><span className="mr-2 font-mono text-xs text-amber-400">{String(index + 1).padStart(2, '0')}</span>{item.q}</summary>
+                <p className="mt-3 text-sm leading-7 text-zinc-300">{item.a}</p>
+                <p className="mt-3 text-xs leading-6 text-zinc-400">Source{item.sources.length > 1 ? 's' : ''}: {item.sources.map((source, i) => <span key={source.url}>{i > 0 && '; '}<a href={source.url} target="_blank" rel="noopener noreferrer" className="break-words text-amber-400 underline underline-offset-4 hover:text-amber-300">{source.label}</a></span>)}</p>
+              </details>)}</div>
+              {data.localQuestionsCheckedOn && <p className="mt-4 text-xs leading-6 text-zinc-400">Sources checked: {data.localQuestionsCheckedOn}. Statutes and utility procedures change; confirm on the linked page before relying on a date or step.</p>}
+            </div>}
             <div className="mt-5 space-y-3">{data.faq.map((item, index) => <details key={item.q} open={index === 0} className="rounded-xl border border-white/10 p-5">
               <summary className="cursor-pointer font-medium leading-7">{item.q}</summary>
               <ArticleContent content={item.a} />

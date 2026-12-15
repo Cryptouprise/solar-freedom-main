@@ -70,6 +70,52 @@
       {
         "q": "What records should I gather before requesting a review?",
         "a": "The signed agreement and any financing documents, the sales proposal with its production estimate, Austin Energy bills and any interconnection or program paperwork, monitoring data, and emails or messages describing what was promised. A written timeline of the sale, installation and billing events is useful because the dates matter."
+      },
+      {
+        "q": "If I cancel my Austin solar agreement, what happens to the solar loan?",
+        "a": "Texas Occupations Code \u00a7 1806.156 gives five business days to cancel a residential solar sale or lease signed from September 1, 2025, by written notice. Under \u00a7 1806.155, when the lender is affiliated with or referred by the solar retailer, the agreement must require that lender to cancel the accompanying loan on that cancellation. Read your agreement for that clause and for the printed last day to cancel.",
+        "sources": [
+          {
+            "label": "Texas Occupations Code ch. 1806 \u2014 Residential Solar Retailer Regulatory Act",
+            "url": "https://tcss.legis.texas.gov/Docs/OC/htm/OC.1806.htm"
+          },
+          {
+            "label": "TDLR \u2014 Residential Solar Retailers: What's in Effect When",
+            "url": "https://www.tdlr.texas.gov/residential-solar-retailers/effect.htm"
+          }
+        ]
+      },
+      {
+        "q": "What permit should my Austin installer have pulled, and how do I check their license?",
+        "a": "Austin Energy's interconnection guide says the electrical contractor must obtain an Auxiliary Power Electrical Permit before building any generation interfaced to Austin Energy's system, under City of Austin Electrical Ordinance \u00a7 25-12-113, and that homeowner exemptions are not permitted for solar. Ask for the permit number, then confirm the electrical contractor's license in TDLR's License Search.",
+        "sources": [
+          {
+            "label": "Austin Energy \u2014 Distributed Generation Interconnection Guide (PDF)",
+            "url": "https://www.austinenergy.com/-/media/project/websites/austinenergy/contractors/ae_dg_interconnection_guide.pdf"
+          },
+          {
+            "label": "TDLR \u2014 License Search",
+            "url": "https://www.tdlr.texas.gov/LicenseSearch/"
+          }
+        ]
+      },
+      {
+        "q": "When can an Austin Energy customer turn on a new solar system?",
+        "a": "Austin Energy says its Residential Interconnection Agreement Form is required for every residential solar installation, rebated or not. After installation your contractor schedules a final solar inspection, and Austin Energy describes permission to operate (PTO) as the point you may run the system. Exported power is credited under Austin Energy's Value of Solar rate, which its rate page listed at 12.89 cents per kWh when checked; confirm the current figure there.",
+        "sources": [
+          {
+            "label": "Austin Energy \u2014 Solar for your home",
+            "url": "https://austinenergy.com/green-power/solar-solutions/for-your-home"
+          },
+          {
+            "label": "Austin Energy \u2014 Distributed Generation Interconnection Guide (PDF)",
+            "url": "https://www.austinenergy.com/-/media/project/websites/austinenergy/contractors/ae_dg_interconnection_guide.pdf"
+          },
+          {
+            "label": "Austin Energy \u2014 Value of Solar rate",
+            "url": "https://austinenergy.com/rates/residential-rates/value-of-solar-rate"
+          }
+        ]
       }
     ],
     "murfreesboro-tn": [

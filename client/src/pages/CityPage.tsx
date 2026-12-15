@@ -531,10 +531,12 @@ export default function CityPage() {
    * in shared/city-faq.json _legalReview. Cities without a shared entry keep
    * their existing behaviour.
    */
-  const sharedCityFaq = (CITY_FAQS.cities as Record<string, { q: string; a: string }[] | undefined>)[slug]
+  const sharedCityFaq = (CITY_FAQS.cities as Record<string, { q: string; a: string; sources?: { label: string; url: string }[] }[] | undefined>)[slug]
     ?.map(item => ({
       q: suppressUnverifiedFirstPartyClaims(item.q).trim(),
       a: suppressUnverifiedFirstPartyClaims(item.a).trim(),
+      // Optional per-answer primary sources (sprint §F); rendered as links, never in the schema text.
+      sources: item.sources,
     })) ?? [];
   const governedCityFaq = sharedCityFaq.length > 0 ? sharedCityFaq : governedLocalFaq;
   const faqItems = (governedCityFaq.length > 0 ? governedCityFaq : [
@@ -1028,6 +1030,14 @@ export default function CityPage() {
                   </summary>
                   <div className="px-6 pb-5 text-gray-400 text-sm leading-relaxed border-t border-white/8 pt-4">
                     {item.a}
+                    {'sources' in item && Array.isArray(item.sources) && item.sources.length > 0 && (
+                      <p className="mt-3 text-xs text-gray-500">
+                        Source{item.sources.length > 1 ? 's' : ''}:{' '}
+                        {item.sources.map((source: { label: string; url: string }, si: number) => (
+                          <span key={source.url}>{si > 0 && '; '}<a href={source.url} target="_blank" rel="noopener noreferrer" className="text-amber-400 underline underline-offset-4 hover:text-amber-300">{source.label}</a></span>
+                        ))}
+                      </p>
+                    )}
                   </div>
                 </details>
               </Reveal>

@@ -30,7 +30,7 @@ import * as cheerio from "cheerio";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
-import { renderPriorityCityBody } from "../shared/priority-city-render.mjs";
+import { renderPriorityCityBody, priorityCityFaqItems, priorityCityCitations } from "../shared/priority-city-render.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -133,12 +133,15 @@ const CITY_FAQS = JSON.parse(
  * block from being emitted at all, which is what the JSON-LD emitter tests for.
  */
 function cityFaqFor(slug, guide) {
-  if (Array.isArray(guide?.faq) && guide.faq.length > 0) return guide.faq;
+  if (Array.isArray(guide?.faq) && guide.faq.length > 0) return priorityCityFaqItems(guide);
   const rows = CITY_FAQS.cities?.[slug];
   if (!Array.isArray(rows) || rows.length === 0) return undefined;
   return rows.slice(0, MAX_FAQ_ITEMS).map(item => ({
     q: item.q,
     a: suppressUnverifiedFirstPartyClaims(item.a),
+    // Optional per-answer primary sources (sprint §F). Rendered as links under
+    // the answer; never part of the FAQPage answer text.
+    ...(Array.isArray(item.sources) && item.sources.length > 0 ? { sources: item.sources } : {}),
   }));
 }
 /**
@@ -738,7 +741,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
       heroImage: cityHeroFor(city.slug),
       heroAlt: `Solar contract help for homeowners in ${cityLabel}`,
       faq: cityFaqFor(city.slug, guide),
-      citations: guide?.sources.map(source => source.url),
+      citations: guide ? priorityCityCitations(guide) : undefined,
       cityData: { state: city.state, stateCode: city.stateCode, stateLaw: city.stateLaw, population: city.population, solarActivity: city.solarActivity, companies: city.companies },
     };
   }
@@ -1437,7 +1440,13 @@ function buildCityUniqueContent(meta, urlPath) {
    */
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
+    .map(item => {
+      // Optional per-answer primary sources from shared/city-faq.json (sprint §F).
+      const sources = Array.isArray(item.sources) && item.sources.length > 0
+        ? `<p>Source${item.sources.length > 1 ? "s" : ""}: ${item.sources.map(source => `<a href="${escapeHtml(source.url)}" rel="noopener noreferrer">${escapeHtml(source.label)}</a>`).join("; ")}</p>`
+        : "";
+      return `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>${sources}`;
+    })
     .join("");
 
   return `
