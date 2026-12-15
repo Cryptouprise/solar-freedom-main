@@ -409,6 +409,9 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("autopilot executor readiness SQL and atomic state claims", () => {
+  // These suites exercise the opt-in unattended path (requiresApproval=0 rows).
+  beforeEach(() => { process.env.AGENT_SEO_EXECUTOR_MODE = "unattended"; });
+  afterEach(() => { delete process.env.AGENT_SEO_EXECUTOR_MODE; });
   it("filters executable approval-ready due rows before LIMIT, then oldest within priority (new advisory rows cannot starve ready work)", async () => {
     memory.tables.agentActions = [
       ...Array.from({ length: 739 }, (_, i) =>
@@ -708,6 +711,9 @@ describe("autopilot FAQ total cap and normalized duplicates", () => {
 });
 
 describe("autopilot concurrency, batch deadlines and effect receipts", () => {
+  // These suites exercise the opt-in unattended path (requiresApproval=0 rows).
+  beforeEach(() => { process.env.AGENT_SEO_EXECUTOR_MODE = "unattended"; });
+  afterEach(() => { delete process.env.AGENT_SEO_EXECUTOR_MODE; });
   it.each([false, true])(
     "concurrent callbacks (different alias=%s) perform one model call and one public mutation",
     async alias => {
@@ -941,24 +947,39 @@ describe("GoodLeap freeze and indexability guardrails (until 2026-12-24 Denver)"
   });
 });
 
-describe("AGENT_SEO_EXECUTOR_MODE=approved_only", () => {
+describe("AGENT_SEO_EXECUTOR_MODE (approval mode is the default)", () => {
   afterEach(() => { delete process.env.AGENT_SEO_EXECUTOR_MODE; });
-  it("parses the switch strictly", async () => {
-    const { unattendedApprovedOnly } = await import("./executors");
+  it("parses the switch: only an explicit 'unattended' opts out of approval mode", async () => {
+    const { unattendedApprovedOnly, seoExecutorMode } = await import("./executors");
+    expect(seoExecutorMode(undefined)).toBe("approved_only");
+    expect(seoExecutorMode("")).toBe("approved_only");
+    expect(seoExecutorMode("approved_only")).toBe("approved_only");
+    expect(seoExecutorMode(" APPROVED_ONLY ")).toBe("approved_only");
+    expect(seoExecutorMode("auto")).toBe("approved_only");
+    expect(seoExecutorMode("typo")).toBe("approved_only");
+    expect(seoExecutorMode("unattended")).toBe("unattended");
+    expect(seoExecutorMode(" Unattended ")).toBe("unattended");
+    expect(unattendedApprovedOnly(undefined)).toBe(true);
     expect(unattendedApprovedOnly("approved_only")).toBe(true);
-    expect(unattendedApprovedOnly(" APPROVED_ONLY ")).toBe(true);
-    expect(unattendedApprovedOnly(undefined)).toBe(false);
-    expect(unattendedApprovedOnly("auto")).toBe(false);
+    expect(unattendedApprovedOnly("unattended")).toBe(false);
   });
-  it("unattended batches skip agent-filed requiresApproval=0 actions but still run owner-approved ones", async () => {
-    process.env.AGENT_SEO_EXECUTOR_MODE = "approved_only";
+  it.each([undefined, "approved_only"])("with secret %s, batches skip agent-filed requiresApproval=0 actions but run owner-approved ones", async (value) => {
+    if (value !== undefined) process.env.AGENT_SEO_EXECUTOR_MODE = value;
     memory.tables.agentActions = [action({ id: 1 })];
     const skipped = await runQueuedActionExecutions();
     expect(skipped.considered).toBe(0);
     expect(mocks.llm).not.toHaveBeenCalled();
+    expect(memory.tables.agentActions[0].status).toBe("queued");
     memory.tables.agentActions = [action({ id: 2, status: "approved", requiresApproval: 1 })];
     const ran = await runQueuedActionExecutions();
     expect(ran.considered).toBe(1);
     expect(ran.reports[0].actionId).toBe(2);
+  });
+  it("AGENT_SEO_EXECUTOR_MODE=unattended lets batches apply requiresApproval=0 actions", async () => {
+    process.env.AGENT_SEO_EXECUTOR_MODE = "unattended";
+    memory.tables.agentActions = [action({ id: 3 })];
+    const ran = await runQueuedActionExecutions();
+    expect(ran.considered).toBe(1);
+    expect(ran.reports[0].actionId).toBe(3);
   });
 });

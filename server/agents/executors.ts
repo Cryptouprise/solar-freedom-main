@@ -1027,20 +1027,37 @@ export type ExecutionReport = {
   pagePath?: string;
 };
 
-/** Used in both SELECT-before-LIMIT and UPDATE claim; no terminal/retry reset. */
 /**
- * Unattended batches (scheduled executor + autonomous worker "execute" step)
- * normally also apply queued actions that agents filed with requiresApproval=0.
- * Setting AGENT_SEO_EXECUTOR_MODE=approved_only makes those batches apply only
- * actions the owner explicitly approved. Single-action runs from the admin
- * queue are an owner decision and are unaffected.
+ * SEO executor mode for unattended batches (scheduled executor + autonomous
+ * worker "execute" step).
+ *
+ * - "approved_only" (DEFAULT, also when the secret is unset, empty, or any
+ *   unrecognised value): batches apply only actions the owner approved in the
+ *   admin queue. Agents still analyse and queue proposed edits
+ *   (requiresApproval=0 rows stay "queued" for review).
+ * - "unattended" (opt-in, AGENT_SEO_EXECUTOR_MODE=unattended): batches also
+ *   apply agent-filed requiresApproval=0 meta/link/FAQ actions to live pages.
+ *
+ * Single-action runs from the admin queue are an owner decision and are
+ * unaffected.
  */
+export type SeoExecutorMode = "approved_only" | "unattended";
+
+export function seoExecutorMode(
+  value = process.env.AGENT_SEO_EXECUTOR_MODE
+): SeoExecutorMode {
+  return (value ?? "").trim().toLowerCase() === "unattended"
+    ? "unattended"
+    : "approved_only";
+}
+
 export function unattendedApprovedOnly(
   value = process.env.AGENT_SEO_EXECUTOR_MODE
 ): boolean {
-  return (value ?? "").trim().toLowerCase() === "approved_only";
+  return seoExecutorMode(value) === "approved_only";
 }
 
+/** Used in both SELECT-before-LIMIT and UPDATE claim; no terminal/retry reset. */
 export function readyActionPredicate(
   now: Date,
   typedOnly = true,

@@ -111,6 +111,17 @@ describe("read-only health surfaces", () => {
       expect(report.vars.find(v => v.name === "OPENROUTER_API_KEY")?.present).toBe(true);
     } finally { if (prior === undefined) delete process.env.OPENROUTER_API_KEY; else process.env.OPENROUTER_API_KEY = prior; }
   });
+  it("reports SEO executor approval mode by default and unattended only when opted in", () => {
+    const prior = process.env.AGENT_SEO_EXECUTOR_MODE;
+    try {
+      delete process.env.AGENT_SEO_EXECUTOR_MODE;
+      expect(readAgentEnvReadiness().seoExecutorMode).toBe("approved_only");
+      process.env.AGENT_SEO_EXECUTOR_MODE = "approved_only";
+      expect(readAgentEnvReadiness().seoExecutorMode).toBe("approved_only");
+      process.env.AGENT_SEO_EXECUTOR_MODE = "unattended";
+      expect(readAgentEnvReadiness().seoExecutorMode).toBe("unattended");
+    } finally { if (prior === undefined) delete process.env.AGENT_SEO_EXECUTOR_MODE; else process.env.AGENT_SEO_EXECUTOR_MODE = prior; }
+  });
   it("public health exposes counts and timestamps but no summaries, errors or roles", () => {
     const now = Date.parse("2026-12-15T12:00:00Z");
     const summary = summarizePublicAutonomousHealth({

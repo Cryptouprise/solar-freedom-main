@@ -21,7 +21,7 @@ These steps need a signed-in browser. Do them in order. Secret **names** appear 
 ```
 Hi JARVIS — this is Chief, working for Chase on the Solar Freedom site.
 
-Please pull branch agents/bring-alive-1215 from Cryptouprise/solar-freedom-main (based on current main; commits 0e9aedb, cecb531, 911488c, b2772b7, 24ef2bd plus a docs commit). Review it, merge it into your current checkpoint, run the checks, and save a checkpoint. Do NOT publish and do NOT activate until Chase confirms the two decisions at the bottom.
+Please pull branch agents/bring-alive-1215 from Cryptouprise/solar-freedom-main (based on current main; commits 0e9aedb, cecb531, 911488c, b2772b7, 24ef2bd plus docs and approval-mode commits). Review it, merge it into your current checkpoint, run the checks, and save a checkpoint. Do NOT publish and do NOT activate until Chase confirms the decision at the bottom.
 
 What the branch does (small, additive):
 1. server/agents/registerCrons.ts — the reconcile no longer deletes the "agent-autonomous-worker" schedule. Activation now calls it with removeObsolete:false, so it never deletes any schedule. assertInternalOnlySchedules refuses anything except the four internal agent callbacks (agent-run, action-executor, attorney-research, autonomous-tick).
@@ -31,7 +31,7 @@ What the branch does (small, additive):
 5. server/_core/index.ts — GET /api/autonomous/health: public, rate limited to 30/min, counts and timestamps only.
 6. client/src/components/AgentActivationPanel.tsx at the top of /admin/agents — the "Activate agents" button, the schedule table and the secret-NAMES table. Non-owners do not see it.
 7. server/agents/protectedContent.ts plus executors.ts — until 2026-12-24 00:00 Denver no automated edit may touch a page whose slug or content mentions GoodLeap, or add GoodLeap text. Executors may only write content, metaTitle, metaDescription and faqItems: never slug, canonical, published, or robots/noindex.
-8. AGENT_SEO_EXECUTOR_MODE=approved_only (optional secret) — unattended executor batches apply only owner-approved actions.
+8. SEO fixer ships in APPROVAL MODE by default. With AGENT_SEO_EXECUTOR_MODE unset (or approved_only), unattended executor batches apply only actions Chase approved in the /admin/agents queue; agents still analyse and queue proposed meta/link/FAQ edits for approval. Unattended live edits happen only if Chase later adds AGENT_SEO_EXECUTOR_MODE=unattended. The panel's "SEO fix executor" line shows the active mode.
 9. Tests: server/agentActivation.test.ts, agentSafetyGuards.test.ts, autonomousDailySeed.test.ts, autonomousBootstrap.test.ts, agents/autopilotExecutorSafety.test.ts. Docs: docs/AGENTS-ACTIVATION.md (full inventory) and browser-queue.md.
 
 Validation on my side:
@@ -57,7 +57,7 @@ GUARDRAILS (do not violate):
 - Do not delete existing features or tests. Never print or paste secret values. Never merge to main.
 - If anything conflicts with your checkpoint or any test fails, stop and tell Chase rather than forcing it.
 
-DECISIONS FOR CHASE (do not change these yourself):
+DECISION FOR CHASE (do not change this yourself):
 1) Weekly press release (pre-existing; Chief did not change it). Every Monday at 8:00 AM MST, server/cron/pressRelease.ts takes the next pending topic, writes a release with OpenRouter, and posts it LIVE with NO approval step:
    - PRLog: PRLOG_API_KEY.
    - NewsByWire: NEWSBYWIRE_API_KEY, or NEWSBYWIRE_EMAIL and NEWSBYWIRE_PASSWORD.
@@ -65,14 +65,14 @@ DECISIONS FOR CHASE (do not change these yourself):
    - 1888PressRelease, PRFree and PRBuzz: no account needed; controlled by playwright_enabled, default on.
    - Medium and LinkedIn: medium_enabled and linkedin_enabled, default on, but only if a browser login was saved.
    The schedule_enabled setting defaults to ON. To turn it off: /admin/press-releases → Settings → Weekly Schedule toggle off. The label should then read "Schedule disabled". Agent activation does not touch this job.
-2) Live SEO fixes. Once activated, the executor can apply agent-filed meta, internal-link and FAQ edits to existing, indexable, non-GoodLeap blog pages without per-change approval: one at a time, 14-day cooldown, logged and revertible. Set the secret AGENT_SEO_EXECUTOR_MODE=approved_only before publishing if Chase wants every live edit approved first.
+Note on live SEO fixes (no action needed): Chase has an SEO measurement freeze on pages under test (Blue Raven, ADT, Tesla, Fresno/Solar Negotiators, GoodLeap and both Sunrun pages) until their check dates, Dec 24-26 2026. The SEO fixer therefore ships in approval mode: nothing edits a live page unless Chase approves it. Do NOT add AGENT_SEO_EXECUTOR_MODE. Chase can opt into unattended mode later by adding AGENT_SEO_EXECUTOR_MODE=unattended.
 
 Thanks — Chief
 ```
 
 ---
 
-## Step 2 — Chase's two decisions (before publishing)
+## Step 2 — Chase's decision (before publishing)
 
 1. **Press release.** Open https://breakyoursolarcontract.com/admin/press-releases and sign in as the owner.
    - Click the **Settings** tab and find the **Weekly Schedule** card.
@@ -80,9 +80,7 @@ Thanks — Chief
    - To stop automated external posting, click the toggle.
    - **Success check:** the label changes to "Schedule disabled". Reload the page; it should still say "Schedule disabled".
    - To keep it, do nothing. It is not part of agent activation either way.
-2. **Live SEO fixes.**
-   - If Chase wants every live meta, link or FAQ edit approved first, add the secret `AGENT_SEO_EXECUTOR_MODE` with value `approved_only` in Step 3.
-   - Otherwise leave it unset. The executor then auto-applies at most one bounded, revertible edit per batch to non-GoodLeap blog pages.
+2. **Live SEO fixes — no decision needed.** The SEO fixer ships in **approval mode** by default: agents queue proposed meta, link and FAQ edits, and only edits Chase approves in the /admin/agents queue are applied. This protects the pages under measurement (Blue Raven, ADT, Tesla, Fresno/Solar Negotiators, GoodLeap and both Sunrun pages) until their Dec 24-26, 2026 check dates. Later, Chase can opt into unattended edits by adding the secret `AGENT_SEO_EXECUTOR_MODE` = `unattended` and republishing.
 
 ## Step 3 — Check secrets (names only)
 
@@ -92,9 +90,9 @@ Thanks — Chief
   - `GOOGLE_SERVICE_ACCOUNT_JSON` or `GSC_SERVICE_ACCOUNT_JSON` — Search Console.
   - Optional: `GA4_SERVICE_ACCOUNT_JSON`, `ghlapi`.
   - `BUILT_IN_FORGE_API_URL`, `BUILT_IN_FORGE_API_KEY` and `OWNER_OPEN_ID` are Manus built-ins, usually hidden.
-- **Add only if Chase chose it in Step 2:** `AGENT_SEO_EXECUTOR_MODE` = `approved_only`.
+- **Do not add** `AGENT_SEO_EXECUTOR_MODE` now (unset = approval mode).
 - **Do NOT add:** `ASSISTABLE_OUTBOUND_ENABLED`.
-- **Success check:** after Publish, the panel's "Secrets" line shows ✓ for `OPENROUTER_API_KEY` and for the GSC name. The "SEO fix executor" line shows the mode Chase chose.
+- **Success check:** after Publish, the panel's "Secrets" line shows ✓ for `OPENROUTER_API_KEY` and for the GSC name. The "SEO fix executor" line reads "approval mode (default)".
 
 ## Step 4 — Publish
 

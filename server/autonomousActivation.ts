@@ -4,6 +4,7 @@ import { getDb } from "./db";
 import { createHeartbeatJob, listHeartbeatJobs, updateHeartbeatJob } from "./_core/heartbeat";
 import { DESIRED_AGENT_JOBS, assertInternalOnlySchedules, reconcileDailyOperatingCycle } from "./agents/registerCrons";
 import { queueDailyAutonomousCycle } from "./autonomousWorker";
+import { seoExecutorMode } from "./agents/executors";
 
 export const AUTONOMOUS_WORKER_JOB = { name: "agent-autonomous-worker", cron: "0 */5 * * * *", path: "/api/scheduled/autonomous-tick", method: "POST" as const,
   description: "Solar Freedom daily execution loop: one resumable <=24-second step every five minutes; max48 steps/day; no unapproved publication or outreach." };
@@ -115,7 +116,7 @@ const ENV_READINESS: { name: string; group: string; present: () => boolean }[] =
 export function readAgentEnvReadiness() {
   return { vars: ENV_READINESS.map(v => ({ name: v.name, group: v.group, present: v.present() })),
     assistableOutboundEnabled: process.env.ASSISTABLE_OUTBOUND_ENABLED === "true",
-    seoExecutorMode: (process.env.AGENT_SEO_EXECUTOR_MODE ?? "").trim().toLowerCase() === "approved_only" ? "approved_only" as const : "auto" as const };
+    seoExecutorMode: seoExecutorMode() };
 }
 
 /** Read-only. Lists every desired schedule with its Heartbeat and binding state. */

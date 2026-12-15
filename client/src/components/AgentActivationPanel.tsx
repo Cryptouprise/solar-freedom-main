@@ -45,7 +45,7 @@ export default function AgentActivationPanel() {
           <td>{when(s.lastExecutedAt)}</td><td>{when(s.nextExecutionAt)}</td></tr>)}</tbody></table>
       <p className="mt-3 text-xs text-gray-400">Secrets (names only): {data.env.vars.map(v => `${v.name} ${v.present ? "✓" : "✗ missing"}`).join(" · ")}</p>
       <p className="mt-1 text-xs text-gray-400">Assistable outbound flag: {data.env.assistableOutboundEnabled ? "ON (set by owner)" : "off"}</p>
-      <p className="mt-1 text-xs text-gray-400">SEO fix executor: {data.env.seoExecutorMode === "approved_only" ? "only owner-approved actions" : "auto — applies agent-filed meta/link/FAQ fixes (requiresApproval=0) without per-change approval; set AGENT_SEO_EXECUTOR_MODE=approved_only to require approval"}</p>
+      <p className="mt-1 text-xs text-gray-400">SEO fix executor: {data.env.seoExecutorMode === "unattended" ? "UNATTENDED (opt-in) — applies agent-filed meta/link/FAQ fixes (requiresApproval=0) to live pages without per-change approval; remove AGENT_SEO_EXECUTOR_MODE to return to approval mode" : "approval mode (default) — agents queue proposed meta/link/FAQ edits; only actions you approve in the queue are applied. Set AGENT_SEO_EXECUTOR_MODE=unattended to opt in to unattended edits"}</p>
     </details>}
   </div>;
 }
