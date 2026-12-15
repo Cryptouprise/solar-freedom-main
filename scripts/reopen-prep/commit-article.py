@@ -31,7 +31,7 @@ def block(text: str, slug: str) -> tuple[int, int]:
             indent = m.group(1)
             break
     end = idx
-    close = re.compile("^" + re.escape(indent) + r"\},?\s*$")
+    close = re.compile("^(?:" + re.escape(indent) + r"|)\},?\s*$")  # some batch files close at column 0
     while not close.match(lines[end]):
         end += 1
     off = lambda n: sum(len(l) for l in lines[:n])
