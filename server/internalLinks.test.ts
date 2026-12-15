@@ -292,6 +292,8 @@ const KNOWN_TOKEN_OVERLAPS: Record<string, string> = {
     "orlando-solar-regret is city-specific and solar-contract-regret-what-to-do is general; different intents",
   fraud:
     "solar-fraud-report-to-attorney-general is an action page and solar-fraud-warning-signs is a detection page; different intents",
+  report:
+    "solar-fraud-report-to-attorney-general (reporting fraud to the AG) and how-to-dispute-solar-loan-on-credit-report (FCRA credit report dispute) share the word only; different queries",
 };
 
 const SHARED_TOKEN_EXCLUSIONS = new Set([
