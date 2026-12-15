@@ -401,6 +401,11 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
     };
     if (meta.datePublished) article.datePublished = meta.datePublished;
     if (meta.dateModified) article.dateModified = meta.dateModified;
+    // Same hero the shell renders as <img>, so the JSON-LD only describes an
+    // image the page actually shows.
+    const articleImage = String(meta.heroImage || "");
+    if (/^https?:\/\//i.test(articleImage)) article.image = [articleImage];
+    else if (/^\/[a-z0-9/_.-]+$/i.test(articleImage)) article.image = [`${BASE_URL}${articleImage}`];
     blocks.push(article);
   }
 

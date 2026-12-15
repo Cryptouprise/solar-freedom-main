@@ -45,7 +45,7 @@ export const batch22BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: 'This page sets out what the bond is, who the claim actually goes to, what the deadline is measured from, and what a licence that expires or lapses does and does not mean for a homeowner with an unfinished system. Every figure and rule below comes from CSLB publications or California statute, and each is linked so you can check it yourself.',
+        content: 'This page sets out what the bond is, who the claim actually goes to, what the deadline is measured from, and what a licence that expires or lapses does and does not mean for a homeowner with an unfinished system. Every figure and rule below comes from CSLB publications or California statute, and each is linked so you can check it yourself. If your question is about backing out of a contract you signed only recently, [California\'s three-day right to cancel](/blog/cancel-solar-contract-sacramento-ca) is covered in our Sacramento guide.',
       },
       {
         type: 'callout',

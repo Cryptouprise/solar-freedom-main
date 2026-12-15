@@ -247,7 +247,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "A major risk with Service Finance loans is the stability of the contractor who installed the system. Because Service Finance is just the bank, they are not responsible for the maintenance or performance of your panels. If your installer goes out of business--a common occurrence in the volatile solar industry--you are still legally obligated to pay Service Finance every single month. This creates a situation where you are paying for a product that may not be functioning correctly, with no recourse against the company that installed it.",
+          "A major risk with Service Finance loans is the stability of the contractor who installed the system. Because Service Finance is just the bank, they are not responsible for the maintenance or performance of your panels. If your installer goes out of business--a common occurrence in the volatile solar industry--you are still legally obligated to pay Service Finance every single month. This creates a situation where you are paying for a product that may not be functioning correctly, with no recourse against the company that installed it. The same lender-and-installer split comes up with other solar lenders too, and [our guide to Sunlight Financial loan complaints](/blog/sunlight-financial-solar-loan-complaints) shows what to check in that kind of file.",
       },
       {
         type: "p",
@@ -361,7 +361,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "The scale of the problem is significant, with thousands of homeowners reporting similar patterns of deception. From Florida to Connecticut, state attorneys general and private law firms are investigating how these loans were originated and serviced. The core issue isn't just the solar technology itself, which remains a viable solution for many, but the predatory financing structures and the aggressive sales tactics used by Dividend's installation partners. If you feel like you were misled about the terms of your Dividend Finance loan, you are certainly not alone in this struggle.",
+          "The scale of the problem is significant, with thousands of homeowners reporting similar patterns of deception. From Florida to Connecticut, state attorneys general and private law firms are investigating how these loans were originated and serviced. The core issue isn't just the solar technology itself, which remains a viable solution for many, but the predatory financing structures and the aggressive sales tactics used by Dividend's installation partners. If you feel like you were misled about the terms of your Dividend Finance loan, you are certainly not alone in this struggle. If your installer arranged a Loanpal loan instead, [what Loanpal borrowers report](/blog/loanpal-solar-loan-complaints) covers the complaint patterns for that lender.",
       },
       {
         type: "h2",
@@ -378,11 +378,7 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `What steps should I take in Texas if Dividend Finance sold my solar loan and I’m getting billing or servicing errors?`, a: `If Dividend Finance sold your solar loan and you’re experiencing billing or servicing errors in Texas, collect recent statements, payment history, and correspondence, and request the servicer’s full account history in writing. Send a certified written dispute to the current servicer, file complaints with the CFPB and the Texas Office of Consumer Credit Commissioner, and document all responses you receive. You may have grounds to challenge improper servicing or disclosure failures, and a legal review can determine the best route for correction or cancellation.` },
           { q: `Can I get out of a Dividend Finance solar loan in Florida because the installer used high‑pressure sales or deceptive marketing?`, a: `If the installer used high‑pressure tactics or deceptive marketing in Florida, preserve the sales materials, contract, recordings or notes of conversations, and any promised savings or guarantees. File complaints with the Florida Attorney General and any relevant licensing or consumer-protection boards, notify Dividend Finance in writing, and keep records of all communications. You may have grounds under Florida consumer‑protection laws, and a legal review can determine whether misrepresentation or other violations could support cancellation or a claim; a consumer-referral service can connect you with counsel for that review.` },
         ],
-    relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
-      "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
-    ],
+    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-contract-rescission-rights", "solar-installer-out-of-business"],
   },
   {
     slug: "sunlight-financial-solar-loan-complaints",
@@ -420,7 +416,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "For many homeowners, the promise of clean energy and lower utility bills has turned into a financial nightmare. Sunlight Financial, a major player in the solar financing space, has come under intense scrutiny for its lending practices. While the company markets itself as a bridge to a greener future, thousands of consumers report being trapped in high-interest, long-term debt that they never fully understood. These loans, often ranging from $30,000 to over $60,000, are frequently bundled with aggressive sales tactics from third-party installers who may not have the homeowner's best interests at heart. The financial burden of these loans can be overwhelming, especially when the promised energy savings fail to materialize, leaving families to pay both a high loan installment and a significant utility bill every month.",
+          "For many homeowners, the promise of clean energy and lower utility bills has turned into a financial nightmare. Sunlight Financial, a major player in the solar financing space, has come under intense scrutiny for its lending practices. While the company markets itself as a bridge to a greener future, thousands of consumers report being trapped in high-interest, long-term debt that they never fully understood. These loans, often ranging from $30,000 to over $60,000, are frequently bundled with aggressive sales tactics from third-party installers who may not have the homeowner's best interests at heart. The financial burden of these loans can be overwhelming, especially when the promised energy savings fail to materialize, leaving families to pay both a high loan installment and a significant utility bill every month. If your solar loan came through Service Finance instead, [our Service Finance solar loan guide](/blog/service-finance-solar-loan-problems) walks through the same questions for that lender.",
       },
       {
         type: "p",
@@ -630,7 +626,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "Before it stopped trading, Titan Solar Power was already the subject of consumer complaints and regulatory action. Nevada suspended the company's contractor licence on 18 June 2024 and revoked it on 17 July 2024 after a hearing the company did not attend, fining it $400,000 across 70 counts, and 2,524 Las Vegas permits were pulled. Complaints described sales representatives promising government programmes that did not exist, roof damage left unrepaired, and long waits for 'Permission to Operate' from the utility while the homeowner paid both a solar loan and the original electric bill. Those are allegations reported by homeowners and regulators rather than findings against every installation, so the useful step is to check your own file against them.",
+          "Before it stopped trading, Titan Solar Power was already the subject of consumer complaints and regulatory action. Nevada suspended the company's contractor licence on 18 June 2024 and revoked it on 17 July 2024 after a hearing the company did not attend, fining it $400,000 across 70 counts, and 2,524 Las Vegas permits were pulled. Complaints described sales representatives promising government programmes that did not exist, roof damage left unrepaired, and long waits for 'Permission to Operate' from the utility while the homeowner paid both a solar loan and the original electric bill. Those are allegations reported by homeowners and regulators rather than findings against every installation, so the useful step is to check your own file against them. If your system is in Nevada, [what Titan's Nevada shutdown means for your contract](/blog/titan-solar-nevada-out-of-business-contract-help) covers the state-specific next steps.",
       },
     ],
     faq: [
@@ -1117,7 +1113,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "If your system was installed by Verengo, your contract likely falls into one of three categories: a direct purchase, a solar lease, or a Power Purchase Agreement (PPA). In a Chapter 11 reorganization, these contracts are often assigned to the successor company, meaning your payment obligations typically continue even if the original installer is gone. It is crucial to review your original paperwork to determine who currently holds the rights to your payments and what specific service obligations they inherited during the bankruptcy proceedings.",
+          "If your system was installed by Verengo, your contract likely falls into one of three categories: a direct purchase, a solar lease, or a Power Purchase Agreement (PPA). In a Chapter 11 reorganization, these contracts are often assigned to the successor company, meaning your payment obligations typically continue even if the original installer is gone. It is crucial to review your original paperwork to determine who currently holds the rights to your payments and what specific service obligations they inherited during the bankruptcy proceedings. For a more recent installer bankruptcy, [what Pink Energy homeowners can do now](/blog/pink-energy-bankruptcy-homeowners) looks at the options when the lender is still collecting.",
       },
     ],
     faq: [
@@ -1125,11 +1121,7 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `Can Verengo repossess my solar panels if they go bankrupt in California?`, a: `If your system is leased or under a PPA, the equipment owner could seek repossession during bankruptcy, but they must follow California law regarding notice and non‑breach repossession procedures. If you own the system outright, repossession is unlikely, and you may have grounds to challenge collection actions if the company failed to record proper liens or misrepresented ownership; contact a consumer advocacy/referral service for help locating documentation and next steps.` },
           { q: `Will my Verengo Solar system warranty, monitoring, and maintenance still be honored after bankruptcy?`, a: `Manufacturer warranties on panels and inverters typically remain valid even if the installer files for bankruptcy, but Verengo’s company-specific workmanship warranties or monitoring contracts may be disrupted or transferred to another provider. You can often hire an independent certified technician for repairs, and as a consumer advocacy/referral service we can help you find local providers and document warranty claims for courts or new servicers.` },
         ],
-    relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
-      "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
-    ],
+    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-contract-rescission-rights", "solar-installer-out-of-business"],
   },
   {
     slug: "sunrun-solar-loan-vs-lease-cancellation",
@@ -1562,7 +1554,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "Common grievances filed with the Better Business Bureau (BBB) and various consumer protection agencies highlight issues ranging from property damage during installation to unresponsive customer service. Some homeowners have reported broken roof tiles, water leaks, and even damaged windows that the company allegedly failed to repair in a timely manner. Furthermore, the complexity of their contracts often leaves homeowners feeling trapped in a financial commitment that can exceed $40,000 or $50,000 over the life of the system, with little recourse when the panels underperform.",
+          "Common grievances filed with the Better Business Bureau (BBB) and various consumer protection agencies highlight issues ranging from property damage during installation to unresponsive customer service. Some homeowners have reported broken roof tiles, water leaks, and even damaged windows that the company allegedly failed to repair in a timely manner. Furthermore, the complexity of their contracts often leaves homeowners feeling trapped in a financial commitment that can exceed $40,000 or $50,000 over the life of the system, with little recourse when the panels underperform. For a closer look at the patterns behind these grievances, [our guide to Momentum Solar complaints](/blog/momentum-solar-complaints) covers your rights and what to check in your own agreement.",
       },
       { type: "h2", content: "Understanding the $30 Million TCPA Settlement" },
       {
@@ -1576,11 +1568,7 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `How can I cancel a Momentum Solar lease or PPA after installation in Florida and what fees should I expect?`, a: `Cancelling a lease or power purchase agreement after installation depends on the contract terms—many agreements include early termination, decommissioning, or removal fees. Start by reviewing the termination and removal clauses, submit written notice to Momentum Solar and the contract servicer, document any defects or misrepresentations, and ask for an itemized payoff or cancellation cost. You may have grounds for reduced fees if there were installation defects or misrepresentation, and a legal review can determine whether those issues apply to your case.` },
           { q: `What steps do I take to cancel a Momentum Solar financed purchase in Pennsylvania and stop lender payments?`, a: `If your system is financed through a third-party lender, cancellation typically requires notifying both Momentum Solar and the lender in writing and requesting a payoff statement or rescission if eligible. Keep copies of all notices, send them by certified mail, and confirm whether automatic payments can be halted while the account is under dispute; also obtain a lien release if the loan is paid off. You may have grounds for cancellation or compensation if there were contract defects or misrepresentations, and a legal review can determine the best path forward.` },
         ],
-    relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
-      "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
-    ],
+    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-contract-rescission-rights", "solar-installer-out-of-business"],
   },
   {
     slug: "solar-loan-prepayment-penalty",
@@ -1694,11 +1682,7 @@ export const blogArticlesBatch8: BlogPost[] = [
           { q: `Vivint sold my solar agreement to another company in Texas without telling me — what are my rights?`, a: `Texas law does not categorically ban contract assignments and many Vivint agreements allow transfers, but companies must still follow contract notice provisions and consumer-protection statutes. A legal review can determine whether the assignment violated your original contract terms or state disclosure requirements and whether you may be able to rescind or seek remedies. We can help you collect documentation, file a complaint with the Texas Attorney General, or refer you to consumer counsel for next steps.` },
           { q: `Is SunPower allowed to transfer my solar system contract in Florida without my consent?`, a: `Florida generally enforces assignment clauses in consumer contracts, but required disclosures and notice rules may apply to SunPower transfers, especially if the change affects payments or service. You may have grounds to dispute the transfer if you were not given required notice, if the assignee is in breach of service obligations, or if the assignment violates Florida consumer laws. Consider contacting Florida’s consumer protection office and obtaining a legal review to assess the strength of your claim and next steps.` },
         ],
-    relatedSlugs: [
-      "how-to-get-out-of-a-solar-contract",
-      "solar-contract-rescission-rights",
-      "solar-company-went-bankrupt",
-    ],
+    relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-contract-rescission-rights", "solar-installer-out-of-business"],
   },
   {
     slug: "solar-installer-out-of-business",
@@ -1726,13 +1710,13 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "It starts with a bounced email or a disconnected phone line. You try to reach out for a routine maintenance check or to ask about a weird reading on your monitoring app, only to find that the company you trusted with $30,000 of your hard-earned money has vanished. Solar installer bankruptcies are becoming alarmingly common as the industry faces shifting regulations and financing hurdles. While it feels like your investment has just evaporated, the physical hardware on your roof is still yours, and you have more legal protections than you might realize.",
+          "It starts with a bounced email or a disconnected phone line. You try to reach out for a routine maintenance check or to ask about a weird reading on your monitoring app, only to find that the company you trusted with $30,000 of your hard-earned money has vanished. Solar installer bankruptcies are becoming alarmingly common as the industry faces shifting regulations and financing hurdles. While it feels like your investment has just evaporated, the physical hardware on your roof is still yours, and you have more legal protections than you might realize. If your installer filed Chapter 11 rather than closing outright, [what Lumio's Chapter 11 meant for homeowners](/blog/lumio-chapter-11-homeowner-options) shows how a reorganization can play out.",
       },
       { type: "h2", content: "Immediate Steps to Take When the Doors Close" },
       {
         type: "p",
         content:
-          "The moment you confirm your installer is out of business, you need to go into 'documentation mode.' Gather every scrap of paper related to your project, including the original signed contract, the system design schematics, and your interconnection agreement with the utility company. If your installer provided a proprietary monitoring app, log in immediately and take screenshots of your system's historical performance and current status. Often, these portals are the first things to go dark when a company liquidates its digital assets, and having that data is crucial for any future service provider.",
+          "The moment you confirm your installer is out of business, you need to go into 'documentation mode.' Gather every scrap of paper related to your project, including the original signed contract, the system design schematics, and your interconnection agreement with the utility company. If your installer provided a proprietary monitoring app, log in immediately and take screenshots of your system's historical performance and current status. Often, these portals are the first things to go dark when a company liquidates its digital assets, and having that data is crucial for any future service provider. If a letter later says your loan or lease now belongs to a different company, [a solar contract assigned without consent](/blog/solar-contract-assignment-without-consent) explains what to review.",
       },
       {
         type: "callout",

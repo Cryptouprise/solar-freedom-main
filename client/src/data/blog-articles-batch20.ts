@@ -38,7 +38,7 @@ export const batch20BlogPosts: BlogPost[] = [
     heroAlt: 'Rooftop solar array above a suburban Nevada neighbourhood at sunset',
     ctaText: 'Was Your Savings Projection Built on the Wrong Tier?',
     ctaSubtext: 'A no-obligation review compares what your proposal assumed about net metering against the tier you were actually assigned.',
-    relatedSlugs: ['nv-energy-demand-charge-solar-savings-2027', 'cancel-solar-contract-las-vegas-nv', 'solar-payments-too-high-help', 'nevada-solar-complaint-timeline-and-cost'],
+    relatedSlugs: ['nv-energy-demand-charge-solar-savings-2027', 'las-vegas-solar-contract-trouble', 'solar-payment-shock-help', 'nevada-solar-complaint-timeline-and-cost'],
     faq: [
       { q: 'How is my Nevada net metering tier decided?', a: 'By when your net metering application was received, not when your system was installed. NV Energy states this directly: for NMR-405 customers the credit amount is based on their tier, which is assigned based on when their net metering application was received. That is why two homes that installed in the same month can sit in different tiers.' },
       { q: 'What are the Nevada net metering tiers and their credit rates?', a: 'NMR-405 has four tiers: Tier 1 at 95 percent of the consumption charge, Tier 2 at 88 percent, Tier 3 at 81 percent, and Tier 4 at 75 percent. Each tier closed to new customers once 80 megawatts of solar capacity had been applied for, with Tier 4 remaining open for all future net metering customers.' },

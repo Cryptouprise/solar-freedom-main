@@ -536,6 +536,15 @@ function toIsoDate(value) {
   if (!raw) return null;
   const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  // "November 3, 2026" — the most common form in the newer article batches.
+  // Before this branch it fell through to null, so those articles shipped
+  // Article JSON-LD with no datePublished or dateModified at all.
+  const monthDayYear = raw.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (monthDayYear) {
+    const month = MONTH_INDEX[monthDayYear[1].toLowerCase()];
+    const day = Number(monthDayYear[2]);
+    if (month && day >= 1 && day <= 31) return `${monthDayYear[3]}-${month}-${String(day).padStart(2, "0")}`;
+  }
   const monthYear = raw.match(/([A-Za-z]+)\s+(\d{4})/);
   if (monthYear) {
     const month = MONTH_INDEX[monthYear[1].toLowerCase()];

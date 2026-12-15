@@ -29,7 +29,7 @@ export const batch16BlogPosts: BlogPost[] = [
     heroAlt: 'Solar panels on a Nevada home with desert mountains behind',
     ctaText: 'Check What Your Contract Promised About Rates',
     ctaSubtext: 'A no-obligation review compares what you were told about savings against what your documents actually say.',
-    relatedSlugs: ['cancel-solar-contract-las-vegas-nv', 'titan-solar-nevada-out-of-business-contract-help', 'nevada-solar-contract-10-day-cancellation-seniors', 'solar-payments-too-high-help'],
+    relatedSlugs: ['las-vegas-solar-contract-trouble', 'titan-solar-nevada-out-of-business-contract-help', 'nevada-solar-contract-10-day-cancellation-seniors', 'solar-payments-too-high-help'],
     faq: [
       { q: 'When does the NV Energy demand charge start?', a: 'The Southern Nevada Daily Demand charge is scheduled to begin 1 January 2027. It has already been delayed twice, from April 2026 and then October 2026. Two district courts upheld it in late May 2026, and it is now on appeal to the Nevada Supreme Court with no hearing scheduled. Treat the date as movable and check the current status before relying on it.' },
       { q: 'What is a demand charge and how is it different from a normal electric bill?', a: 'A conventional bill charges you for total energy used, measured in kilowatt-hours. A demand charge adds a separate fee based on your single highest 15-minute period of usage during the billing cycle. So one short window — running the air conditioning while the oven and dryer are on — can set the charge for the whole month, regardless of how little you used the rest of the time.' },
@@ -59,7 +59,7 @@ export const batch16BlogPosts: BlogPost[] = [
         'Tiers 1, 2 and 3 were closed at 95%, 88% and 81% respectively.',
         'Which tier applies to you depends on when your system was approved, and it is stated in your interconnection paperwork rather than your sales contract.',
       ] },
-      { type: 'p', content: 'The tier lock is genuinely valuable — it is one of the few things about a Nevada solar agreement that gets better with age, because the credit ratio does not follow the rate down. The tier you are on is worth confirming in writing, because it determines how much of each excess kilowatt-hour you actually get credit for.' },
+      { type: 'p', content: 'The tier lock is genuinely valuable — it is one of the few things about a Nevada solar agreement that gets better with age, because the credit ratio does not follow the rate down. The tier you are on is worth confirming in writing, because it determines how much of each excess kilowatt-hour you actually get credit for. If you are not sure which tier you are on, [how to find your Nevada net metering tier](/blog/nevada-net-metering-tier-which-one-am-i) shows where it is written down.' },
       { type: 'h2', content: 'The context this lands in' },
       { type: 'p', content: 'Three things are happening at once, and together they explain why this is a sensitive moment for Nevada solar homeowners.' },
       { type: 'list', items: [
