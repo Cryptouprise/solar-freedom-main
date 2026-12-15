@@ -1,4 +1,27 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — The agent system is switched on, and the switch is owner-only
+
+**Class:** infrastructure  
+**Confidence:** measured
+
+**Changed:**
+
+- Merged agents/bring-alive-1215 (7 commits, 19 files) as a clean fast-forward from 1cac7ce to 6fbda5f
+- server/agents/protectedContent.ts - new: the GoodLeap freeze and the indexability freeze enforced at both the target and the patch
+- server/agents/registerCrons.ts - activation may only create, update or bind internal agent callbacks; foreign schedules are left alone
+- server/autonomousActivation.ts - owner-only activateAll, worker repair when the tick goes stale, and a read-only health summary
+- server/autonomousStatus.ts + server/_core/index.ts - public GET /api/autonomous/health returning booleans, timestamps and counts only
+- client/src/components/AgentActivationPanel.tsx - owner-only power switch on /admin/agents, hidden from non-owner admins
+
+**Why:**
+
+The owner approved turning the agent system on, and the honest reason this merge was safe is that the branch does not grant the agents new powers - it constrains them. The three defects it fixes all made the loop look alive while doing nothing: a reconcile could delete the five-minute worker schedule while its database binding survived, a replaced worker schedule could shadow the live one, and a bootstrap failure returned a 500 on work that had already been saved. Those are the reasons the dashboard said configured while nothing ran. Fixing them is what makes activation meaningful. The guardrails are enforced in code rather than promised in a document: every page-editing executor passes through protectedContent, which blocks GoodLeap content until the 24 Dec freeze lifts and permits automated writes to only four columns, so a slug, canonical or robots change is structurally impossible rather than merely discouraged. The SEO fixer defaults to approval mode because the mode function returns approved_only for an unset, empty or unrecognised value, so the safe state is the default and unattended editing requires a deliberate secret. That secret was deliberately not added, as instructed, and neither was the outbound flag.
+
+**Verified:**
+
+Reviewed all 19 changed files before merging rather than trusting the commit messages, including the protected-content guard, the internal-only schedule assertion, the executor mode default and the owner-only router middleware. Confirmed the press-release schedule is outside the agent job list entirely, so activation cannot disable it, and that server/cron/pressRelease.ts is untouched by the diff. Read the production database directly: schedule_enabled has no override row, so it falls back to the default true, and last_run_week is 2026-W51, the current week, meaning the weekly cycle already ran this week. Confirmed the GSC credential fallback works in practice by querying Search Console with the configured GA4 service account and receiving real rows, so the missing dedicated GSC secret name does not break the search-console path. Verified after publish that the homepage, blog, state-law index and admin agent page all return HTTP 200 and the sitemap is unchanged at 109 URLs.
+
+---
 ## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs
 
 **Class:** content  

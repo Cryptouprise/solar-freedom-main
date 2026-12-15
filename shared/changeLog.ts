@@ -1934,6 +1934,28 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "Both retrofits on this page and the ADT page now use the same scoping pattern: locate the article by slug, cut the slice to the next article boundary, assert the anchor occurs exactly once within that slice, then replace. The anchor collision that stalled the ADT insert is what makes the assertion necessary, and it is now the default shape of any edit to an article inside a multi-article batch file.",
   },
+  {
+    date: "2026-12-15",
+    title: "The agent system is switched on, and the switch is owner-only",
+    class: "infrastructure",
+    changed: [
+      "Merged agents/bring-alive-1215 (7 commits, 19 files) as a clean fast-forward from 1cac7ce to 6fbda5f",
+      "server/agents/protectedContent.ts - new: the GoodLeap freeze and the indexability freeze enforced at both the target and the patch",
+      "server/agents/registerCrons.ts - activation may only create, update or bind internal agent callbacks; foreign schedules are left alone",
+      "server/autonomousActivation.ts - owner-only activateAll, worker repair when the tick goes stale, and a read-only health summary",
+      "server/autonomousStatus.ts + server/_core/index.ts - public GET /api/autonomous/health returning booleans, timestamps and counts only",
+      "client/src/components/AgentActivationPanel.tsx - owner-only power switch on /admin/agents, hidden from non-owner admins",
+    ],
+    evidence:
+      "Merged 2026-12-15 as a clean fast-forward: git merge-base --is-ancestor confirmed 1cac7ce was an ancestor, so 7 commits landed with no conflict and no rewrite. npx tsc --noEmit clean and the full suite at 110 test files, 1007 passed and 3 skipped, up from 106 files and 979 passed before the merge. A build after the merge regenerated client/public/llms-full.txt, which was restored to its committed hash f577fa80521c6f63e6e296e2af308dfd rather than committed, and the sitemap stayed at 109 URLs. The merged diff touches no blog data, index-eligibility, redirect, sitemap, robots or prerender file, verified by diffing the 19 changed paths against those patterns. Live after publish: GET /api/autonomous/version returns durable-steps-v1 and GET /api/autonomous/health returns workerConfigured true with workerFresh true and lastTickAt 2026-12-15T23:05:40Z.",
+    reasoning:
+      "The owner approved turning the agent system on, and the honest reason this merge was safe is that the branch does not grant the agents new powers - it constrains them. The three defects it fixes all made the loop look alive while doing nothing: a reconcile could delete the five-minute worker schedule while its database binding survived, a replaced worker schedule could shadow the live one, and a bootstrap failure returned a 500 on work that had already been saved. Those are the reasons the dashboard said configured while nothing ran. Fixing them is what makes activation meaningful. The guardrails are enforced in code rather than promised in a document: every page-editing executor passes through protectedContent, which blocks GoodLeap content until the 24 Dec freeze lifts and permits automated writes to only four columns, so a slug, canonical or robots change is structurally impossible rather than merely discouraged. The SEO fixer defaults to approval mode because the mode function returns approved_only for an unset, empty or unrecognised value, so the safe state is the default and unattended editing requires a deliberate secret. That secret was deliberately not added, as instructed, and neither was the outbound flag.",
+    confidence: "measured",
+    verifiedBy:
+      "Reviewed all 19 changed files before merging rather than trusting the commit messages, including the protected-content guard, the internal-only schedule assertion, the executor mode default and the owner-only router middleware. Confirmed the press-release schedule is outside the agent job list entirely, so activation cannot disable it, and that server/cron/pressRelease.ts is untouched by the diff. Read the production database directly: schedule_enabled has no override row, so it falls back to the default true, and last_run_week is 2026-W51, the current week, meaning the weekly cycle already ran this week. Confirmed the GSC credential fallback works in practice by querying Search Console with the configured GA4 service account and receiving real rows, so the missing dedicated GSC secret name does not break the search-console path. Verified after publish that the homepage, blog, state-law index and admin agent page all return HTTP 200 and the sitemap is unchanged at 109 URLs.",
+    preventsRecurrence:
+      "server/agentSafetyGuards.test.ts asserts that every schedule activation can create or bind is an internal callback, that an outward-facing spec is refused, and that foreign schedules including the press-release job are never updated or removed. server/agentActivation.test.ts covers the owner-only gate, and server/agents/autopilotExecutorSafety.test.ts covers the freeze and the writable-field allowlist. The tests fail on the pre-fix behaviour, so a future change that widens what an agent may touch has to break a test rather than slip through.",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */
