@@ -1934,6 +1934,25 @@ export const CHANGE_LOG: ChangeEntry[] = [
     preventsRecurrence:
       "Both retrofits on this page and the ADT page now use the same scoping pattern: locate the article by slug, cut the slice to the next article boundary, assert the anchor occurs exactly once within that slice, then replace. The anchor collision that stalled the ADT insert is what makes the assertion necessary, and it is now the default shape of any edit to an article inside a multi-article batch file.",
   },
+  {
+    date: "2026-12-15",
+    title: "Featured-snippet answers on seven pages and three CTR title tests (plan §C/§D)",
+    class: "SEO",
+    changed: [
+      "client/src/data/blog-articles-batch6.ts: sunrun-complaints-california got an answer-first excerpt and a where-to-file list (CSLB, AG, CPUC, CFPB). new-jersey-solar-contract-rights got an answer-first excerpt citing N.J.S.A. 56:8-151, a cancellation-window list, and metaTitle 'Can You Cancel a Solar Contract in New Jersey? Your Rights (2026)'",
+      "client/src/data/blog-articles-batch9.ts: how-to-file-a-complaint-against-solar-company-attorney-general got an answer-first excerpt, an 8-step filing list, and metaTitle 'How to File a Solar Company Complaint (AG, CSLB, CFPB): Step by Step'",
+      "client/src/data/blog.ts: how-to-get-out-of-a-solar-contract got an answer-first excerpt",
+      "client/src/data/blog-articles-batch8.ts: sunlight-financial-solar-loan-complaints got an answer-first excerpt with Case No. 23-11794 (Bankr. D. Del.), a who-services-my-loan section, and metaTitle 'Sunlight Financial Went Bankrupt: Who Services Your Solar Loan Now?'. solar-installer-out-of-business got an answer-first excerpt and a step list",
+      "client/src/data/blog-articles-batch5.ts: cancel-solar-contract-boston-ma got an answer-first excerpt and a two-statute list (M.G.L. c. 93 § 48, c. 93A § 9)",
+      "client/src/pages/Home.tsx, scripts/prerender.p4.txt, scripts/prerender.assembled.mjs: one added answer sentence under the homepage H1, in both the hero and the static shell",
+    ],
+    evidence: "The plan's §C list (docs/seo-sprint-1215/40-hour-plan.md on origin/seo/sprint-1215-plan, 15 Dec 2026) names these pages at positions 5–15. Exceptions: how-to-get-out is at 28.4 in classic search but #4 in generative-AI clicks, and the homepage is at 14.2. On every page the excerpt renders as the first paragraph under the H1, in both BlogPost.tsx and buildBlogUniqueContent. Before this change, none of the seven excerpts answered its target query. The Boston excerpt claimed 'you have a strong case', which is an outcome claim. Statutes and agency pages were read 15 Dec 2026: pub.njleg.gov P.L.2004 c.155, malegislature.gov c.93 §48 and c.93A §9, cslb.ca.gov, eCFR 16 CFR 429, and the Sunlight SEC exhibit naming Case No. 23-11794 (MFW).",
+    reasoning: "Snippets and AI answers lift the first self-contained paragraph that answers the query, so each excerpt was rewritten to answer the query in 55–59 words. Every fact was already on the page or is sourced in the new list. Lists were added as list-format snippet targets. GoodLeap, Blue Raven, ADT and Tesla were skipped (frozen or measured). The two Sunrun cancellation pages wait for Chase's Sunrun decision. The leads avoid the phrases qualifyVisibleTrustClaims rewrites: an earlier draft said 'window is still open', which the shell would have turned into 'timing depends on the documents and jurisdiction'. The servicer of Sunlight loans could not be confirmed from a primary source, so the page tells readers how to confirm it rather than naming one. Confound: on the three title-test pages, the lead and title changed together, so a CTR change there can't be credited to the title alone.",
+    confidence: "verified",
+    verifiedBy: "npx tsc --noEmit clean; pnpm build pre-rendered 585 pages (198 blog posts); npx vitest run: 105 files passed, 1 skipped, 978 tests passed, 4 skipped. Built <title> equals the new metaTitle on all three test pages (65–68 chars). The new lead and list render under the H1 on all seven pages.",
+    preventsRecurrence: "Before writing a lead, grep it against the qualifyVisibleTrustClaims patterns in scripts/prerender.mjs; the shell rewrites matching phrases mid-sentence without failing the build.",
+    measureAfter: "2027-01-12",
+  },
 ];
 
 /** Entries grouped by class, for the admin view. */
