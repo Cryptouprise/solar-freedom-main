@@ -23,6 +23,7 @@ import { seoScorecardHandler } from "../scheduled/seoScorecard";
 import { managerQaReportHandler } from "../scheduled/managerQaReport";
 import { actionExecutorHandler } from "../scheduled/actionExecutor";
 import { autonomousTickHandler } from "../scheduled/autonomousTick";
+import { readAutonomousStatus, summarizePublicAutonomousHealth } from "../autonomousStatus";
 import { registerJourneyEndpoint } from "../journeyRouter";
 import { registerGhlLifecycleWebhook } from "../ghlLifecycleWebhook";
 import { rateLimit } from "express-rate-limit";
@@ -170,6 +171,12 @@ async function startServer() {
   app.post("/api/scheduled/action-executor", rateLimit({ windowMs: 60_000, limit: 10, standardHeaders: true, legacyHeaders: false }), actionExecutorHandler);
   app.post("/api/scheduled/autonomous-tick", rateLimit({ windowMs: 60_000, limit: 5, standardHeaders: true, legacyHeaders: false }), autonomousTickHandler);
   app.get("/api/autonomous/version", (_req, res) => { res.setHeader("Cache-Control", "no-store"); res.json({ version: "durable-steps-v1" }); });
+  // Read-only liveness summary (counts/timestamps only) so activation can be verified without logging in.
+  app.get("/api/autonomous/health", rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }), async (_req, res) => {
+    res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Robots-Tag", "noindex");
+    try { res.json(summarizePublicAutonomousHealth(await readAutonomousStatus())); }
+    catch { res.status(503).json({ version: "durable-steps-v1", error: "status unavailable" }); }
+  });
 
   // tRPC API
   app.use(

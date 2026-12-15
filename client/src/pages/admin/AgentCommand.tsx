@@ -47,6 +47,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { fullCycleRunError } from "./agentCommandState";
+import AgentActivationPanel from "@/components/AgentActivationPanel";
 
 // ─── Agent Metadata ───────────────────────────────────────────────────────────
 
@@ -1206,6 +1207,7 @@ export default function AgentCommand() {
   return (
     <AdminLayout title="Agent Command Center" subtitle="6-Agent Autonomous System">
       <div className="space-y-4">
+        <AgentActivationPanel />
         {/* Seed button (only needed once) */}
         <div className="flex items-center justify-between">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">

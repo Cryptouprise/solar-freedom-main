@@ -5,7 +5,7 @@ import { getDb } from "./db";
 import { agentActions, agentRunLog, contentPipeline, seoChangeLog, siteConfig } from "../drizzle/schema";
 import { readSeoChangeOutcomeReport } from "./seoChangeOutcomes";
 import { readAutonomousStatus } from "./autonomousStatus";
-import { activateAutonomousSchedules } from "./autonomousActivation";
+import { activateAllAgents, activateAutonomousSchedules, readAgentSystemHealth } from "./autonomousActivation";
 import { parse as parseCookies } from "cookie";
 import { COOKIE_NAME } from "../shared/const";
 import { pageVisualReviewSchema, readLatestVisualReviews, reviewPageAppearance } from "./pageVisualReview";
@@ -56,6 +56,16 @@ export const autopilotRouter = router({
   activate: admin.mutation(async ({ ctx }) => {
     const cookies = parseCookies(ctx.req.headers?.cookie || "");
     return activateAutonomousSchedules(cookies[COOKIE_NAME] || "");
+  }),
+  /** Owner-only one click: reconcile + enable every agent schedule, bind them, start the worker. Outbound stays off. */
+  activateAll: admin.mutation(async ({ ctx }) => {
+    const cookies = parseCookies(ctx.req.headers?.cookie || "");
+    return activateAllAgents(cookies[COOKIE_NAME] || "");
+  }),
+  /** Read-only: deploy marker, every schedule (exists/enabled/bound), last tick, env names present/missing. */
+  health: admin.query(async ({ ctx }) => {
+    const cookies = parseCookies(ctx.req.headers?.cookie || "");
+    return readAgentSystemHealth(cookies[COOKIE_NAME] || "");
   }),
   status: admin.query(async () => {
     const db = await getDb();
