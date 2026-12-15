@@ -52,9 +52,9 @@ export const batch28BlogPosts: BlogPost[] = [
 
   // ── 26 ────────────────────────────────────────────────────────────────────
   {
-    slug: 'can-i-get-permission-to-operate-if-solar-installer-disappeared',
+    slug: 'can-i-get-pto-if-my-solar-installer-disappeared',
     title: 'Can I get permission to operate (PTO) if my installer disappeared?',
-    metaTitle: 'Can I Get Solar PTO If My Installer Disappeared?',
+    metaTitle: 'Can I get permission to operate (PTO) if my installer disappeared?',
     metaDescription: 'Usually yes, but the paperwork has to be finished first. Who issues PTO, what the utility needs, and how to get it moving without your installer.',
     category: 'Installer Problems',
     readTime: '8 min read',
@@ -141,7 +141,7 @@ export const batch28BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'The next question most people have' },
       {
         type: 'p',
-        content: 'When an installer disappears mid-job, the people it owed money to, such as subcontractors and suppliers, do not disappear with it. [Can a solar contractor put a mechanic\'s lien on my house?](/blog/can-a-solar-contractor-put-a-mechanics-lien-on-my-house) explains that risk and how to check for it. If you would rather see the whole process laid out first, [how our case review works](/how-it-works) shows what we look at.',
+        content: 'When an installer disappears mid-job, the people it owed money to, such as subcontractors and suppliers, do not disappear with it. [Can a solar contractor put a mechanic\'s lien on my house?](/blog/can-a-solar-installer-put-a-mechanics-lien-on-my-house) explains that risk and how to check for it. If you would rather see the whole process laid out first, [how our case review works](/how-it-works) shows what we look at.',
       },
       {
         type: 'callout',
@@ -150,9 +150,9 @@ export const batch28BlogPosts: BlogPost[] = [
     ],
     relatedSlugs: [
       'solar-installer-out-of-business',
+      'can-a-solar-installer-put-a-mechanics-lien-on-my-house',
       'cslb-bond-claim-solar-contractor-california',
-      'how-to-file-a-complaint-against-solar-company-attorney-general',
-      'solar-loan-document-checklist',
+      'can-i-complain-to-state-utility-commission-about-solar-company',
     ],
     faq: [
       {
@@ -182,7 +182,7 @@ export const batch28BlogPosts: BlogPost[] = [
   {
     slug: 'who-pays-to-remove-and-reinstall-solar-panels-for-new-roof',
     title: 'Who pays to remove and reinstall solar panels for a new roof?',
-    metaTitle: 'Who Pays to Remove Solar Panels for a New Roof?',
+    metaTitle: 'Who pays to remove and reinstall solar panels for a new roof?',
     metaDescription: 'Usually the homeowner, unless your contract, a warranty or the system owner covers it. Where to look in your paperwork before you book the roofer.',
     category: 'Contract Terms',
     readTime: '8 min read',
@@ -274,9 +274,9 @@ export const batch28BlogPosts: BlogPost[] = [
     ],
     relatedSlugs: [
       'solar-installer-out-of-business',
+      'can-i-get-pto-if-my-solar-installer-disappeared',
       'solar-loan-document-checklist',
       'sell-house-with-solar-panels',
-      'how-to-get-out-of-a-solar-contract',
     ],
     faq: [
       {
@@ -306,7 +306,7 @@ export const batch28BlogPosts: BlogPost[] = [
   {
     slug: 'can-i-complain-to-state-utility-commission-about-solar-company',
     title: 'Can I complain to my state utility commission about a solar company?',
-    metaTitle: 'Can I Complain to the Utility Commission About Solar?',
+    metaTitle: 'Can I complain to my state utility commission about a solar company?',
     metaDescription: 'Sometimes, but utility commissions mainly regulate utilities, not installers. When the commission is the right office, and where else to file.',
     category: 'Complaints & Regulators',
     readTime: '8 min read',
@@ -341,7 +341,7 @@ export const batch28BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: 'For a solar homeowner, that makes the commission the right office for problems that sit with the utility: an interconnection application that has stalled at the utility, a delayed permission to operate once your paperwork is complete, or a bill or credit that does not match your solar tariff.',
+        content: 'For a solar homeowner, that makes the commission the right office for problems that sit with the utility: an interconnection application that has stalled at the utility, a [delayed permission to operate](/blog/can-i-get-pto-if-my-solar-installer-disappeared) once your paperwork is complete, or a bill or credit that does not match your solar tariff.',
       },
       { type: 'h2', content: 'Who handles complaints about the solar company itself?' },
       {
@@ -404,9 +404,9 @@ export const batch28BlogPosts: BlogPost[] = [
     ],
     relatedSlugs: [
       'how-to-file-a-complaint-against-solar-company-attorney-general',
+      'can-i-get-pto-if-my-solar-installer-disappeared',
+      'does-a-bbb-complaint-help-with-a-solar-company',
       'cslb-bond-claim-solar-contractor-california',
-      'solar-fraud-report-to-attorney-general',
-      'sunrun-complaints-california',
     ],
     faq: [
       {
@@ -436,7 +436,7 @@ export const batch28BlogPosts: BlogPost[] = [
   {
     slug: 'does-a-bbb-complaint-help-with-a-solar-company',
     title: 'Does a BBB complaint actually help with a solar company?',
-    metaTitle: 'Does a BBB Complaint Help With a Solar Company?',
+    metaTitle: 'Does a BBB complaint actually help with a solar company?',
     metaDescription: 'It can get a response and a public record, but the BBB is not a regulator and cannot make a company pay. When it helps, and what to file alongside it.',
     category: 'Complaints & Regulators',
     readTime: '7 min read',
@@ -503,7 +503,7 @@ export const batch28BlogPosts: BlogPost[] = [
           'Sales misrepresentation or deceptive practices: your state attorney general and ReportFraud.ftc.gov.',
           'Licensing, workmanship or an unfinished job: your state contractor licensing board.',
           'Loan servicing, payment or credit-reporting problems: the CFPB.',
-          'Interconnection or utility billing: your state utility commission.',
+          'Interconnection or utility billing: your state utility commission. [When the utility commission is the right office](/blog/can-i-complain-to-state-utility-commission-about-solar-company) explains how to tell.',
         ],
       },
       { type: 'h2', content: 'What you can do this week' },
@@ -529,8 +529,8 @@ export const batch28BlogPosts: BlogPost[] = [
     ],
     relatedSlugs: [
       'how-to-file-a-complaint-against-solar-company-attorney-general',
+      'can-i-complain-to-state-utility-commission-about-solar-company',
       'solar-fraud-report-to-attorney-general',
-      'solar-misleading-savings-claims',
       'solar-installer-out-of-business',
     ],
     faq: [
@@ -559,9 +559,9 @@ export const batch28BlogPosts: BlogPost[] = [
 
   // ── 30 ────────────────────────────────────────────────────────────────────
   {
-    slug: 'can-a-solar-contractor-put-a-mechanics-lien-on-my-house',
+    slug: 'can-a-solar-installer-put-a-mechanics-lien-on-my-house',
     title: "Can a solar contractor put a mechanic's lien on my house?",
-    metaTitle: "Can a Solar Contractor Put a Mechanic's Lien on My House?",
+    metaTitle: "Can a solar contractor put a mechanic's lien on my house?",
     metaDescription: "Yes, if they are unpaid, and so can unpaid subs and suppliers. How liens work, the California deadlines, and how to protect yourself or clear one.",
     category: 'Legal Rights',
     readTime: '9 min read',
@@ -598,6 +598,10 @@ export const batch28BlogPosts: BlogPost[] = [
       {
         type: 'p',
         content: "With solar, this risk is sharpest when an installer closes or runs short of cash mid-job, because the companies that supplied the panels, racking or electrical work may still be owed money for your project.",
+      },
+      {
+        type: 'p',
+        content: "The same habits apply to later work. A contractor you hire afterwards, such as a crew that removes and reinstalls panels for a roof replacement, can have lien rights too if it goes unpaid, so collect releases from it as well; [who pays to remove and reinstall solar panels for a new roof](/blog/who-pays-to-remove-and-reinstall-solar-panels-for-new-roof) covers what that quote should include.",
       },
       { type: 'h2', content: 'How would I know a lien is coming?' },
       {
@@ -665,8 +669,8 @@ export const batch28BlogPosts: BlogPost[] = [
     relatedSlugs: [
       'cslb-bond-claim-solar-contractor-california',
       'solar-installer-out-of-business',
+      'who-pays-to-remove-and-reinstall-solar-panels-for-new-roof',
       'selling-house-with-solar-loan',
-      'solar-loan-document-checklist',
     ],
     faq: [
       {
