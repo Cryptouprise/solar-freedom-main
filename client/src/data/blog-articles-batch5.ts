@@ -112,7 +112,7 @@ export const blogArticlesBatch5: BlogPost[] = [
       },
       {
         q: 'Will canceling my solar contract hurt my credit?',
-        a: 'The goal is a legal settlement or rescission, which protects your credit. Simply stopping payments is dangerous. A formal dispute challenges the validity of the debt itself rather than defaulting on it.',
+        a: 'The goal is a legal settlement or rescission, which protects your credit. Simply missing payments is dangerous. A formal dispute challenges the validity of the debt itself rather than defaulting on it.',
       },
       {
         q: 'What if my solar company went out of business?',
@@ -324,8 +324,8 @@ export const blogArticlesBatch5: BlogPost[] = [
         a: 'Installation does not mean you are stuck. If the contract was signed under fraudulent pretenses or violates California\'s strict disclosure laws, you may have grounds for a post-install rescission.',
       },
       {
-        q: 'Can I just stop paying the bill?',
-        a: 'Never stop payments without a formal legal dispute in place. That leads to credit damage and collections. A proper legal challenge resolves the debt formally without a negative mark on your credit.',
+        q: 'Can I just pause the bill?',
+        a: 'Keep payments current unless a formal legal dispute is in place. That leads to credit damage and collections. A proper legal challenge resolves the debt formally without a negative mark on your credit.',
       },
       {
         q: 'The company said I\'d get a huge tax credit but I didn\'t. Is that fraud?',
@@ -407,7 +407,7 @@ export const blogArticlesBatch5: BlogPost[] = [
           'Sunrun: Frequent disputes over production guarantees that don\'t account for Florida\'s heavy summer cloud cover.',
           'Momentum Solar: Aggressive door-to-door teams in Westchase and South Tampa, often misrepresenting savings.',
           'Tesla Solar: Local service crew shortages mean a simple inverter failure can leave your system dark for months.',
-          'GoodLeap: As the primary lender, they hold the debt. Challenging the validity of the underlying contract is the key to stopping payments.',
+          'GoodLeap: As the primary lender, they hold the debt. Challenging the validity of the underlying contract is the key to disputing the loan rather than defaulting on it.',
         ],
       },
     ],
@@ -507,7 +507,7 @@ export const blogArticlesBatch5: BlogPost[] = [
     faq: [
       {
         q: 'What if the panels are already on my roof?',
-        a: 'Installation is not the end of the road. If the contract was based on fraud or failed to meet Florida\'s strict disclosure laws, you can still pursue a post-install rescission to have the system removed and the debt wiped.',
+        a: 'Installation is not the end of the road. If the contract was based on fraud or failed to meet Florida\'s strict disclosure laws, you may still be able to pursue a post-install claim to have the system removed and the agreement cancelled, depending on the documents and the facts.',
       },
       {
         q: 'How does this affect my credit score?',
@@ -728,7 +728,7 @@ export const blogArticlesBatch5: BlogPost[] = [
     content: [
       {
         type: 'p',
-        content: 'The "300 days of sunshine" in the Mile High City is more than a tourism slogan -- it is the primary weapon used by aggressive solar sales teams targeting homeowners from Highlands Ranch to Boulder. You have seen them in your neighborhood: reps promising you can "stop paying Xcel Energy" and "lock in 2024 rates forever." But as the 2026 energy landscape shifts, many Denver residents are realizing the math they were shown at the kitchen table does not match their actual bills.',
+        content: 'The "300 days of sunshine" in the Mile High City is more than a tourism slogan -- it is the primary weapon used by aggressive solar sales teams targeting homeowners from Highlands Ranch to Boulder. You have seen them in your neighborhood: reps promising you can "cut out Xcel Energy" and "lock in 2024 rates forever." But as the 2026 energy landscape shifts, many Denver residents are realizing the math they were shown at the kitchen table does not match their actual bills.',
       },
       {
         type: 'h2',
@@ -922,7 +922,7 @@ export const blogArticlesBatch5: BlogPost[] = [
     content: [
       {
         type: 'p',
-        content: 'In the Greater Boston area, from the triple-deckers of Dorchester to the suburbs of Newton and Framingham, homeowners are used to high energy costs. This makes the solar pitch incredibly tempting: "Stop paying Eversource\'s winter spikes" and "Get paid by the state\'s SMART program." But as we hit 2026, many Bostonians are finding that the Green Dream they signed up for has some gray reality.',
+        content: 'In the Greater Boston area, from the triple-deckers of Dorchester to the suburbs of Newton and Framingham, homeowners are used to high energy costs. This makes the solar pitch incredibly tempting: "Escape Eversource\'s winter spikes" and "Get paid by the state\'s SMART program." But as we hit 2026, many Bostonians are finding that the Green Dream they signed up for has some gray reality.',
       },
       { type: "h2", content: "Cancelling a solar contract in Massachusetts: the two statutes" },
       { type: "list", items: [
@@ -974,14 +974,14 @@ export const blogArticlesBatch5: BlogPost[] = [
           'Tesla Solar: Homeowners frequently report service blackouts where repairs take months, leaving them paying for a non-functional system.',
           'Sunnova: Since their reported financial struggles and bankruptcy filings in 2025, many customers are left in legal limbo regarding active leases.',
           'Boston Solar (and national partners): Many customers report bait-and-switch equipment changes where the final panels don\'t match the high-efficiency ones promised.',
-          'GoodLeap: As a primary lender holding 25-year debt, challenging the underlying sales tactics is the key to stopping payments.',
+          'GoodLeap: As a primary lender holding 25-year debt, challenging the underlying sales tactics is the key to disputing the loan rather than defaulting on it.',
         ],
       },
     ],
     faq: [
       {
         q: 'What if I already have the panels on my roof?',
-        a: 'Installation is not the end of the road. If the contract violates Chapter 93A or the Home Improvement Contractor laws, you can still pursue a post-install rescission to have the debt wiped and the equipment removed.',
+        a: 'Installation is not the end of the road. If the contract violates Chapter 93A or the Home Improvement Contractor laws, you may still be able to pursue a post-install claim for cancellation and removal of the equipment, depending on the documents and the facts.',
       },
       {
         q: 'Can I cancel if my installer went bankrupt?',
@@ -1170,7 +1170,7 @@ export const blogArticlesBatch5: BlogPost[] = [
       },
       {
         q: 'What if the panels are already on my roof?',
-        a: 'Installation is not the end of the road. If the contract violates Oregon\'s strict 2026 disclosure laws or was signed by an unlicensed agent, we can pursue a post-install rescission to have the debt wiped.',
+        a: 'Installation is not the end of the road. If the contract violates Oregon\'s strict 2026 disclosure laws or was signed by an unlicensed agent, a post-install claim for cancellation may be possible, depending on the documents and the facts.',
       },
       {
         q: 'Will this hurt my credit?',

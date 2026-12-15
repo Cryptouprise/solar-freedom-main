@@ -63,7 +63,7 @@ export const cityContentDepthBatchA: CityContentDepth[] = [
       { q: "Can I get out of a solar contract in Fort Worth, Texas?", a: "Yes. Fort Worth homeowners have several options: legal cancellation based on misrepresentation, negotiated buyout, or transfer to a home buyer. A free case review identifies which options apply to your specific agreement." },
       { q: "What are my rights if my Fort Worth solar company went out of business?", a: "Contact the financing company directly — they hold your loan or lease and remain liable even if the installer closes. File complaints with the Texas AG, FTC, and CFPB. A contract review can identify all parties who may have liability." },
       { q: "How do I know if I have a dealer fee in my solar loan?", a: "Look for a line item called 'dealer fee,' 'origination fee,' or 'broker fee' in your loan documents. Compare the loan amount to the actual cost of the solar system. If the loan is 20–30% higher than the system cost, you likely have an undisclosed dealer fee." },
-      { q: "Will canceling my solar contract hurt my credit?", a: "A properly pursued legal cancellation or negotiated settlement typically does not affect your credit. Stopping payments unilaterally without legal guidance can cause credit damage. Always pursue legal options through proper channels." },
+      { q: "Will canceling my solar contract hurt my credit?", a: "A properly pursued legal cancellation or negotiated settlement typically does not affect your credit. Missing payments unilaterally without legal guidance can cause credit damage. Always pursue legal options through proper channels." },
     ],
   },
   {

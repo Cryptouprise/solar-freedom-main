@@ -157,7 +157,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "warning",
         content:
-          "Do not stop paying before you know your options. A dispute does not pause the obligation, and a default gives the lender a remedy that is unrelated to the merits of your complaint.",
+          "Keep paying until you know your options. A dispute does not pause the obligation, and a default gives the lender a remedy that is unrelated to the merits of your complaint.",
       },
       { type: "h2", content: "Where the full account detail lives" },
       {
@@ -461,7 +461,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "callout",
         content:
-          "Do not stop paying in the belief that the 2023 bankruptcy voided the loan. A missed payment creates collection and credit consequences even while you are disputing fees, the installer's work, or the original sales representations.",
+          "Keep paying; do not assume the 2023 bankruptcy voided the loan. A missed payment creates collection and credit consequences even while you are disputing fees, the installer's work, or the original sales representations.",
       },
       { type: "h2", content: "The three complaint patterns worth checking in your own file" },
       {
@@ -752,7 +752,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "warning",
         content:
-          "Do not stop paying while you dispute. A dispute does not pause a payment obligation, and a missed payment gives the other side a remedy that has nothing to do with whether your complaint is valid. Keep paying and keep the record.",
+          "Keep paying while you dispute. A dispute does not pause a payment obligation, and a missed payment gives the other side a remedy that has nothing to do with whether your complaint is valid. Keep paying and keep the record.",
       },
       { type: "h2", content: "Where to file if Palmetto will not resolve it" },
       {
@@ -845,7 +845,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     faq: [
           { q: `How do I cancel my Ion Solar contract if I just signed and I live in Florida?`, a: `If you are still inside your state’s rescission or cooling-off window (many states use a 3-day business window for door-to-door/home solicitation sales), send a written cancellation notice to Ion Solar by certified mail and keep copies and the receipt. Also document your conversations, cancel any scheduled installations, and file a complaint with the Florida Department of Agriculture and Consumer Services or your local consumer protection office. A legal review can determine additional remedies if the company resists cancelling or continues work.` },
           { q: `Can Ion Solar put a lien on my Texas home if I try to cancel the contract before installation?`, a: `Some companies record liens or financing statements after signing; in Texas, contractors can sometimes assert mechanic’s liens for materials or work performed. If no work or materials were supplied you may have grounds to demand a lien release and dispute the debt, so preserve all communications and send a certified written cancellation. Contact the Texas Attorney General and your county records office to learn how a recorded lien can be challenged.` },
-          { q: `What should I do if Ion Solar in California misrepresented energy savings and I want a refund or contract rescission?`, a: `Start by sending a written rescission or refund demand to Ion Solar with supporting evidence (ads, emails, estimates) and stop any payments if advised by your lender or servicer. File complaints with the California Contractors State License Board and the Attorney General’s consumer protection division, and keep detailed records of performance promises versus actual savings. As a consumer advocacy/referral service we can point you to local resources, and a legal review can determine whether you have a claim for refund, rescission, or damages.` },
+          { q: `What should I do if Ion Solar in California misrepresented energy savings and I want a refund or contract rescission?`, a: `Start by sending a written rescission or refund demand to Ion Solar with supporting evidence (ads, emails, estimates) and pause any payments only if advised by your lender or servicer. File complaints with the California Contractors State License Board and the Attorney General’s consumer protection division, and keep detailed records of performance promises versus actual savings. As a consumer advocacy/referral service we can point you to local resources, and a legal review can determine whether you have a claim for refund, rescission, or damages.` },
         ],
     relatedSlugs: [
       "how-to-get-out-of-a-solar-contract",
@@ -1329,7 +1329,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "callout",
         content:
-          "Do not stop paying as a negotiating tactic. A dispute does not pause the obligation, and a payment default gives the lender a remedy that has nothing to do with the installer's failure.",
+          "Keep paying; a dispute is not a negotiating lever for payments. A dispute does not pause the obligation, and a payment default gives the lender a remedy that has nothing to do with the installer's failure.",
       },
       { type: "h2", content: "What to do this week" },
       {
@@ -1579,7 +1579,7 @@ export const blogArticlesBatch8: BlogPost[] = [
     faq: [
           { q: `Can I cancel a Momentum Solar contract in New Jersey during the 3-day rescission period and how do I do it?`, a: `If the contract was signed during a home solicitation (door-to-door or at your home), federal Cooling-Off rules often give you three business days to cancel and New Jersey may offer similar protections. To cancel, send a written rescission notice to Momentum Solar (and the lender if you financed the system) by certified mail and keep proof of delivery; follow any specific steps listed in your contract. You may have grounds if there were misrepresentations or high-pressure sales tactics, and a legal review can determine your strongest options.` },
           { q: `How can I cancel a Momentum Solar lease or PPA after installation in Florida and what fees should I expect?`, a: `Cancelling a lease or power purchase agreement after installation depends on the contract terms—many agreements include early termination, decommissioning, or removal fees. Start by reviewing the termination and removal clauses, submit written notice to Momentum Solar and the contract servicer, document any defects or misrepresentations, and ask for an itemized payoff or cancellation cost. You may have grounds for reduced fees if there were installation defects or misrepresentation, and a legal review can determine whether those issues apply to your case.` },
-          { q: `What steps do I take to cancel a Momentum Solar financed purchase in Pennsylvania and stop lender payments?`, a: `If your system is financed through a third-party lender, cancellation typically requires notifying both Momentum Solar and the lender in writing and requesting a payoff statement or rescission if eligible. Keep copies of all notices, send them by certified mail, and confirm whether automatic payments can be halted while the account is under dispute; also obtain a lien release if the loan is paid off. You may have grounds for cancellation or compensation if there were contract defects or misrepresentations, and a legal review can determine the best path forward.` },
+          { q: `What steps do I take to cancel a Momentum Solar financed purchase in Pennsylvania and end lender payments?`, a: `If your system is financed through a third-party lender, cancellation typically requires notifying both Momentum Solar and the lender in writing and requesting a payoff statement or rescission if eligible. Keep copies of all notices, send them by certified mail, and confirm whether automatic payments can be halted while the account is under dispute; also obtain a lien release if the loan is paid off. You may have grounds for cancellation or compensation if there were contract defects or misrepresentations, and a legal review can determine the best path forward.` },
         ],
     relatedSlugs: ["how-to-get-out-of-a-solar-contract", "solar-contract-rescission-rights", "solar-installer-out-of-business"],
   },
@@ -1979,7 +1979,7 @@ export const blogArticlesBatch8: BlogPost[] = [
       {
         type: "p",
         content:
-          "The company's financial health is tied directly to the long-term stability of its contract portfolio. If Sunrun allowed homeowners to cancel easily, their entire business model--which relies on bundling these contracts into 'solar asset-backed securities'--would crumble. For the homeowner, this means that what was sold as a simple way to save on electricity is actually a complex financial instrument that the company will defend with a team of corporate lawyers. These securities are sold to institutional investors who expect a steady stream of payments for the next two decades. If you stop paying, it's not just a loss for Sunrun; it's a breach of the promises they made to their investors. This is why their cancellation department is often described as a 'retention department' where the goal is to keep you paying, no matter how unhappy you are. They have a massive financial incentive to make the cancellation process as difficult and expensive as possible. This is the reality of the post-IPO solar market, where the homeowner's needs are often secondary to the demands of the capital markets. Every time a homeowner successfully cancels a contract, it sends a signal to the market that these assets might not be as secure as they seem, which is why Sunrun fights so hard to keep every single customer locked in.",
+          "The company's financial health is tied directly to the long-term stability of its contract portfolio. If Sunrun allowed homeowners to cancel easily, their entire business model--which relies on bundling these contracts into 'solar asset-backed securities'--would crumble. For the homeowner, this means that what was sold as a simple way to save on electricity is actually a complex financial instrument that the company will defend with a team of corporate lawyers. These securities are sold to institutional investors who expect a steady stream of payments for the next two decades. If you fall behind on payments, it's not just a loss for Sunrun; it's a breach of the promises they made to their investors. This is why their cancellation department is often described as a 'retention department' where the goal is to keep you paying, no matter how unhappy you are. They have a massive financial incentive to make the cancellation process as difficult and expensive as possible. This is the reality of the post-IPO solar market, where the homeowner's needs are often secondary to the demands of the capital markets. Every time a homeowner successfully cancels a contract, it sends a signal to the market that these assets might not be as secure as they seem, which is why Sunrun fights so hard to keep every single customer locked in.",
       },
       { type: "h2", content: "Understanding the 'Solar Asset' Trap" },
       {

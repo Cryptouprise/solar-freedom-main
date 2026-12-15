@@ -187,7 +187,7 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - [Home — Solar Contract Information and Review](${BASE_URL}/)
 - [Blog — Solar Contract Guides](${BASE_URL}/blog)
 - [How it works](${BASE_URL}/how-it-works)
-- [Free cancellation letter templates](${BASE_URL}/free-cancellation-letter)
+- [Cancellation letter templates](${BASE_URL}/free-cancellation-letter)
 - [Cancellation calculator](${BASE_URL}/calculator)
 `;
 }

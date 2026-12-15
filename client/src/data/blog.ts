@@ -135,7 +135,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       { q: "Can you get out of a solar contract?", a: "Sometimes, but no universal rule applies. The answer depends on the signed documents, transaction channel, timing, contract type, installation status, facts, and law. Start with the written cancellation, termination, payoff, purchase, transfer, default, and dispute provisions." },
       { q: "Can you cancel a solar contract before installation?", a: "Act quickly and follow any written Notice of Cancellation or contract procedure exactly. The FTC Cooling-Off Rule covers certain sales made at a home or temporary location, but it excludes other transactions, including some completed entirely online, by mail, or by telephone." },
       { q: "Can you cancel a solar contract after installation?", a: "Installation usually makes the issue more complex. Possible paths may include a contractual buyout or prepayment, transfer, documented service or performance dispute, negotiated resolution, or legal claim. The available path is agreement- and fact-specific." },
-      { q: "What happens if I stop paying a solar loan?", a: "Missed payments can create default, collection, credit, and other consequences. A complaint or dispute does not necessarily pause the payment obligation. Review the documents and obtain qualified advice before withholding payment." },
+      { q: "What happens if I fall behind on a solar loan?", a: "Missed payments can create default, collection, credit, and other consequences. A complaint or dispute does not necessarily pause the payment obligation. Review the documents and obtain qualified advice before withholding payment." },
       { q: "Can a solar lease or PPA be transferred when I sell my home?", a: "Some agreements provide a transfer or prepayment process, often with company approval and buyer requirements. Start early, request the current procedure and amounts in writing, and coordinate with the buyer, lender, title company, and escrow professional." },
       { q: "Where can I report a solar loan or sales problem?", a: "Depending on the issue, consumers can contact the company, submit an eligible financial-product complaint to the CFPB, report suspected fraud to the FTC, and use a state attorney general or local consumer-protection channel. A complaint does not itself cancel an agreement." },
     ],
@@ -189,7 +189,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       { type: "h2", content: "Step 7: How should you contact the company or a regulator?" },
       { type: "p", content: "Send a concise factual timeline, identify the account and requested response, attach only relevant documents, and keep the complete submission and confirmation. Ask the company to state its position, procedure, amount, and contract basis in writing." },
       { type: "p", content: "For an eligible financial-product issue, use the [CFPB complaint portal](https://www.consumerfinance.gov/complaint/). The FTC accepts suspected fraud reports at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). State attorneys general and local consumer-protection offices also accept complaints. These channels create records and may prompt responses, but filing alone does not cancel a contract or suspend payments." },
-      { type: "warning", content: "Do not stop payments, remove or disable equipment, sign a release, transfer property, or accept new terms based only on general online advice. Check the agreement and obtain qualified advice because those actions can affect credit, collections, title, warranties, and legal rights." },
+      { type: "warning", content: "Keep your payments current, and do not remove or disable equipment, sign a release, transfer property, or accept new terms based only on general online advice. Check the agreement and obtain qualified advice because those actions can affect credit, collections, title, warranties, and legal rights." },
       { type: "p", content: "Have one narrow question, such as whether a missing cancellation form changes the deadline, who owns your loan now, or what a UCC-1 filing means at a sale? [Solar contract questions, answered](/blog/solar-contract-questions-answered) lists each one with a one-line answer and a link to the full guide." },
       { type: "h2", content: "When is professional review most useful?" },
       { type: "p", content: "Seek qualified review when a deadline is close, installation or funding status is unclear, the contract and sales presentation conflict, a payoff or transfer blocks a home sale, a creditor threatens collection, a lien or fixture filing affects closing, or you are considering withholding payment or asserting a legal claim." },
@@ -304,7 +304,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       },
       {
         type: 'callout',
-        content: 'Do not stop making payments without legal advice. While it may feel unfair to keep paying for a system with no support, stopping payments without a legal strategy can damage your credit and limit your options. Get a case review first.',
+        content: 'Keep making payments unless you have legal advice otherwise. While it may feel unfair to keep paying for a system with no support, missing payments without a legal strategy can damage your credit and limit your options. Get a case review first.',
       },
       {
         type: 'h2',
@@ -631,7 +631,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       },
       {
         type: 'warning',
-        content: 'Do not stop making payments, contact your solar company, or sign any documents before getting a legal review. Actions taken without legal guidance can limit your options or create new liabilities. The review is free — protect your position first.',
+        content: 'Do not miss payments, contact your solar company, or sign any documents before getting a legal review. Actions taken without legal guidance can limit your options or create new liabilities. The review is free — protect your position first.',
       },
       {
         type: 'quote',

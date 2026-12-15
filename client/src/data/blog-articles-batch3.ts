@@ -33,7 +33,7 @@ export const blogArticlesBatch3: BlogPost[] = [
       { type: 'callout', content: '💡 Texas has one of the most powerful consumer protection laws in the country. The Texas Deceptive Trade Practices Act (DTPA) allows consumers to recover up to three times their actual damages plus attorney fees when a company knowingly engages in deceptive practices.' },
       { type: 'h2', content: 'Your Options as a Fort Worth Homeowner' },
       { type: 'list', items: ['FTC 3-day cooling-off rule -- may still apply if you were never given written notice', 'Texas DTPA claim for misrepresentation of savings, output, or contract terms', 'Breach of contract if the system is underperforming relative to written projections', 'Negotiated settlement -- many companies will negotiate rather than face a legal challenge', 'CFPB complaint -- federal regulators have been active against solar lenders'] },
-      { type: 'warning', content: '⚠ Do not stop making solar payments without legal guidance. Even if you were misled, stopping payments can trigger default, damage your credit, and create a lien on your home. Get a review first.' },
+      { type: 'warning', content: '⚠ Keep making solar payments unless you have legal guidance otherwise. Even if you were misled, missing payments can trigger default, damage your credit, and create a lien on your home. Get a review first.' },
     ],
   },
   {

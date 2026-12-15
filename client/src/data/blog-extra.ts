@@ -110,7 +110,7 @@ export const extraBlogPosts: BlogPost[] = [
       ] },
       { type: 'h2', content: 'Use Official Complaint Channels for Documented Issues' },
       { type: 'p', content: 'A complaint is not an automatic cancellation. It can create a dated record and request a response. Financing issues can be submitted through the [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/complaint/). Deceptive sales concerns can be reported through [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). State attorney general, contractor, utility, and licensing channels vary by jurisdiction.' },
-      { type: 'warning', content: 'This guide is educational information, not legal advice. Do not stop payments, remove equipment, sign a release, or transfer property based only on this page.' },
+      { type: 'warning', content: 'This guide is educational information, not legal advice. Keep your payments current, and do not remove equipment, sign a release, or transfer property based only on this page.' },
     ],
   },
 
