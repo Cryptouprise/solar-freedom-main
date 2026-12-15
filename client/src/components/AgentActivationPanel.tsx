@@ -45,6 +45,7 @@ export default function AgentActivationPanel() {
           <td>{when(s.lastExecutedAt)}</td><td>{when(s.nextExecutionAt)}</td></tr>)}</tbody></table>
       <p className="mt-3 text-xs text-gray-400">Secrets (names only): {data.env.vars.map(v => `${v.name} ${v.present ? "✓" : "✗ missing"}`).join(" · ")}</p>
       <p className="mt-1 text-xs text-gray-400">Assistable outbound flag: {data.env.assistableOutboundEnabled ? "ON (set by owner)" : "off"}</p>
+      <p className="mt-1 text-xs text-gray-400">SEO fix executor: {data.env.seoExecutorMode === "approved_only" ? "only owner-approved actions" : "auto — applies agent-filed meta/link/FAQ fixes (requiresApproval=0) without per-change approval; set AGENT_SEO_EXECUTOR_MODE=approved_only to require approval"}</p>
     </details>}
   </div>;
 }

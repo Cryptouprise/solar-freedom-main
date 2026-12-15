@@ -114,7 +114,8 @@ const ENV_READINESS: { name: string; group: string; present: () => boolean }[] =
 /** Names and booleans only. Never values. */
 export function readAgentEnvReadiness() {
   return { vars: ENV_READINESS.map(v => ({ name: v.name, group: v.group, present: v.present() })),
-    assistableOutboundEnabled: process.env.ASSISTABLE_OUTBOUND_ENABLED === "true" };
+    assistableOutboundEnabled: process.env.ASSISTABLE_OUTBOUND_ENABLED === "true",
+    seoExecutorMode: (process.env.AGENT_SEO_EXECUTOR_MODE ?? "").trim().toLowerCase() === "approved_only" ? "approved_only" as const : "auto" as const };
 }
 
 /** Read-only. Lists every desired schedule with its Heartbeat and binding state. */
