@@ -389,13 +389,13 @@ export const blogArticlesBatch8: BlogPost[] = [
     title:
       "Sunlight Financial Solar Loan Complaints: How to Fight Back and Protect Your Home",
     metaTitle:
-      "Sunlight Financial Solar Loan Complaints & Reviews (2026)",
+      "Sunlight Financial Went Bankrupt: Who Services Your Solar Loan Now?",
     metaDescription: `Sunlight Financial loan inflated by $10,000+? Expose hidden fees, TILA violations & tax credit traps. Cancel your solar contract now. Free case review.`,
     category: "Loan Problems",
     readTime: "12 min read",
     publishDate: "March 2026",
     excerpt:
-      "Struggling with a Sunlight Financial solar loan? Learn about common complaints, predatory lending tactics, and your legal options for canceling unfair contracts today.",
+      "Sunlight Financial filed Chapter 11 in Delaware on 30 October 2023 (Case No. 23-11794) and emerged under new ownership in December 2023. The bankruptcy did not cancel any loan. The company servicing your loan today is the one named on your latest statement; ask it in writing for the current owner, servicer and a payoff quote.",
     heroImage:
       "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80&auto=format&fit=crop",
     heroAlt: "solar panels on residential home",
@@ -413,6 +413,14 @@ export const blogArticlesBatch8: BlogPost[] = [
         content:
           "That distinction matters more than it sounds. Because Sunlight Financial still exists and still holds the note, the loan does not disappear just because the original installer misled you. Nothing about the bankruptcy filing cancelled a single customer balance. What it did change is who you are dealing with: servicing moved after the restructuring, and the entity collecting your payment today may not be the one named on your original paperwork. Before you argue about anything else, confirm who actually owns your loan and who is reporting it to the credit bureaus — that is the fact that determines every option below.",
       },
+      { type: "h2", content: "Who services a Sunlight Financial loan now?" },
+      { type: "p", content: "The case is In re Sunlight Financial Holdings Inc., Case No. 23-11794 (MFW), jointly administered in the U.S. Bankruptcy Court for the District of Delaware, as shown in [the company's filing with the SEC](https://www.sec.gov/Archives/edgar/data/1821850/000110465923117072/tm2330434d1_ex10-1.htm). The filing does not change your balance. To find out who services your loan today:" },
+      { type: "list", items: [
+        "Read your most recent statement or online account. The servicer's name and payment address are printed there.",
+        "Ask that servicer in writing for three things: the current owner of the loan, the current servicer, and a written payoff quote.",
+        "Compare the answer with the creditor name on your credit report, so you know who is reporting the account.",
+        "If the answers conflict or never arrive, the [CFPB complaint portal](https://www.consumerfinance.gov/complaint/) accepts loan-servicing complaints.",
+      ] },
       {
         type: "h2",
         content: "The Growing Crisis of Sunlight Financial Solar Loans",
