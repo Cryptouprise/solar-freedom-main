@@ -109,6 +109,7 @@ export const batch26BlogPosts: BlogPost[] = [
         type: 'p',
         content: 'Practically, that makes your inbox and your text messages evidence. Search them for the signing-platform email, the date it arrived, and whether it contained a copy of the contract and a cancellation notice.',
       },
+      { type: 'p', content: 'Not sure what you were supposed to receive? [What a solar salesperson must tell you about your right to cancel](/blog/what-must-a-solar-salesperson-tell-you-about-the-right-to-cancel) lists every disclosure the FTC rule requires, so you can check your paperwork item by item.' },
       { type: 'h2', content: 'What you can do this week' },
       {
         type: 'list',
@@ -309,7 +310,7 @@ export const batch26BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: '"You will never pay an electric bill again." "The tax credit pays off the loan." "You can cancel any time." If you were told something like that and the contract says otherwise, this page explains where that leaves you, and what to do with it.',
+        content: '"You will never pay an electric bill again." "The tax credit pays off the loan." "You can back out any time." If you were told something like that and the contract says otherwise, this page explains where that leaves you, and what to do with it.',
       },
       {
         type: 'stat-block',

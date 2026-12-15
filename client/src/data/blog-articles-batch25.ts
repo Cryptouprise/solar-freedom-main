@@ -95,7 +95,7 @@ export const batch25BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: 'Our guide to [what happens if you stop paying a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) covers the credit and default consequences, and it is worth reading before you decide anything about a payment.',
+        content: 'Our guide to [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) covers the credit and default consequences, and it is worth reading before you decide anything about a payment.',
       },
       {
         type: 'warning',
@@ -553,7 +553,7 @@ export const batch25BlogPosts: BlogPost[] = [
       },
       {
         type: 'warning',
-        content: 'For wrong credit report information, the CFPB says you must first dispute it directly with the credit reporting agency. Separately, before you change how you handle any payment, read [what happens if you stop paying a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan).',
+        content: 'For wrong credit report information, the CFPB says you must first dispute it directly with the credit reporting agency. Separately, before you change how you handle any payment, read [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan).',
       },
       { type: 'h2', content: 'Where else to take a solar problem' },
       {

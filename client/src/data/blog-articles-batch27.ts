@@ -534,6 +534,7 @@ export const batch27BlogPosts: BlogPost[] = [
         type: 'p',
         content: 'Owned panels can add value; leased and PPA panels cannot be counted in the appraisal under Fannie Mae\'s rules. How much owned panels add depends on the appraiser, local comparable sales and the system\'s condition, and no fixed figure applies everywhere. Our guide to [selling a house with solar panels](/blog/sell-house-with-solar-panels) covers what buyers and appraisers ask for.',
       },
+      { type: 'p', content: 'If a lender recorded a fixture filing against the panels, [what a UCC-1 fixture filing is and how it is ended](/blog/what-is-ucc-1-fixture-filing-solar-panels-terminate) explains what the filing does and who can terminate it.' },
       { type: 'h2', content: 'What you can do this week' },
       {
         type: 'list',

@@ -96,7 +96,7 @@ export const batch23BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'Is there anything to be careful about?' },
       {
         type: 'p',
-        content: 'Two things. First, cancelling the installation contract does not automatically cancel a loan taken out through it. They can be separate agreements with separate companies, and the loan may keep running unless it is also dealt with. If the loan carries the FTC Holder Rule notice, [installer problems may be raised with the lender too](/blog/can-you-raise-installer-problems-with-your-solar-lender-holder-rule). Our guide to [what happens if you stop paying a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) explains why that needs a plan rather than a guess.',
+        content: 'Two things. First, cancelling the installation contract does not automatically cancel a loan taken out through it. They can be separate agreements with separate companies, and the loan may keep running unless it is also dealt with. If the loan carries the FTC Holder Rule notice, [installer problems may be raised with the lender too](/blog/can-you-raise-installer-problems-with-your-solar-lender-holder-rule). Our guide to [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) explains why that needs a plan rather than a guess.',
       },
       {
         type: 'p',
@@ -254,7 +254,7 @@ export const batch23BlogPosts: BlogPost[] = [
     content: [
       {
         type: 'p',
-        content: 'Often it is possible, and it is usually the most flexible moment to ask. Whether you can cancel before installation depends on three things: whether you are still inside the 3-day Cooling-Off window, what the contract\'s own cancellation clause says, and whether a loan has already been signed. Check those in that order, and put any cancellation in writing.',
+        content: 'Often it is possible, and it is usually the most flexible moment to ask. Whether cancelling before installation is open to you depends on three things: whether you are still inside the 3-day Cooling-Off window, what the contract\'s own cancellation clause says, and whether a loan has already been signed. Check those in that order, and put any cancellation in writing.',
       },
       {
         type: 'p',
@@ -407,6 +407,7 @@ export const batch23BlogPosts: BlogPost[] = [
         type: 'warning',
         content: 'A salesperson who tells you that you "cannot cancel", or that the window "does not apply to solar", may be misrepresenting your right. Do not argue about it at the door. Ask for the statement in writing and check it against the rule yourself.',
       },
+      { type: 'p', content: 'If you checked the list and the cancellation form is missing, the next question is whether the clock ever started. [Does the 3-day clock start if you were never given a cancellation form?](/blog/never-given-cancellation-form-does-3-day-clock-start) covers that, including the California rule.' },
       { type: 'h2', content: 'What should you check this week?' },
       {
         type: 'list',
@@ -508,7 +509,7 @@ export const batch23BlogPosts: BlogPost[] = [
       },
       {
         type: 'warning',
-        content: 'Do not treat this page as a reason to change how you handle your loan payments. Missing payments can have credit and default consequences even where a claim exists. Read [what happens if you stop paying a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) before making any decision about payments, and get advice on your own contract.',
+        content: 'Do not treat this page as a reason to change how you handle your loan payments. Missing payments can have credit and default consequences even where a claim exists. Read [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) before making any decision about payments, and get advice on your own contract.',
       },
       { type: 'h2', content: 'What should you do first?' },
       {

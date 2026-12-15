@@ -295,10 +295,21 @@ const KNOWN_TOKEN_OVERLAPS: Record<string, string> = {
   warranty:
     "freedom-forever-warranty-problems is company-specific; solar-warranty-if-installer-goes-out-of-business answers a general closure question; different intents",
   report:
-    "can-i-report-a-solar-salesman-for-lying targets salesperson misconduct; solar-fraud-report-to-attorney-general is the attorney-general filing process; different intents",
+    "can-i-report-a-solar-salesman-for-lying targets salesperson misconduct, how-to-dispute-solar-loan-on-credit-report is an FCRA credit-report dispute, and solar-fraud-report-to-attorney-general is the attorney-general filing process; different intents",
+  questions:
+    "solar-contract-questions-answered is the site-wide question hub; tampa-solar-scam-questions is a Tampa city page; different intents",
+  salesperson:
+    "what-must-a-solar-salesperson-tell-you-about-the-right-to-cancel covers cancellation disclosures; is-verbal-promise-from-solar-salesperson-part-of-contract covers spoken promises and the parol evidence rule; different questions",
+  tell:
+    "generic verb: what-must-a-solar-salesperson-tell-you (seller disclosure duties) and how-to-tell-if-you-have-a-solar-loan-lease-or-ppa (identifying the agreement type); different queries",
+  lender:
+    "can-you-raise-installer-problems-with-your-solar-lender-holder-rule is the FTC Holder Rule; solar-pace-assessment-home-sale-lender-rules is PACE at sale or refinance; different queries",
+  fixture:
+    "what-is-ucc-1-fixture-filing-solar-panels-terminate is about ending the lender filing; are-solar-panels-fixture-or-personal-property is how panels are classified at sale; cross-linked, different intents",
+  does:
+    "generic verb: never-given-cancellation-form-does-3-day-clock-start and does-a-bbb-complaint-help-with-a-solar-company share no topic",
   contractor:
     "cslb-bond-claim-solar-contractor-california is the bond-claim route; how-to-check-if-solar-contractor-is-licensed is a licence lookup; different intents",
-    "solar-fraud-report-to-attorney-general (reporting fraud to the AG) and how-to-dispute-solar-loan-on-credit-report (FCRA credit report dispute) share the word only; different queries",
 };
 
 const SHARED_TOKEN_EXCLUSIONS = new Set([

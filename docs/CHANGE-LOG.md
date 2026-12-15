@@ -1,4 +1,21 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Sprint 1215 integration: 16 branches merged, one duplicate draft removed, question hub added
+
+**Class:** SEO  
+**Confidence:** verified (build, tests, primary sources for corrected rows); no ranking claim before measureAfter 2027-01-12
+
+**Changed:**
+
+- Merged 16 sprint branches into `seo/sprint-1215-integration`. Generated files (sitemap, llms, prerender.assembled) were regenerated, not hand-merged.
+- Removed the unpublished draft `regret-signing-solar-contract-this-week-what-to-do-first`: it duplicated the indexed `solar-contract-regret-what-to-do` and `solar-contract-rescission-rights`.
+- New hub `/blog/solar-contract-questions-answered` (batch31), linked from `/blog`, `/solar-contract-help` and `how-to-get-out-of-a-solar-contract`.
+- Governance fixes in new drafts: "stop paying" anchors relabelled, one non-indexable link repointed, adjacent drafts cross-linked, one sentence reworded to avoid the shell trust rewriter.
+- State table: Illinois, Colorado and Georgia rows corrected against the statutes.
+
+**Why:** Two pages on one query compete; the weaker new draft goes, never an existing page. The hub gives the new question cluster one crawl entry point (plan §E).
+
+**Verified:** `pnpm build`, `npx tsc --noEmit`, full `npx vitest run`, verify-link-graph (0 orphans), verify-jsonld-faq and trust-governance-audit.
+
 ## 2026-12-15 — Featured-snippet answers on seven pages and three CTR title tests (plan §C/§D)
 
 **Class:** SEO  
@@ -46,8 +63,10 @@ The old Boston excerpt ("you have a strong case") was an outcome claim, and the 
 
 **Verified:**
 
-
 `npx tsc --noEmit` clean. `pnpm build`: 585 pages, 198 blog posts. `npx vitest run`: 105 files passed, 1 skipped; 978 tests passed, 4 skipped. In the built dist, `<title>` matches the new metaTitle on all three test pages (65–68 chars, under the 70 cap). The new lead and list render under the H1 on every page. Zero new occurrences of the trust-rewriter's replacement text.
+
+---
+
 ## 2026-12-15 — Articles and company pages now name their company, regulator or statute in structured data
 
 **Class:** schema (additive JSON-LD only)  
@@ -70,6 +89,8 @@ Plan §G. AI answer engines resolve a page's subject from entities. Before this,
 
 Full build. 67 pages get `about`, 155 get `mentions`. No GoodLeap, Blue Raven, ADT or Tesla URL carries an entity. FAQPage was already present on all 198 blog posts that render an FAQ (198/198). verify-jsonld-faq.mjs and trust-governance-audit.mjs pass, tsc is clean, and vitest passes (985 tests). No slug, redirect, robots, noindex, sitemap or visible-copy change.
 
+---
+
 ## 2026-12-15 — Eight indexable city pages now answer three local questions with official sources
 
 **Class:** content + render (additive)  
@@ -89,6 +110,7 @@ Full build. 67 pages get `about`, 155 get `mentions`. No GoodLeap, Blue Raven, A
 **Verified:** `npx tsc --noEmit` clean; `pnpm build` 585 pages; full `npx vitest run` 978 passed / 0 failed. Built HTML checked: FAQPage count equals visible questions (6 on priority cities, 8 on Austin); robots, slugs and sitemap untouched.
 
 ---
+
 ## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs
 
 **Class:** content  
