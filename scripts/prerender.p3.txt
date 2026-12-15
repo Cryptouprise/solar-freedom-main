@@ -506,7 +506,13 @@ function buildCityUniqueContent(meta, urlPath) {
    */
   const faq = (meta.faq || [])
     .slice(0, MAX_FAQ_ITEMS)
-    .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>`)
+    .map(item => {
+      // Optional per-answer primary sources from shared/city-faq.json (sprint §F).
+      const sources = Array.isArray(item.sources) && item.sources.length > 0
+        ? `<p>Source${item.sources.length > 1 ? "s" : ""}: ${item.sources.map(source => `<a href="${escapeHtml(source.url)}" rel="noopener noreferrer">${escapeHtml(source.label)}</a>`).join("; ")}</p>`
+        : "";
+      return `<h3>${escapeHtml(item.q)}</h3><p>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item.a)))}</p>${sources}`;
+    })
     .join("");
 
   return `
