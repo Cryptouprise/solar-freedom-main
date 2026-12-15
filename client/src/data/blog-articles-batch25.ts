@@ -558,7 +558,7 @@ export const batch25BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'Where else to take a solar problem' },
       {
         type: 'p',
-        content: 'The CFPB covers the loan. For the sales conduct, the FTC and your attorney general are the places the FTC names, and [the attorney general complaint guide](/blog/how-to-file-a-complaint-against-solar-company-attorney-general) walks through that. If the installer has closed, [what happens to your warranty](/blog/solar-warranty-if-installer-goes-out-of-business) covers what survives, and [the CSLB bond claim](/blog/cslb-bond-claim-solar-contractor-california) is the California route, with its own deadline.',
+        content: 'The CFPB covers the loan. For the sales conduct, the FTC and your attorney general are the places the FTC names, and [the attorney general complaint guide](/blog/how-to-file-a-complaint-against-solar-company-attorney-general) walks through that. If the installer has closed, what happens to your warranty covers what survives, and [the CSLB bond claim](/blog/cslb-bond-claim-solar-contractor-california) is the California route, with its own deadline.',
       },
       { type: 'h2', content: 'The recap: what you can do this week' },
       {
@@ -579,7 +579,7 @@ export const batch25BlogPosts: BlogPost[] = [
     relatedSlugs: [
       'what-happens-if-i-stop-paying-solar-loan',
       'how-to-file-a-complaint-against-solar-company-attorney-general',
-      'solar-warranty-if-installer-goes-out-of-business',
+      'solar-loan-document-checklist',
     ],
     faq: [
       {

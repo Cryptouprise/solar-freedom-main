@@ -147,12 +147,6 @@ export default function Blog() {
           <p className="text-zinc-400 text-lg max-w-2xl leading-relaxed">
             Canonical guides organized around agreements, financing, company status, home sales, official complaint channels, and records to preserve before taking action.
           </p>
-          <Link
-            href="/blog/solar-contract-questions-answered"
-            className="inline-flex items-center gap-2 mt-6 px-5 py-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-400 font-bold text-sm hover:bg-amber-500/20 hover:text-amber-300 transition-colors"
-          >
-            Have a specific question? See solar contract questions, answered <ArrowRight className="w-4 h-4" />
-          </Link>
 
           {/* Stats bar */}
           <div className="flex flex-wrap gap-8 mt-10 pt-10 border-t border-white/10">

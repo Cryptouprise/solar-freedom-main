@@ -57,7 +57,6 @@ const commonProblems = [
   { label: "Reviewing a Sunrun agreement", href: "/blog/sunrun-solar-contract-cancellation-2026" },
   { label: "Reviewing a GoodLeap loan", href: "/blog/goodleap-solar-loan-cancellation-hidden-fees-2026" },
   { label: "Checking New Jersey records and complaints", href: "/blog/new-jersey-solar-contract-rights" },
-  { label: "Looking up a specific contract, loan or lien question", href: "/blog/solar-contract-questions-answered" },
 ];
 
 const featuredArticles = [

@@ -98,7 +98,7 @@ export const batch26BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: 'If the notice or the material disclosures were never delivered, the right generally expires three years after consummation, or earlier if the property is sold or transferred. Many solar loans are not secured by the home itself, so this rule does not apply to every solar loan. Whether yours is depends on the loan documents, which is why getting a [complete copy of your contract and loan documents](/blog/how-to-get-copy-of-solar-contract-and-loan-documents) comes first.',
+        content: 'If the notice or the material disclosures were never delivered, the right generally expires three years after consummation, or earlier if the property is sold or transferred. Many solar loans are not secured by the home itself, so this rule does not apply to every solar loan. Whether yours is depends on the loan documents, which is why getting a complete copy of your contract and loan documents comes first.',
       },
       { type: 'h2', content: 'What if I signed on a tablet and never received anything?' },
       {
@@ -109,7 +109,7 @@ export const batch26BlogPosts: BlogPost[] = [
         type: 'p',
         content: 'Practically, that makes your inbox and your text messages evidence. Search them for the signing-platform email, the date it arrived, and whether it contained a copy of the contract and a cancellation notice.',
       },
-      { type: 'p', content: 'Not sure what you were supposed to receive? [What a solar salesperson must tell you about your right to cancel](/blog/what-must-a-solar-salesperson-tell-you-about-the-right-to-cancel) lists every disclosure the FTC rule requires, so you can check your paperwork item by item.' },
+      { type: 'p', content: 'Not sure what you were supposed to receive? What a solar salesperson must tell you about your right to cancel lists every disclosure the FTC rule requires, so you can check your paperwork item by item.' },
       { type: 'h2', content: 'What you can do this week' },
       {
         type: 'list',
@@ -125,7 +125,7 @@ export const batch26BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'Your next question' },
       {
         type: 'p',
-        content: 'Everything here turns on what is actually in your file. The next step is [how to get a complete copy of your solar contract and loan documents](/blog/how-to-get-copy-of-solar-contract-and-loan-documents), including who to ask for each piece. For the wider picture on cancellation windows, read [your solar contract rescission rights](/blog/solar-contract-rescission-rights), and if you want to see how a review works first, [here is how it works](/how-it-works).',
+        content: 'Everything here turns on what is actually in your file. The next step is how to get a complete copy of your solar contract and loan documents, including who to ask for each piece. For the wider picture on cancellation windows, read [your solar contract rescission rights](/blog/solar-contract-rescission-rights), and if you want to see how a review works first, [here is how it works](/how-it-works).',
       },
       {
         type: 'callout',

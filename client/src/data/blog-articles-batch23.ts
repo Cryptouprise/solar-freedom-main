@@ -66,7 +66,7 @@ export const batch23BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: 'Before you decide the window has closed, check the dates on your own paperwork. The rule requires the seller to complete the notice of cancellation, including the date of the transaction and the last day to cancel, before handing it to you. If your copy is blank, has no deadline, or was never given to you, that is worth noting. Where a seller failed to give the required notice, that failure is itself addressed by the rule, which is covered in our guide to [what a solar salesperson must tell you about the right to cancel](/blog/what-must-a-solar-salesperson-tell-you-about-the-right-to-cancel).',
+        content: 'Before you decide the window has closed, check the dates on your own paperwork. The rule requires the seller to complete the notice of cancellation, including the date of the transaction and the last day to cancel, before handing it to you. If your copy is blank, has no deadline, or was never given to you, that is worth noting. Where a seller failed to give the required notice, that failure is itself addressed by the rule, which is covered in our guide to what a solar salesperson must tell you about the right to cancel.',
       },
       { type: 'h2', content: 'What can still apply after day three?' },
       {
@@ -96,7 +96,7 @@ export const batch23BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'Is there anything to be careful about?' },
       {
         type: 'p',
-        content: 'Two things. First, cancelling the installation contract does not automatically cancel a loan taken out through it. They can be separate agreements with separate companies, and the loan may keep running unless it is also dealt with. If the loan carries the FTC Holder Rule notice, [installer problems may be raised with the lender too](/blog/can-you-raise-installer-problems-with-your-solar-lender-holder-rule). Our guide to [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) explains why that needs a plan rather than a guess.',
+        content: 'Two things. First, cancelling the installation contract does not automatically cancel a loan taken out through it. They can be separate agreements with separate companies, and the loan may keep running unless it is also dealt with. If the loan carries the FTC Holder Rule notice, installer problems may be raised with the lender too. Our guide to [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) explains why that needs a plan rather than a guess.',
       },
       {
         type: 'p',
@@ -104,7 +104,7 @@ export const batch23BlogPosts: BlogPost[] = [
       },
       {
         type: 'callout',
-        content: 'Next question most people have: what if the work has not started yet? Read [can you cancel a solar contract before installation](/blog/can-you-cancel-a-solar-contract-before-work-starts).',
+        content: 'Next question most people have: what if the work has not started yet? Read can you cancel a solar contract before installation.',
       },
     ],
     relatedSlugs: [

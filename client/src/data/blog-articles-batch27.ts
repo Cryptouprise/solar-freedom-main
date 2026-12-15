@@ -134,7 +134,7 @@ export const batch27BlogPosts: BlogPost[] = [
       },
       {
         type: 'p',
-        content: 'The next question most people have is what the loan owner is reporting about them. [How to dispute a solar loan on your credit report](/blog/how-to-dispute-solar-loan-on-credit-report) covers that, step by step.',
+        content: 'The next question most people have is what the loan owner is reporting about them. How to dispute a solar loan on your credit report covers that, step by step.',
       },
       {
         type: 'callout',
