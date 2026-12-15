@@ -1,4 +1,26 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Sprint 1215 reopen merged: 15 rewritten articles become indexable
+
+**Class:** SEO  
+**Confidence:** measured
+
+**Changed:**
+
+- Merged seo/sprint-1215-reopen-live (88ec9ff) into main 2124f91 as a merge commit with two parents; the branch was 67 ahead and 8 behind, so a fast-forward was impossible
+- shared/index-eligibility.json: blogSlugs 69 to 84, +15 and -0. citySlugs stays 27, companySlugs 0, stateSlugs 3, trustQuarantine 3, retiredPublicPaths 2, asOf and method unchanged
+- shared/changeLog.ts and docs/CHANGE-LOG.md: the only two conflicts, both append-only change logs, resolved by keeping every entry from both sides (102 entries, 0 duplicates)
+- client/public/sitemap.xml: 109 to 124 URLs, and client/public/llms.txt plus llms-full.txt rebuilt by the branch to match
+- shared/priority-city-content.json: the Texas five-business-day window under Tex. Occ. Code 1806.156, with the 1806.155 lender-cancellation linkage on the Dallas, Houston and Austin pages
+
+**Why:**
+
+This is the branch that unhides work the site had already produced, so the honest measure of success is that it adds indexable pages without removing anything or widening what is indexable. Both conflict files are append-only logs, which is why keeping both sides is the only correct resolution: either side alone would silently delete change history the owner asked to keep forever. The merge could not fast-forward because main had moved 8 commits ahead with the agent system while the branch moved 67 ahead with content, so a merge commit is the only way to preserve both lines of history. The Texas citation was checked on the built page rather than in the source because the source JSON had the statute before this merge; what this branch changed is that it reaches the rendered page. One defect was found and fixed during conflict resolution rather than committed: main's agent-system entry and the branch's featured-snippet entry had collapsed into a single object with a duplicate title key, which made the array parse to 101 entries while the file still showed 102 titles. The duplicate key would have silently dropped the agent-system entry from the admin Change Log view, so the object boundary was restored and the parse re-verified at 102.
+
+**Verified:**
+
+Ran npx tsc --noEmit (exit 0) and the full npx vitest run on the merged tree: 111 files, 1029 passed, 3 skipped. Four tests failed on the first run and were traced to a stale dist directory, not to the merge: dist/public predated the merge and contained 0 of the 15 new slugs, and all four tests read dist. After pnpm build the same suite passed 111 of 111. Confirmed with git status after the build that nothing was regenerated, so no restore of llms-full.txt or the sitemap was needed; the committed hash of llms-full.txt is 9c8d6719a4b97caca3d334ad24a58859 and the worktree matches it. Verified the guardrails directly: git diff against main shows server/cron/pressRelease.ts identical, startPressReleaseCron still called from server/_core/index.ts at line 206, and server/agents/protectedContent.ts, registerCrons.ts and executors.ts all identical to main. Checked the built output for the branch's claims: 15 of 15 new slugs indexable and in the sitemap, Section 1806.156 and Five business days on the Texas page, Section 1806.155 on the three Texas city pages, and no noindex leaks across 302 built city pages.
+
+---
 ## 2026-12-15 — Sprint 1215 integration: 16 branches merged, one duplicate draft removed, question hub added
 
 **Class:** SEO  
