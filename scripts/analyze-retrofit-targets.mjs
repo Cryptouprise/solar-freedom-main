@@ -30,6 +30,7 @@ const SOURCES = [
   "blog-articles-batch22.ts",
     "blog-articles-batch24.ts", "blog-extra.ts", "blog.ts",
   "blog-articles-batch22.ts", "blog-articles-batch25.ts", "blog-extra.ts", "blog.ts",
+  "blog-articles-batch22.ts", "blog-articles-batch26.ts", "blog-extra.ts", "blog.ts",
 ];
 
 /** Grab a single top-level record for a slug by brace matching. */
