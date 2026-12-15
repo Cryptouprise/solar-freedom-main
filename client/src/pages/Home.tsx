@@ -891,7 +891,7 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="text-gray-300 text-xl leading-relaxed mb-8 max-w-xl"
             >
-              Gather the agreement, disclosures, financing records, proposals, bills, and communications needed for a fact-specific review.
+              Breaking a solar contract usually runs through one of four routes: a written cancellation window, a payoff or buyout, a transfer when you sell, or a documented dispute. Gather the agreement, disclosures, financing records, proposals, bills, and communications needed for a fact-specific review.
             </motion.p>
 
             {/* CTAs */}
