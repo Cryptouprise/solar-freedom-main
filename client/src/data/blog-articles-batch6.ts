@@ -1603,74 +1603,75 @@ There is a Way Out` },
   },
   {
     slug: `solar-contract-and-divorce`,
-    title: `The Invisible Weight: Navigating Your Solar Contract During a Divorce`,
-    metaTitle: `Solar Contract and Divorce: Who Is Responsible? | Guide`,
-    metaDescription: `Going through a divorce with a solar contract? Learn who is responsible, how to handle the debt in your settlement, and your options for cancellation or transfe`,
-    excerpt: `Navigating a divorce is hard enough without the added burden of a predatory solar contract. Learn how to handle solar debt, UCC-1 liens, and property division to ensure a clean break and a fresh start.`,
+    title: `What Happens to a Solar Contract in a Divorce?`,
+    metaTitle: `What Happens to a Solar Contract in a Divorce?`,
+    metaDescription: `Divorcing with a solar loan, lease, or PPA? See who stays liable, how assumption and UCC fixture filings work, and what to check before you refinance or sell.`,
+    excerpt: `A divorce decree decides who pays between you and your spouse, but it does not rewrite the contract with the solar company or lender. Here is what to check and who to call.`,
     category: `Emotional Support`,
     heroImage: `https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80`,
-    heroAlt: `The Invisible Weight: Navigating Your Solar Contract During a Divorce`,
-    readTime: `7 min read`,
+    heroAlt: `A couple reviewing paperwork at a table while dividing household finances`,
+    heroCredential: 'Checked against primary sources (statutes, regulators, court records), 15 December 2026. General information, not legal advice.',
+    readTime: `6 min read`,
     publishDate: 'March 2026',
     ctaText: 'Get Your Free Contract Review',
     ctaSubtext: 'No obligation. We review your contract and connect you with legal options.',
     content: [
-      { type: 'h2', content: `The Invisible Weight: Navigating Your Solar Contract During a Divorce` },
-      { type: 'p', content: `You're already carrying the weight of a world shifting beneath your feet. The boxes are half-packed, the legal documents are piling up, and the emotional toll of untangling a life together is more than anyone should have to bear. Then, you look up at the roof. Those sleek, black panels that were promised to be a "smart investment" for your family's future have suddenly become a massive, confusing anchor. You aren't alone in this feeling. Thousands of homeowners across the country find themselves trapped in the same high-stakes puzzle: how do you handle a 20-year solar contract when the marriage it was built on is ending?` },
-      { type: 'quote', content: `"The marital home is often the most valuable shared asset--and also the most contentious. Add solar panels to the mix, and suddenly what looks like a simple division of equity becomes a complex puzzle of ownership, contracts, loans, disclosures, and unexpected costs." [1]` },
-      { type: 'p', content: `It is important to start with one truth: you are not stupid for signing that contract. You were targeted by professional sales teams who are trained to exploit the desire for security and savings. They didn't tell you about the UCC-1 lien that would complicate your title, or the nightmare of transferring a lease during a property division. They sold you a dream, but now you're left dealing with the fine print. At breakyoursolarcontract.com, we believe you deserve peace of mind and a clean break, not a decades-long debt to a predatory solar company.` },
-      { type: 'h2', content: `Who Is Actually Responsible for the Solar Contract?` },
-      { type: 'p', content: `The first question most homeowners ask is, "Who has to pay for this?" The answer depends heavily on whose name is on the dotted line and how your state handles marital property. If both spouses signed the contract, you are both "jointly and severally liable." This means the solar company doesn't care about your divorce decree; they can legally pursue either one of you for the full balance if payments stop.` },
-      { type: 'p', content: `If only one spouse signed, the situation is slightly different but no less complex. In community property states, debts incurred during the marriage are often considered shared, regardless of who signed. Even in equitable distribution states, a judge may decide that because the solar panels benefited the household (by lowering utility bills), the debt should be shared. However, the solar company is a third party to your divorce. They are not bound by your settlement agreement. If the court orders your ex-spouse to pay, but they default, the solar company may still come after the signer or keep a lien on the house.` },
-      { type: 'h3', content: `Can I cancel a solar contract if I was lied to about savings?` },
-      { type: 'p', content: `Many homeowners discover during a divorce that the "guaranteed savings" they were promised never materialized. If you were misled by deceptive sales tactics or if the company committed solar fraud, you may have grounds for solar contract cancellation. While the standard right of rescission usually only lasts three days, consumer protection laws in many states provide longer windows for cases involving fraud or failure to disclose essential terms. You shouldn't be forced to carry a fraudulent debt into your new life.` },
-      { type: 'h2', content: `The Three Main Paths for Solar in a Divorce Settlement` },
-      { type: 'p', content: `When it comes to the actual division of assets, you generally have three options for handling the solar system. Each has its own psychological and financial hurdles.` },
-      { type: 'h3', content: `Option
-      How It Works
-      Pros/Cons
-    
-  
-  
-    
-      The Buyout
-      One spouse keeps the house and "buys out" the other's equity, including the solar obligation.
-      Pro: Clean break for one person. Con: The staying spouse must qualify for a refinance with the solar debt included.
-    
-    
-      The Sale
-      The house is sold, and the solar loan is paid off from the proceeds before the remaining cash is split.
-      Pro: Completely removes the debt. Con: Reduces the actual cash you walk away with.
-    
-    
-      The Transfer
-      The house is sold, and the new buyer "assumes" the solar lease or PPA.
-      Pro: Saves your equity. Con: Many buyers refuse to take on these predatory contracts, which can kill the sale.
-    
-  
-
-
-What happens to the solar tax credit in a divorce?` },
-      { type: 'p', content: `This is a major point of contention. The Federal Investment Tax Credit (ITC) belongs to the person who owns the system and has the tax liability to use it. If you haven't fully claimed the credit yet, you need to decide in your settlement who gets to claim the remaining portion. Don't let your ex-spouse--or the solar company--walk away with a benefit that was meant for your household without a fair offset in the division of assets.` },
-      { type: 'h2', content: `The "Hidden" Danger: The UCC-1 Filing` },
-      { type: 'p', content: `One of the most predatory tactics in the solar industry is the "hidden" lien. Most solar loans and leases involve a UCC-1 financing statement. This isn't technically a lien on your real estate, but it is a lien on the "fixture"--the panels themselves. In practice, this acts as a massive roadblock. If you are trying to refinance the house to remove your ex-spouse's name, or if you are trying to sell the home to move on, that UCC-1 filing will show up on a title search.` },
-      { type: 'p', content: `Lenders often refuse to finalize a mortgage until that filing is removed or subordinated. This gives the solar company immense leverage over you at the exact moment you are most vulnerable. They may demand a full payoff of a $40,000 loan just so you can finish your divorce-related refinance. This is where consumer protection law becomes your strongest ally. You are not alone--thousands of homeowners have fought these filings and won.` },
-      { type: 'h3', content: `Can I force my ex to pay for the solar panels?` },
-      { type: 'p', content: `A divorce court can order your ex-spouse to make the payments, but the court cannot force the solar company to take your name off the contract. As legal experts have noted, "The company was not a party to your divorce; the division of assets and liabilities between you and your ex-husband is not binding on Sun Run." [2] If your ex-spouse stops paying, your credit score will be the one that suffers. The most "hopeful" path is often to negotiate a full payoff during the sale of the home, ensuring that neither of you is tied to the other--or the solar company--after the papers are signed.` },
-      { type: 'h2', content: `What You Can Do Right Now` },
-      { type: 'p', content: `If you are staring at a solar contract and a divorce petition at the same time, don't panic. Take these steps to protect your future:` },
-      { type: 'h2', content: `Locate the Original Contract: Find the full document, not just the summary. Look for the "Assignment" and "Termination" clauses.Check for a UCC-1 Filing: Ask your divorce attorney or a title company to run a search to see if there is a filing against your property.Get a Real Valuation: Don't take the solar company's word that the panels add $30,000 in value. Ask a local realtor how solar leases are actually affecting sales in your neighborhood.Review State-Specific Laws: Visit our state-specific law guides to see what protections you have against predatory lending in your area.Consult a Specialist: Most divorce attorneys don't understand the nuances of solar litigation. You need someone who knows how to fight back against these companies.
-
-A New Chapter Without the Dead Weight` },
-      { type: 'p', content: `Divorce is about more than just ending a marriage; it's about reclaiming your autonomy and building a foundation for the next chapter of your life. You deserve to walk into that future without the shadow of a predatory solar contract hanging over your head. Whether you were lied to about the savings, trapped by a hidden lien, or simply need to find a way to split the debt fairly, there is a way out. You have the right to fight back against solar fraud and demand a fair settlement. At breakyoursolarcontract.com, we specialize in helping homeowners like you navigate the complex world of how to get out of a solar contract. Don't let a deceptive salesperson's empty promises dictate your financial freedom. Take the first step toward peace of mind today--visit our site and learn how we can help you break free.` },
-      { type: 'h3', content: `References` }
+      { type: 'p', content: `If you are divorcing and your home has a solar loan, lease, or PPA, the decree can decide who pays between the two of you, but it generally does not change the contract with the solar company or lender. Whoever signed usually stays on the hook until that company releases them in writing.` },
+      { type: 'stat-block', stats: [
+        { value: `Not bound`, label: `A creditor is not bound by a divorce decree it was not part of (CFPB)` },
+        { value: `9 states`, label: `Community property states listed in IRS Publication 555` },
+      ] },
+      { type: 'h2', content: `Who is responsible for the solar payments after a divorce?` },
+      { type: 'p', content: `Start with the paperwork, not the decree. The [Consumer Financial Protection Bureau explains](https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-contact-me-about-a-debt-after-a-divorce-en-1413/) that a divorce decree can assign a debt to one spouse, but a creditor can still collect from anyone whose name appears as a borrower. Sending the lender a copy of the decree does not end your responsibility, and taking your name off a title does not take it off the loan. You generally stay responsible unless the creditor released you or the debt was refinanced without your name, and state law can vary.` },
+      { type: 'p', content: `So the first question is simple: whose name is on the solar contract? Pull the loan agreement, lease, or PPA and look at the signature page and the borrower or customer block.` },
+      { type: 'list', items: [
+        `Both spouses signed: the company may be able to pursue either of you for the full balance, whatever the decree says about who pays.`,
+        `Only one spouse signed: that person is the contract party. Check whether the other spouse is listed as a co-borrower or a co-signer, because the labels matter. Ask the lender in writing how it treats your role.`,
+        `Loan, lease, or PPA: a loan is repaid to a lender, while a lease or PPA is an ongoing agreement with the solar company. Each has different transfer rules, covered below.`,
+      ] },
+      { type: 'p', content: `If you live in a community property state, the way debts are split between spouses may differ from other states. The [IRS lists](https://www.irs.gov/publications/p555) Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin as community property states, and says state law governs what counts as community or separate property. That affects the division between you and your spouse. It does not by itself change what the solar company can collect from a signer, so ask your divorce attorney how your state treats it.` },
+      { type: 'h2', content: `Can one spouse take over the solar loan, lease, or PPA?` },
+      { type: 'p', content: `Sometimes, but it takes the company's agreement, not just yours. Look for the assignment, transfer, or assumption clause in your contract. It tells you whether a transfer is allowed at all and what the company requires.` },
+      { type: 'list', items: [
+        `Does the clause require the company's written consent before anyone takes over?`,
+        `Does the spouse who is staying have to pass a credit review or income check?`,
+        `Are there transfer or assumption fees, and who pays them?`,
+        `Does the company release the departing spouse in writing, or only add the new person? A release in writing is the document you want.`,
+        `For a loan, is refinancing into one name an alternative? The CFPB notes that removing your name through a refinance is one way a joint debt ends.`,
+      ] },
+      { type: 'p', content: `Ask the company or lender for its assumption or release process in writing, and put the same steps into your settlement agreement so both of you know who does what and by when.` },
+      { type: 'h2', content: `What is a UCC fixture filing, and can it block a refinance or sale?` },
+      { type: 'p', content: `Many solar loans and leases come with a UCC financing statement that covers the panels. Under [UCC 9-502](https://www.law.cornell.edu/ucc/9/9-502), a financing statement filed as a fixture filing must say it covers fixtures, be filed in the real property records, and describe the real property. Under [UCC 9-334](https://www.law.cornell.edu/ucc/9/9-334), a security interest in fixtures is generally subordinate to a conflicting interest of a real-property encumbrancer or owner, unless an exception applies, such as certain purchase-money and filing-order rules.` },
+      { type: 'p', content: `In plain terms: if a fixture filing exists, it can show up in a title search, and a lender or title company may ask how it will be paid off or handled before it closes a refinance or sale. Ask a title company to run a search so you know whether one exists in your county. Our page on [solar lien removal](/solar-lien-removal) explains what these filings are and what to request from the company.` },
+      { type: 'warning', content: `Keep the account current while you sort out who keeps the house. Missed payments on a joint contract can affect both of your credit, whatever the decree says about who was supposed to pay.` },
+      { type: 'h2', content: `What are the options for the house: keep it, sell it, or transfer the contract?` },
+      { type: 'list', items: [
+        `One spouse keeps the house: the lender on the mortgage will usually need to approve a refinance or assumption, and the solar balance and any fixture filing will come up in that process. Decide in the settlement who carries the solar payments and what happens if they fall behind.`,
+        `Sell the house: for a solar loan, the payoff is typically handled at closing, from the proceeds. Request a written payoff figure and release of any filing from the lender. Never rely on a verbal number.`,
+        `Transfer to a buyer: leases and PPAs may allow a buyer to take over the agreement, but only if the company approves them. A buyer can say no, so check early.`,
+      ] },
+      { type: 'p', content: `Our page on [selling a house with solar](/selling-house-with-solar) walks through the paperwork a buyer and title company will ask for.` },
+      { type: 'h2', content: `What if we were misled about the savings?` },
+      { type: 'p', content: `A divorce often makes people re-read the numbers they were promised. If the sale happened at your home, the FTC rule at [16 CFR 429.1](https://www.law.cornell.edu/cfr/text/16/429.1) gave buyers until midnight of the third business day to cancel, and sellers must say so in the contract. That window has likely passed by now. Whether you have other options depends on what was said, what the contract says, and your state's consumer-protection laws, so check your state attorney general's consumer office. Gather the original proposal, texts, and emails first. Our [how it works](/how-it-works) page explains how a case review looks at that evidence.` },
+      { type: 'h2', content: `What can you do this week on your own?` },
+      { type: 'list', items: [
+        `Find the full signed contract and read the signature page, the assignment or transfer clause, and the termination clause.`,
+        `Write down whether it is a loan, lease, or PPA, and whose names appear on it.`,
+        `Request a payoff or buyout statement and the company's assumption or release process, in writing.`,
+        `Ask a title company to search for a UCC fixture filing against your property.`,
+        `Give your divorce attorney the contract and ask that the settlement name who pays, who keeps the house, and who is responsible for getting a written release.`,
+        `Keep the account current while it is being resolved, and keep copies of every payment.`,
+      ] },
+      { type: 'p', content: `Next question for most couples: if the house is sold, how does the solar loan get paid off at closing? Read [what happens to a solar loan when you sell](/blog/selling-house-with-solar-loan).` },
     ],
     faq: [
-          { q: `Who is responsible for paying a Sunrun solar loan or lease after a divorce in California?`, a: `Responsibility depends on who signed the Sunrun contract and how assets and debts are divided in your California divorce decree; if only one spouse is on the contract that person usually remains liable to Sunrun. You may have grounds in settlement negotiations to allocate payment responsibility or seek a buyout of the contract, but Sunrun’s billing obligations do not automatically change based on the divorce. A legal review can determine whether assignment, assumption, or buyout options are available under the specific Sunrun agreement.` },
-          { q: `Can I have Sunrun solar panels removed from our California home during a divorce?`, a: `Removal rights depend on whether the system is leased, under a PPA, or owned outright and on the terms of the Sunrun contract; leased systems and PPAs typically prohibit unilateral removal and may trigger penalties. If you own the system, removal is possible but can damage the roof, require permits, and affect home value. A legal review can determine whether contract terms, state property rules, or misrepresentation by Sunrun give you grounds to request removal or compensation in the divorce settlement.` },
-          { q: `How can my spouse assume or transfer a Sunrun lease/PPA on our California property as part of the divorce settlement?`, a: `Transferring or assuming a Sunrun lease/PPA usually requires Sunrun’s written approval, a credit check by the assuming spouse, and payment of any transfer or assumption fees specified in the contract. Include a clear clause in the divorce settlement that allocates responsibility and timelines for completing Sunrun’s required transfer steps to avoid future liability. You may have grounds to negotiate a buyout or alternative payment arrangement as part of the settlement if Sunrun’s transfer conditions are not acceptable.` },
-        ],
-    relatedSlugs: ['selling-house-with-solar-contract', 'solar-contract-rescission-rights', 'solar-contract-help-i-dont-know-what-to-do'],
+      { q: `Does a divorce decree remove my name from the solar contract?`, a: `Generally no. The CFPB says a decree can assign a debt to one spouse, but a creditor can still collect from anyone whose name appears as a borrower. You are generally released only if the creditor releases you in writing or the debt is refinanced without your name.` },
+      { q: `Can my spouse take over the solar lease or PPA?`, a: `Possibly, if your contract's assignment or transfer clause allows it and the company approves in writing. Expect a credit review and possibly fees. Ask for the company's written release of the departing spouse.` },
+      { q: `Will a UCC fixture filing stop me from refinancing?`, a: `It can complicate it. A fixture filing is recorded in the real property records and can appear in a title search, so a lender or title company may ask how it will be handled. A title search tells you whether one exists.` },
+      { q: `What happens if my ex stops paying the solar bill?`, a: `If you are on the contract, the company may still look to you. The decree may let you enforce the payment obligation against your ex in court, which is a question for your divorce attorney. Keep the account current while that is sorted out.` },
+      { q: `Who gets the solar system in a divorce?`, a: `It depends on your settlement, your state's property rules, and whether the system is owned, leased, or under a PPA. A lease or PPA stays with the company's agreement. Ask your divorce attorney how to address the contract in the settlement.` },
+    ],
+    relatedSlugs: ['selling-house-with-solar-loan', 'solar-contract-assignment-without-consent', 'sell-house-with-solar-panels'],
   },
   {
     slug: `solar-panels-damaged-my-roof`,
