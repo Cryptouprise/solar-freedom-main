@@ -1,4 +1,23 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Eight indexable city pages now answer three local questions with official sources
+
+**Class:** content + render (additive)  
+**Confidence:** verified sources; no ranking claim before the measure window
+
+**Changed:**
+
+- shared/priority-city-content.json — optional `localQuestions` (3 each, with per-answer sources), `localQuestionsHeading` and `localQuestionsCheckedOn` for Cincinnati, Los Angeles, Dallas, Houston, Phoenix, Denver and San Diego
+- shared/city-faq.json — three sourced rows appended to Austin (5 → 8, cap is 10)
+- shared/priority-city-render.mjs — `priorityCityFaqItems` / `priorityCityCitations`; local questions render inside `#city-faq` and join the FAQPage and WebPage `citation`
+- client/src/components/PriorityCityGuide.tsx, client/src/pages/CityPage.tsx — visible block with source links
+- scripts/prerender.p1–p3.txt (+ assembled) — shell reads the same helpers; templated-city FAQ rows print their sources
+- server/priorityCityContent.test.ts — pins 3 general + ≤3 local, length limits, https sources, FAQPage = visible
+
+**Why:** Plan §F. Each city answers its state's cooling-off rule, its license check, and its own utility's interconnection/PTO steps, so no two blocks read alike. Facts that could not be confirmed on a primary page were left out (e.g. Duke Energy Ohio's own steps, Colorado's statute text, Oncor's portal name).
+
+**Verified:** `npx tsc --noEmit` clean; `pnpm build` 585 pages; full `npx vitest run` 978 passed / 0 failed. Built HTML checked: FAQPage count equals visible questions (6 on priority cities, 8 on Austin); robots, slugs and sitemap untouched.
+
+---
 ## 2026-12-14 — The Tesla page now says where the recorded document lives and what each route costs
 
 **Class:** content  
