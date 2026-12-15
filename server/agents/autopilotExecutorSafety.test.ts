@@ -940,3 +940,25 @@ describe("GoodLeap freeze and indexability guardrails (until 2026-12-24 Denver)"
     expect(memory.tables.seoChangeLog ?? []).toHaveLength(0);
   });
 });
+
+describe("AGENT_SEO_EXECUTOR_MODE=approved_only", () => {
+  afterEach(() => { delete process.env.AGENT_SEO_EXECUTOR_MODE; });
+  it("parses the switch strictly", async () => {
+    const { unattendedApprovedOnly } = await import("./executors");
+    expect(unattendedApprovedOnly("approved_only")).toBe(true);
+    expect(unattendedApprovedOnly(" APPROVED_ONLY ")).toBe(true);
+    expect(unattendedApprovedOnly(undefined)).toBe(false);
+    expect(unattendedApprovedOnly("auto")).toBe(false);
+  });
+  it("unattended batches skip agent-filed requiresApproval=0 actions but still run owner-approved ones", async () => {
+    process.env.AGENT_SEO_EXECUTOR_MODE = "approved_only";
+    memory.tables.agentActions = [action({ id: 1 })];
+    const skipped = await runQueuedActionExecutions();
+    expect(skipped.considered).toBe(0);
+    expect(mocks.llm).not.toHaveBeenCalled();
+    memory.tables.agentActions = [action({ id: 2, status: "approved", requiresApproval: 1 })];
+    const ran = await runQueuedActionExecutions();
+    expect(ran.considered).toBe(1);
+    expect(ran.reports[0].actionId).toBe(2);
+  });
+});

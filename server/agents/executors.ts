@@ -1028,15 +1028,34 @@ export type ExecutionReport = {
 };
 
 /** Used in both SELECT-before-LIMIT and UPDATE claim; no terminal/retry reset. */
-export function readyActionPredicate(now: Date, typedOnly = true) {
+/**
+ * Unattended batches (scheduled executor + autonomous worker "execute" step)
+ * normally also apply queued actions that agents filed with requiresApproval=0.
+ * Setting AGENT_SEO_EXECUTOR_MODE=approved_only makes those batches apply only
+ * actions the owner explicitly approved. Single-action runs from the admin
+ * queue are an owner decision and are unaffected.
+ */
+export function unattendedApprovedOnly(
+  value = process.env.AGENT_SEO_EXECUTOR_MODE
+): boolean {
+  return (value ?? "").trim().toLowerCase() === "approved_only";
+}
+
+export function readyActionPredicate(
+  now: Date,
+  typedOnly = true,
+  approvedOnly = false
+) {
   return and(
-    or(
-      eq(agentActions.status, "approved"),
-      and(
-        eq(agentActions.status, "queued"),
-        eq(agentActions.requiresApproval, 0)
-      )
-    ),
+    approvedOnly
+      ? eq(agentActions.status, "approved")
+      : or(
+          eq(agentActions.status, "approved"),
+          and(
+            eq(agentActions.status, "queued"),
+            eq(agentActions.requiresApproval, 0)
+          )
+        ),
     isNull(agentActions.startedAt),
     isNull(agentActions.completedAt),
     or(isNull(agentActions.scheduledFor), lte(agentActions.scheduledFor, now)),
@@ -1481,7 +1500,9 @@ export async function runQueuedActionExecutions(options?: {
       ? await db
           .select()
           .from(agentActions)
-          .where(readyActionPredicate(new Date()))
+          .where(
+            readyActionPredicate(new Date(), true, unattendedApprovedOnly())
+          )
           .orderBy(
             asc(agentActions.priority),
             asc(agentActions.createdAt),
