@@ -149,7 +149,7 @@ export const batch22BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'Where this fits with everything else' },
       {
         type: 'p',
-        content: 'A bond claim is one thread. If your installer has closed, the financing agreement behind your system is a separate contract with a company that is usually still trading, and it is unaffected by the installer\'s closure. Our guide to [what happens if you stop paying a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) explains the default and credit consequences, and it is worth reading before you make any decision about a payment.',
+        content: 'A bond claim is one thread. If your installer has closed, the financing agreement behind your system is a separate contract with a company that is usually still trading, and it is unaffected by the installer\'s closure. Our guide to [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan) explains the default and credit consequences, and it is worth reading before you make any decision about a payment.',
       },
       {
         type: 'p',

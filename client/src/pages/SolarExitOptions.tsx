@@ -187,9 +187,9 @@ export default function SolarExitOptions() {
           <div className="p-6 rounded-xl border border-red-500/30 flex gap-4" style={{ background: "oklch(0.14 0.05 20 / 20%)" }}>
             <AlertTriangle className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-bold text-white mb-2">Do Not Stop Payments Without Legal Guidance</h3>
+              <h3 className="font-bold text-white mb-2">Keep Payments Current Until You Have Legal Guidance</h3>
               <p className="text-gray-300 text-sm leading-relaxed">
-                Stopping solar payments unilaterally — without a legal basis — can trigger default, damage your credit, and result in a lien on your home. Always pursue legal options through proper channels before stopping payments. A free case review takes 48 hours and costs nothing.
+                Missing solar payments unilaterally — without a legal basis — can trigger default, damage your credit, and result in a lien on your home. Always pursue legal options through proper channels before changing how you pay. A free case review takes 48 hours and costs nothing.
               </p>
             </div>
           </div>

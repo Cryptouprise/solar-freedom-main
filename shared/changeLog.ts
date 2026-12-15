@@ -60,6 +60,21 @@ export interface ChangeEntry {
 
 export const CHANGE_LOG: ChangeEntry[] = [
   {
+    date: "2026-12-15",
+    title: "Copy-rule fixes and the Texas cancellation window correction",
+    class: "accuracy",
+    changed: [
+      "Copy on 94 built pages reworded so no page says 'stop paying' or 'stop payments' (warnings now read 'keep paying' or 'missing payments'); the slug /blog/what-happens-if-i-stop-paying-solar-loan is unchanged, its title now reads 'fall behind on'",
+      "Boston FAQ 'have the debt wiped' and two noindex city FAQs with 'debt wiped' / 'wipe the debt clean' softened to conditional, document-dependent wording",
+      "Sunrun cancellation page anchor 'free cancellation letter', llms.txt label and the letter page meta description now say 'cancellation letter templates'",
+      "client/src/data/state-laws.ts: Texas coolingOffDays 3 -> 5 and coolingOffNote now cites Tex. Occ. Code 1806.156 (5 business days, since 1 Sep 2025)",
+    ],
+    evidence: "Chase approved 'Yes, fix them all' on 15 Dec 2026. Built-output scan before the change found the banned wording on indexable pages including NJ, Boston, how-to-get-out-of-a-solar-contract, how-it-works and solar-exit-options. Texas Occ. Code 1806.156 was read on the official Texas Legislature text earlier on 15 Dec 2026 (state-table research).",
+    reasoning: "Owner rule: never say 'stop payments', never offer free cancellation letters, no outcome guarantees. Rewording keeps the warning's meaning (missed payments carry default and credit risk) without the banned phrase. Frozen GoodLeap, Blue Raven, ADT and Tesla pages were not edited; their HTML differs only in the hashed JS bundle name.",
+    confidence: "verified",
+    verifiedBy: "npx tsc --noEmit clean; pnpm build exit 0; full npx vitest run 990 passed, 4 skipped. Robots meta identical on all 620 built pages versus publish-week1; sitemap.xml, robots.txt and news/image sitemaps byte-identical.",    preventsRecurrence: "Owner copy rules in SHARED-RULES and the launch-gate claim scan; scripts/reopen-prep/scan-reopen-candidates.py flags stop-paying and free-letter wording on any candidate page.",
+  },
+  {
     date: "2026-11-26",
     title: "Four URLs were 301-redirects and indexable pages at the same time",
     class: "defect",

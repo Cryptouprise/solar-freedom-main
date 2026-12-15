@@ -51,7 +51,7 @@ export const batch10BlogPosts: BlogPost[] = [
       { type: 'p', content: 'Every state has consumer protection statutes that prohibit deceptive trade practices. Vivint Solar\'s door-to-door sales tactics frequently violate these laws. In Texas, the Deceptive Trade Practices Act (DTPA) provides treble damages for proven violations. In California, the Consumers Legal Remedies Act (CLRA) allows for contract rescission. In Florida, the FDUTPA covers unfair and deceptive acts. Your state likely has similar protections.' },
       { type: 'h3', content: '3. Cooling-Off Period Violations' },
       { type: 'p', content: 'The FTC\'s Cooling-Off Rule gives you 3 business days to cancel any contract signed at your home. Many states extend this period for solar contracts. If Vivint failed to provide you with proper cancellation notices, or if they pressured you into waiving your cooling-off rights, the cancellation window may still be open — even years later.' },
-      { type: 'warning', content: 'Do not attempt to cancel your Vivint Solar contract by simply stopping payments. This will damage your credit score and may result in collections. Always pursue legal cancellation through proper channels.' },
+      { type: 'warning', content: 'Do not attempt to cancel your Vivint Solar contract by simply missing payments. This will damage your credit score and may result in collections. Always pursue legal cancellation through proper channels.' },
       { type: 'h2', content: 'How to Cancel Your Vivint Solar Contract: Step by Step' },
       { type: 'p', content: 'Step 1: Gather all documentation — your original contract, any addendums, sales proposals, emails, text messages from your salesperson, utility bills before and after installation, and records of any complaints you have filed.' },
       { type: 'p', content: 'Step 2: Document system performance — request production data from Sunrun showing actual vs. promised energy output. If the system is underperforming, this is critical evidence.' },
@@ -404,7 +404,7 @@ export const batch10BlogPosts: BlogPost[] = [
     content: [
       { type: 'h2', content: 'Use Records, Not Memory, as Your Starting Point' },
       { type: 'p', content: 'A solar loan, an installer agreement, a proposal, and a production estimate can all describe different parts of the same transaction. Before deciding what to do, collect the signed records and compare the written dates, amounts, payment terms, and representations. This checklist does not decide whether a contract can be canceled or whether any law was violated.' },
-      { type: 'warning', content: 'Do not stop payment, sign a new agreement, or make a legal conclusion based only on a generic online article. A loan and an installation agreement can create separate obligations. Keep your questions and requests in writing where possible.' },
+      { type: 'warning', content: 'Do not pause a payment, sign a new agreement, or make a legal conclusion based only on a generic online article. A loan and an installation agreement can create separate obligations. Keep your questions and requests in writing where possible.' },
       { type: 'h2', content: 'Core Documents to Collect' },
       { type: 'list', items: [
         'The complete signed loan agreement, every addendum, and any electronically signed disclosure.',

@@ -1,4 +1,14 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-15 — Copy-rule fixes and the Texas cancellation window correction
+
+**Class:** accuracy
+
+**Changed:** copy on 94 built pages reworded so no page says "stop paying" or "stop payments" (slug unchanged); "debt wiped" softened; "free cancellation letter" anchor/labels now "cancellation letter templates"; Texas state page cooling-off note and badge now say 5 business days (Tex. Occ. Code 1806.156).
+
+**Why:** Chase approved "Yes, fix them all" on 15 Dec 2026. Owner copy rules ban "stop payments", free cancellation letters and outcome guarantees. Frozen GoodLeap, Blue Raven, ADT and Tesla pages were not edited.
+
+**Verified:** tsc clean; pnpm build exit 0; vitest 990 passed, 4 skipped; robots meta identical on all 620 built pages; sitemap and robots.txt byte-identical.
+
 ## 2026-12-15 — Sprint 1215 integration: 16 branches merged, one duplicate draft removed, question hub added
 
 **Class:** SEO  

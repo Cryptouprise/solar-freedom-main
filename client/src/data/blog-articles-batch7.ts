@@ -81,7 +81,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     { type: 'p', content: "Reports from across the country indicate that Sunnova customers are being 'left in the dark' as the company's servicing platform, ServiceCo, was sold off to third parties like Omnidian. This fragmentation of services often leads to a 'blame game' where the financier, the new asset owner, and the service provider all point fingers at each other while your solar panels sit idle on your roof. This is a common outcome of the sunnova bankruptcy process, where corporate restructuring takes priority over consumer satisfaction." },
     { type: 'h2', content: "Are You Still Obligated to Pay Your Solar Loan or Lease?" },
     { type: 'p', content: "One of the most common questions we hear is: 'If Sunnova is bankrupt, do I still have to pay?' The short answer is that your financial obligation is often separate from the company that installed the panels. Most Sunnova customers signed agreements with third-party lenders such as GoodLeap, Mosaic, Sunlight Financial, or Dividend Finance. These lenders typically claim that their right to collect payment remains intact regardless of Sunnova's operational status." },
-    { type: 'p', content: "However, there are legal avenues to challenge these payments, especially if the system was sold under fraudulent pretenses or if the promised energy savings have failed to materialize. If your system is broken and the warranty is not being honored due to the sunnova bankruptcy, you may have grounds to stop payments or even rescind the contract entirely. Our team specializes in identifying these breaches of contract to help you find a way out." },
+    { type: 'p', content: "However, there are legal avenues to challenge these payments, especially if the system was sold under fraudulent pretenses or if the promised energy savings have failed to materialize. If your system is broken and the warranty is not being honored due to the sunnova bankruptcy, you may have grounds to dispute payments or even rescind the contract entirely. Our team specializes in identifying these breaches of contract to help you find a way out." },
     { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review. Our team works on contingency, meaning you pay nothing unless we win." },
     { type: 'h2', content: "The 'Zombie' Solar Company Trend" },
     { type: 'p', content: "Sunnova is not alone in its financial collapse. The residential solar industry has seen a wave of failures that have left consumers stranded. Companies like SunPower, Pink Energy, ADT Solar, Lumio, Titan Solar, and Vision Solar have all faced similar fates, either filing for bankruptcy or exiting the solar market entirely. This trend highlights a systemic issue within the industry where aggressive sales tactics and unsustainable debt loads lead to corporate failure, leaving the homeowner to pick up the pieces." },
@@ -95,7 +95,7 @@ export const blogArticlesBatch7: BlogPost[] = [
       { value: "Thousands", label: "Homeowners Seeking Legal Help" }
     ]},
     { type: 'p', content: "The sunnova bankruptcy has made it harder to get direct support, but it has also opened doors for legal challenges. Because Sunnova's assets were sold, the new owners must often adhere to the original terms of the contract--including the performance guarantees. If they fail to do so, the contract may be considered breached. This breach can be the key to unlocking your freedom from a predatory agreement." },
-    { type: 'warning', content: "Do not simply stop making payments without legal counsel. Doing so can severely damage your credit score. Instead, seek a professional review of your contract to determine the best legal strategy for exit." },
+    { type: 'warning', content: "Keep making payments unless you have legal counsel otherwise. Doing so can severely damage your credit score. Instead, seek a professional review of your contract to determine the best legal strategy for exit." },
     { type: 'h2', content: "Frequently Asked Questions" },
     { type: 'h3', content: "What happens to my Sunnova warranty after the bankruptcy?" },
     { type: 'p', content: "While Solaris Assets acquired the contracts, the actual fulfillment of warranties has become a major point of contention. Many customers find that getting a technician to their home is nearly impossible. If your warranty is not being honored, this is a significant breach of contract that should be reviewed by a legal professional. The sunnova bankruptcy has effectively fragmented the support network that homeowners relied upon." },
@@ -215,7 +215,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       "type": "p",
-      "content": "The \"solar graveyard\" is growing rapidly. When a massive installation company goes bankrupt, homeowners are often left with \"zombie systems\"--panels that don't work, roof leaks that aren't repaired, and warranties that are now completely worthless. Yet, the lenders still demand their monthly payments, threatening foreclosure or ruined credit if you stop paying."
+      "content": "The \"solar graveyard\" is growing rapidly. When a massive installation company goes bankrupt, homeowners are often left with \"zombie systems\"--panels that don't work, roof leaks that aren't repaired, and warranties that are now completely worthless. Yet, the lenders still demand their monthly payments, threatening foreclosure or ruined credit if you fall behind."
     },
     {
       "type": "p",
@@ -280,7 +280,7 @@ export const blogArticlesBatch7: BlogPost[] = [
         "Stop Communicating with the Salesperson: They are trained to handle objections and will likely lie further to keep you in the deal.",
         "Gather Your Documents: Find your original contract, your loan agreement with GoodLeap or Mosaic, and any emails or texts from the sales rep.",
         "Document the Issues: Take photos of poor installation, roof leaks, or screenshots of your monitoring app showing the system isn't producing what was promised.",
-        "Do Not Just Stop Paying: Simply stopping payments can ruin your credit and lead to aggressive collection efforts. You need a legal strategy to terminate the contract properly.",
+        "Do Not Just Fall Behind: Simply missing payments can ruin your credit and lead to aggressive collection efforts. You need a legal strategy to terminate the contract properly.",
         "Seek Legal Help: Predatory contracts often have arbitration clauses designed to prevent you from suing. You need experienced attorneys who know how to navigate these hurdles."
       ]
     },
@@ -420,7 +420,7 @@ export const blogArticlesBatch7: BlogPost[] = [
   "category": "Financial Issues",
   "readTime": "8 min read",
   "publishDate": "2026-03-26",
-  "excerpt": "If you are facing GoodLeap solar loan problems, you are not alone. Discover your legal options to escape predatory solar contracts and stop paying for a system that doesn't work.",
+  "excerpt": "If you are facing GoodLeap solar loan problems, you are not alone. Discover your legal options to escape predatory solar contracts and stop being billed for a system that doesn't work.",
   "heroImage": "https://images.unsplash.com/photo-1504814532849-cff240bbc503?w=1200&q=80",
   "heroAlt": "homeowner reviewing solar contract paperwork",
   "ctaText": "Get a Free Solar Contract Review",
@@ -450,9 +450,9 @@ export const blogArticlesBatch7: BlogPost[] = [
     { "type": "h2", "content": "Legal Rights and Consumer Protection" },
     { "type": "p", "content": "Many homeowners don't realize that they have significant protections under federal and state laws. The Truth in Lending Act (TILA) requires lenders like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance to provide clear and accurate disclosures about the cost of credit. If these disclosures were missing, inaccurate, or buried in fine print, the entire loan agreement may be voidable. TILA violations are a powerful tool in our legal arsenal, allowing us to challenge the validity of the contract and demand cancellation." },
     { "type": "p", "content": "Furthermore, the FTC's \"Cooling-Off Rule\" provides a three-day right of rescission for many door-to-door sales. If the salesperson failed to properly notify you of this right or made it difficult to exercise, you may have a strong case for cancellation. Our team at Solar Freedom has helped over 3,000 homeowners identify these violations and break free from predatory contracts. We know how to hold these companies accountable and force them to the negotiating table." },
-    { "type": "warning", "content": "Do not simply stop making payments without legal representation. This can lead to severe credit damage and potential foreclosure on your home." },
+    { "type": "warning", "content": "Keep making payments unless you have legal representation otherwise. This can lead to severe credit damage and potential foreclosure on your home." },
     { "type": "h2", "content": "What to Do If You Can't Afford Your Payments" },
-    { "type": "p", "content": "If you've reached the point where you can no longer afford your GoodLeap payments, do not wait for the situation to escalate to foreclosure or severe credit damage. Taking proactive legal steps is much more effective than simply stopping payments. Ignoring the problem will only make it worse, as late fees and interest continue to accrue, and the lender may eventually take legal action against you." },
+    { "type": "p", "content": "If you've reached the point where you can no longer afford your GoodLeap payments, do not wait for the situation to escalate to foreclosure or severe credit damage. Taking proactive legal steps is much more effective than simply missing payments. Ignoring the problem will only make it worse, as late fees and interest continue to accrue, and the lender may eventually take legal action against you." },
     { "type": "list", "items": [
       "Gather your original contract, all marketing materials, and any correspondence with the salesperson or GoodLeap. These documents are crucial evidence in building your case.",
       "Check your utility bills against the \"guaranteed\" savings promised in your contract. If there is a significant discrepancy, this can be strong evidence of misrepresentation.",
@@ -655,7 +655,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: 'p',
-      content: "If your installer is bankrupt, you may feel like you have no one to hold accountable. However, the 'Holder in Due Course' rule often allows you to assert the same legal defenses against the lender that you would have against the installer. This means if the installer defrauded you, you might be able to stop paying the loan."
+      content: "If your installer is bankrupt, you may feel like you have no one to hold accountable. However, the 'Holder in Due Course' rule often allows you to assert the same legal defenses against the lender that you would have against the installer. This means if the installer defrauded you, you might be able to dispute the loan."
     },
     {
       type: 'p',
@@ -671,11 +671,11 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: 'h2',
-      content: "Warning: Do Not Stop Paying Without Legal Counsel"
+      content: "Warning: Keep Paying Unless Legal Counsel Advises Otherwise"
     },
     {
       type: 'warning',
-      content: "It is tempting to simply stop paying your Mosaic Solar or GoodLeap bill when your panels stop working. However, doing so without a legal strategy can lead to rapid drops in your credit score, property liens, and even lawsuits for the full balance of the loan."
+      content: "It is tempting to simply fall behind on your Mosaic Solar or GoodLeap bill when your panels stop working. However, doing so without a legal strategy can lead to rapid drops in your credit score, property liens, and even lawsuits for the full balance of the loan."
     },
     {
       type: 'p',
@@ -860,19 +860,19 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: "h3",
-      content: "Step 4: Stop Automatic Payments (With Caution)"
+      content: "Step 4: Review Automatic Payments (With Caution)"
     },
     {
       type: "p",
-      content: "If your solar company went out of business and left you with a non-functional system, your first instinct might be to stop paying the loan. This is a natural reaction to feeling scammed, but it can be incredibly dangerous to your financial health."
+      content: "If your solar company went out of business and left you with a non-functional system, your first instinct might be to fall behind on the loan. This is a natural reaction to feeling scammed, but it can be incredibly dangerous to your financial health."
     },
     {
       type: "warning",
-      content: "Stopping payments without legal guidance can lead to a default, which will severely damage your credit score and may result in a lien being placed on your property or even foreclosure proceedings."
+      content: "Missing payments without legal guidance can lead to a default, which will severely damage your credit score and may result in a lien being placed on your property or even foreclosure proceedings."
     },
     {
       type: "p",
-      content: "Instead of simply stopping payments, you should seek a legal Notice of Dispute. This formal document informs the lender that the contract has been breached and that you are withholding payment pending a resolution. This is where a legal service like Solar Freedom becomes essential to protect your rights."
+      content: "Instead of simply missing payments, you should seek a legal Notice of Dispute. This formal document informs the lender that the contract has been breached and that you are withholding payment pending a resolution. This is where a legal service like Solar Freedom becomes essential to protect your rights."
     },
     {
       type: "h2",
@@ -928,7 +928,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     },
     {
       type: "p",
-      content: "Technically, yes. Your loan is a separate contract with a lender like GoodLeap or Mosaic Solar. However, if the system was never finished or was misrepresented during the sales process, you may have grounds to cancel the contract. You should never stop payments without consulting a legal professional first to avoid credit damage."
+      content: "Technically, yes. Your loan is a separate contract with a lender like GoodLeap or Mosaic Solar. However, if the system was never finished or was misrepresented during the sales process, you may have grounds to cancel the contract. You should never miss payments without consulting a legal professional first to avoid credit damage."
     },
     {
       type: "h3",
@@ -989,7 +989,7 @@ export const blogArticlesBatch7: BlogPost[] = [
     { type: "callout", content: "At Solar Freedom, we help homeowners escape these traps. Our team works on contingency, meaning you don't pay unless we win. If you're facing a solar lien, call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review." },
     { type: "h2", content: "What is a Solar UCC Lien?" },
     { type: "p", content: "A UCC-1 financing statement (often called a 'solar lien') is a legal notice filed under the Uniform Commercial Code. It's not technically a lien on your entire house, but rather a 'fixture filing' on the solar equipment itself. However, because the panels are bolted to your roof, title companies treat it as a cloud on the title." },
-    { type: "p", content: "Lenders like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance use these filings to protect their collateral. If you stop paying, the UCC filing gives them the legal right to repossess the panels--or, more commonly, to prevent you from selling the property until they get paid." },
+    { type: "p", content: "Lenders like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance use these filings to protect their collateral. If you fall behind on payments, the UCC filing gives them the legal right to repossess the panels--or, more commonly, to prevent you from selling the property until they get paid." },
     { type: "h2", content: "How a Solar Lien on House Affects Your Sale" },
     { type: "p", content: "When you sell a home, you are typically required to provide a 'clear title.' A solar lien on house records is a red flag for several reasons:" },
     { type: "list", items: [
@@ -1078,15 +1078,15 @@ export const blogArticlesBatch7: BlogPost[] = [
     { type: 'callout', content: "Call (904) 921-4971 or visit breakyoursolarcontract.com for a free case review" },
     { type: 'h2', content: "The Role of Solar Lenders: GoodLeap, Mosaic, and More" },
     { type: 'p', content: "It is a common misconception that if the solar company goes bankrupt, the loan goes away. In reality, companies like GoodLeap, Mosaic Solar, Sunlight Financial, and Dividend Finance are third-party lenders. They provided the capital for your system and expect to be repaid regardless of whether the panels work or if Lumio still exists." },
-    { type: 'p', content: "However, these lenders are not entirely immune to legal challenges. Under the FTC Holder Rule, consumers may have the right to assert the same legal claims against the lender that they have against the seller (the solar installer). This is a critical tool for homeowners seeking to stop payments on a 'zombie' solar system that provides no benefit. If the installer committed fraud or breached the contract, the lender may be legally prevented from collecting on the debt." },
-    { type: 'warning', content: "Stopping loan payments without legal guidance can severely damage your credit score. Always consult with an attorney before halting payments to lenders like GoodLeap or Mosaic." },
+    { type: 'p', content: "However, these lenders are not entirely immune to legal challenges. Under the FTC Holder Rule, consumers may have the right to assert the same legal claims against the lender that they have against the seller (the solar installer). This is a critical tool for homeowners seeking to end payments on a 'zombie' solar system that provides no benefit. If the installer committed fraud or breached the contract, the lender may be legally prevented from collecting on the debt." },
+    { type: 'warning', content: "Missing loan payments without legal guidance can severely damage your credit score. Always consult with an attorney before pausing payments to lenders like GoodLeap or Mosaic." },
     { type: 'h2', content: "The Hidden Costs of a Bankrupt Solar Installer" },
     { type: 'p', content: "Beyond the monthly loan payments, homeowners face several hidden costs when their installer goes bankrupt. These include the loss of SRECs and incentives, potential roof damage and leaks, system monitoring fees, and decreased property value. A non-functioning solar system with a massive lien attached is a major red flag for potential home buyers." },
     { type: 'h2', content: "Frequently Asked Questions" },
     { type: 'h3', content: "What happens to my Lumio warranty now?" },
     { type: 'p', content: "While manufacturer warranties on the panels and inverters (from companies like Enphase or SolarEdge) usually remain valid, the workmanship warranty provided by Lumio is likely unenforceable. You will likely need to hire a third-party service provider for any repairs, which can be costly. This is a common issue for customers of other failed companies like Pink Energy and Vision Solar." },
     { type: 'h3', content: "Do I still have to pay my solar loan?" },
-    { type: 'p', content: "Yes, in most cases, you are legally required to continue making payments to your lender. Stopping payments unilaterally can severely damage your credit score. Instead, you should seek legal assistance to negotiate a settlement or contract termination. Lenders like GoodLeap and Mosaic are known for their aggressive collection tactics." },
+    { type: 'p', content: "Yes, in most cases, you are legally required to continue making payments to your lender. Missing payments unilaterally can severely damage your credit score. Instead, you should seek legal assistance to negotiate a settlement or contract termination. Lenders like GoodLeap and Mosaic are known for their aggressive collection tactics." },
     { type: 'h3', content: "Can I sell my house with a Lumio solar lien?" },
     { type: 'p', content: "Selling a home with a solar lien from a bankrupt company is extremely difficult. Most buyers and lenders will require the lien to be paid off or the contract to be cleared before closing. This is why resolving your contract issues now is essential for protecting your home's equity." },
     { type: 'h3', content: "How can Solar Freedom help me?" },
