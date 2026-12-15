@@ -59,7 +59,7 @@ export const batch29BlogPosts: BlogPost[] = [
   {
     slug: 'how-to-tell-if-you-have-a-solar-loan-lease-or-ppa',
     title: 'How do I know if I have a solar loan, a lease or a PPA?',
-    metaTitle: 'Solar Loan, Lease or PPA? How to Tell Which You Have',
+    metaTitle: 'How Do I Know If I Have a Solar Loan, a Lease or a PPA?',
     metaDescription: 'Look at who owns the panels and what your bill charges for. A loan has an APR box, a lease has a fixed monthly payment, a PPA bills per kWh.',
     category: 'Solar Financing',
     readTime: '7 min read',
@@ -104,7 +104,7 @@ export const batch29BlogPosts: BlogPost[] = [
       {
         type: 'list',
         items: [
-          'Loan clues: the words "Truth in Lending", "Annual Percentage Rate", "Finance Charge", "Amount Financed", a promissory note, and a lender\'s name that is different from the installer\'s.',
+          'Loan clues: a Truth in Lending disclosure box showing the annual percentage rate, the finance charge and the amount financed, a promissory note, and a lender\'s name that is different from the installer\'s.',
           'Lease clues: "lessor" and "lessee", a fixed monthly payment for a set term, often an escalator that raises the payment each year, and language saying the company keeps ownership of the equipment.',
           'PPA clues: a price per kilowatt-hour (kWh), a monthly bill that changes with how much the system produced, and "power purchase agreement" or "energy agreement" in the title.',
           'Any of the three: look for a separate document with a different company name on it. Many homeowners signed an installation contract with one company and a financing agreement with another.',
@@ -187,7 +187,7 @@ export const batch29BlogPosts: BlogPost[] = [
   {
     slug: 'solar-production-guarantee-how-to-make-a-claim',
     title: 'What is a solar production guarantee, and how do I make a claim?',
-    metaTitle: 'Solar Production Guarantee: How to Make a Claim',
+    metaTitle: 'What Is a Solar Production Guarantee, and How Do I Make a Claim?',
     metaDescription: 'A production guarantee is a contract promise of minimum output. Find the clause, compare your real kWh to it, and file a written claim with dated records.',
     category: 'Solar Problems',
     readTime: '8 min read',
@@ -225,7 +225,7 @@ export const batch29BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'How do I find out if my contract has one?' },
       {
         type: 'p',
-        content: "Search the signed agreement and its attachments for the words \"production guarantee\", \"performance guarantee\", \"guaranteed output\" or \"minimum production\". It is often in an exhibit or schedule at the back rather than in the main contract.",
+        content: "Search the signed agreement and its attachments for a section that promises a minimum amount of output. It may be headed as a production guarantee or a performance guarantee, and it is often in an exhibit or schedule at the back rather than in the main contract.",
       },
       {
         type: 'list',
@@ -332,7 +332,7 @@ export const batch29BlogPosts: BlogPost[] = [
   {
     slug: 'is-solar-contract-with-installer-or-finance-company',
     title: 'Is my solar contract with the installer or with the finance company?',
-    metaTitle: 'Is My Solar Contract With the Installer or the Lender?',
+    metaTitle: 'Is My Solar Contract With the Installer or With the Finance Company?',
     metaDescription: 'Often both. Many homeowners signed an installation contract with the installer and a separate loan, lease or PPA with a finance company. How to tell.',
     category: 'Solar Financing',
     readTime: '7 min read',
@@ -462,7 +462,7 @@ export const batch29BlogPosts: BlogPost[] = [
   {
     slug: 'regret-signing-solar-contract-this-week-what-to-do-first',
     title: 'What should I do first if I regret signing a solar contract this week?',
-    metaTitle: 'Regret Signing a Solar Contract This Week? Do This First',
+    metaTitle: 'What Should I Do First If I Regret Signing a Solar Contract This Week?',
     metaDescription: 'Check the date you signed and find the cancellation notice. If a sale was at your home, the FTC rule gives 3 business days. Act in writing, today.',
     category: 'Legal Rights',
     readTime: '7 min read',
