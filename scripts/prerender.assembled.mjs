@@ -536,6 +536,15 @@ function toIsoDate(value) {
   if (!raw) return null;
   const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  // "November 3, 2026" — the most common form in the newer article batches.
+  // Before this branch it fell through to null, so those articles shipped
+  // Article JSON-LD with no datePublished or dateModified at all.
+  const monthDayYear = raw.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (monthDayYear) {
+    const month = MONTH_INDEX[monthDayYear[1].toLowerCase()];
+    const day = Number(monthDayYear[2]);
+    if (month && day >= 1 && day <= 31) return `${monthDayYear[3]}-${month}-${String(day).padStart(2, "0")}`;
+  }
   const monthYear = raw.match(/([A-Za-z]+)\s+(\d{4})/);
   if (monthYear) {
     const month = MONTH_INDEX[monthYear[1].toLowerCase()];
@@ -1354,6 +1363,11 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
     };
     if (meta.datePublished) article.datePublished = meta.datePublished;
     if (meta.dateModified) article.dateModified = meta.dateModified;
+    // Same hero the shell renders as <img>, so the JSON-LD only describes an
+    // image the page actually shows.
+    const articleImage = String(meta.heroImage || "");
+    if (/^https?:\/\//i.test(articleImage)) article.image = [articleImage];
+    else if (/^\/[a-z0-9/_.-]+$/i.test(articleImage)) article.image = [`${BASE_URL}${articleImage}`];
     blocks.push(article);
   }
 
