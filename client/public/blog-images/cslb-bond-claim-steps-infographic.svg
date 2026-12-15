@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">How a CSLB bond claim works: five steps and the two-year deadline</title>
+  <desc id="d">Five steps: 1, look up the contractor's licence and bond on the CSLB licence lookup. 2, the licence was valid when the problem happened. 3, the claim goes to the surety company, not the CSLB. 4, the standard licence bond is $25,000. 5, the deadline is up to two years from the licence's original expiration date under Business and Professions Code section 7071.11. Worked example: the Solar Negotiators licence expires 31 December 2026, so the window runs to about 31 December 2028.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1017"/>
+      <stop offset="1" stop-color="#05070b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.92" cy="0.05" r="0.6">
+      <stop offset="0" stop-color="#fe7802" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fe7802" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fe7802"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .eyebrow{font:700 20px 'DM Sans',Inter,Arial,sans-serif;letter-spacing:3px;fill:#fe7802}
+    .title{font:400 66px 'Bebas Neue','DM Sans',Impact,sans-serif;letter-spacing:1px;fill:#f1eeeb}
+    .num{font:700 26px 'DM Sans',Inter,Arial,sans-serif;fill:#0b0d12}
+    .h{font:700 25px 'DM Sans',Inter,Arial,sans-serif;fill:#f1eeeb}
+    .big{font:400 46px 'Bebas Neue','DM Sans',Impact,sans-serif;fill:#fe7802}
+    .s{font:500 18px 'DM Sans',Inter,Arial,sans-serif;fill:#b4b7bd}
+    .lab{font:700 16px 'DM Sans',Inter,Arial,sans-serif;letter-spacing:2.5px;fill:#fbbf24}
+    .date{font:400 40px 'Bebas Neue','DM Sans',Impact,sans-serif;fill:#f1eeeb;letter-spacing:1px}
+    .dsub{font:500 18px 'DM Sans',Inter,Arial,sans-serif;fill:#b4b7bd}
+    .src{font:500 14px 'DM Sans',Inter,Arial,sans-serif;fill:#8a8d94}
+    .brand{font:700 15px 'DM Sans',Inter,Arial,sans-serif;fill:#fe7802}
+  </style>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#bar)"/>
+
+  <text class="eyebrow" x="52" y="62">CALIFORNIA · CONTRACTOR LICENCE BOND</text>
+  <text class="title" x="50" y="132">How a CSLB bond claim works</text>
+
+  <!-- step cards: width 200, gap 24, start 52 -->
+  <g>
+    <rect x="52" y="170" width="200" height="262" rx="14" fill="#12151c" stroke="#ffffff" stroke-opacity="0.10"/>
+    <circle cx="90" cy="210" r="22" fill="#fe7802"/><text class="num" x="90" y="219" text-anchor="middle">1</text>
+    <text class="h" x="72" y="272"><tspan x="72">Look up the</tspan><tspan x="72" dy="31">licence</tspan></text>
+    <text class="s" x="72" y="342"><tspan x="72">Check the licence</tspan><tspan x="72" dy="24">and bond on CSLB's</tspan><tspan x="72" dy="24">licence lookup</tspan></text>
+  </g>
+  <g>
+    <rect x="276" y="170" width="200" height="262" rx="14" fill="#12151c" stroke="#ffffff" stroke-opacity="0.10"/>
+    <circle cx="314" cy="210" r="22" fill="#fe7802"/><text class="num" x="314" y="219" text-anchor="middle">2</text>
+    <text class="h" x="296" y="272"><tspan x="296">Valid when it</tspan><tspan x="296" dy="31">happened</tspan></text>
+    <text class="s" x="296" y="342"><tspan x="296">The licence was</tspan><tspan x="296" dy="24">valid when the</tspan><tspan x="296" dy="24">problem occurred</tspan></text>
+  </g>
+  <g>
+    <rect x="500" y="170" width="200" height="262" rx="14" fill="#12151c" stroke="#ffffff" stroke-opacity="0.10"/>
+    <circle cx="538" cy="210" r="22" fill="#fe7802"/><text class="num" x="538" y="219" text-anchor="middle">3</text>
+    <text class="h" x="520" y="272"><tspan x="520">File with</tspan><tspan x="520" dy="31">the surety</tspan></text>
+    <text class="s" x="520" y="342"><tspan x="520">The claim goes to</tspan><tspan x="520" dy="24">the bond company,</tspan><tspan x="520" dy="24" font-weight="700" fill="#f1eeeb">not the CSLB</tspan></text>
+  </g>
+  <g>
+    <rect x="724" y="170" width="200" height="262" rx="14" fill="#12151c" stroke="#ffffff" stroke-opacity="0.10"/>
+    <circle cx="762" cy="210" r="22" fill="#fe7802"/><text class="num" x="762" y="219" text-anchor="middle">4</text>
+    <text class="big" x="744" y="284">$25,000</text>
+    <text class="h" x="744" y="314">bond limit</text>
+    <text class="s" x="744" y="350"><tspan x="744">Standard licence</tspan><tspan x="744" dy="24">bond, issued or</tspan><tspan x="744" dy="24">renewed since 2023</tspan></text>
+  </g>
+  <g>
+    <rect x="948" y="170" width="200" height="262" rx="14" fill="#1a130b" stroke="#fe7802" stroke-opacity="0.75" stroke-width="2"/>
+    <circle cx="986" cy="210" r="22" fill="#fe7802"/><text class="num" x="986" y="219" text-anchor="middle">5</text>
+    <text class="big" x="968" y="284">2 years</text>
+    <text class="h" x="968" y="314">to act</text>
+    <text class="s" x="968" y="350"><tspan x="968">From the licence's</tspan><tspan x="968" dy="24">original expiry date</tspan><tspan x="968" dy="24">(B&amp;P Code §7071.11)</tspan></text>
+  </g>
+
+  <!-- arrows between cards -->
+  <g fill="#fe7802">
+    <path d="M256 295 l14 6 -14 6z"/>
+    <path d="M480 295 l14 6 -14 6z"/>
+    <path d="M704 295 l14 6 -14 6z"/>
+    <path d="M928 295 l14 6 -14 6z"/>
+  </g>
+
+  <!-- worked example timeline -->
+  <rect x="52" y="456" width="1096" height="112" rx="14" fill="#12151c" stroke="#ffffff" stroke-opacity="0.10"/>
+  <text class="lab" x="78" y="490">WORKED EXAMPLE</text>
+  <text class="dsub" x="78" y="518"><tspan x="78">Solar Negotiators'</tspan><tspan x="78" dy="24">licence record</tspan></text>
+
+  <circle cx="320" cy="512" r="9" fill="#f1eeeb"/>
+  <text class="date" x="342" y="514">31 Dec 2026</text>
+  <text class="dsub" x="342" y="542">Licence expiration date</text>
+
+  <rect x="560" y="509.5" width="202" height="5" rx="2.5" fill="url(#bar)"/>
+  <path d="M760 502 l18 10 -18 10z" fill="#fbbf24"/>
+  <text class="lab" x="660" y="496" text-anchor="middle" style="letter-spacing:1.5px">+ 2 YEARS</text>
+
+  <circle cx="808" cy="512" r="9" fill="#fe7802"/>
+  <text class="date" x="830" y="514" style="fill:#fe7802">≈ 31 Dec 2028</text>
+  <text class="dsub" x="830" y="542">Claim window runs to about here</text>
+
+  <text class="src" x="52" y="598">Sources: CSLB, Fast Facts: A Guide to Contractor License Bonds (Rev. 8/2025); Cal. Bus. &amp; Prof. Code §7071.11.</text>
+  <text class="src" x="52" y="617">General rule, not advice on any one case. Checked 11 Dec 2026.</text>
+  <text class="brand" x="1148" y="617" text-anchor="end">breakyoursolarcontract.com</text>
+</svg>
