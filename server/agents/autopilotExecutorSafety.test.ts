@@ -918,3 +918,25 @@ describe("autopilot concurrency, batch deadlines and effect receipts", () => {
     expect(memory.tables.agentActions[0].status).toBe("completed");
   });
 });
+
+describe("GoodLeap freeze and indexability guardrails (until 2026-12-24 Denver)", () => {
+  it("blocks a page whose content mentions GoodLeap before any model call", async () => {
+    memory.tables.blogPosts = [post({ content: "<p>Questions about a GoodLeap solar loan.</p>" })];
+    const before = JSON.stringify(memory.tables.blogPosts[0]);
+    const report = await executeQueuedAction(1, "scheduled");
+    expect(report.status).toBe("blocked");
+    expect(report.summary).toMatch(/GoodLeap/);
+    expect(mocks.llm).not.toHaveBeenCalled();
+    expect(JSON.stringify(memory.tables.blogPosts[0])).toBe(before);
+    expect(memory.tables.seoChangeLog ?? []).toHaveLength(0);
+  });
+  it("blocks a model patch that would add GoodLeap text to any page", async () => {
+    mocks.llm.mockResolvedValue({ content: JSON.stringify({ ...META, metaTitle: "GoodLeap & ADT Solar Complaints" }) });
+    const before = JSON.stringify(memory.tables.blogPosts[0]);
+    const report = await executeQueuedAction(1, "scheduled");
+    expect(report.status).toBe("blocked");
+    expect(report.summary).toMatch(/GoodLeap/);
+    expect(JSON.stringify(memory.tables.blogPosts[0])).toBe(before);
+    expect(memory.tables.seoChangeLog ?? []).toHaveLength(0);
+  });
+});

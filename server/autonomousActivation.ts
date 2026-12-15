@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { autonomousWorkItems } from "../drizzle/schema";
 import { getDb } from "./db";
 import { createHeartbeatJob, listHeartbeatJobs, updateHeartbeatJob } from "./_core/heartbeat";
-import { DESIRED_AGENT_JOBS, reconcileDailyOperatingCycle } from "./agents/registerCrons";
+import { DESIRED_AGENT_JOBS, assertInternalOnlySchedules, reconcileDailyOperatingCycle } from "./agents/registerCrons";
 import { queueDailyAutonomousCycle } from "./autonomousWorker";
 
 export const AUTONOMOUS_WORKER_JOB = { name: "agent-autonomous-worker", cron: "0 */5 * * * *", path: "/api/scheduled/autonomous-tick", method: "POST" as const,
@@ -33,6 +33,7 @@ async function assertWorkerDeployed() {
 }
 /** Call after deploying these endpoints. Does not modify unrelated or existing cron timing. */
 export async function activateAutonomousSchedules(sessionToken: string) {
+  assertInternalOnlySchedules([...DESIRED_AGENT_JOBS, AUTONOMOUS_WORKER_JOB]);
   await assertWorkerDeployed();
   const response = await listHeartbeatJobs(sessionToken, { page: 1, pageSize: 100 });
   if (response.total > response.jobs.length) throw new Error("Schedule inventory is paged; activation stopped rather than guessing missing schedules.");
@@ -86,8 +87,11 @@ export async function ensureAutonomousWorkerStarted() {
  * disabled, and new articles still need owner publication.
  */
 export async function activateAllAgents(sessionToken: string) {
+  assertInternalOnlySchedules([...DESIRED_AGENT_JOBS, AUTONOMOUS_WORKER_JOB]);
   await assertWorkerDeployed();
-  const reconcile = await reconcileDailyOperatingCycle(sessionToken);
+  // Only the agent schedules listed in DESIRED_AGENT_JOBS are created/updated/enabled.
+  // Nothing is deleted, and no other schedule (press, automations, outreach) is touched.
+  const reconcile = await reconcileDailyOperatingCycle(sessionToken, { removeObsolete: false });
   const inventory = await listHeartbeatJobs(sessionToken, { page: 1, pageSize: 100 });
   const worker = inventory.jobs.find(j => j.name === AUTONOMOUS_WORKER_JOB.name);
   let workerResumed = false;

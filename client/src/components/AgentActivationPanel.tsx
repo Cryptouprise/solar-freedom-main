@@ -9,9 +9,11 @@ const when = (value: Date | string | null | undefined) => value ? new Date(value
  * article publication still need owner approval.
  */
 export default function AgentActivationPanel() {
-  const health = trpc.autopilot.health.useQuery(undefined, { staleTime: 30_000, refetchInterval: 60_000 });
+  const health = trpc.autopilot.health.useQuery(undefined, { staleTime: 30_000, refetchInterval: 60_000, retry: false });
   const activate = trpc.autopilot.activateAll.useMutation({ onSuccess: () => health.refetch() });
   const data = health.data;
+  // Owner-only: admins who are not the project owner never see the power switch.
+  if (health.error?.data?.code === "FORBIDDEN") return null;
   const missing = data?.env.vars.filter(v => !v.present) ?? [];
   const ready = data?.schedules.filter(s => s.exists && s.enabled).length ?? 0;
   const total = data?.schedules.length ?? 0;
@@ -26,7 +28,7 @@ export default function AgentActivationPanel() {
             : !data.deployed ? "Not deployed — Publish the latest checkpoint first"
             : `${ready}/${total} schedules on · last worker tick ${when(data.lastTickAt)}`}
         </p>}
-        <p className="mt-2 text-xs text-gray-400">Turns on analysis, drafting and bounded SEO fixes on existing blog pages. Emails, texts, calls, social posts, GHL contact changes and new-article publication stay off until you approve them.</p>
+        <p className="mt-2 text-xs text-gray-400">Turns on analysis, drafting and bounded SEO fixes (meta, internal links, FAQ) applied live to existing blog pages, one at a time, logged and revertible. GoodLeap pages, slugs, canonicals and robots/noindex are never touched. Emails, texts, calls, social posts, GHL contact changes and new-article publication stay off until you approve them.</p>
       </div>
       <button onClick={() => activate.mutate()} disabled={activate.isPending || (data ? !data.deployed : true)}
         className="rounded-lg border border-emerald-200/50 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-100 disabled:opacity-50">

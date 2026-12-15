@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
+import { ENV } from "./_core/env";
 import { and, count, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { protectedProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
@@ -36,6 +38,15 @@ const admin = protectedProcedure.use(({ ctx, next }) => {
   return next({ ctx });
 });
 
+/** Project owner only (OWNER_OPEN_ID), not merely any admin-role user. */
+export function isProjectOwner(user: { role?: string; openId?: string } | null | undefined, ownerOpenId = ENV.ownerOpenId): boolean {
+  return !!user && !!ownerOpenId && user.role === "admin" && user.openId === ownerOpenId;
+}
+const owner = protectedProcedure.use(({ ctx, next }) => {
+  if (!isProjectOwner(ctx.user)) throw new TRPCError({ code: "FORBIDDEN", message: "Owner only" });
+  return next({ ctx });
+});
+
 export const autopilotRouter = router({
   externalKeys: admin.query(listExternalAiKeys),
   createExternalKey: admin.input(z.object({ name: z.string().trim().min(1).max(80) })).mutation(({ input }) => createExternalAiKey(input.name)),
@@ -58,12 +69,12 @@ export const autopilotRouter = router({
     return activateAutonomousSchedules(cookies[COOKIE_NAME] || "");
   }),
   /** Owner-only one click: reconcile + enable every agent schedule, bind them, start the worker. Outbound stays off. */
-  activateAll: admin.mutation(async ({ ctx }) => {
+  activateAll: owner.mutation(async ({ ctx }) => {
     const cookies = parseCookies(ctx.req.headers?.cookie || "");
     return activateAllAgents(cookies[COOKIE_NAME] || "");
   }),
   /** Read-only: deploy marker, every schedule (exists/enabled/bound), last tick, env names present/missing. */
-  health: admin.query(async ({ ctx }) => {
+  health: owner.query(async ({ ctx }) => {
     const cookies = parseCookies(ctx.req.headers?.cookie || "");
     return readAgentSystemHealth(cookies[COOKIE_NAME] || "");
   }),

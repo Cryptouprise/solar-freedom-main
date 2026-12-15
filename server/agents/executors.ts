@@ -48,6 +48,7 @@ import {
   INDEXABLE_CITY_PATHS,
 } from "../../client/src/data/indexEligibility";
 import { PUBLIC_PATH_REDIRECTS } from "../seo-redirects";
+import { goodLeapFreezeReason, protectedPatchReason, protectedTargetReason } from "./protectedContent";
 import { remainingAutonomousBudgetMs } from "../autonomousBudget";
 import {
   maintainAutonomousQueue,
@@ -323,6 +324,8 @@ export async function resolveTarget(
   const post = stored ?? (await getAdminBlogPost(slug));
   if (!post)
     return blocked(`${pagePath} was not found in the blog source of truth.`);
+  const protectedReason = protectedTargetReason(slug, post);
+  if (protectedReason) return blocked(`${pagePath}: ${protectedReason}`);
   if (post.published !== 1)
     return blocked(
       `${pagePath} is not published. Executors never publish content.`
@@ -570,6 +573,7 @@ export function allowedInternalTargets(excludeSlug?: string): string[] {
     .map(slug => `/blog/${slug}`);
   return [...blog, ...INDEXABLE_CITY_PATHS]
     .filter(path => !isQuarantinedPath(path))
+    .filter(path => !goodLeapFreezeReason([path]))
     .filter(path => !Object.hasOwn(PUBLIC_PATH_REDIRECTS, path))
     .sort();
 }
@@ -1279,7 +1283,7 @@ export async function executeQueuedAction(
   const payload = parseActionPayload(action.payload);
 
   try {
-    const outcome = !executor
+    let outcome = !executor
       ? blocked(describeUnexecutable(action.actionType))
       : !payload
         ? blocked(
@@ -1296,6 +1300,14 @@ export async function executeQueuedAction(
             boundedWork,
           });
 
+    // Final site-guardrail check on the exact patch about to be written.
+    if (outcome.status === "completed" && outcome.mutation) {
+      const guard = protectedPatchReason(
+        outcome.mutation.target,
+        outcome.mutation.fields as Record<string, unknown>
+      );
+      if (guard) outcome = blocked(`${outcome.pagePath ?? outcome.mutation.target.pagePath}: ${guard}`);
+    }
     if (outcome.status === "blocked") {
       await db
         .update(agentActions)
