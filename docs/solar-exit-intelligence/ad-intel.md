@@ -384,3 +384,31 @@ Raw relay: sources/ad-library-sweep-2026-12-14-pm.md. Counts are approximate key
 
 **Channel read:** Google Search still carries the biggest ad counts (SCRC ~600, Stonegate ~300). Meta is where fresh creative and persona pages appear; today's new starts came from Prevost and persona lead-gen pages (HeretoSave, Emily Dawson), while Solar Exits paused. Solar Exit Partners moving onto Google is the one channel shift. Still no public evidence of billboard, TV, radio, podcast or native buys in this space. Spend, impressions and conversion rates are not public.
 
+## Dec 15, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 14 PM
+
+Raw relay: sources/ad-library-sweep-2026-12-15-am.md. Counts are approximate. They are a proxy for activity, **not spend or impressions**.
+
+| Player | Meta Dec 14 PM | Meta Dec 15 AM | Google Dec 14 PM | Google Dec 15 AM | Read |
+|---|---|---|---|---|---|
+| SCRC | ~110; newest Dec 9 | ~120; newest Dec 9 (Jennifer Hall), SCRC Dec 8 | ~600 | ~600; **84 in last 30 days**; last shown Dec 15 | Google is the live channel. No new Meta creative in 6 days |
+| The Stonegate Firm | ~75 | ~76 (newest Nov 23) | ~300 | ~300; **200 in last 30 days**; last shown Dec 15 | Heaviest current Google rotation in the space |
+| Prevost Law Firm | ~26 | ~27 (newest Dec 14) | ~43 | ~43; 29 in last 30 days; last shown Dec 15 | Active on both platforms |
+| Covar Law Group | ~14 | ~14 (all Nov 24) | ~37 | ~39; 24 in last 30 days; last shown Dec 14 | Small Google growth. Meta batch is now 21 days old |
+| Solar Exits page | ~32 (newest Dec 13) | newest Dec 14 (search loose-matched ~210 incl. OnlyExits, National Contract Exits) | - | no advertiser | Daily Meta pushes resumed |
+| Solar Exit Advocate | ~10 | ~48 loose-matched (newest Dec 2) | - | - | Stale |
+| Solar Relief Center | ~11 | ~110 loose-matched (own ads still Feb 3 start) | - | - | Long-running quiz funnel |
+| Solar Cancellation Group | - | page has Meta ads (search ~59, newest Dec 8) | - | - | **New: first paid signal** |
+| Solar Cancellation Associates | - | 0 | ~2 | ~2; **last shown Jul 5, 2026** | Dormant |
+| ESR / Break Your Solar Contract | none | none | none | none | Still zero paid presence |
+| Keyword "cancel solar contract" (unquoted) | ~3,400 | ~3,300 | - | - | Flat |
+
+**Caveat:** Meta phrase searches for "Cancel My Solar" (~9,200) and "Break Your Solar Contract" (~35,000) loose-matched this run. They are not comparable to earlier counts and are not a growth signal.
+
+**New page names seen:** Solar Exit Team (solar-exit-team.com), National Contract Exits (go.safenestcollective.com), Grant Holden / Legal Advocate (go.eligiblesavings.com), Linda Sullivan, American Ready, Dynamic Resource Group, Future Legacy Group (mymaildeals.com). On Google, a site-only match for solarcontractcancellations.com appeared. Apart from Solar Exit Team and Solar Contract Cancellations, which were verified on their own sites, these pages are unverified and may be unrelated.
+
+**Channel read (Dec 15 AM):**
+- **Google Search is where the money is moving right now.** Every verified Google advertiser in the space (SCRC, Stonegate, Prevost, Covar) was shown within the last day. Stonegate has two-thirds of its ads in the last-30-day window. On Meta, persona pages and new small brands make most of the fresh starts.
+- **Paid PR / award marketing (public evidence):** Solar Equity Solutions put out a 24-7PressRelease wire on Nov 12, 2026 that stacks four 2026 awards (Globee Silver, Insider Weekly, IABE, Consumer Ratings Institute) with a year-end urgency hook. That makes PR wire plus award badges a confirmed channel for SES. Its effect is unknown.
+- **Persona plus white-label testimonial funnels:** Solar Exit Team's site reuses testimonials that name SCRC. That fits the affiliate/persona network pattern logged since Dec 12.
+- **No new public evidence this run** for billboard, podcast, native, or attorney co-branding.
+

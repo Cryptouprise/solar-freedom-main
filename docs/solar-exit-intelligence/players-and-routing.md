@@ -161,3 +161,12 @@ Lawsuits and regulatory actions (allegations are not findings):
 - **Emily Dawson** persona -> solarresolutioncenter.com: new ads Dec 14 (persona feeding the Solar Resolution Center brand, as logged Dec 12).
 - **EnFin v. SCRC / CALG / Fonbuena** (M.D. Fla. 6:26-cv-01885): EnFin filed oppositions to the motions to dismiss Dec 11, 2026 (Docs 45-46). Text not on RECAP. No new routing evidence. GoodLeap v. SCRC: no entries since Nov 25.
 
+## Dec 15, 2026 8 AM MT routing notes
+
+- **Solar Exit Team** (solar-exit-team.com, 855-634-1800): "we work with experienced consumer protection attorneys and former solar insiders"; site testimonials say "Solar Cancellation Resource Center walked me through every step." Routing: **LIKELY SCRC / CALG** (testimonial text only; could be copied). Unconfirmed.
+- **Solar Contract Cancellations** (solarcontractcancellations.com, (949) 994-9677, info@ address on site; "No-Exit, No-Fee Guarantee"; site assets dated Nov 2026). Routing **unknown**. The site was not seen in ad libraries, only as a Google site match.
+- **National Contract Exits** (Meta page; go.safenestcollective.com): appeared in the "Solar Exits" Meta search. The site refused fetch. Routing **unknown**.
+- **Solar Cancellation Group LLC**: Meta page now running ads (Solar Cancellation Group search, newest Dec 8). Firm still unnamed.
+- **Solar Equity Solutions**: its Nov 12, 2026 press release calls SES "attorney-led" and names Josie Garcia "Vice President of Client Services." Earlier sources said "not a law firm" and gave her title as COO. These are self-description conflicts. Routing still independent attorneys, unnamed.
+- Lawsuits: no new docket entries (EnFin last Dec 11; GoodLeap last Nov 25).
+
