@@ -56,6 +56,30 @@ const CSS = `
 .scc-in .scc-li{animation:scc-slide .45s ease-out forwards;animation-delay:calc(var(--i) * .22s)}
 .scc-num{flex:0 0 auto;width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:#0a0a0a;background:#f59e0b}
 .scc-li span.scc-txt{color:#d4d4d8;font-size:.92rem;line-height:1.45;padding-top:.1rem}
+/* Mobile legibility (16 Dec 2026, owner feedback from his phone): on phones the
+   graphics' descriptions, steps and pills were 13-15px and the labels about 11px,
+   which was hard to read without zooming. Below 640px every piece of text in the
+   graphics is at least 15-16px, the cost equation stacks into one vertical list,
+   and side padding is trimmed so lines are not squeezed. Desktop is unchanged. */
+@media (max-width:639.98px){
+ .scc-fig{padding:1rem .8rem .95rem}
+ .scc-kicker{font-size:.9375rem;letter-spacing:.08em;line-height:1.4;margin-bottom:.85rem}
+ .scc-note{font-size:.9375rem;line-height:1.5;color:#a1a1aa}
+ .scc-card{padding:.85rem .8rem;gap:.7rem}
+ .scc-t{font-size:1.125rem;line-height:1.3}
+ .scc-d{font-size:1rem;line-height:1.5;color:#d4d4d8;margin-top:.3rem}
+ .scc-tl{padding-left:1.35rem;gap:.85rem}
+ .scc-tl::before,.scc-tl-fill{left:.32rem}
+ .scc-dot{left:-1.35rem}
+ .scc-step-in{padding:.8rem .8rem}
+ .scc-big{font-size:1.9rem}
+ .scc-eq{flex-direction:column;align-items:stretch;gap:.35rem}
+ .scc-pill{font-size:1rem;line-height:1.45;padding:.7rem .85rem;width:100%}
+ .scc-op{align-self:flex-start;justify-content:flex-start;padding-left:1rem;font-size:1.5rem;line-height:1;min-width:0}
+ .scc-li{padding:.7rem .8rem;gap:.7rem}
+ .scc-num{width:1.9rem;height:1.9rem;font-size:.95rem}
+ .scc-li span.scc-txt{font-size:1rem;line-height:1.5;color:#e4e4e7;padding-top:.15rem}
+}
 @keyframes scc-rise{to{opacity:1;transform:none}}
 @keyframes scc-slide{to{opacity:1;transform:none}}
 @keyframes scc-fade{to{opacity:1}}
