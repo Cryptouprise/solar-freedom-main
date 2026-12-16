@@ -43,6 +43,13 @@ function renderContentSections(sections) {
         const caption = section.caption
           ? `<figcaption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</figcaption>`
           : "";
+        if (section.maxWidth) {
+          const dims = section.width && section.height
+            ? ` width="${Number(section.width)}" height="${Number(section.height)}"`
+            : "";
+          const src = escapeHtml(section.src);
+          return `<figure style="margin:2rem auto;max-width:${Number(section.maxWidth)}px;width:100%"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}"${dims} loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></a>${caption}</figure>`;
+        }
         return `<figure><img src="${escapeHtml(section.src)}" alt="${alt}" loading="lazy" decoding="async">${caption}</figure>`;
       }
       // Video blocks were dropped entirely, so an embedded video existed in the

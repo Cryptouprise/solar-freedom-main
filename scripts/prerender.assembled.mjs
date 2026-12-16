@@ -347,6 +347,11 @@ function readStringAfterColon(content, colonEndIndex) {
   return readStringLiteralAt(content, i);
 }
 
+function findNumberProp(content, prop) {
+  const m = new RegExp(`(?:["'\`]${prop}["'\`]|\\b${prop})\\s*:\\s*(\\d+(?:\\.\\d+)?)`).exec(content);
+  return m ? Number(m[1]) : undefined;
+}
+
 function findStringProp(content, prop) {
   const propRegex = new RegExp(`(?:["'\`]${prop}["'\`]|\\b${prop})\\s*:`, "g");
   const match = propRegex.exec(content);
@@ -460,6 +465,10 @@ function parseContentSections(content) {
       src: findStringProp(object, "src")?.value || "",
       alt: findStringProp(object, "alt")?.value || "",
       caption: findStringProp(object, "caption")?.value || "",
+      // Optional figure layout for image blocks (maxWidth opts in).
+      maxWidth: findNumberProp(object, "maxWidth"),
+      width: findNumberProp(object, "width"),
+      height: findNumberProp(object, "height"),
     }))
     .filter(section => section.content || section.items.length || section.stats.length || section.src);
 }
@@ -1597,6 +1606,13 @@ function renderContentSections(sections) {
         const caption = section.caption
           ? `<figcaption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</figcaption>`
           : "";
+        if (section.maxWidth) {
+          const dims = section.width && section.height
+            ? ` width="${Number(section.width)}" height="${Number(section.height)}"`
+            : "";
+          const src = escapeHtml(section.src);
+          return `<figure style="margin:2rem auto;max-width:${Number(section.maxWidth)}px;width:100%"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}"${dims} loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></a>${caption}</figure>`;
+        }
         return `<figure><img src="${escapeHtml(section.src)}" alt="${alt}" loading="lazy" decoding="async">${caption}</figure>`;
       }
       // Video blocks were dropped entirely, so an embedded video existed in the
