@@ -1,4 +1,28 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-16 — Audio narration, four explainer graphics and a stat-box fix on the cost article
+
+**Class:** conversion  
+**Confidence:** verified
+
+**Changed:**
+
+- client/public/blog-audio/solar-contract-cancellation-cost.mp3 - added, 4,264,062 bytes, 533 s, served from the repo path as committed (owner instruction)
+- client/src/components/CancellationCostVisuals.tsx - new: four CSS-animated inline graphics (routes, cooling-off-timeline, cost-pieces, this-week) drawn with SVG and CSS, no image assets
+- client/src/data/blog-extra.ts - audioUrl, audioTitle and audioDuration on the solar-contract-cancellation-cost article only, plus four explainer sections placed after their matching sections
+- client/src/data/blog.ts - BlogSection gains the explainer type and the graphic field; no existing section type or field changed
+- client/src/pages/BlogPost.tsx - narration player accepts same-origin /blog-audio/ paths alongside absolute URLs; the new stat-grid layout and the explainer render are both gated on the single slug solar-contract-cancellation-cost, so every other article renders exactly as before
+- scripts/prerender.p4.txt and the regenerated scripts/prerender.assembled.mjs - the prerender narration player now emits for same-origin /blog-audio/ paths too
+- Only this one article changed. No slug, canonical, robots, noindex, redirect or sitemap change; GoodLeap, Blue Raven, ADT, Tesla and the FL/NV pages untouched; press-release schedule untouched.
+
+**Why:**
+
+The owner asked for visual variety, an obvious CTA and audio on articles expected to rank, and this article is the top-of-funnel cost page where those qualities matter most. The branch was inspected line by line before merging: every layout and graphic change is gated on the single slug, so no other article can shift, and the section-type union gained one member rather than changing any existing one, which is why all 1029 tests passed unchanged. The narration player previously required an absolute URL, so a same-origin path would have silently rendered nothing; patching both the client check and the prerender check keeps the static HTML and the hydrated page in agreement, which is the pattern that prevents the prerender mismatch defect seen earlier in December. The MP3 is kept on the repo path per the owner instruction rather than moved to external storage, and preload none means its 4 MB never loads until a reader presses play, so page speed is unaffected.
+
+**Verified:**
+
+Inspected the full branch diff before merging: only 6 files, all four data hunks inside the single solar-contract-cancellation-cost article block, and both the stat-grid and the explainer render gated on that slug. Confirmed APPROVED_DB_OVERRIDES is empty so the static article, not a database row without those fields, renders. Probed the MP3 with ffprobe for the real duration before trusting the displayed label. Verified the built page carries the article-audio section, the scc- graphic classes and the stat markup, then verified the same live after deploy, including the MP3 HTTP 200 and the unchanged 124-URL sitemap.
+
+---
 ## 2026-12-16 — Ten of the 15 reopened articles were already crawled and cached as noindex
 
 **Class:** SEO  
