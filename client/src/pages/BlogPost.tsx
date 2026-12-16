@@ -18,6 +18,7 @@ import { trackPhoneClick } from '@/lib/analytics';
 import { hasVerifiedQuoteEvidence, suppressUnverifiedFirstPartyClaims, suppressUnverifiedQuoteMarkup } from '@shared/contentGovernance';
 import { ArticleContent, ArticleOutline } from '@/components/ArticlePresentation';
 import ArticleHero from '@/components/ArticleHero';
+import CancellationCostGraphic from '@/components/CancellationCostVisuals';
 import FAQ_POLICY from '@shared/faq-policy.json';
 import SCHEMA_ENTITIES from '@shared/schema-entities.json';
 import { resolveSchemaEntities } from '@shared/schema-entities.mjs';
@@ -201,7 +202,8 @@ function SourceList({ citations }: { citations: string[] }) {
  * against the reader's data unless they actually want it.
  */
 function ArticleAudioPlayer({ url, title, duration }: { url?: string | null; title?: string | null; duration?: number | null }) {
-  if (!url || !/^https?:\/\//i.test(url)) return null;
+  // Same-origin /blog-audio/ files are allowed so narration can ship from client/public.
+  if (!url || !/^(?:\/blog-audio\/|https?:\/\/)/i.test(url)) return null;
   const label = title?.trim() || "Listen to this article";
   const hasDuration = typeof duration === "number" && Number.isFinite(duration) && duration > 0;
   const durationLabel = hasDuration
@@ -296,7 +298,7 @@ function EditorialMethod() {
   );
 }
 
-function renderSection(section: BlogSection, index: number, compact = false) {
+function renderSection(section: BlogSection, index: number, compact = false, mediaPreview = false) {
   const governedContent = suppressUnverifiedFirstPartyClaims(section.content ?? '');
   const governedStats = section.stats?.filter(stat =>
     suppressUnverifiedFirstPartyClaims(stat.value) === stat.value &&
@@ -352,12 +354,33 @@ function renderSection(section: BlogSection, index: number, compact = false) {
           {section.items?.map((item, i) => (
             <li key={i} className="flex gap-3 text-zinc-300 leading-relaxed">
               <span className="text-amber-500 font-black mt-0.5 shrink-0">&#8594;</span>
-              <div className={compact ? "min-w-0 [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-2!" : "min-w-0"}><ArticleContent content={suppressUnverifiedFirstPartyClaims(item)} /></div>
+              <div className={compact || mediaPreview ? "min-w-0 [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-2!" : "min-w-0"}><ArticleContent content={suppressUnverifiedFirstPartyClaims(item)} /></div>
             </li>
           ))}
         </ul>
       );
     case 'stat-block':
+      // Media preview (16 Dec 2026), solar-contract-cancellation-cost only. The shared
+      // grid always reserves 4 columns, so this article's 3 stats sit in narrow boxes and
+      // "3 business days" wraps onto two lines ("3 BUSINESS" / "DAYS"). Give each stat an
+      // equal share of the row, keep "business days" together, and stack the boxes on very
+      // narrow phones so the phrase always stays inside its box. Words are unchanged.
+      if (mediaPreview) {
+        const n = governedStats?.length ?? 0;
+        const cols = n === 3 ? 'grid-cols-1 sm:grid-cols-3' : n === 2 ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-4';
+        return (
+          <div key={index} className={`my-10 grid ${cols} gap-3 sm:gap-4`} data-stat-block-preview>
+            {governedStats?.map((stat, i) => (
+              <div key={i} className="min-w-0 rounded-xl bg-zinc-900 border border-white/10 px-3 py-5 sm:px-4 text-center">
+                <div className="font-black text-amber-500 text-3xl mb-1 leading-none" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+                  {stat.value.replace(/business days/gi, 'business\u00a0days')}
+                </div>
+                <div className={compact ? "text-zinc-300 text-sm leading-snug" : "text-zinc-400 text-xs sm:text-sm leading-snug"}>{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        );
+      }
       return (
         <div key={index} className="my-10 grid grid-cols-2 md:grid-cols-4 gap-4">
           {governedStats?.map((stat, i) => (
@@ -379,6 +402,8 @@ function renderSection(section: BlogSection, index: number, compact = false) {
           )}
         </div>
       );
+    case 'explainer':
+      return section.graphic ? <CancellationCostGraphic key={index} id={section.graphic} /> : null;
     case 'video':
       return (
         <div key={index} className="my-8 rounded-xl overflow-hidden bg-zinc-900 border border-white/10">
@@ -876,7 +901,7 @@ export default function BlogPost() {
   const totalParagraphs = post.content.filter((s) => s.type === 'p').length;
   const midpoint = Math.floor(totalParagraphs / 2);
   post.content.forEach((section, i) => {
-    sectionsWithCTAs.push(<div key={`s-${i}`}>{renderSection(section, i, staticPost?.compactLayout)}</div>);
+    sectionsWithCTAs.push(<div key={`s-${i}`}>{renderSection(section, i, staticPost?.compactLayout, post.slug === 'solar-contract-cancellation-cost')}</div>);
     if (section.type === "p") {
       paragraphCount += 1;
     }

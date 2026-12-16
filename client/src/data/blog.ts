@@ -35,7 +35,7 @@ import { batch31BlogPosts } from './blog-articles-batch31';
 import type { QuoteVerification } from '@shared/contentGovernance';
 
 export interface BlogSection {
-  type: 'h2' | 'h3' | 'p' | 'callout' | 'warning' | 'quote' | 'list' | 'stat-block' | 'image' | 'video';
+  type: 'h2' | 'h3' | 'p' | 'callout' | 'warning' | 'quote' | 'list' | 'stat-block' | 'image' | 'video' | 'explainer';
   content?: string;
   items?: string[];
   stats?: { value: string; label: string }[];
@@ -45,6 +45,7 @@ export interface BlogSection {
   author?: string;
   verification?: QuoteVerification;
   poster?: string; // for video type — thumbnail shown before play
+  graphic?: 'routes' | 'cooling-off-timeline' | 'cost-pieces' | 'this-week'; // for explainer type — which inline graphic to draw
 }
 
 export interface BlogPost {
