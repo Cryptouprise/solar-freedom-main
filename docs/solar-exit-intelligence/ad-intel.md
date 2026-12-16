@@ -412,3 +412,33 @@ Raw relay: sources/ad-library-sweep-2026-12-15-am.md. Counts are approximate. Th
 - **Persona plus white-label testimonial funnels:** Solar Exit Team's site reuses testimonials that name SCRC. That fits the affiliate/persona network pattern logged since Dec 12.
 - **No new public evidence this run** for billboard, podcast, native, or attorney co-branding.
 
+## Dec 15, 2026 6 PM MT sweep (Meta + Google, browser, no login) - change log vs Dec 15 AM
+
+Raw relay: sources/ad-library-sweep-2026-12-15-pm.md. Counts are approximate. They are a proxy for activity, **not spend or impressions**.
+
+| Player | Meta Dec 15 AM | Meta Dec 15 PM | Google Dec 15 AM (last 30 days) | Google Dec 15 PM (last 30 days) | Read |
+|---|---|---|---|---|---|
+| SCRC | ~120; newest Dec 9 | ~120; newest Dec 9 | 84; last shown Dec 15 | 84; last shown Dec 15 | Flat. Still no new Meta creative since Dec 9 |
+| The Stonegate Firm | ~76 | ~66 (newest Nov 23; new start.stonegateclaimcenter.com domain) | 200 | 200; last shown Dec 15 | **Correction: its Google ads seen this run are timeshare cancellation, not solar.** Its Google count should not be read as solar spend |
+| Prevost Law Firm | ~27 (newest Dec 14) | ~26 (newest Dec 14) | 29 | 29; last shown Dec 15 | Flat, active both platforms |
+| Covar Law Group | ~14 (all Nov 24) | ~14 (all Nov 24) | 24; last shown Dec 14 | 24; last shown Dec 15 | Flat; Meta batch 21 days old |
+| Solar Exits page | newest Dec 14 (loose ~210) | ~31; newest seen Dec 13 | - | - | Steady; the ~210 was loose matching |
+| Solar Exit Advocate | ~48 loose | ~10 (newest Nov 3) | - | - | Stale |
+| Solar Relief Center | ~110 loose | ~11 (Feb 3 start) | - | - | Long-running quiz funnel, flat |
+| Solar Cancellation Group | ~59 loose (newest Dec 8) | ~1 (own page; Sep 24 start, mymaildeals.com) | - | - | AM's Dec 8 date came from other pages in a loose match. Its own presence is one old ad |
+| Solar Equity Solutions | not checked | ~4 (newest Oct 29; incl. "Charlotte Brooks" persona) | - | - | First Meta count logged; small |
+| ESR | 0 | 0 | 0 | 0 | Still zero paid presence |
+| Keyword "cancel solar contract" | ~3,300 | ~3,100 | - | - | Flat |
+
+**Caveat:** the AM counts for Solar Exits, Solar Exit Advocate, Solar Relief Center and Solar Cancellation Group were loose phrase matches. The PM drops reflect tighter matching, **not ad cuts**.
+
+**New Meta advertisers in the unquoted "cancel solar contract" search (routing unknown, unverified unless noted):** American Solar Claim -> solaryk.com (Dec 1; site verified: 60-second "were you lied to" quiz, operator not named), Clouse Law Group (law firm, own fb.me lead-form ads from Dec 6), Viviane Marshall -> go.solarresolutiongroup.com (Nov 25), Savvy American -> americanhomeownerhub (Nov 21), Nicole Barker -> try.nuvilorahome.com (Nov 24), Cancel Solar Payments -> priorityjusticeassist.com (Sep 14; same domain as Solar Exit Support), Ashley Walker (May 18), Melayna Frannie James (Dec 1). HeretoSave's go.savesolarcontracts.com returned 404 this run.
+
+**Channel shift - first public evidence of TV and radio in this space:**
+- **The Solar Exit Hotline** has a national TV profile on iSpot: 1 creative, **205 national airings** Oct 31-Nov 30, 2026, spend rank #1,907, airing rank #1,280 (iSpot's own rank, not a dollar figure; read from a search-result snippet because the page refused a direct fetch).
+- **Airtime Media** (pay-per-call TV/radio broker, founder Abe Tatosian) posted on Apr 13, 2026 that it is running the Solar Exit Hotline on TV and radio with 60- and 30-second spots and pitched it to broadcasters as "brand new, working great." That is the broker's own claim, not a performance figure.
+- Operator behind the Solar Exit Hotline and where its calls go: **unknown**.
+- Read: broadcast pay-per-call is a live, underused channel here. Only one brand shows up on it, against 15+ brands fighting on Meta. For ESR it is a channel to test or a buyer of call capacity (phone advocacy agents could take hotline overflow). Spend and conversion are unknown.
+
+**Channel read (Dec 15 PM):** Google Search is still the main paid channel for the law-firm-side players (SCRC, Prevost, Covar). Stonegate's large Google count is mostly timeshare. Meta keeps adding small persona/quiz brands. TV/radio pay-per-call is now confirmed for one brand. Still no public evidence of billboard, podcast, native, or attorney co-branded ads.
+
