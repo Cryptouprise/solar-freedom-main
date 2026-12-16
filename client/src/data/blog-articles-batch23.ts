@@ -52,6 +52,15 @@ export const batch23BlogPosts: BlogPost[] = [
         content: 'Missing the window feels final, and for that one right it is. But a solar deal is usually several agreements stacked together: the installation contract, a loan or lease, and often a utility interconnection application. Each has its own terms. This page walks through what is left to check, in the order worth checking it.',
       },
       {
+        type: 'image',
+        src: 'https://breakyoursolarcontract.com/blog-images/three-day-window-routes-infographic.webp',
+        alt: 'Infographic: missed the 3-day window? Six routes that may still apply and the documents to gather.',
+        caption: 'Missed the 3-day window? Six routes that may still apply, and the documents to gather before a review. Tap the image to open it full size.',
+        maxWidth: 800,
+        width: 1024,
+        height: 1024,
+      },
+      {
         type: 'stat-block',
         stats: [
           { value: '3 business days', label: 'FTC Cooling-Off window (16 CFR 429.1)' },

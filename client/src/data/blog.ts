@@ -45,6 +45,14 @@ export interface BlogSection {
   author?: string;
   verification?: QuoteVerification;
   poster?: string; // for video type — thumbnail shown before play
+  /**
+   * Optional, image blocks only. When set, the image renders as a responsive
+   * <figure> capped at this CSS width, with width/height attributes (no layout
+   * shift) and a tap-to-open link to the full-size file. Unset = unchanged.
+   */
+  maxWidth?: number;
+  width?: number; // intrinsic pixel width of the image file
+  height?: number; // intrinsic pixel height of the image file
   graphic?: 'routes' | 'cooling-off-timeline' | 'cost-pieces' | 'this-week'; // for explainer type — which inline graphic to draw
 }
 

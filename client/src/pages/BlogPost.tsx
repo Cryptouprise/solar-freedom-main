@@ -394,6 +394,33 @@ function renderSection(section: BlogSection, index: number, compact = false, med
         </div>
       );
     case 'image':
+      if (section.maxWidth && section.src) {
+        return (
+          <figure key={index} className="my-8 mx-auto w-full" style={{ maxWidth: `${section.maxWidth}px` }}>
+            <a
+              href={section.src}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${section.alt ?? 'Infographic'} (opens full size in a new tab)`}
+              className="block rounded-xl overflow-hidden"
+            >
+              <img
+                src={section.src}
+                alt={section.alt}
+                width={section.width}
+                height={section.height}
+                className="block w-full h-auto"
+                style={{ width: '100%', height: 'auto' }}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            {section.caption && (
+              <figcaption className="text-zinc-500 text-xs text-center mt-2 italic">{section.caption}</figcaption>
+            )}
+          </figure>
+        );
+      }
       return (
         <div key={index} className="my-8 rounded-xl overflow-hidden">
           <img src={section.src} alt={section.alt} className="w-full object-cover" loading="lazy" decoding="async" />

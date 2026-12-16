@@ -347,6 +347,11 @@ function readStringAfterColon(content, colonEndIndex) {
   return readStringLiteralAt(content, i);
 }
 
+function findNumberProp(content, prop) {
+  const m = new RegExp(`(?:["'\`]${prop}["'\`]|\\b${prop})\\s*:\\s*(\\d+(?:\\.\\d+)?)`).exec(content);
+  return m ? Number(m[1]) : undefined;
+}
+
 function findStringProp(content, prop) {
   const propRegex = new RegExp(`(?:["'\`]${prop}["'\`]|\\b${prop})\\s*:`, "g");
   const match = propRegex.exec(content);
@@ -460,6 +465,10 @@ function parseContentSections(content) {
       src: findStringProp(object, "src")?.value || "",
       alt: findStringProp(object, "alt")?.value || "",
       caption: findStringProp(object, "caption")?.value || "",
+      // Optional figure layout for image blocks (maxWidth opts in).
+      maxWidth: findNumberProp(object, "maxWidth"),
+      width: findNumberProp(object, "width"),
+      height: findNumberProp(object, "height"),
     }))
     .filter(section => section.content || section.items.length || section.stats.length || section.src);
 }
