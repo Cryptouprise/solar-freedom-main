@@ -35,6 +35,10 @@ export const batch23BlogPosts: BlogPost[] = [
     metaDescription: 'The 3-day right ends at midnight of the third business day, but it is not the only route. See what can still apply to a solar contract after day three.',
     category: 'Legal Rights',
     readTime: '8 min read',
+    // Narration (16 Dec 2026): same player, voice and method as solar-contract-cancellation-cost; served from client/public/blog-audio.
+    audioUrl: '/blog-audio/can-you-cancel-a-solar-contract-after-the-3-day-window.mp3',
+    audioTitle: 'Listen to this article (7 min)',
+    audioDuration: 447,
     publishDate: 'December 15, 2026',
     excerpt: 'The FTC 3-day right to cancel ends at midnight of the third business day, but it is rarely the only thing in a solar deal. The contract itself, the loan paperwork and the way the sale was made can each open or close other options.',
     heroImage: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80',
