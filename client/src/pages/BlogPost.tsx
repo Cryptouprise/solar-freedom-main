@@ -10,7 +10,7 @@ import QuickCallbackForm from '@/components/QuickCallbackForm';
 import { Clock, ArrowLeft, ArrowRight, AlertTriangle, CheckCircle, Quote, Share2 } from 'lucide-react';
 import StickyMobileBar from '@/components/StickyMobileBar';
 import { motion } from 'framer-motion';
-import { useEffect, ReactElement, ReactNode } from 'react';
+import { useEffect, useRef, useState, ReactElement, ReactNode } from 'react';
 import { useSeoMeta } from '@/hooks/useSeoMeta';
 import { SchemaInjector } from '@/components/SchemaInjector';
 import { useSiteConfig } from '@/hooks/useSiteConfig';
@@ -201,9 +201,25 @@ function SourceList({ citations }: { citations: string[] }) {
  * visitor presses play, so a long narration does not slow the page or count
  * against the reader's data unless they actually want it.
  */
+const AUDIO_SPEEDS = [0.75, 1, 1.25, 1.5, 2] as const;
+
 function ArticleAudioPlayer({ url, title, duration }: { url?: string | null; title?: string | null; duration?: number | null }) {
   // Same-origin /blog-audio/ files are allowed so narration can ship from client/public.
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [speed, setSpeed] = useState<number>(1);
   if (!url || !/^(?:\/blog-audio\/|https?:\/\/)/i.test(url)) return null;
+  // Playback speed (16 Dec 2026, owner request). Plain buttons rather than the
+  // native controls' hidden menu, because phones bury or omit that menu. The
+  // rate is re-applied when the file loads, since some mobile browsers reset
+  // playbackRate on load. Default is 1x.
+  const applySpeed = (rate: number) => {
+    setSpeed(rate);
+    const el = audioRef.current;
+    if (el) {
+      el.defaultPlaybackRate = rate;
+      el.playbackRate = rate;
+    }
+  };
   const label = title?.trim() || "Listen to this article";
   const hasDuration = typeof duration === "number" && Number.isFinite(duration) && duration > 0;
   const durationLabel = hasDuration
@@ -239,14 +255,50 @@ function ArticleAudioPlayer({ url, title, duration }: { url?: string | null; tit
           </p>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
+            ref={audioRef}
             controls
             preload="none"
             src={url}
             className="w-full"
             style={{ colorScheme: "dark" }}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.defaultPlaybackRate = speed;
+              e.currentTarget.playbackRate = speed;
+            }}
+            onPlay={(e) => {
+              if (e.currentTarget.playbackRate !== speed) e.currentTarget.playbackRate = speed;
+            }}
           >
             Your browser does not support the audio element.
           </audio>
+          <div
+            role="group"
+            aria-label="Playback speed"
+            data-audio-speed
+            className="mt-3 flex flex-wrap items-center gap-2"
+          >
+            <span className="mr-1 text-sm font-semibold text-zinc-300" aria-hidden="true">Speed</span>
+            {AUDIO_SPEEDS.map((rate) => {
+              const active = speed === rate;
+              const name = `${rate}×`;
+              return (
+                <button
+                  key={rate}
+                  type="button"
+                  onClick={() => applySpeed(rate)}
+                  aria-pressed={active}
+                  aria-label={`Playback speed ${rate}x`}
+                  className={`min-h-[40px] min-w-[52px] rounded-full border px-3 text-[15px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                    active
+                      ? "border-amber-500 bg-amber-500 text-black"
+                      : "border-white/15 bg-zinc-800/70 text-zinc-200 hover:border-amber-500/60"
+                  }`}
+                >
+                  {name}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
