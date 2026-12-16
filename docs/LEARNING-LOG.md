@@ -19,6 +19,157 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-16 — The 15 "new" slugs were not unknown to Google: 10 were crawled and cached as noindex
+
+**Finding.** The 15 slugs added to `blogSlugs` by the sprint 1215 merge are **not** new
+URLs to Google. Ten of them were **crawled months ago and cached as `Excluded by
+'noindex' tag`**, several as far back as **21 Aug 2026**. Google's record is accurate —
+it crawled them when they really were `noindex`. The site now serves `index, follow` on
+all 15, so Google holds a **stale verdict** that only a re-crawl can clear.
+
+**Measured 16 Dec 2026**, URL Inspection API (`urlInspection/index:inspect`), property
+`sc-domain:breakyoursolarcontract.com`:
+
+| Coverage state | Count | Slugs |
+|---|---|---|
+| `Excluded by 'noindex' tag` | **10** | solar-contract-cancellation-cost (19 Oct), cancel-freedom-forever-contract (21 Aug), how-to-get-out-of-solar-lease-2026-complete-guide (21 Aug), freedom-forever-complaints-nevada (29 Nov), solar-loan-balloon-payment-trap-2026 (21 Aug), sunpower-bankruptcy-solar-contract (29 Sep), solar-contract-and-divorce (21 Aug), solar-panels-damaged-my-roof (21 Aug), plus two more |
+| `Crawled - currently not indexed` | **1** | mosaic-solar-loan-problems-bankruptcy-guide (20 Aug) |
+| `URL is unknown to Google` | **4** | can-you-cancel-a-solar-contract-after-the-3-day-window, cfpb-complaint-solar-loan-how-to-submit, never-given-cancellation-form-does-3-day-clock-start, who-owns-my-solar-loan-how-to-find-out, solar-panel-removal-who-pays-when-you-cancel |
+
+**This is not a crawl, robots or prerender defect.** All 15 return HTTP 200 and
+`index, follow` live (verified 16 Dec). `robots.txt` is unchanged and allows Googlebot.
+The pages are in the sitemap (124 URLs live). Nothing in the pipeline is broken. The
+blocker is that Google's cached verdict predates the change.
+
+**Fresno is different.** `/blog/solar-negotiators-closed-fresno-central-valley-homeowners`
+is `Discovered - currently not indexed` — **never crawled at all**, 5 days after publish.
+Discovery lag, not a noindex cache.
+
+**Why this is worth writing down.** The natural read of "unknown to Google" is "the site
+is blocking discovery, go check robots and prerender." That would have been a wasted
+investigation, and worse, it would have looked like a defect to fix when the correct
+action is to **ask Google to re-crawl**. The distinguishing evidence is the
+`lastCrawlTime`: a non-null crawl date with a `noindex` verdict means the cached verdict
+is stale, while a null crawl date means the URL was never seen.
+
+**Action.** These 10 need re-crawl, not re-work. The highest-leverage step available is
+Chase clicking **Request Indexing** in the GSC UI for each — the URL Inspection API is
+read-only and cannot submit, and the Google Indexing API is restricted (see next entry).
+
+---
+
+## 2026-12-16 — Our Google "indexing submissions" could never have worked, and the code said so
+
+**Finding.** Two submission mechanisms have been used on this site. Neither can index a
+blog article on Google, and this is documented by Google, not a bug in our code.
+
+1. **Google Indexing API** (`indexing.googleapis.com/v3/urlNotifications:publish`) —
+   `scripts/submit-new-urls-indexing-api.mjs` and `submit-all-indexing-api.mjs` call this.
+   Google's quickstart states: *"The Indexing API can only be used to crawl pages with
+   either `JobPosting` or `BroadcastEvent` embedded in a `VideoObject`."* (read 16 Dec
+   2026, `developers.google.com/search/apis/indexing-api/v3/quickstart`, page last
+   updated 7 Nov 2026). Our blog articles carry neither type. The API returned **HTTP 200**
+   on every call — `indexing-api-new-urls-log.json` shows 10/10 accepted on 3 Nov — but
+   **a 200 from this API means "notification received", not "queued for indexing."** The
+   per-URL metadata returned confirms only that the notification was recorded.
+2. **IndexNow** — reaches **Bing and Yandex only**. Google has never participated.
+
+**Fresno was never submitted by either path.** It appears in no `indexing-api-*.json` log
+(those logs are from July and November) and in no IndexNow submission.
+
+**Why this is worth writing down.** "We submitted it to the Indexing API and got 200"
+reads like proof that submission works. It is not. The tell is that the API's own
+documentation scopes it to two structured-data types we do not publish, and that a
+misused API returning 200 is precisely what Google's spam policy warns about — *"Any
+attempts to abuse the Indexing API... may result in access being revoked."* Continuing to
+fire 195 URLs/day at an API outside its documented scope risks the credential for zero
+benefit. The honest position for reporting is: **Google exposes no public API to submit a
+URL for indexing.** Only the GSC UI Request Indexing action, and ordinary discovery via
+sitemap plus internal links, can do it.
+
+**Action.** Stop counting Indexing API 200s as submissions in any report. Request
+Indexing (UI) and sitemap/internal-link discovery are the only real levers.
+
+---
+
+## 2026-12-16 — The December 2026 core update is still pre-announced, and the feed proves it
+
+**Finding.** As of **16 Dec 2026** the December 2026 core update has **not started
+rolling out**. The Google Search Status feed carries the incident with
+`begin = 2026-11-24T15:02:00+00:00` and **no `end`**, and its only update text is the
+**pre-announcement** — *"Preannounced the December 2026 core update, which focuses on
+multiple improvements to how our systems understand and rank relevant content (including
+for longer and more complex questions), as well as improving personalized results..."*
+There is no "The rollout was complete" update.
+
+**Measured 16 Dec 2026**, `status.search.google.com/incidents.json`. For contrast, the
+**December 2026 spam update** carries `begin 8 Dec` + `end 9 Dec` and the update text
+*"The rollout was complete as of December 9, 2026."* — that is what a finished rollout
+looks like in this feed. The December 2025 core update shows the same completed shape
+(begin 11 Dec 2025, end 29 Dec 2025).
+
+**Why this is worth writing down.** The pre-announcement incident exists in the feed from
+24 Nov, so any dashboard reading "is there a December core update incident?" will answer
+**yes** and may render it **Active in red** while nothing is actually rolling out. The
+distinguishing evidence is the **presence of an `end` timestamp and a
+rollout-complete update**, not the existence of the incident. Confirming via SER before
+reacting is correct.
+
+**Implication.** The pre-flight window is still open: non-urgent changes may proceed
+now, but once a real rollout starts, freeze non-urgent edits until completion + 1 week.
+
+---
+
+## 2026-12-16 — The NewsByWire password is NOT in the database; the earlier flag was wrong
+
+**Correction.** The 15 Dec handoff recorded that "`pressReleaseSettings` stores the
+NewsByWire password in plain text." **That is wrong and this entry corrects it.**
+
+**Verified 16 Dec 2026** by reading the code: `server/cron/pressRelease.ts` line 505
+carries the comment *"Credentials are deployment secrets, never database-backed
+settings,"* and every credential is read from an environment variable —
+`NEWSBYWIRE_PASSWORD`, `NEWSBYWIRE_API_KEY`, `NEWSBYWIRE_EMAIL`, `PRLOG_API_KEY`,
+`PRLOG_EMAIL`, `PRLOG_PASSWORD`, `OPENPR_EMAIL`, `OPENPR_PASSWORD`. Grepping for
+`setSetting("newsbywire...` / `prlog` / `openpr` returns **nothing** — no credential is
+ever written to the database. The only `getSetting` keys are non-secret toggles:
+`model`, `schedule_enabled`, `substack_url`, `playwright_enabled`, `medium_enabled`,
+`linkedin_enabled`, `substack_enabled`, `last_run_week`.
+
+**Why this is worth writing down.** A false security flag costs real attention and can
+trigger an unnecessary change to a working system. The rule that prevented the mistake:
+**verify where a value is read from before calling it a storage defect.** What was
+actually observed on 15 Dec was the value surfacing in a query — that is a read path, not
+proof of storage. `NEWSBYWIRE_PASSWORD` is **absent from this sandbox** and is expected to
+be a deployment secret; the code's own comment says so.
+
+---
+
+## 2026-12-16 — Generative-AI clicks are ~59% of classic clicks, and the scope has no position field
+
+**Baseline recorded.** GSC `scope=generativeAi` pull for **17 Nov – 14 Dec 2026**
+(28 days): **37 AI clicks / 1,425 AI impressions**, against **63 classic clicks /
+11,673 classic impressions**. AI clicks are **58.7% of classic clicks** in this window,
+consistent with the December figure of 57.9% already on file and far above the 29.5%
+since-18-May baseline.
+
+**Top pages by AI clicks** (17 Nov – 14 Dec 2026): Sunrun cancellation **14 AI / 15 classic
+(93.3%)**, GoodLeap **8 / 17 (47.1%)**, Blue Raven **3 / 4 (75.0%)**, ADT **3 / 3 (100%)**.
+Dimension coverage reconciled against the date total at **100.0% for both scopes** before
+any share was computed.
+
+**Why this is worth writing down.** Two traps live in this scope. First, **AI clicks are
+not additive** — they are already inside the organic total, so adding them double-counts.
+Second, **the scope returns no `position` field at all**, so nothing from it can be ranked;
+a script that reads `position` from a generativeAi row gets `undefined` and silently
+produces garbage. Both traps are now handled in `scripts/gsc-weekly-genai.mjs`, which
+reports AI as a *share of classic* and never as a sum.
+
+**Weekly process.** `node scripts/gsc-weekly-genai.mjs [start] [end]` writes
+`/tmp/gsc-weekly-genai.json` with per-page AI vs classic clicks, impressions, CTR and the
+classic position, so the per-page AI share can be tracked week over week.
+
+---
+
 ## 2026-12-14 — The whole site returns 404 during a deploy, and that is normal
 
 **Finding.** While a checkpoint publish is in flight, **every URL on every

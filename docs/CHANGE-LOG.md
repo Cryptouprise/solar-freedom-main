@@ -1,4 +1,26 @@
 # Change Log — Solar Freedom / breakyoursolarcontract.com
+## 2026-12-16 — Ten of the 15 reopened articles were already crawled and cached as noindex
+
+**Class:** SEO  
+**Confidence:** measured
+
+**Changed:**
+
+- scripts/gsc-inspect-urls.mjs - new: URL Inspection for named URLs without needing the database
+- scripts/gsc-weekly-genai.mjs - new: weekly classic vs generative-AI pull, per page, with the dimension reconciled against the date total
+- docs/LEARNING-LOG.md - five entries: the noindex cache finding, the Indexing API scope, the core-update pre-announcement, the NewsByWire correction, and the AI-click baseline
+- docs/proposals-1216.md - new: the three queued sprint items as proposals with measurements, nothing implemented
+- No product code changed. No URL, canonical, robots or indexability change.
+
+**Why:**
+
+The obvious reading of URL is unknown to Google is that discovery is broken, and that would have sent the next session into robots, prerender and sitemap checks that all pass. The field that separates the two cases is lastCrawlTime: a non-null crawl date with a noindex verdict means Google already knows the URL and holds an out-of-date verdict that only a re-crawl clears, while a null crawl date means the URL was never seen and the problem is discovery. Ten pages sit in the first bucket and one in the second, so the correct action is to ask for a re-crawl rather than to change the pages. This also explains why the merge could not have fixed indexing on its own: flipping the tag to index changes what the site serves but not what Google has cached, so the articles were never going to appear on publish day. The Indexing API finding is the same shape of error: an HTTP 200 from that endpoint means the notification was recorded, not that anything was queued for indexing, and the API is scoped by Google to two structured-data types this site does not publish. Counting those 200s as submissions would have overstated every indexing report.
+
+**Verified:**
+
+Ran node scripts/gsc-inspect-urls.mjs against all 15 slugs plus Fresno and the CSLB article, and against the CSLB article separately as a control: it returns PASS with Submitted and indexed and lastCrawlTime 2026-12-14, so the inspection path itself works and the noindex results are real, not an API failure. Confirmed live indexability with curl on all 15 URLs (each returns index, follow) and confirmed all 15 appear in the live 124-URL sitemap. Confirmed the Indexing API scope by reading developers.google.com/search/apis/indexing-api/v3/quickstart on 2026-12-16 rather than relying on memory. Confirmed the core update has not started by reading status.search.google.com/incidents.json: the December 2026 core update has begin 2026-11-24T15:02:00Z and no end, and its only update text is the pre-announcement, whereas the December 2026 spam update carries both an end of 2026-12-09 and the text The rollout was complete as of December 9, 2026. Corrected the NewsByWire claim by reading server/cron/pressRelease.ts line 505, which states credentials are deployment secrets never database-backed, and by grepping for any setSetting call writing a credential, which returns none.
+
+---
 ## 2026-12-15 — Sprint 1215 reopen merged: 15 rewritten articles become indexable
 
 **Class:** SEO  
