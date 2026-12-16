@@ -177,6 +177,7 @@ Lawsuits and regulatory actions (allegations are not findings):
 | The Solar Exit Hotline | TV/radio pay-per-call brand | Unknown (calls bought through Airtime Media's pay-per-call model; buyer not named) | Unknown | iSpot brand page; Airtime Media YouTube short, Apr 13, 2026 |
 | Help Solar Exit | Non-law connector | "A reputable solar exit professional" - not named | Unknown | helpsolarexit.com/how-it-works |
 | Solaryk / American Solar Claim | Quiz funnel | Unknown | Unknown | solaryk.com; Meta Ad Library |
+| Solar Exit Team (new Dec 16 AM) | Quiz funnel, 855-634-1800 | Solar Cancellation Resource Center (SCRC) -> CALG | Likely (site testimonials name SCRC; not confirmed) | solar-exit-team.com; Meta Ad Library |
 | Clouse Law Group | Law firm advertising directly on Meta (fb.me lead forms, from Dec 6) | Self (direct-to-firm) | Likely | Meta Ad Library |
 
 Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newest #48, Nov 25) had no new entries. SCRC -> CALG stays the only court-confirmed routing pair.

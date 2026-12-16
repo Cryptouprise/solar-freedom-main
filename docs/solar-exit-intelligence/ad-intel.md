@@ -442,3 +442,23 @@ Raw relay: sources/ad-library-sweep-2026-12-15-pm.md. Counts are approximate. Th
 
 **Channel read (Dec 15 PM):** Google Search is still the main paid channel for the law-firm-side players (SCRC, Prevost, Covar). Stonegate's large Google count is mostly timeshare. Meta keeps adding small persona/quiz brands. TV/radio pay-per-call is now confirmed for one brand. Still no public evidence of billboard, podcast, native, or attorney co-branded ads.
 
+## Dec 16, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 15 PM
+
+| Advertiser | Meta Dec 15 PM | Meta Dec 16 AM | Google Dec 16 AM | Read |
+|---|---|---|---|---|
+| SCRC (phrase search) | ~120; newest Dec 9 | ~130; newest Dec 15 | ~600 all-time; last shown Dec 16 | New starts came from the **Jennifer Hall** persona (solarcancellation.com, 2 ads Dec 15), not SCRC's own page |
+| The Stonegate Firm | ~66 | ~76 (newest Nov 23) | ~300 all-time (mostly timeshare) | Flat |
+| Prevost Law Firm | ~26 | ~26 (newest Dec 14) | 43 all-time; last shown Dec 16 | Flat |
+| Covar Law Group | ~14 | ~14 (all Nov 24) | 41 all-time (was ~39) | +2 Google ads |
+| Solar Exits page | ~31; newest Dec 13 | ~50; 1 new ad Dec 15 | - | Still adding creative |
+| Solaryk / American Solar Claim | first seen (Dec 1 start) | **~34; 4 starts Dec 15, 2 Dec 16** | - | **Fastest-growing new funnel.** Operator and buyer unknown |
+| Solar Exit Hotline | (TV signal) | ~11 Meta; newest Oct 30 | - | Meta is stale; TV is its channel |
+| Clouse Law Group | lead forms from Dec 6 | ~2; clouselawgroupaz.com | - | Small |
+| ESR | 0 | 0 | 0 | Still zero |
+| Keyword "cancel solar contract" | ~3,100 | ~3,200 | - | Flat |
+
+**Caveat:** the Google numbers this run read as all-time counts (they match prior all-time figures), not the 30-day counts logged Dec 15 PM. No change in Google activity is implied.
+
+**Unquoted "cancel solar contract" sample (99 ads):** largest non-core advertiser again **Guaranteed Solar Contract Cancellation USA** (legalsolarrefundusa.com, ~35 ads in sample, from Aug 6). Only new name: **Solar Exit Team** (solarexitteam.com / solar-exit-team.com, Nov 19). Others already tracked: Solar Exit Support and Cancel Solar Payments (both priorityjusticeassist.com), Brittany Jackson (cancel-your-solar.com), Solar Dispute Resource, Solar Exit Help, Erika Williams (cancelbadsolar), Mary White (escapesolardebt), Solar Cancellation Help.
+
+**Channel read (Dec 16 AM):** no channel shift. Meta keeps growing through quiz funnels and persona pages (Solaryk, Jennifer Hall, Solar Exit Team), most with no named operator. Google stays the law firms' channel. TV/radio pay-per-call still shows one brand. No new public evidence of billboard, podcast, native or attorney co-branded ads.

@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 15, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 16, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -36,6 +36,15 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
 
 ## Run log
+
+### Dec 16, 2026 - 8 AM MT run
+
+- **Firms:** still 36 ranked. 11 web searches found only tracked firms, guides and lawsuits. DeepSeek v4.1 Flash declined to list names; nothing kept.
+- **Ad intel:** **Solaryk / American Solar Claim** is the fastest-growing new funnel: ~34 active Meta ads, 4 started Dec 15 and 2 on Dec 16 (it first appeared Dec 1). SCRC's Jennifer Hall persona (solarcancellation.com) added 2 ads Dec 15; the Solar Exits page added 1 (~31 -> ~50 results). Google all-time counts flat (Stonegate ~300, SCRC ~600, Prevost 43); Covar ~39 -> 41. Stonegate, Prevost, Clouse and Solar Exit Hotline flat on Meta. ESR still has zero ads.
+- **Players:** +1 row, **Solar Exit Team** (solar-exit-team.com quiz, 855-634-1800, Meta ads from Nov 19). Its testimonials name SCRC, so routing is marked *likely SCRC, unconfirmed*.
+- **Litigation:** nothing new found in GoodLeap v. SCRC/CALG or EnFin v. SCRC/CALG.
+- **Financial board:** 1 row added, Solaryk row updated. Still no public revenue or funding figure for any exit player.
+- Docs only. Nobody contacted, no GHL changes.
 
 ### Dec 15, 2026 - 6 PM MT run
 
