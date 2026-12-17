@@ -46,6 +46,17 @@ export interface BlogSection {
   verification?: QuoteVerification;
   poster?: string; // for video type — thumbnail shown before play
   /**
+   * Optional, video blocks only (16 Dec 2026). When set, the block renders a lite
+   * click-to-load YouTube embed (components/YouTubeLiteEmbed) instead of the
+   * self-hosted <video>, and the page gets VideoObject JSON-LD. Without it the
+   * self-hosted video renders exactly as before.
+   */
+  youtubeId?: string;
+  videoName?: string; // VideoObject name
+  videoDescription?: string; // VideoObject description
+  videoUploadDate?: string; // VideoObject uploadDate, e.g. '2026-12-16'
+  videoDuration?: string; // VideoObject duration, ISO 8601, e.g. 'PT5M24S'
+  /**
    * Optional, image blocks only. When set, the image renders as a responsive
    * <figure> capped at this CSS width, with width/height attributes (no layout
    * shift) and a tap-to-open link to the full-size file. Unset = unchanged.

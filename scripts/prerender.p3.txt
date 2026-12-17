@@ -445,6 +445,31 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
     });
   }
 
+  // VideoObject for in-article YouTube videos (16 Dec 2026). Mirrors
+  // videoObjectSchemas in client/src/pages/BlogPost.tsx.
+  if (pageType === "blog_post" && Array.isArray(meta.contentSections)) {
+    for (const section of meta.contentSections) {
+      if (section.type !== "video" || !section.youtubeId || !/^[A-Za-z0-9_-]{6,20}$/.test(section.youtubeId)) continue;
+      const poster = String(section.poster || "");
+      const thumbnailUrl = /^https?:\/\//i.test(poster)
+        ? poster
+        : poster.startsWith("/")
+          ? BASE_URL + poster
+          : "https://i.ytimg.com/vi/" + section.youtubeId + "/hqdefault.jpg";
+      blocks.push({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: section.videoName || section.caption || "Solar Freedom video",
+        description: section.videoDescription || section.caption || section.videoName || "Solar Freedom video",
+        thumbnailUrl: [thumbnailUrl],
+        uploadDate: section.videoUploadDate || undefined,
+        duration: section.videoDuration || undefined,
+        embedUrl: "https://www.youtube-nocookie.com/embed/" + section.youtubeId,
+        contentUrl: "https://www.youtube.com/watch?v=" + section.youtubeId,
+      });
+    }
+  }
+
   return JSON.stringify(blocks).replace(/</g, "\\u003c");
 }
 

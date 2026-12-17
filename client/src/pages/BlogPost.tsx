@@ -19,6 +19,7 @@ import { hasVerifiedQuoteEvidence, suppressUnverifiedFirstPartyClaims, suppressU
 import { ArticleContent, ArticleOutline } from '@/components/ArticlePresentation';
 import ArticleHero from '@/components/ArticleHero';
 import CancellationCostGraphic from '@/components/CancellationCostVisuals';
+import YouTubeLiteEmbed from '@/components/YouTubeLiteEmbed';
 import FAQ_POLICY from '@shared/faq-policy.json';
 import SCHEMA_ENTITIES from '@shared/schema-entities.json';
 import { resolveSchemaEntities } from '@shared/schema-entities.mjs';
@@ -350,6 +351,35 @@ function EditorialMethod() {
   );
 }
 
+// VideoObject JSON-LD for in-article YouTube videos (16 Dec 2026). Data-driven:
+// one block per video section that has a youtubeId. The prerender
+// (scripts/prerender.p3.txt) builds the same object so the served HTML matches.
+const SITE_ORIGIN = 'https://breakyoursolarcontract.com';
+function videoObjectSchemas(content: BlogSection[] | undefined, slug: string | undefined): object[] {
+  if (!Array.isArray(content) || !slug) return [];
+  return content
+    .filter(s => s.type === 'video' && s.youtubeId && /^[A-Za-z0-9_-]{6,20}$/.test(s.youtubeId))
+    .map(s => {
+      const poster = s.poster || '';
+      const thumbnailUrl = /^https?:\/\//i.test(poster)
+        ? poster
+        : poster.startsWith('/')
+          ? SITE_ORIGIN + poster
+          : 'https://i.ytimg.com/vi/' + s.youtubeId + '/hqdefault.jpg';
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: s.videoName || s.caption || 'Solar Freedom video',
+        description: s.videoDescription || s.caption || s.videoName || 'Solar Freedom video',
+        thumbnailUrl: [thumbnailUrl],
+        uploadDate: s.videoUploadDate,
+        duration: s.videoDuration,
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + s.youtubeId,
+        contentUrl: 'https://www.youtube.com/watch?v=' + s.youtubeId,
+      };
+    });
+}
+
 function renderSection(section: BlogSection, index: number, compact = false, mediaPreview = false) {
   const governedContent = suppressUnverifiedFirstPartyClaims(section.content ?? '');
   const governedStats = section.stats?.filter(stat =>
@@ -484,6 +514,17 @@ function renderSection(section: BlogSection, index: number, compact = false, med
     case 'explainer':
       return section.graphic ? <CancellationCostGraphic key={index} id={section.graphic} /> : null;
     case 'video':
+      // YouTube lite embed (16 Dec 2026): only when the block has a youtubeId.
+      if (section.youtubeId && /^[A-Za-z0-9_-]{6,20}$/.test(section.youtubeId)) {
+        return (
+          <div key={index} className="my-8 rounded-xl overflow-hidden bg-zinc-900 border border-white/10">
+            <YouTubeLiteEmbed youtubeId={section.youtubeId} poster={section.poster} title={section.videoName || 'Play video'} />
+            {section.caption && (
+              <p className="text-zinc-500 text-xs text-center mt-2 italic px-4 pb-3">{section.caption}</p>
+            )}
+          </div>
+        );
+      }
       return (
         <div key={index} className="my-8 rounded-xl overflow-hidden bg-zinc-900 border border-white/10">
           <video
@@ -959,6 +1000,9 @@ export default function BlogPost() {
       ],
     },
   ];
+
+  // VideoObject for any in-article YouTube video.
+  schemas.push(...videoObjectSchemas(post.content, params.slug));
 
   // Add FAQPage schema if post has FAQ items
   if (post.faq && post.faq.length > 0) {

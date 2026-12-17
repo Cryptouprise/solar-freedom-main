@@ -466,6 +466,11 @@ function parseContentSections(content) {
       alt: findStringProp(object, "alt")?.value || "",
       caption: findStringProp(object, "caption")?.value || "",
       poster: findStringProp(object, "poster")?.value || "",
+      youtubeId: findStringProp(object, "youtubeId")?.value || "",
+      videoName: findStringProp(object, "videoName")?.value || "",
+      videoDescription: findStringProp(object, "videoDescription")?.value || "",
+      videoUploadDate: findStringProp(object, "videoUploadDate")?.value || "",
+      videoDuration: findStringProp(object, "videoDuration")?.value || "",
       // Optional figure layout for image blocks (maxWidth opts in).
       maxWidth: findNumberProp(object, "maxWidth"),
       width: findNumberProp(object, "width"),
@@ -1435,6 +1440,31 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
     });
   }
 
+  // VideoObject for in-article YouTube videos (16 Dec 2026). Mirrors
+  // videoObjectSchemas in client/src/pages/BlogPost.tsx.
+  if (pageType === "blog_post" && Array.isArray(meta.contentSections)) {
+    for (const section of meta.contentSections) {
+      if (section.type !== "video" || !section.youtubeId || !/^[A-Za-z0-9_-]{6,20}$/.test(section.youtubeId)) continue;
+      const poster = String(section.poster || "");
+      const thumbnailUrl = /^https?:\/\//i.test(poster)
+        ? poster
+        : poster.startsWith("/")
+          ? BASE_URL + poster
+          : "https://i.ytimg.com/vi/" + section.youtubeId + "/hqdefault.jpg";
+      blocks.push({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: section.videoName || section.caption || "Solar Freedom video",
+        description: section.videoDescription || section.caption || section.videoName || "Solar Freedom video",
+        thumbnailUrl: [thumbnailUrl],
+        uploadDate: section.videoUploadDate || undefined,
+        duration: section.videoDuration || undefined,
+        embedUrl: "https://www.youtube-nocookie.com/embed/" + section.youtubeId,
+        contentUrl: "https://www.youtube.com/watch?v=" + section.youtubeId,
+      });
+    }
+  }
+
   return JSON.stringify(blocks).replace(/</g, "\\u003c");
 }
 
@@ -1621,6 +1651,21 @@ function renderContentSections(sections) {
       // rather than an iframe: an iframe on every pre-rendered page would add a
       // third-party request to page load for a feature most readers never use.
       // A link gives a crawler the page-video association and a reader the option.
+      // YouTube lite facade (16 Dec 2026): when a video block has a youtubeId, emit
+      // the same click-to-load facade the client renders: the poster and a play
+      // button inside a link to the watch page. No YouTube iframe or script is
+      // included in the served HTML; the client swaps in the embed after a click.
+      if (section.type === "video" && section.youtubeId && /^[A-Za-z0-9_-]{6,20}$/.test(section.youtubeId)) {
+        const caption = section.caption
+          ? '<figcaption>' + escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption)) + '</figcaption>'
+          : "";
+        const poster = section.poster && /^(\/|https?:\/\/)/i.test(section.poster)
+          ? '<img src="' + escapeHtml(section.poster) + '" alt="" width="1280" height="720" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;margin:0;border-radius:0">'
+          : "";
+        const play = '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.10)"><span style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:9999px;border:2px solid rgba(251,191,36,.8);background:#f59e0b"><svg viewBox="0 0 24 24" width="32" height="32" fill="#000" aria-hidden="true" style="margin-left:4px"><path d="M8 5v14l11-7z"></path></svg></span></span>';
+        const label = escapeHtml(section.videoName || "Play video");
+        return '<figure class="article-video"><div data-youtube-lite="' + escapeHtml(section.youtubeId) + '" style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><a href="https://www.youtube.com/watch?v=' + escapeHtml(section.youtubeId) + '" aria-label="' + label + '" style="position:absolute;inset:0;display:block">' + poster + play + '</a></div>' + caption + '</figure>';
+      }
       // Same-origin /blog-videos/ files (16 Dec 2026): emit the same inline player the
       // client renders (controls, playsinline, preload metadata, poster, no autoplay).
       if (section.type === "video" && section.src && /^\/blog-videos\//i.test(section.src)) {

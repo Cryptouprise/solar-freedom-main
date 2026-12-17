@@ -466,6 +466,11 @@ function parseContentSections(content) {
       alt: findStringProp(object, "alt")?.value || "",
       caption: findStringProp(object, "caption")?.value || "",
       poster: findStringProp(object, "poster")?.value || "",
+      youtubeId: findStringProp(object, "youtubeId")?.value || "",
+      videoName: findStringProp(object, "videoName")?.value || "",
+      videoDescription: findStringProp(object, "videoDescription")?.value || "",
+      videoUploadDate: findStringProp(object, "videoUploadDate")?.value || "",
+      videoDuration: findStringProp(object, "videoDuration")?.value || "",
       // Optional figure layout for image blocks (maxWidth opts in).
       maxWidth: findNumberProp(object, "maxWidth"),
       width: findNumberProp(object, "width"),

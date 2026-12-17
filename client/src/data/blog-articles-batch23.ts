@@ -68,6 +68,11 @@ export const batch23BlogPosts: BlogPost[] = [
         type: 'video',
         src: '/blog-videos/can-you-cancel-a-solar-contract-after-the-3-day-window.mp4',
         poster: '/blog-videos/can-you-cancel-a-solar-contract-after-the-3-day-window-poster.webp',
+        youtubeId: 'mESB--kGdtc',
+        videoName: 'Can You Cancel a Solar Contract After the 3-Day Window?',
+        videoDescription: 'A 5-minute explainer on what the FTC Cooling-Off Rule covers, when the 3-business-day window ends, and what can still matter after day three: the contract clause, the loan rescission right, how the sale was made, and state rules.',
+        videoUploadDate: '2026-12-16',
+        videoDuration: 'PT5M24S',
         caption: 'Prefer video? Watch the 5-minute breakdown of what can still apply after the 3-day window.',
       },
       {
