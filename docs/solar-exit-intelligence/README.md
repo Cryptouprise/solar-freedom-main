@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 16, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 16, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -36,6 +36,14 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
 
 ## Run log
+
+### Dec 16, 2026 - 6 PM MT run
+
+- **Firms:** still 36 ranked. 8 web searches found tracked firms, guides, AG items and one docket listing (Virginia v. Waller, not reviewed). DeepSeek v4.1 Flash declined to list names; nothing kept.
+- **Ad intel:** **Guaranteed Solar Contract Cancellation USA** shows **~710 active Meta ads** on a phrase search (first phrase check) - the biggest Meta footprint in the space, ~58 of ~130 ads in the generic sample. Solaryk ~34 -> ~30 (1 new Dec 16). Solar Exits back to ~31 (the AM ~50 looks like noise). Google 30-day: Stonegate ~200, SCRC 84, Prevost 29 flat; Covar 24 -> 26. Generic "cancel solar contract" ~3,200 -> ~2,600. ESR still zero ads.
+- **Players:** +1, **Solar Cancellation USA** (Gilbert AZ, 833 number, claims licensed attorneys and 5000+ clients - self-claimed; persona "Frank Brown" on Meta). New Stonegate-domain funnel page "Solar Exit Advocates".
+- **Financial board:** 2 rows added (Solar Cancellation USA, Guaranteed Solar Contract Cancellation USA). Still no public revenue or funding figure for any exit player.
+- Docs only. Nobody contacted, no GHL changes.
 
 ### Dec 16, 2026 - 8 AM MT run
 

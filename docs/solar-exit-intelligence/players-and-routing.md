@@ -35,7 +35,9 @@ From sources/p3-routing.md and p2-consultant-fronts.md. Confidence: **confirmed*
 | My Solar Claim (new Dec 10 PM) | Solar audit / expert-report / arbitration-witness vendor to homeowners and attorneys | Sells to attorneys; which firms is not public. Its brand is a search keyword on SCRC, CALG and Cancel My Solar traffic (SimilarWeb, Nov 2026) - link unexplained. Dec 10 PM: runs its own Meta ads ("solar loan" search) -> mysolarclaim.com | unknown |
 | Consumer Advocacy Law Group direct ads (new Dec 10 PM) | Law firm's own Meta page (ID 842189732312165), TikTok and YouTube | CALG itself | confirmed (Sprites ad page; CALG YouTube/TikTok) |
 | "Solar Cancellation Resource Center Florida" Facebook page (new Dec 10 PM) | SCRC Florida social page | CALG (as part of SCRC's funnel) | confirmed as alleged in GoodLeap's Second Amended Complaint (Oct 2, 2026) - allegation |
-| Guaranteed Solar Contract Cancellation USA (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to legalsolarrefundusa.com; most ads in the "cancel solar contract" sample (6) | routing unknown |
+| Guaranteed Solar Contract Cancellation USA (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to legalsolarrefundusa.com; ~710 active Meta ads on phrase search (Dec 16 PM), largest in space; site HTTP 500 | routing unknown |
+| Solar Cancellation USA (new Dec 16 PM) | Non-law exit brand, Gilbert AZ; Meta persona "Frank Brown" | Claims "licensed attorneys"; no firm named | routing unknown |
+| "Solar Exit Advocates" Meta page (new Dec 16 PM) | Quiz funnel page | Lands on quiz.stonegateclaimcenter.com (Stonegate domain) | likely Stonegate (domain match) |
 | Solar Exit Advocate (new Dec 10 PM, Meta advertiser) | Exit marketer (type not checked) | Ads go to solarexitadvocate.com; video ad since Jul 31, 2026 | routing unknown |
 | Modern Financial (new Dec 11 PM, Meta advertiser) | Lead-gen (type not checked) | fb.me lead form, Oct 16, 2026 | routing unknown |
 | Solar Watch Cam (new Dec 11 PM, Meta advertiser) | Unknown | Seen in "cancel solar contract" results, Oct 8, 2026 | routing unknown |

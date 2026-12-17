@@ -462,3 +462,21 @@ Raw relay: sources/ad-library-sweep-2026-12-15-pm.md. Counts are approximate. Th
 **Unquoted "cancel solar contract" sample (99 ads):** largest non-core advertiser again **Guaranteed Solar Contract Cancellation USA** (legalsolarrefundusa.com, ~35 ads in sample, from Aug 6). Only new name: **Solar Exit Team** (solarexitteam.com / solar-exit-team.com, Nov 19). Others already tracked: Solar Exit Support and Cancel Solar Payments (both priorityjusticeassist.com), Brittany Jackson (cancel-your-solar.com), Solar Dispute Resource, Solar Exit Help, Erika Williams (cancelbadsolar), Mary White (escapesolardebt), Solar Cancellation Help.
 
 **Channel read (Dec 16 AM):** no channel shift. Meta keeps growing through quiz funnels and persona pages (Solaryk, Jennifer Hall, Solar Exit Team), most with no named operator. Google stays the law firms' channel. TV/radio pay-per-call still shows one brand. No new public evidence of billboard, podcast, native or attorney co-branded ads.
+
+## Dec 16, 2026 6 PM MT sweep (Meta + Google, browser, no login) - change log vs Dec 16 AM
+
+| Advertiser | Meta Dec 16 AM | Meta Dec 16 PM | Google Dec 16 PM (any time / 30 days) | Read |
+|---|---|---|---|---|
+| SCRC (phrase) | ~130; newest Dec 15 | ~130; newest Dec 9 in sample | ~600 / 84 | Flat |
+| The Stonegate Firm | ~76 | ~66 | ~300 / ~200 (mostly timeshare) | Flat; new page "Solar Exit Advocates" lands on quiz.stonegateclaimcenter.com |
+| Prevost Law Firm | ~26 | ~26 | ~43 / 29 | Flat |
+| Covar Law Group | ~14 | ~14 | ~41 / 26 (was 24 Dec 15 PM) | +2 Google ads in 30 days |
+| Solar Exits page | ~50 | ~31; newest Dec 13 | - | AM ~50 looks like a count blip |
+| Solaryk / American Solar Claim | ~34 | ~30; 1 new Dec 16 | - | Still adding, slower |
+| Guaranteed Solar Contract Cancellation USA | (not phrase-checked) | **~710** | not checked | **Largest Meta footprint in the space** by ad count (proxy, not spend). ~58 of ~130 generic-sample ads |
+| Solar Exit Hotline | ~11; newest Oct 30 | ~11; newest Dec 14 | - | One newer Meta ad seen |
+| Clouse Law Group | ~2 | ~3 | - | Small |
+| ESR | 0 | 0 | 0 | Still zero |
+| Keyword "cancel solar contract" | ~3,200 | ~2,600 | - | Down ~19% (Meta approximations swing; watch next run) |
+
+**Channel read (Dec 16 PM):** no channel shift. Meta volume is concentrated in one advertiser (Guaranteed Solar Contract Cancellation USA, ~710 active ads, many near-duplicate creatives - a creative-volume play). New persona-to-funnel pairing: "Frank Brown" -> Solar Cancellation USA (fixed-fee, "licensed attorneys" claim). Google stays the law firms' channel. Still no public evidence of billboard, podcast, native or attorney co-branded ads; TV/radio still one brand (Solar Exit Hotline). Full sweep: sources/ad-library-sweep-2026-12-16-pm.md.

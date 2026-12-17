@@ -1,4 +1,4 @@
-# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 15, 2026 6 PM MT)
+# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 16, 2026 6 PM MT)
 
 Every player found in the nine research lanes. Public sources only. **No revenue, deal volume, or funding figure has been invented.**
 
@@ -90,6 +90,8 @@ ESR capabilities key: **D2D** = door-to-door permit app · **PH** = phone advoca
 | Help Solar Exit (helpsolarexit.com) (new Dec 15 PM) | Non-law intake/connector, 1-800-821-2924 | Unknown | Unknown | Unknown (not published) | Unknown | Says "avg. callback in 4 hours"; questionnaire -> review -> "connect you with a reputable solar exit professional" (firm not named) | Appointment flow, phone advocacy, case referrals | PH, IP | Partner as the professional it hands off to, or compete on speed to callback | A 4-hour callback leaves room for faster phone follow-up |
 | Solaryk / "American Solar Claim" (solaryk.com) (new Dec 15 PM) | Quiz lead funnel, Lovable-built page | Unknown | Unknown | "100% Free" to consumer | Unknown | Meta ads from Dec 1, 2026 under page "American Solar Claim"; ~34 active Dec 16 with 6 new starts Dec 15-16 (fastest-growing new funnel); operator and routing unknown | Buy its leads or offer intake behind it | IP, PH | Unknown until operator is known | New funnels usually need a buyer for their leads |
 | Solar Exit Team (solar-exit-team.com / solarexitteam.com) (new Dec 16 AM) | Quiz lead funnel, phone 855-634-1800 | Unknown | Unknown | "Free review" to consumer | Unknown | Meta ads from Nov 19, 2026 (2 in sample); testimonials name SCRC - likely SCRC lead source, unconfirmed | Phone agents to answer its line; buy leads | PH, IP | Compete for the same quiz traffic, or buy overflow | Small funnels sell leads to whoever answers fast |
+| Solar Cancellation USA (solarcancellationusa.com) (new Dec 16 PM) | Non-law exit brand, Gilbert AZ, (833) 547-7587 | Unknown | SELF-claimed "5000+ Clients Helped" (unverified) | "One-time affordable fixed fee" (amount unpublished) | Unknown | Meta ads via "Frank Brown" persona (Nov-Dec 2026); claims A+ BBB (unverified) | Appointment flow, phone advocacy; case referrals ~$1-2k/deal if it uses outside counsel | PH, IP, D2D | Partner as intake/overflow, or compete for AZ/national quiz traffic | Fixed-fee shops need cheap case flow to make margin |
+| Guaranteed Solar Contract Cancellation USA (legalsolarrefundusa.com) (row added Dec 16 PM) | Exit marketer, Meta-heavy; operator unknown | Unknown | Unknown | Unknown (site returned HTTP 500) | Unknown | **~710 active Meta ads** on phrase search (Dec 16 PM) - largest Meta count tracked; ads since Aug 6, 2026 | Phone agents to work its lead volume; buy overflow leads | PH, IP | Biggest Meta spender by ad count: a lead source to buy from, or the share to beat on Meta | That ad volume produces more leads than a small team can call fast |
 
 ## Law firms
 
@@ -127,6 +129,8 @@ All law-firm revenue, deal volume and funding: **Unknown** unless noted. Ranked 
 **Dec 15, 2026 6 PM MT refresh:** still **no public revenue, funding round or valuation for any player.** New: first TV/radio signal (The Solar Exit Hotline, iSpot 205 national airings in 30 days) and 3 new company rows (Solar Exit Hotline, Help Solar Exit, Solaryk/American Solar Claim). Correction: Stonegate's Google ads seen this run are timeshare, not solar. Google counts flat (Stonegate 200, SCRC 84, Prevost 29, Covar 24 in the last 30 days). Background: EnFin (plaintiff vs SCRC/CALG) closed an Oaktree-backed financing JV on Dec 15.
 
 **Dec 16, 2026 8 AM MT refresh:** still **no public revenue, funding round or valuation for any player.** +1 row (Solar Exit Team, likely SCRC lead source). Solaryk/American Solar Claim is scaling on Meta (~34 ads, 6 new Dec 15-16). Google counts flat; Covar +2.
+
+**Dec 16, 2026 6 PM MT refresh:** still **no public revenue, funding round or valuation for any player.** +2 rows (Solar Cancellation USA; Guaranteed Solar Contract Cancellation USA, now the largest Meta ad count at ~710 active). Google 30-day counts: Stonegate ~200, SCRC 84, Prevost 29, Covar 26 (+2).
 
 ## Ad-library merge slot
 
