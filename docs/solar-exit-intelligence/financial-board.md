@@ -1,4 +1,4 @@
-# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 16, 2026 6 PM MT)
+# Competitive financial intelligence board (Dec 10, 2026; refreshed Dec 17, 2026 8 AM MT)
 
 Every player found in the nine research lanes. Public sources only. **No revenue, deal volume, or funding figure has been invented.**
 
@@ -91,7 +91,9 @@ ESR capabilities key: **D2D** = door-to-door permit app · **PH** = phone advoca
 | Solaryk / "American Solar Claim" (solaryk.com) (new Dec 15 PM) | Quiz lead funnel, Lovable-built page | Unknown | Unknown | "100% Free" to consumer | Unknown | Meta ads from Dec 1, 2026 under page "American Solar Claim"; ~34 active Dec 16 with 6 new starts Dec 15-16 (fastest-growing new funnel); operator and routing unknown | Buy its leads or offer intake behind it | IP, PH | Unknown until operator is known | New funnels usually need a buyer for their leads |
 | Solar Exit Team (solar-exit-team.com / solarexitteam.com) (new Dec 16 AM) | Quiz lead funnel, phone 855-634-1800 | Unknown | Unknown | "Free review" to consumer | Unknown | Meta ads from Nov 19, 2026 (2 in sample); testimonials name SCRC - likely SCRC lead source, unconfirmed | Phone agents to answer its line; buy leads | PH, IP | Compete for the same quiz traffic, or buy overflow | Small funnels sell leads to whoever answers fast |
 | Solar Cancellation USA (solarcancellationusa.com) (new Dec 16 PM) | Non-law exit brand, Gilbert AZ, (833) 547-7587 | Unknown | SELF-claimed "5000+ Clients Helped" (unverified) | "One-time affordable fixed fee" (amount unpublished) | Unknown | Meta ads via "Frank Brown" persona (Nov-Dec 2026); claims A+ BBB (unverified) | Appointment flow, phone advocacy; case referrals ~$1-2k/deal if it uses outside counsel | PH, IP, D2D | Partner as intake/overflow, or compete for AZ/national quiz traffic | Fixed-fee shops need cheap case flow to make margin |
-| Guaranteed Solar Contract Cancellation USA (legalsolarrefundusa.com) (row added Dec 16 PM) | Exit marketer, Meta-heavy; operator unknown | Unknown | Unknown | Unknown (site returned HTTP 500) | Unknown | **~710 active Meta ads** on phrase search (Dec 16 PM) - largest Meta count tracked; ads since Aug 6, 2026 | Phone agents to work its lead volume; buy overflow leads | PH, IP | Biggest Meta spender by ad count: a lead source to buy from, or the share to beat on Meta | That ad volume produces more leads than a small team can call fast |
+| Guaranteed Solar Contract Cancellation USA (legalsolarrefundusa.com) (row added Dec 16 PM; Dec 17 AM Meta ~760) | Exit marketer, Meta-heavy; operator unknown | Unknown | Unknown | Unknown (site returned HTTP 500) | Unknown | **~710 active Meta ads** on phrase search (Dec 16 PM) - largest Meta count tracked; ads since Aug 6, 2026 | Phone agents to work its lead volume; buy overflow leads | PH, IP | Biggest Meta spender by ad count: a lead source to buy from, or the share to beat on Meta | That ad volume produces more leads than a small team can call fast |
+| Solar Relief USA (solarreliefusa.com) (new Dec 17 AM) | Non-law exit brand, Glendale AZ, (602) 557-1848 | Unknown | Unknown | SELF: client "keeps 70% of recovered funds" (~30% contingency-style); "credit protection included" | Unknown | New site (uploads dated 2026); claims "powered by actual law firms", none named | Case referrals ~$1-2k/deal, appointment flow, phone advocacy | PH, IP, D2D | Partner as intake/overflow, or compete for AZ traffic | Contingency shops need volume to get paid |
+| Solar Exit USA (solarexitusa.com) (new Dec 17 AM) | Non-law advocacy brand, 1-855-466-EXIT, US + Puerto Rico | Unknown | Unknown | Free case review; fee unpublished | Unknown | Site runs on GoHighLevel media CDN (likely GHL build); no firm named | Software/dev (GHL builds, intake portal), phone agents, appointment flow | PH, IP | Partner: sell intake software/phone follow-up; compete nationally | A GHL shop already buys the kind of tooling ESR has built |
 
 ## Law firms
 
@@ -141,3 +143,6 @@ Dec 11 AM: Google Ads Transparency counts merged above. Dec 11 PM, Dec 12 AM and
 - Any public revenue, funding, or volume number (press, court filings, state filings) - with source and label.
 - Ad counts and run lengths by advertiser (see ad-intel.md) as a spend proxy - labeled as a proxy, not spend.
 - BBB complaint and review count changes over time.
+
+
+**Dec 17, 2026 8 AM MT refresh:** still **no public revenue, funding round or valuation for any player.** +2 rows (Solar Relief USA, Solar Exit USA). GSCC Meta ~710 -> ~760 (largest). Solar Exit Hotline Meta ~11 -> 0. Google 30-day counts not usable this run.

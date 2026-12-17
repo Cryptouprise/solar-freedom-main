@@ -480,3 +480,22 @@ Raw relay: sources/ad-library-sweep-2026-12-15-pm.md. Counts are approximate. Th
 | Keyword "cancel solar contract" | ~3,200 | ~2,600 | - | Down ~19% (Meta approximations swing; watch next run) |
 
 **Channel read (Dec 16 PM):** no channel shift. Meta volume is concentrated in one advertiser (Guaranteed Solar Contract Cancellation USA, ~710 active ads, many near-duplicate creatives - a creative-volume play). New persona-to-funnel pairing: "Frank Brown" -> Solar Cancellation USA (fixed-fee, "licensed attorneys" claim). Google stays the law firms' channel. Still no public evidence of billboard, podcast, native or attorney co-branded ads; TV/radio still one brand (Solar Exit Hotline). Full sweep: sources/ad-library-sweep-2026-12-16-pm.md.
+
+
+## Dec 17, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 16 PM
+
+| Signal | Dec 16 PM | Dec 17 AM | Read |
+|---|---|---|---|
+| Guaranteed Solar Contract Cancellation USA (Meta phrase) | ~710 | **~760** | Still the biggest Meta advertiser in the space; no new starts since Nov 20 in sample, so growth is likely variants/duplicates of existing creative. Single landing domain legalsolarrefundusa.com (still no operator or law firm identified). |
+| The Stonegate Firm (Meta phrase) | ~66 | ~84 | Mostly timeshare creative; solar share unknown. |
+| "Solar Exits" / Covar (Meta phrase) | ~31 | ~50 | Up; Covar page ~14 flat. |
+| SCRC (Meta phrase) | ~130 | ~110 | Down; newest still Dec 9. |
+| Prevost Law Firm (Meta phrase) | ~26 | ~21 | Down; Google 43 ads, last shown Dec 17. |
+| Solar Exit Hotline (Meta phrase) | ~11 | **0** | Meta ads stopped or page renamed. Its national TV/radio (iSpot, Oct 31-Nov 30) was not re-checked. |
+| Solaryk / American Solar Claim | ~30 | ~29 | Still adding (1 new Dec 16). |
+| Unquoted "cancel solar contract" | ~2,600 | ~2,900 | Category volume roughly flat-to-up. |
+| Elite Solar Recovery | 0 | 0 | No ads. |
+
+New persona: "Melayna Frannie James" -> go.smartconsumerhub.com (Dec 1/3). New Google advertisers seen: Solar Exit Partners (~13 ads), Solar Cancellation Associates (~2). Google 30-day counts this run are not usable (filter did not apply, then HTTP 429).
+
+**Channel shifts:** none confirmed. Meta remains the volume channel (GSCC, Stonegate, Covar/Solar Exits); Google is dominated by SCRC (~600 all-time) and Stonegate (~300). The only TV/radio evidence (Solar Exit Hotline) now shows zero Meta ads. New: at least one new brand (Solar Exit USA) runs on GoHighLevel, which is a software-sale angle for ESR. No billboard, podcast or native evidence found this run.

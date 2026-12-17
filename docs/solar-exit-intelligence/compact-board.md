@@ -1,7 +1,9 @@
 | Player | Type | Revenue | Deal volume | Pricing | Funding | ESR could offer | Why they'd say yes |
 |---|---|---|---|---|---|---|---|
-| **NEW** Solar Cancellation USA | Non-law exit brand, Gilbert AZ | Unknown | SELF: "5000+ clients" (unverified) | One-time fixed fee (unpublished) | Unknown | Appointment flow, phone agents, referrals | Fixed-fee shops need cheap case flow |
-| **NEW ROW** Guaranteed Solar Contract Cancellation USA | Meta-heavy exit marketer | Unknown | Unknown (~710 active Meta ads) | Unknown | Unknown | Phone agents to work its leads; buy overflow | Ad volume outruns small call teams |
+| **NEW** Solar Relief USA | Non-law exit brand, Glendale AZ | Unknown | Unknown | SELF: client keeps 70% of recoveries | Unknown | Referrals ~$1-2k/deal, appointment flow, phone agents | Contingency shops need volume |
+| **NEW** Solar Exit USA | Non-law advocacy brand (runs on GHL) | Unknown | Unknown | Free review; fee unpublished | Unknown | GHL/intake software, phone agents, appointments | Already buys ESR-type tooling |
+| Solar Cancellation USA | Non-law exit brand, Gilbert AZ | Unknown | SELF: "5000+ clients" (unverified) | One-time fixed fee (unpublished) | Unknown | Appointment flow, phone agents, referrals | Fixed-fee shops need cheap case flow |
+| Guaranteed Solar Contract Cancellation USA | Meta-heavy exit marketer | Unknown | Unknown (~760 active Meta ads, Dec 17) | Unknown | Unknown | Phone agents to work its leads; buy overflow | Ad volume outruns small call teams |
 | Solar Exit Team | Quiz funnel, likely SCRC lead source | Unknown | Unknown | Free review | Unknown | Phone agents, buy leads | Small funnels sell to whoever answers fast |
 | The Solar Exit Hotline | TV/radio pay-per-call exit brand | Unknown | Unknown (iSpot: 205 national TV airings, Oct 31–Nov 30) | Unknown | Unknown | Phone agents to answer hotline calls; referrals ~$1-2k/deal | A TV hotline needs fast call answering |
 | Help Solar Exit | Non-law connector, 800 number | Unknown | Unknown | Unpublished | Unknown | Appointment flow, phone advocacy, referrals | 4-hour callback leaves room for faster follow-up |

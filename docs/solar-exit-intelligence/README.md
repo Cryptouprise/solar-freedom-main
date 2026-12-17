@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 16, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 17, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -16,7 +16,7 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 | acquisition-shortlist.md | Ranked buyable companies for ESR, partnership-only law firms, and the risks - including ESR's own public claims. |
 | financial-board.md | Competitive financial board for every player found: revenue, deal volume, pricing, funding, growth signals (confirmed / estimated / unknown), and what ESR could offer each one. |
 | ad-intel.md | Only what the research actually found about ads and marketing channels, plus what the scheduled runs need to fill. |
-| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM), run-2026-12-13-pm.md / ad-library-sweep-2026-12-13-pm.md (Dec 13 PM), run-2026-12-14-am.md / ad-library-sweep-2026-12-14-am.md (Dec 14 AM), run-2026-12-14-pm.md / ad-library-sweep-2026-12-14-pm.md (Dec 14 PM), run-2026-12-15-am.md / ad-library-sweep-2026-12-15-am.md (Dec 15 AM), run-2026-12-15-pm.md / ad-library-sweep-2026-12-15-pm.md (Dec 15 PM). |
+| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM), run-2026-12-13-pm.md / ad-library-sweep-2026-12-13-pm.md (Dec 13 PM), run-2026-12-14-am.md / ad-library-sweep-2026-12-14-am.md (Dec 14 AM), run-2026-12-14-pm.md / ad-library-sweep-2026-12-14-pm.md (Dec 14 PM), run-2026-12-15-am.md / ad-library-sweep-2026-12-15-am.md (Dec 15 AM), run-2026-12-15-pm.md / ad-library-sweep-2026-12-15-pm.md (Dec 15 PM), and later run-*/ad-library-sweep-* files per refresh (latest: run-2026-12-17-am.md / ad-library-sweep-2026-12-17-am.md). |
 
 ## Rules for this tracker
 
@@ -173,3 +173,12 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Financial board:** ad counts added to the growth column for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. Correction: Covar's row said its ads had "stalled". That came only from the "Solar Exits" tracker, and Covar's own page started a new batch on Nov 24, 2026, so the row is fixed.
 - **Firm count check:** 35 ranked firms in ranked-firms.md and ranked-firms.csv (5 added Dec 10 PM, listed above).
 - **File-loss note:** the work box was replaced at about 6:33 PM MT, before this push. README, players-and-routing, ad-intel, financial-board and sources/run-2026-12-10-pm.md were restored byte-for-byte (blob SHAs matched the pre-loss hashes). The 6 PM web-pass edits to ranked-firms, business-models and acquisition-shortlist were rebuilt only from text and facts that survived: new firm rows 31-35 are verbatim in the .md, and CSV tenure/size/reputation for them are marked "not recovered". Three watchlist rows (Blake Law Group, Lemon Aid Legal, SolarDefenseGroup) and the Milan Chatterjee/DeJean note edits could not be recovered and are flagged for the next run.
+
+
+### Dec 17, 2026 - 8 AM MT run
+
+- **Firms:** still **36 ranked**. 8 searches; DeepSeek v4.1 Flash declined to list names (nothing kept).
+- **Players:** +2 verified on their own sites: **Solar Relief USA** (Glendale AZ; "keep 70% of recovered funds"; claims a law-firm network, none named) and **Solar Exit USA** (855-466-EXIT; site runs on GoHighLevel's CDN). +1 Meta persona (Melayna Frannie James -> smartconsumerhub). Routing unknown for all.
+- **Ads:** GSCC Meta ~710 -> **~760** (still #1); Stonegate ~66 -> ~84; Solar Exits ~31 -> ~50; SCRC ~130 -> ~110; Prevost ~26 -> ~21; **Solar Exit Hotline Meta ~11 -> 0**. Unquoted category ~2,900. ESR zero. Google 30-day counts unusable this run (filter + rate limit).
+- **Financial board:** +2 rows. Still no public revenue or funding for anyone.
+- Nobody contacted. No GHL changes.
