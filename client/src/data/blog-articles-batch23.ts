@@ -127,7 +127,7 @@ export const batch23BlogPosts: BlogPost[] = [
       },
       // Closing takeaways + case review CTA (16 Dec 2026, owner request).
       { type: 'h2', content: 'The takeaways, and an easy next step' },
-      { type: 'p', content: 'So the takeaways are pretty simple. Missing the 3-day window feels final, but for that one right it is. Here\'s what to remember:' },
+      { type: 'p', content: 'So the takeaways are pretty simple. Missing the 3-day window feels final. For that one right it is, but it\'s rarely the end of the road. Here\'s what to remember:' },
       { type: 'list', items: [
         'The 3-day right ends at midnight of the third business day, but it is rarely the only thing in a solar deal.',
         'Sometimes the window never really closed, because the required notices or disclosures were never delivered.',
