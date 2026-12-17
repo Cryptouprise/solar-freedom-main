@@ -49,6 +49,7 @@ const OutcomeScorecard = lazy(() => import("@/pages/admin/OutcomeScorecard"));
 const RevenueIntel = lazy(() => import("@/pages/admin/RevenueIntel"));
 const CityRecovery = lazy(() => import("@/pages/admin/CityRecovery"));
 const AttorneyPipeline = lazy(() => import("@/pages/admin/AttorneyPipeline"));
+const EsrDashboard = lazy(() => import("@/pages/admin/EsrDashboard"));
 const MediaHub = lazy(() => import("@/pages/MediaHub"));
 const SitemapPage = lazy(() => import("@/pages/SitemapPage"));
 const SolarCompanyHub = lazy(() => import("@/pages/SolarCompanyHub"));
@@ -156,6 +157,7 @@ function Router() {
           <Route path={"/admin/revenue-intel"} component={RevenueIntel} />
           <Route path={"/admin/city-recovery"} component={CityRecovery} />
           <Route path={"/admin/attorneys"} component={AttorneyPipeline} />
+          <Route path={"/admin/esr-dashboard"} component={EsrDashboard} />
           <Route path={"/youtube"} component={YouTubeLanding} />
           <Route path={"/yt"} component={YouTubeLanding} />
           <Route path={"/yt2"} component={Yt2Landing} />

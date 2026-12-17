@@ -102,6 +102,13 @@ const TOOL_CARDS = [
         badge: null,
       },
       {
+        label: "ESR AI Agent Dashboard",
+        href: "/admin/esr-dashboard",
+        icon: Brain,
+        description: "Elite Solar Recovery intel store, follow-ups, outreach log, pipeline, and agent feed",
+        badge: "Internal",
+      },
+      {
         label: "AI Cost Tracker",
         href: "/admin/press-releases#costs",
         icon: DollarSign,
