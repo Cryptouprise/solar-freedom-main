@@ -249,7 +249,7 @@ function linkifyMarkdownLinks(escaped) {
     /\[([^\]]+)\]\(([^)\s]+)\)/g,
     (match, label, href) => {
       if (/&lt;a\b/i.test(label)) return match;
-      if (!/^(\/|https?:\/\/)/i.test(href)) return match;
+      if (!/^(\/|https?:\/\/|tel:|sms:|#)/i.test(href)) return match;
       const safeHref = escapeHtml(href);
       const external = /^https?:\/\//i.test(href);
       const rel = external ? ' rel="noopener noreferrer"' : "";

@@ -406,7 +406,7 @@ function renderSection(section: BlogSection, index: number, compact = false, med
           {section.items?.map((item, i) => (
             <li key={i} className="flex gap-3 text-zinc-300 leading-relaxed">
               <span className="text-amber-500 font-black mt-0.5 shrink-0">&#8594;</span>
-              <div className={compact || mediaPreview ? "min-w-0 [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-2!" : "min-w-0"}><ArticleContent content={suppressUnverifiedFirstPartyClaims(item)} /></div>
+              <div className="min-w-0 [&_.article-reading-content_p]:my-0! [&_.article-rich-content>div+div]:mt-2!"><ArticleContent content={suppressUnverifiedFirstPartyClaims(item)} /></div>
             </li>
           ))}
         </ul>
@@ -491,6 +491,8 @@ function renderSection(section: BlogSection, index: number, compact = false, med
             poster={section.poster}
             controls
             playsInline
+            // iPhone: stay inline, never autoplay (no autoPlay attribute on purpose).
+            {...({ "webkit-playsinline": "true" } as Record<string, string>)}
             className="w-full"
             preload="metadata"
           />

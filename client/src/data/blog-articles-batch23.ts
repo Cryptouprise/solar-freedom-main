@@ -65,6 +65,12 @@ export const batch23BlogPosts: BlogPost[] = [
         height: 1024,
       },
       {
+        type: 'video',
+        src: '/blog-videos/can-you-cancel-a-solar-contract-after-the-3-day-window.mp4',
+        poster: '/blog-videos/can-you-cancel-a-solar-contract-after-the-3-day-window-poster.webp',
+        caption: 'Prefer video? Watch the 5-minute breakdown of what can still apply after the 3-day window.',
+      },
+      {
         type: 'stat-block',
         stats: [
           { value: '3 business days', label: 'FTC Cooling-Off window (16 CFR 429.1)' },
@@ -119,6 +125,15 @@ export const batch23BlogPosts: BlogPost[] = [
         type: 'callout',
         content: 'Next question most people have: what if the work has not started yet? Read can you cancel a solar contract before installation.',
       },
+      // Closing takeaways + case review CTA (16 Dec 2026, owner request).
+      { type: 'h2', content: 'The takeaways, and an easy next step' },
+      { type: 'p', content: 'So the takeaways are pretty simple. Missing the 3-day window feels final, but for that one right it is. Here\'s what to remember:' },
+      { type: 'list', items: [
+        'The 3-day right ends at midnight of the third business day, but it is rarely the only thing in a solar deal.',
+        'Sometimes the window never really closed, because the required notices or disclosures were never delivered.',
+        'The contract itself, the loan paperwork and the way the sale was made can each open or close other options, so your documents decide.',
+      ] },
+      { type: 'p', content: 'If you\'re in this situation and want to know if you have real grounds to cancel, the easiest next step is a free 15-minute case review. It costs nothing, with a solar advocate firm we recommend, Elite Solar Recovery. You can book by tapping any of the buttons on this page, or [book here](#case-review). Or [call](tel:9049214971) or [text](sms:9049214971) our AI assistant at (904) 921-4971 for a very short conversation. She\'ll gather the basics and book you with one of our solar advocates. She doesn\'t give legal advice, but she\'s informative and easy to talk to. Give her a try; we\'d love your feedback.' },
     ],
     relatedSlugs: [
       'solar-contract-rescission-rights',

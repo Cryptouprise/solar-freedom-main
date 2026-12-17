@@ -186,6 +186,12 @@ export const extraBlogPosts: BlogPost[] = [
     ],
     content: [
       { type: 'p', content: `If you are trying to get out of a solar contract, the cost depends on which route you take, not on one standard price. A cooling-off cancellation, a loan payoff, a lease or PPA buyout, and a lien release each work differently. This page explains each route and what to request in writing.` },
+      {
+        type: 'video',
+        src: '/blog-videos/solar-contract-cancellation-cost.mp4',
+        poster: '/blog-videos/solar-contract-cancellation-cost-poster.webp',
+        caption: 'Prefer video? Watch the 5-minute breakdown of what it costs to get out of a solar contract.',
+      },
       { type: 'stat-block', stats: [{ value: '3 business days', label: 'FTC Cooling-Off Rule window for covered sales' }, { value: '10 business days', label: 'Refund deadline after a valid cancellation notice' }, { value: '7 business days', label: 'Maximum time for a loan payoff statement after your written request (dwelling-secured credit)' }] },
       { type: 'explainer', graphic: 'routes' },
       { type: 'h2', content: `Is there one price for canceling a solar contract?` },
@@ -216,6 +222,15 @@ export const extraBlogPosts: BlogPost[] = [
       { type: 'explainer', graphic: 'this-week' },
       { type: 'list', items: [`Pull your signed contract and any financing paperwork, and identify whether it is a loan, lease or PPA.`, `Check the date you signed and whether a cancellation notice was in your packet.`, `Send a written request for the payoff, buyout or termination figure, its expiry date and what it includes.`, `If you have a loan, request a payoff statement in writing and find the prepayment statement in your loan disclosure.`, `Search your county recorder's records for any fixture filing against your address.`, `Write down every figure with its source, then compare routes in the calculator.`] },
       { type: 'p', content: `Once you have your numbers, the next question is which route fits your situation, and [how to get out of a solar contract](/blog/how-to-get-out-of-a-solar-contract) walks through your options in order.` },
+      // Closing takeaways + case review CTA (16 Dec 2026, owner request).
+      { type: 'h2', content: 'The takeaways, and an easy next step' },
+      { type: 'p', content: 'So the takeaways are pretty simple. There\'s no single price for getting out of a solar contract, and you don\'t have to guess. Here\'s what to remember:' },
+      { type: 'list', items: [
+        'The cost depends on the route: a cooling-off refund, a loan payoff, a lease or PPA buyout, or a lien release.',
+        'The figure that matters is written in your own documents, so anyone who quotes you a flat range before reading your paperwork is guessing.',
+        'Get the payoff, buyout or termination figure, the date it is good through and what it covers in writing before you decide anything.',
+      ] },
+      { type: 'p', content: 'If you\'re in this situation and want to know if you have real grounds to cancel, the easiest next step is a free 15-minute case review. It costs nothing, with a solar advocate firm we recommend, Elite Solar Recovery. You can book by tapping any of the buttons on this page, or [book here](#case-review). Or [call](tel:9049214971) or [text](sms:9049214971) our AI assistant at (904) 921-4971 for a very short conversation. She\'ll gather the basics and book you with one of our solar advocates. She doesn\'t give legal advice, but she\'s informative and easy to talk to. Give her a try; we\'d love your feedback.' },
     ],
   },
 

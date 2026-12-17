@@ -465,6 +465,7 @@ function parseContentSections(content) {
       src: findStringProp(object, "src")?.value || "",
       alt: findStringProp(object, "alt")?.value || "",
       caption: findStringProp(object, "caption")?.value || "",
+      poster: findStringProp(object, "poster")?.value || "",
       // Optional figure layout for image blocks (maxWidth opts in).
       maxWidth: findNumberProp(object, "maxWidth"),
       width: findNumberProp(object, "width"),
@@ -906,7 +907,7 @@ function linkifyMarkdownLinks(escaped) {
     /\[([^\]]+)\]\(([^)\s]+)\)/g,
     (match, label, href) => {
       if (/&lt;a\b/i.test(label)) return match;
-      if (!/^(\/|https?:\/\/)/i.test(href)) return match;
+      if (!/^(\/|https?:\/\/|tel:|sms:|#)/i.test(href)) return match;
       const safeHref = escapeHtml(href);
       const external = /^https?:\/\//i.test(href);
       const rel = external ? ' rel="noopener noreferrer"' : "";
@@ -1620,6 +1621,17 @@ function renderContentSections(sections) {
       // rather than an iframe: an iframe on every pre-rendered page would add a
       // third-party request to page load for a feature most readers never use.
       // A link gives a crawler the page-video association and a reader the option.
+      // Same-origin /blog-videos/ files (16 Dec 2026): emit the same inline player the
+      // client renders (controls, playsinline, preload metadata, poster, no autoplay).
+      if (section.type === "video" && section.src && /^\/blog-videos\//i.test(section.src)) {
+        const caption = section.caption
+          ? '<figcaption>' + escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption)) + '</figcaption>'
+          : "";
+        const poster = section.poster && /^\/blog-videos\//i.test(section.poster)
+          ? ' poster="' + escapeHtml(section.poster) + '"'
+          : "";
+        return '<figure class="article-video"><video src="' + escapeHtml(section.src) + '"' + poster + ' controls playsinline webkit-playsinline preload="metadata" style="width:100%;background:#000"></video>' + caption + '</figure>';
+      }
       if (section.type === "video" && section.src && /^https?:\/\//i.test(section.src)) {
         const caption = section.caption
           ? `<figcaption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</figcaption>`

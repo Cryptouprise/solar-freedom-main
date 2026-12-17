@@ -465,6 +465,7 @@ function parseContentSections(content) {
       src: findStringProp(object, "src")?.value || "",
       alt: findStringProp(object, "alt")?.value || "",
       caption: findStringProp(object, "caption")?.value || "",
+      poster: findStringProp(object, "poster")?.value || "",
       // Optional figure layout for image blocks (maxWidth opts in).
       maxWidth: findNumberProp(object, "maxWidth"),
       width: findNumberProp(object, "width"),
