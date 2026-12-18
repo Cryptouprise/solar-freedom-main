@@ -19,6 +19,57 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-18 — Fresno indexed: the Request Indexing recommendation was the trigger, and the December core update's real dates
+
+**Finding.** URL Inspection on 18 Dec 2026 returns **Submitted and indexed** for
+`/blog/solar-negotiators-closed-fresno-central-valley-homeowners`, lastCrawlTime
+**17 Dec 2026 06:33 UTC**, with canonical and breadcrumb validation passing. The article
+was published 11 Dec 2026 and had sat at "Discovered - currently not indexed" with a null
+lastCrawlTime through 16 Dec — never crawled. The KPI (indexed) was met 4 days early
+(the experiment allowed through 22 Dec).
+
+**What triggered the crawl.** The only submission lever that exists for Google was applied
+between the 16 Dec inspection and the 17 Dec crawl: the manual **Request Indexing** action
+in the GSC UI. Our 16 Dec log established that no public API can request indexing (the
+Indexing API is scoped to JobPosting/BroadcastEvent; IndexNow reaches Bing/Yandex only), so
+the manual UI action is the only act that maps to this outcome. Chase appears to have run
+it after the 16 Dec recommendation. **Experiment tracker verdict: the manual Request
+Indexing + sitemap + internal-link route is the confirmed mechanism**; the failed Indexing
+API and IndexNow paths remain dead ends for blog articles. Note the order of events: the
+article was already sitemapped and internally linked for days with no crawl; the crawl
+arrived roughly one day after the Request Indexing action, not after any other change.
+
+**Watch next:** first impressions expected **22–24 Dec 2026** (reported then; no
+impressions claim is made before that window). californiasolarexit.com published its own
+Fresno/Solar Negotiators page 17 Dec — one day after our crawl, so we indexed first.
+
+**Core update annotations (feeding the 26 Dec settled readout).** The December 2026 core
+update **actually started 2 Dec 2026** (revealed 16 Dec) and **completed 18 Dec 2026,
+5:09 am ET** — a 16-day rollout. This corrects the 16 Dec entry above, which recorded the
+feed's absence of an `end` timestamp as evidence nothing was rolling out: the incident
+feed lagged the true start, so **feed absence is NOT proof of non-rollout**; the SERP
+itself is the only reliable signal. Spam update 8–9 Dec 2026. Annotations to record in GSC
+notes: 2 Dec (core start), 8–9 Dec (spam), 18 Dec 5:09 am ET (core completion). The
+26 Dec settled comparison runs against the **3–9 Nov baseline window** by template
+(money pages / city pages / articles). January 2027 core update pre-announced 16 Dec
+(freshness + longer/complex questions); Dec 10 SQRG update flags "outdated and mildly
+misleading content" and fake date-bumps as Low/Lowest quality examples, so the freshness
+sprint must carry substantive edits with an editor's note, never a bare date bump.
+Google Search now forces login past 30 results, so deep rank tracking is broken — **GSC
+is the source of truth for position data**. AIO citation mix June->Dec 2026: listicles
+37%->2%, vendor pages 12%->45%, YouTube 7%->17%.
+
+**Next actions queued from the 18 Dec briefing:** Sunrun-appointment near-win experiment
+(44 impressions, pos 11.8, 0 clicks; answer-first block + FAQ schema + internal link;
+KPI pos <=8 and >=1 click by 8 Jan); freshness sprint (substantive + editor's note, before
+the January rollout); video pipeline for long complex queries with facade embeds;
+long-question FAQ bank; change-log entries for the four 16-17 Dec merges once Chase
+confirms; keep generativeAi scope in weekly pulls; confirm Search generative AI = Include;
+flag NewsByWire status (resolved 16 Dec: credentials are deployment secrets, nothing to move).
+
+---
+
+
 ## 2026-12-16 — The 15 "new" slugs were not unknown to Google: 10 were crawled and cached as noindex
 
 **Finding.** The 15 slugs added to `blogSlugs` by the sprint 1215 merge are **not** new

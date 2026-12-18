@@ -110,6 +110,10 @@ export const batch25BlogPosts: BlogPost[] = [
         type: 'p',
         content: 'For the broader picture of closures, [what to do if your solar installer goes out of business](/blog/solar-installer-out-of-business) walks through the first steps, and [our contract options overview](/how-it-works) shows how we review a situation like yours.',
       },
+      {
+        type: 'p',
+        content: 'A closure is not hypothetical in California right now: [Solar Negotiators of Fresno closed and filed Chapter 7 in late 2026](/blog/solar-negotiators-closed-fresno-central-valley-homeowners), and that guide walks through a live case — the court record, the trustee, and what each route means for the loan and the warranty.',
+      },
       { type: 'h2', content: 'The recap: what you can do without us' },
       {
         type: 'list',
@@ -242,6 +246,10 @@ export const batch25BlogPosts: BlogPost[] = [
       {
         type: 'p',
         content: 'If your next question is about the money still owed, [our how-it-works page](/how-it-works) explains how we review a contract and what the options usually look like.',
+      },
+      {
+        type: 'p',
+        content: 'If your installer closed recently and you are in the Central Valley, [the Solar Negotiators closure guide](/blog/solar-negotiators-closed-fresno-central-valley-homeowners) covers a live Fresno case — who holds the loan now, what the trustee can and cannot do, and the deadlines that still apply.',
       },
     ],
     relatedSlugs: [
