@@ -187,3 +187,23 @@ Lawsuits and regulatory actions (allegations are not findings):
 
 Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newest #48, Nov 25) had no new entries. SCRC -> CALG stays the only court-confirmed routing pair.
 
+## Dec 17, 2026 6 PM MT routing notes
+
+- **California Solar Exit** (californiasolarexit.com, (213) 579-5156, 617 W 7th St, Los Angeles, CA 90017; Duda-hosted): led by Daniel Merritt ("Consumer Advocate & Lead Case Analyst", SELF: 8+ years CA solar sales, 500+ CA homeowners helped). Explicit `/about` disclosure: not an attorney; cases involving legal action are referred to "licensed California consumer protection attorneys" working in coordination with California Solar Exit. No specific firm named. Routing **unknown**.
+- Lawsuits: no new docket entries surfaced. SCRC -> CALG remains the only court-confirmed routing pair.
+
+
+## Dec 18, 2026 8 AM MT routing notes
+
+- **Texas Solar Cancellation** (texassolarcancellation.com, (888) 918-2083, info@texassolarcancellation.com): Texas-only (all 254 counties, English and Spanish; cites TX SB 1036, DTPA, Home Solicitation Act). Explicit non-law marketing & intake service ("not a law firm... Any review of your documents is performed by independent, Texas-licensed attorneys... A fixed fee, in writing, if a law firm takes your case"). Privacy Policy & Terms updated Dec 16, 2026 (discloses Google Analytics, GTM, Microsoft Advertising). No law firm named. Routing **unknown**.
+- **HowtoCancelSolar** (howtocancelsolar.com, (520) 686-7921): upgraded from unverified review site to verified non-law SEO/competitor-review + free contract-review intake funnel. Lists Daniel Carter (Founder), Mara Ellison (Managing Director), Jack Matthew (Writer); Privacy Policy updated Sept 28, 2026. Discloses: "We are not a law firm... Only if your case needs a specialist do we refer it to a trusted partner and share your details with them." No partner or firm named. Routing **unknown**.
+- **Solar Exit Support** (Meta advertiser): observed reusing Aug 18 long-form testimonial ad on Nov 25 pointing to `priorityjusticeassist.com`. Routing still **unknown**.
+- Lawsuits: no new docket entries surfaced in GoodLeap v. SCRC/CALG or EnFin v. SCRC/CALG. SCRC -> CALG remains the only court-confirmed routing pair.
+
+## Dec 18, 2026 6 PM MT routing notes
+
+- **Solar Exit Plan** (solarexitplan.com; writer Josh Bajer): upgraded from unverified SEO site to verified review + free contract-review funnel. **CONFIRMED ROUTING:** Nov 6, 2026 Privacy Policy explicitly states: *"Solar Equity Solutions (Solar World LLC) is our authorized paid partner. We do not provide cancellation, legal, or dispute services."*
+- **FreeMySolar** (freemysolar.com, (520) 641-5539 — same AZ 520 area code as HowtoCancelSolar (520) 686-7921): upgraded from unverified SEO mention to verified 5-question free contract-review funnel (SELF: 1,000+ contracts reviewed, 25 states, 5+ years). Privacy Policy states it is not owned by, partnered with, or affiliated with any solar installer, lender, law firm, or solar cancellation company, and is not a law firm. Routing **unknown**.
+- **Credible Law** (crediblelaw.com, (888) 201-0441, contact@crediblelaw.com): verified national legal information and attorney referral network (not a law firm) publishing 15-state solar contract cancellation and solar fraud lawyer guides (incl. Dec 9, 2026 Ohio Solar Fraud Lawyer). Routing **unknown** (attorney collaboration network; no specific solar firm named).
+- **Market-intel watch (non-seller): SolarExitScams.org** — public consumer counter-narrative site (checked Nov 14, 2026; promoting upcoming `FreeSolarContractReview.org`) analyzing 26 exit companies ($2,499–$15,000 up-front fee range; 17 of 26 non-law) and specifically calling out Nov 2026 Facebook ads ("Keep your panels + get up to $90,000 back" = Solaryk / American Solar Claim).
+- Lawsuits: no new docket entries surfaced in GoodLeap v. SCRC/CALG or EnFin v. SCRC/CALG. SCRC -> CALG remains the only court-confirmed routing pair; Solar Exit Plan -> Solar Equity Solutions is now a privacy-policy-confirmed paid affiliate routing pair.

@@ -499,3 +499,67 @@ Raw relay: sources/ad-library-sweep-2026-12-15-pm.md. Counts are approximate. Th
 New persona: "Melayna Frannie James" -> go.smartconsumerhub.com (Dec 1/3). New Google advertisers seen: Solar Exit Partners (~13 ads), Solar Cancellation Associates (~2). Google 30-day counts this run are not usable (filter did not apply, then HTTP 429).
 
 **Channel shifts:** none confirmed. Meta remains the volume channel (GSCC, Stonegate, Covar/Solar Exits); Google is dominated by SCRC (~600 all-time) and Stonegate (~300). The only TV/radio evidence (Solar Exit Hotline) now shows zero Meta ads. New: at least one new brand (Solar Exit USA) runs on GoHighLevel, which is a software-sale angle for ESR. No billboard, podcast or native evidence found this run.
+
+## Dec 17, 2026 6 PM MT sweep (Meta + Google, browser, no login) - change log vs Dec 17 AM / Dec 16 PM
+
+Clean read on both platforms (Google Last 30 days filter verified applied; no HTTP 429 rate limit).
+
+| Advertiser | Meta Dec 17 AM | Meta Dec 17 PM | Google 30d Dec 16 PM | Google 30d Dec 17 PM | Read |
+|---|---|---|---|---|---|
+| Guaranteed Solar Contract Cancellation USA | ~760 | **~720** | - | - | Slight pullback; still #1 on Meta by ~6x |
+| SCRC (phrase) | ~110 | ~110 | 84 | **84** | Flat on both platforms; newest Meta Dec 9 |
+| The Stonegate Firm | ~84 | ~83 | ~200 | **~200** | Flat; still mostly timeshare ads |
+| Prevost Law Firm | ~21 | ~21 | 29 | **29** | Flat; newest Meta Dec 14 |
+| Covar Law Group | ~14 | ~14 | 26 | **26** | Flat; Meta copy attacks non-law "solar exits" |
+| Solar Exits (phrase) | ~50 | ~31 | - | - | Back to Dec 16 PM level |
+| Solaryk / American Solar Claim | ~29 | ~26 | - | - | Slight trim; newest Dec 16 |
+| Solar Exit Hotline | 0 | **0** | - | - | 2nd consecutive run at 0 on Meta (paused); TV/radio not re-checked |
+| Clouse Law Group | ~3 | ~3 | - | - | Flat (Spanish ad since Jun 27) |
+| Solar Exit Partners | - | - | not read | **10** (~13 all-time) | First clean Google 30-day count |
+| ESR / Solar Relief USA / Solar Exit USA | 0 / - / - | **0 / 0 / 0** | 0 | - | Zero paid presence on Meta |
+| Unquoted "cancel solar contract" | ~2,900 | ~2,700 | - | - | Normal range |
+
+**Channel read (Dec 17 PM):** Paid landscape is steady. Google Search 30-day counts are completely flat across SCRC (84), Prevost (29), Covar (26), and Stonegate (~200, mostly timeshare). GSCC remains dominant on Meta (~720). Solar Exit Hotline's Meta pause is confirmed (0 for two runs). Still no public evidence of billboard, podcast, native, or attorney co-branded ad buys; YouTube organic remains very thin. Spend, impressions, and conversion rates remain non-public.
+
+
+## Dec 18, 2026 8 AM MT ad-library sweep (public, read-only browser check; no 429s)
+
+Full raw table in `sources/ad-library-sweep-2026-12-18-am.md`. No ads started Dec 17 or Dec 18.
+
+| Advertiser | Meta (Dec 17 PM) | Meta (Dec 18 AM) | Google 30d (Dec 17 PM) | Google 30d (Dec 18 AM) | Read |
+|---|---|---|---|---|---|
+| Guaranteed Solar Contract Cancellation USA | ~720 | **~740** | - | - | Still #1 on Meta (legalsolarrefundusa.com) |
+| Solar Cancellation Resource Center (SCRC) | ~110 | **~98** | 84 | **84** | First Meta dip below 100; Google flat |
+| The Stonegate Firm | ~83 | ~83 | ~200 | **~200** | Flat; Google mostly timeshare |
+| Solaryk / American Solar Claim | ~26 | **~36** | - | - | **+10 Meta jump**; most active recent launcher (~36 ads Dec 1-16, newest Dec 16) |
+| Solar Exits (phrase) | ~31 | **~25** | - | - | Down from ~50 (Dec 17 AM) -> ~31 -> ~25 |
+| Prevost Law Firm | ~21 | ~21 | 29 | **29** | Flat; Meta links to solarpanelrelief.com |
+| Covar Law Group | ~14 | ~14 | 26 | **19** | Meta flat ("Cancel My Solar"); **Google 30d -7** |
+| Clouse Law Group | ~3 | ~3 | - | - | Flat (newest English Dec 6; Spanish since Jun 27) |
+| Solar Exit Hotline | 0 | **0** | - | - | **3rd straight run at 0 on Meta** (sustained pause) |
+| Solar Exit Partners | - | - | 10 | **10** | Flat (13 all-time) |
+| ESR / CA Solar Exit / Solar Relief USA / Solar Exit USA | 0 / - / 0 / 0 | **0 / 0 / 0 / 0** | 0 | - | Zero paid presence on Meta |
+| Unquoted "cancel solar contract" | ~2,700 | **~2,600** | - | - | Solar Exit Support reused Aug 18 copy on Nov 25 -> priorityjusticeassist.com |
+
+**Channel read (Dec 18 AM):** Solaryk / American Solar Claim is the clearest upward Meta mover (+10 to ~36, Dec 1-16 launches). SCRC dipped below 100 on Meta (~98) and Covar dipped on Google 30-day (26 -> 19). Solar Exit Hotline's Meta pause is sustained (3rd run at 0). New channel signal: **Texas Solar Cancellation** (texassolarcancellation.com) discloses **Microsoft Advertising** (Bing) alongside Google Analytics/GTM in its Dec 16, 2026 privacy policy — rare explicit Microsoft Ads signal in this niche. **HowtoCancelSolar** (howtocancelsolar.com) upgraded from unverified review site to verified SEO/review + contract-intake funnel. Still no public evidence of billboard, podcast, native, or attorney co-branded ad buys. Spend, impressions, and conversion rates remain non-public.
+
+## Dec 18, 2026 6 PM MT sweep (Meta + Google, browser, no login) - change log vs Dec 18 AM
+
+Raw relay: `sources/ad-library-sweep-2026-12-18-pm.md`. Clean public read-only sweep (no rate limits; Meta initial 403 cleared immediately). Counts are approximate proxies for activity, **not spend or impressions**.
+
+| Advertiser | Meta (Dec 18 AM) | Meta (Dec 18 PM) | Google 30d (Dec 18 AM) | Google 30d (Dec 18 PM) | Read |
+|---|---|---|---|---|---|
+| Guaranteed Solar Contract Cancellation USA | ~740 | **~700** | - | - | Slight dip, still #1 on Meta (legalsolarrefundusa.com) |
+| Solar Cancellation Resource Center (SCRC) | ~98 | **~130** | 84 | **84** | **Rebound back above 100** (Dec 15 Jennifer Hall ad); Google flat |
+| The Stonegate Firm | ~83 | **~50** | ~200 | **~200** | **Meta drop (-33)**; Google flat (mostly timeshare) |
+| Solaryk / American Solar Claim | ~36 | **~28** | - | - | **4 fresh Dec 18 Meta launches** while rotating older ads |
+| Prevost Law Firm | ~21 | **~22** | 29 | **29** | **1 fresh Dec 18 Meta ad** ("solar company went bankrupt" angle); Google flat |
+| Covar Law Group | ~14 | ~14 | 19 | **19** | Flat on both platforms ("Cancel My Solar", Nov 24 batch) |
+| Solar Exits (phrase) | ~25 | **~6** | - | - | **Sharp drop** (~50 Dec 17 AM -> ~25 -> ~6; only Covar showing) |
+| Clouse Law Group | ~3 | ~3 | - | - | Flat (newest Dec 6; includes 1 Spanish ad) |
+| Solar Exit Hotline | 0 | **0** | - | - | **4th straight run at 0 on Meta** (sustained pause) |
+| Solar Exit Partners | - | - | 10 | **10** | Flat (13 all-time) |
+| Texas Solar Cancellation / ESR | - / 0 | **0 / 0** | - / 0 | - | Zero paid presence on Meta |
+| Unquoted "cancel solar contract" | ~2,600 | **~1,700** | - | - | Sharp drop (-900); new persona page **Viviane Marshall** spotted |
+
+**Channel read (Dec 18 PM):** **Prevost Law Firm** ("solar company went bankrupt" hook) and **Solaryk / American Solar Claim** (4 new creatives) were the only two advertisers launching fresh Meta ads on Dec 18. **SCRC** rebounded above 100 on Meta (~98 -> ~130) while **Stonegate** (~83 -> ~50), **Solar Exits** (~25 -> ~6), and unquoted "cancel solar contract" (~2,600 -> ~1,700) pulled back. **Google Search 30-day counts** were completely flat across all 5 verified advertisers. **SEO / review-funnel layer** continues to expand: verified **Solar Exit Plan** (confirmed paid affiliate routing to Solar Equity Solutions), **FreeMySolar** (520 AZ area code, 5-question quiz), and **Credible Law** (15-state solar legal referral network), plus anti-exit-scam counter-site **SolarExitScams.org** directly rebutting Nov 2026 Meta ad claims. Still no public evidence of billboard, podcast, native, or attorney co-branded ad buys. Spend, impressions, and conversion rates remain non-public.

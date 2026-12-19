@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 17, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 18, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -16,7 +16,7 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 | acquisition-shortlist.md | Ranked buyable companies for ESR, partnership-only law firms, and the risks - including ESR's own public claims. |
 | financial-board.md | Competitive financial board for every player found: revenue, deal volume, pricing, funding, growth signals (confirmed / estimated / unknown), and what ESR could offer each one. |
 | ad-intel.md | Only what the research actually found about ads and marketing channels, plus what the scheduled runs need to fill. |
-| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM), run-2026-12-13-pm.md / ad-library-sweep-2026-12-13-pm.md (Dec 13 PM), run-2026-12-14-am.md / ad-library-sweep-2026-12-14-am.md (Dec 14 AM), run-2026-12-14-pm.md / ad-library-sweep-2026-12-14-pm.md (Dec 14 PM), run-2026-12-15-am.md / ad-library-sweep-2026-12-15-am.md (Dec 15 AM), run-2026-12-15-pm.md / ad-library-sweep-2026-12-15-pm.md (Dec 15 PM), and later run-*/ad-library-sweep-* files per refresh (latest: run-2026-12-17-am.md / ad-library-sweep-2026-12-17-am.md). |
+| sources/ | The nine research-lane notes this was built from (East, Central, West firm lists; consultant-front, direct-partnership, hybrid models; competitors, routing, acquisition), plus run-2026-12-10-pm.md (source list for the 6 PM refresh) ad-library-sweep-2026-12-10-pm.md (raw Meta Ad Library + Google Ads Transparency table, Dec 10 PM), run-2026-12-11-am.md (source list for the Dec 11 8 AM refresh), run-2026-12-11-pm.md and ad-library-sweep-2026-12-11-pm-meta.md (Dec 11 6 PM refresh and raw Meta table), run-2026-12-12-am.md / ad-library-sweep-2026-12-12-am.md and run-2026-12-12-pm.md / ad-library-sweep-2026-12-12-pm.md (Dec 12 refreshes), run-2026-12-13-am.md / ad-library-sweep-2026-12-13-am.md (Dec 13 AM), run-2026-12-13-pm.md / ad-library-sweep-2026-12-13-pm.md (Dec 13 PM), run-2026-12-14-am.md / ad-library-sweep-2026-12-14-am.md (Dec 14 AM), run-2026-12-14-pm.md / ad-library-sweep-2026-12-14-pm.md (Dec 14 PM), run-2026-12-15-am.md / ad-library-sweep-2026-12-15-am.md (Dec 15 AM), run-2026-12-15-pm.md / ad-library-sweep-2026-12-15-pm.md (Dec 15 PM), and later run-*/ad-library-sweep-* files per refresh (latest: run-2026-12-18-pm.md / ad-library-sweep-2026-12-18-pm.md). |
 
 ## Rules for this tracker
 
@@ -36,6 +36,29 @@ A running file of who is who in the solar-exit / solar-contract-cancellation spa
 - Ad-platform coverage is thin: one Meta ad trail (the "Solar Exits" page tied to Cancel My Solar). The scheduled runs should fill this. (Dec 10 PM: CALG and All Tort Solutions now have tracker data too, and a browser check of Meta Ad Library and Google Ads Transparency confirmed live ads for SCRC, Stonegate, Solar Relief Center, Prevost and Covar. ESR and Break Your Solar Contract were not found on either. See ad-intel.md.)
 
 ## Run log
+
+### Dec 18, 2026 - 6 PM MT run
+
+- **Firms:** still 36 ranked. 9 public web searches + 7 verification page fetches; OpenRouter `deepseek/deepseek-v4.1-flash` leads spot-verified (Greenwald Davidson Radbil, Shamis & Gentile, Tycko & Zavareei) — none showed a verified homeowner-side solar-cancellation practice; nothing kept.
+- **Players & routing:** +3 verified non-law funnels/networks — **Solar Exit Plan** (solarexitplan.com; **CONFIRMED ROUTING** to **Solar Equity Solutions / Solar World LLC** per Nov 6, 2026 Privacy Policy), **FreeMySolar** (freemysolar.com, 520-641-5539, 5-question review funnel; routing unknown), and **Credible Law** (crediblelaw.com, 888-201-0441, 15-state solar legal referral network; routing unknown). Also logged consumer counter-site **SolarExitScams.org** (profiles 26 exit companies, $2,499–$15k fees, calls out Nov 2026 Meta ad hooks).
+- **Ad intel:** Fresh Dec 18 Meta launches by **Prevost Law Firm** (1 new "solar company went bankrupt" ad, ~21 -> ~22) and **Solaryk / American Solar Claim** (4 new Dec 18 ads while rotating ~36 -> ~28). Meta counts: **SCRC ~98 -> ~130** (rebound, Dec 15 Jennifer Hall ad), GSCC ~740 -> ~700 (#1), **Stonegate ~83 -> ~50**, **Solar Exits ~25 -> ~6** (only Covar showing), unquoted "cancel solar contract" ~2,600 -> ~1,700 (new persona page Viviane Marshall). Solar Exit Hotline 0 (4th straight run), Texas Solar Cancellation 0, ESR 0. Google 30-day all 5 flat (Stonegate ~200, SCRC 84, Prevost 29, Covar 19, Solar Exit Partners 10).
+- **Financial board:** +3 rows (Solar Exit Plan, FreeMySolar, Credible Law); ad-signal counts refreshed. Still no public revenue or funding figure for any exit player.
+- Docs only. Nobody contacted, no GHL changes.
+
+### Dec 18, 2026 - 8 AM MT run
+
+- **Firms:** still 36 ranked. 6 public web searches + 6 verification fetches; OpenRouter `deepseek/deepseek-v4.1-flash` leads spot-verified (Kimmel & Silverman, Francis Mailman Soumilas, Lemberg Law, Flitter Milz, Weisberg) — none showed a verified homeowner-side solar-cancellation practice; nothing kept.
+- **Players:** +2 verified non-law players — **Texas Solar Cancellation** (texassolarcancellation.com, 888-918-2083, TX-only non-law intake & marketing service, Dec 16 Privacy/Terms disclosing Microsoft Advertising; routing unknown) and **HowtoCancelSolar** (howtocancelsolar.com, 520-686-7921, upgraded from unverified review site; Daniel Carter founder, SEO review + free contract review intake; routing unknown). Also commits Dec 17 PM's **California Solar Exit** (californiasolarexit.com) which had been saved locally.
+- **Ad intel:** Meta: GSCC ~720 -> ~740 (#1), SCRC ~110 -> ~98 (dip below 100), **Solaryk / American Solar Claim ~26 -> ~36** (+10, newest Dec 16), Solar Exits ~31 -> ~25, Stonegate ~83 / Prevost ~21 / Covar ~14 / Clouse ~3 flat, **Solar Exit Hotline 0** (3rd straight run — sustained Meta pause). ESR, California Solar Exit, Solar Relief USA, Solar Exit USA all 0. Google 30-day (clean, no 429): Stonegate ~200, SCRC 84, Prevost 29, Solar Exit Partners 10 flat; **Covar 26 -> 19** (-7). New channel signal: Microsoft Advertising disclosed on Texas Solar Cancellation's privacy policy.
+- **Financial board:** +2 rows (Texas Solar Cancellation, HowtoCancelSolar); ad-signal counts refreshed. Still no public revenue or funding figure for any exit player.
+- Docs only. Nobody contacted, no GHL changes.
+
+### Dec 17, 2026 - 6 PM MT run
+
+- **Firms:** still 36 ranked. OpenRouter `deepseek/deepseek-v4.1-flash` leads spot-verified (Kazerouni, Gibbs, Morgan & Morgan) — none kept.
+- **Players:** +1 verified — **California Solar Exit** (californiasolarexit.com, Los Angeles CA, Daniel Merritt, non-law advocate front; routing unknown).
+- **Ad intel:** Clean Meta + Google 30-day sweep (no 429). Meta: GSCC ~760 -> ~720, SCRC ~110, Stonegate ~83, Prevost ~21, Covar ~14, Solar Exits ~50 -> ~31, Solaryk ~29 -> ~26, Solar Exit Hotline 0 (2nd run). Google 30-day: Stonegate ~200, SCRC 84, Prevost 29, Covar 26, Solar Exit Partners 10.
+- Docs only. Nobody contacted, no GHL changes.
 
 ### Dec 16, 2026 - 6 PM MT run
 
