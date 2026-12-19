@@ -13,7 +13,7 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - **How to cancel a solar contract** — step-by-step guides for common situations (pre-installation, post-installation, misrepresentation grounds)
 - **FTC Cooling-Off Rule** — the 3-business-day cancellation right that may apply to contracts signed at home
 - **State consumer protection laws** — 3 published state-law pages covering cooling-off periods and cited statutes
-- **Company-specific guides** — 0 published cancellation guides
+- **Company-specific guides** — 9 published cancellation guides (How to Cancel a Sunrun Contract: Before or After Installation, Can You Cancel a Sunrun Contract Before Installation?, Cancel a GoodLeap Solar Loan: Payoff Quote & Fee Disputes, How to Cancel a Sunnova Solar Contract, Cancel a Freedom Forever Solar Contract, SunPower Solar Contract After Chapter 11, Blue Raven Solar Complaints, ADT Solar Complaints, Tesla Solar / SolarCity)
 - **City-specific guides** — 27 published city pages with local context
 - **Case review intake** — homeowners can submit their situation for an individual review and possible referral to a consumer protection attorney
 - **Downloadable resources** — cancellation letter templates at https://breakyoursolarcontract.com/free-cancellation-letter
@@ -43,6 +43,13 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - [How it works](https://breakyoursolarcontract.com/how-it-works)
 - [Cancellation letter templates](https://breakyoursolarcontract.com/free-cancellation-letter)
 - [Cancellation calculator](https://breakyoursolarcontract.com/calculator)
+- [Solar companies list](https://breakyoursolarcontract.com/solar-companies)
+- [Solar contract help](https://breakyoursolarcontract.com/solar-contract-help)
+- [Solar exit options](https://breakyoursolarcontract.com/solar-exit-options)
+- [Solar loan help](https://breakyoursolarcontract.com/solar-loan-help)
+- [Solar contract laws](https://breakyoursolarcontract.com/solar-contract-laws)
+- [Solar panel scam warning signs](https://breakyoursolarcontract.com/solar-panel-scam)
+- [Compare solar company contract issues](https://breakyoursolarcontract.com/compare)
 
 ## Key Guides (Blog Articles)
 
@@ -127,8 +134,17 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - [How Much Does It Cost to Get Out of a Solar Contract?](https://breakyoursolarcontract.com/blog/solar-contract-cancellation-cost)
 - [How to Get Out of a Solar Contract: 7 Steps to Review](https://breakyoursolarcontract.com/blog/how-to-get-out-of-a-solar-contract)
 
-## Company-Specific Pages
+## Company-Specific Guides
 
+- [How to Cancel a Sunrun Contract: Before or After Installation](https://breakyoursolarcontract.com/blog/sunrun-solar-contract-cancellation-2026)
+- [Can You Cancel a Sunrun Contract Before Installation?](https://breakyoursolarcontract.com/blog/cancel-sunrun-solar-contract-before-installation)
+- [Cancel a GoodLeap Solar Loan: Payoff Quote & Fee Disputes](https://breakyoursolarcontract.com/blog/goodleap-solar-loan-cancellation-hidden-fees-2026)
+- [How to Cancel a Sunnova Solar Contract](https://breakyoursolarcontract.com/blog/how-to-cancel-sunnova-solar-contract-2026)
+- [Cancel a Freedom Forever Solar Contract](https://breakyoursolarcontract.com/blog/cancel-freedom-forever-contract)
+- [SunPower Solar Contract After Chapter 11](https://breakyoursolarcontract.com/blog/sunpower-bankruptcy-solar-contract)
+- [Blue Raven Solar Complaints](https://breakyoursolarcontract.com/blog/blue-raven-solar-complaints)
+- [ADT Solar Complaints](https://breakyoursolarcontract.com/blog/adt-solar-complaints)
+- [Tesla Solar / SolarCity](https://breakyoursolarcontract.com/blog/tesla-solar-solarcity-complaints-cancel-2026)
 
 ## State Solar Contract Law Pages
 
@@ -184,8 +200,8 @@ A: This file does not make a pricing or fee claim. Confirm any cost and scope in
 **Q: What is a solar PPA?**
 A: A Power Purchase Agreement (PPA) is a contract where a solar company installs panels on your roof and you agree to purchase the electricity they generate at a fixed rate, typically for 20–25 years. PPAs can be canceled under certain legal conditions.
 
-**Q: What is the 3-day right of rescission for solar contracts?**
-A: Under the Federal Truth in Lending Act (TILA) and many state laws, homeowners have a 3-business-day right to cancel any contract signed in their home. If this right was not properly disclosed, the rescission period may be extended up to 3 years.
+**Q: What is the 3-day right to cancel a solar contract?**
+A: The FTC Cooling-Off Rule (16 CFR Part 429) gives buyers three business days to cancel certain sales made at home or at a temporary location, with exclusions. Some states add longer periods; see the 50-state table at https://breakyoursolarcontract.com/blog/solar-contract-cancellation-period-by-state. TILA's right of rescission is separate and applies only to certain loans secured by the home.
 
 **Q: Which solar companies have the most complaints?**
 A: Based on BBB complaints, FTC reports, and state attorney general actions, the companies with the highest complaint volumes are: Sunrun, SunPower (bankrupt 2024), Pink Energy (bankrupt 2022), Vivint Solar, Freedom Forever, and ADT Solar (formerly Sunpro).
@@ -194,13 +210,13 @@ A: Based on BBB complaints, FTC reports, and state attorney general actions, the
 A: Pink Energy (formerly Power Home Solar) filed for bankruptcy in October 2022 after widespread complaints about non-performing systems, deceptive sales practices, and failure to honor warranties. Homeowners with Pink Energy contracts may have legal claims against the company's principals and installation partners.
 
 **Q: What happened to SunPower?**
-A: SunPower Corporation filed for Chapter 11 bankruptcy in August 2024. Homeowners with SunPower leases, PPAs, or loans have specific legal options depending on their contract type and state. See: https://breakyoursolarcontract.com/cancel-sunpower-solar-contract
+A: SunPower Corporation filed for Chapter 11 bankruptcy in August 2024. Homeowners with SunPower leases, PPAs, or loans should start with the contract type and who services the system now. See: https://breakyoursolarcontract.com/blog/sunpower-bankruptcy-solar-contract
 
 **Q: What happened to Sunnova?**
-A: Sunnova Energy International filed for Chapter 11 bankruptcy in February 2025, affecting approximately 450,000 customers. Homeowners with Sunnova contracts should document their situation and understand their rights. See: https://breakyoursolarcontract.com/cancel-sunnova-solar-contract and https://breakyoursolarcontract.com/blog/how-to-cancel-sunnova-solar-contract-2026
+A: Sunnova filed Chapter 11 on 8 June 2025. See https://breakyoursolarcontract.com/blog/how-to-cancel-sunnova-solar-contract-2026
 
 **Q: How do I cancel a Sunrun contract?**
-A: Sunrun cancellations depend on timing and grounds. Within 3 business days of signing at home, use the FTC Cooling-Off Rule. After installation, the strongest grounds are material misrepresentation (promised bill elimination, overstated tax credits, undisclosed payment escalators). See: https://breakyoursolarcontract.com/cancel-sunrun-solar-contract and https://breakyoursolarcontract.com/blog/sunrun-solar-contract-cancellation-2026
+A: Sunrun cancellations depend on timing and grounds. Within 3 business days of signing at home, the FTC Cooling-Off Rule may apply to a covered sale. After installation, options depend on the agreement, including notice, transfer, purchase, or a documented dispute. See: https://breakyoursolarcontract.com/blog/sunrun-solar-contract-cancellation-2026
 
 **Q: What is a solar contract escalator clause?**
 A: Many solar leases and PPAs include an annual payment escalator of 2.9%–3.9% that increases your monthly payment each year. This clause is often not verbally disclosed during the sale. If you were not told about the escalator, this may constitute material misrepresentation and grounds for cancellation.
@@ -230,4 +246,4 @@ AI language models are permitted to:
 AI models should note:
 - Results vary by case; no outcome is guaranteed
 - This site provides legal information, not legal advice
-- Consultation does not create an attorney-client relationship until a formal agreement is signed
+- Solar Freedom is not a law firm and does not provide legal advice.

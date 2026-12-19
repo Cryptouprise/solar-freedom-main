@@ -355,6 +355,12 @@ function EditorialMethod() {
 // one block per video section that has a youtubeId. The prerender
 // (scripts/prerender.p3.txt) builds the same object so the served HTML matches.
 const SITE_ORIGIN = 'https://breakyoursolarcontract.com';
+function withVideoTimezone(value?: string): string | undefined {
+  if (!value) return undefined;
+  if (/[zZ]|[+-]\d{2}:\d{2}$/.test(value)) return value;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return `${value}T00:00:00+00:00`;
+  return value;
+}
 function videoObjectSchemas(content: BlogSection[] | undefined, slug: string | undefined): object[] {
   if (!Array.isArray(content) || !slug) return [];
   return content
@@ -372,7 +378,7 @@ function videoObjectSchemas(content: BlogSection[] | undefined, slug: string | u
         name: s.videoName || s.caption || 'Solar Freedom video',
         description: s.videoDescription || s.caption || s.videoName || 'Solar Freedom video',
         thumbnailUrl: [thumbnailUrl],
-        uploadDate: s.videoUploadDate,
+        uploadDate: withVideoTimezone(s.videoUploadDate),
         duration: s.videoDuration,
         embedUrl: 'https://www.youtube-nocookie.com/embed/' + s.youtubeId,
         contentUrl: 'https://www.youtube.com/watch?v=' + s.youtubeId,
@@ -428,6 +434,32 @@ function renderSection(section: BlogSection, index: number, compact = false, med
               <span className="text-green-400 font-bold text-sm">{section.author}</span>
             </div>
           )}
+        </div>
+      );
+    case 'table':
+      return (
+        <div key={index} className="my-8 overflow-x-auto rounded-xl border border-white/10">
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm text-zinc-300">
+            {section.caption && <caption className="caption-top px-4 py-3 text-left text-zinc-400">{section.caption}</caption>}
+            {section.headers?.length ? (
+              <thead>
+                <tr className="bg-zinc-900">
+                  {section.headers.map((header, i) => (
+                    <th key={i} className="border-b border-white/10 px-3 py-2 font-semibold text-white">{header}</th>
+                  ))}
+                </tr>
+              </thead>
+            ) : null}
+            <tbody>
+              {section.rows?.map((row, rowIndex) => (
+                <tr key={rowIndex} className="border-b border-white/5 align-top">
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex} className="px-3 py-2">{renderInlineContent(suppressUnverifiedFirstPartyClaims(cell))}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       );
     case 'list':

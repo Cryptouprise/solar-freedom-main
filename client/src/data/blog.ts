@@ -35,9 +35,11 @@ import { batch31BlogPosts } from './blog-articles-batch31';
 import type { QuoteVerification } from '@shared/contentGovernance';
 
 export interface BlogSection {
-  type: 'h2' | 'h3' | 'p' | 'callout' | 'warning' | 'quote' | 'list' | 'stat-block' | 'image' | 'video' | 'explainer';
+  type: 'h2' | 'h3' | 'p' | 'callout' | 'warning' | 'quote' | 'list' | 'stat-block' | 'image' | 'video' | 'explainer' | 'table';
   content?: string;
   items?: string[];
+  headers?: string[];
+  rows?: string[][];
   stats?: { value: string; label: string }[];
   src?: string;
   alt?: string;
@@ -162,8 +164,25 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
     relatedSlugs: ["solar-contract-rescission-rights", "solar-contract-regret-what-to-do", "sunrun-solar-contract-cancellation-2026", "goodleap-solar-loan-cancellation-hidden-fees-2026", "solar-payments-too-high-help"],
     content: [
       { type: "p", content: "Direct answer: you may have an exit, cancellation, payoff, transfer, purchase, or dispute option, but the correct path depends on the written agreement and facts. The most efficient approach is to identify the contract type and parties, check every notice and deadline, preserve evidence, and avoid actions that could create a default." },
+      {
+        type: "video",
+        youtubeId: "dB5Kvk5q8FA",
+        videoName: "The Solar Trap Follow the Liability",
+        videoDescription: "A walkthrough of installer bankruptcy, payment increases, dealer fees, escalators, and the FTC Holder Rule as questions to check against the documents.",
+        videoUploadDate: "2026-12-02T14:11:30+00:00",
+        caption: "Watch: follow the liability from the installer to the company that now holds the loan or lease.",
+      },
+      { type: "p", content: "Transcript excerpt: the video walks through what can happen when an installer goes bankrupt, a system stops working, or a payment rises, and it points viewers to the FTC Holder Rule and state consumer-protection laws as questions to check against the signed documents. It is general information, not a promise that any contract can be cancelled." },
+      {
+        type: "list",
+        items: [
+          "Documents to gather: the signed agreement and addenda, any cancellation notice, loan or lease disclosures, the latest bill, and messages about what you were told.",
+          "Deadline check: the [50-state cancellation table](/blog/solar-contract-cancellation-period-by-state).",
+          "Company guides: [Sunrun](/blog/sunrun-solar-contract-cancellation-2026), [GoodLeap](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026), [Sunnova](/blog/how-to-cancel-sunnova-solar-contract-2026), and [Tesla / SolarCity](/blog/tesla-solar-solarcity-complaints-cancel-2026).",
+        ],
+      },
       { type: "callout", content: "This guide is a document-review framework, not a determination that a contract is cancelable or that a legal violation occurred. A qualified attorney should review any consequential legal step." },
-      { type: "h2", content: "Getting out of a solar lease, a solar loan, or a PPA" },
+      { type: "h2", content: "How do I get out of a solar lease, a solar loan, or a PPA?" },
       { type: "p", content: "Most people searching this question are trying to get out of one specific type of agreement. The mechanics differ enough that the distinction is worth stating plainly before the steps below." },
       { type: "list", items: [
         "Getting out of a solar lease: the system is not yours, so an exit usually runs through the agreement's own buyout, prepayment, transfer or early-termination provisions, and the company has to approve any transfer to a home buyer.",
@@ -210,9 +229,9 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
       { type: "p", content: "Send a concise factual timeline, identify the account and requested response, attach only relevant documents, and keep the complete submission and confirmation. Ask the company to state its position, procedure, amount, and contract basis in writing." },
       { type: "p", content: "For an eligible financial-product issue, use the [CFPB complaint portal](https://www.consumerfinance.gov/complaint/). The FTC accepts suspected fraud reports at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). State attorneys general and local consumer-protection offices also accept complaints. These channels create records and may prompt responses, but filing alone does not cancel a contract or suspend payments." },
       { type: "warning", content: "Keep your payments current, and do not remove or disable equipment, sign a release, transfer property, or accept new terms based only on general online advice. Check the agreement and obtain qualified advice because those actions can affect credit, collections, title, warranties, and legal rights." },
-      { type: "h2", content: "When is professional review most useful?" },
+      { type: "h2", content: "When is a professional review most useful?" },
       { type: "p", content: "Seek qualified review when a deadline is close, installation or funding status is unclear, the contract and sales presentation conflict, a payoff or transfer blocks a home sale, a creditor threatens collection, a lien or fixture filing affects closing, or you are considering withholding payment or asserting a legal claim." },
-      { type: "h2", content: "Bottom line" },
+      { type: "h2", content: "What is the bottom line on getting out of a solar contract?" },
       { type: "p", content: "The fastest reliable path is document-first: identify the agreement and parties, preserve the timeline and evidence, obtain current written procedures or quotes, and choose only the option supported by the specific documents and applicable law." },
       {
         type: "p",

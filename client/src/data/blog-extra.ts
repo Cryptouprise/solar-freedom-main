@@ -185,7 +185,19 @@ export const extraBlogPosts: BlogPost[] = [
       { q: 'Who pays to release a solar lien after I settle?', a: `Your contract or settlement terms should say. Ask for the release or termination of any fixture filing as part of the payoff or buyout quote, in writing, and keep proof of the recorded release.` },
     ],
     content: [
-      { type: 'p', content: `If you are trying to get out of a solar contract, the cost depends on which route you take, not on one standard price. A cooling-off cancellation, a loan payoff, a lease or PPA buyout, and a lien release each work differently. This page explains each route and what to request in writing.` },
+      { type: 'p', content: `Direct answer: There is no single price to get out of a solar contract. The cost depends on the route: a cooling-off cancellation inside the window is generally free, while leaving later may mean a loan payoff, a lease or PPA buyout or prepayment, or a transfer when you sell. The only reliable figure is a written quote from your lender or solar company.` },
+      {
+        type: 'table',
+        caption: 'Exit routes and what to ask for in writing. No dollar amounts are listed because the figure comes from your documents or a current quote.',
+        headers: ['Route', 'Who you deal with', 'What determines the cost', 'Ask for in writing'],
+        rows: [
+          ['Cooling-off cancellation in the window', 'Seller', 'Generally no cost under the FTC rule', 'Written confirmation of cancellation'],
+          ['Loan payoff', 'Lender or servicer', 'Payoff balance on the quote date', 'Payoff quote with good-through date'],
+          ['Lease or PPA buyout / prepayment', 'Solar company', 'Contract formula and system age', 'Itemized buyout quote'],
+          ['Transfer when selling', 'Solar company, buyer, escrow', 'Contract transfer terms', 'Transfer requirements and timeline'],
+        ],
+      },
+      { type: 'p', content: `State cancellation windows differ. See the [50-state cancellation table](/blog/solar-contract-cancellation-period-by-state). Company-specific records are in the [Sunrun](/blog/sunrun-solar-contract-cancellation-2026), [GoodLeap](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026), [Sunnova](/blog/how-to-cancel-sunnova-solar-contract-2026) and [Tesla / SolarCity](/blog/tesla-solar-solarcity-complaints-cancel-2026) guides.` },
       {
         type: 'video',
         src: '/blog-videos/solar-contract-cancellation-cost.mp4',
@@ -193,7 +205,7 @@ export const extraBlogPosts: BlogPost[] = [
         youtubeId: '5ozxRuucoPA',
         videoName: 'How Much Does It Cost to Get Out of a Solar Contract?',
         videoDescription: 'A 5-minute explainer on why there is no single price for getting out of a solar contract: knowing whether you have a loan, lease or PPA, the buyout and payoff route, transferring when you sell, consumer-protection questions, and what to gather before a review.',
-        videoUploadDate: '2026-12-16',
+        videoUploadDate: '2026-12-17T04:03:27+00:00',
         videoDuration: 'PT5M17S',
         caption: 'Prefer video? Watch the 5-minute breakdown of what it costs to get out of a solar contract.',
       },
@@ -235,7 +247,7 @@ export const extraBlogPosts: BlogPost[] = [
         'The figure that matters is written in your own documents, so anyone who quotes you a flat range before reading your paperwork is guessing.',
         'Get the payoff, buyout or termination figure, the date it is good through and what it covers in writing before you decide anything.',
       ] },
-      { type: 'p', content: 'If you\'re in this situation and want to know if you have real grounds to cancel, the easiest next step is a free 15-minute case review. It costs nothing, with a solar advocate firm we recommend, Elite Solar Recovery. You can book by tapping any of the buttons on this page, or [book here](#case-review). Or [call](tel:9049214971) or [text](sms:9049214971) our AI assistant at (904) 921-4971 for a very short conversation. She\'ll gather the basics and book you with one of our solar advocates. She doesn\'t give legal advice, but she\'s informative and easy to talk to. Give her a try; we\'d love your feedback.' },
+      { type: 'p', content: 'If you want to know whether you have real grounds to cancel, the next step is a free 15-minute case review. Solar Freedom is not a law firm. You can book by tapping any of the buttons on this page, or [book here](#case-review). Or [call](tel:9049214971) or [text](sms:9049214971) our AI assistant at (904) 921-4971 for a very short conversation. She\'ll gather the basics and book you with one of our solar advocates. She doesn\'t give legal advice, but she\'s informative and easy to talk to. Give her a try; we\'d love your feedback.' },
     ],
   },
 

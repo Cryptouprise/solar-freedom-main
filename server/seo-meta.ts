@@ -584,6 +584,9 @@ export function applyDbOverlayToPrerendered(
         .get()
     );
     const fresh = faq.filter(item => !askedAlready.has(normalizeQuestionKey(item.q)));
+    const canonical = String($('link[rel="canonical"]').attr("href") || "");
+    const frozenFaqOverlay = /\/blog\/(sunrun-solar-contract-cancellation-2026|cancel-sunrun-solar-contract-before-installation|goodleap-solar-loan-cancellation-hidden-fees-2026|blue-raven-solar-complaints|adt-solar-complaints|tesla-solar-solarcity-complaints-cancel-2026)$/.test(canonical)
+      || /\/blog\/?$/.test(canonical);
     if (fresh.length) {
       const faqHtml = `<section aria-labelledby="db-faq"><h2 id="db-faq">Frequently asked questions</h2>${fresh
         .map(item => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`)
@@ -595,17 +598,56 @@ export function applyDbOverlayToPrerendered(
         ...faq.filter(item => askedAlready.has(normalizeQuestionKey(item.q))),
         ...fresh,
       ];
-      $("head").append(
-        `<script type="application/ld+json">${JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: merged.map(item => ({
-            "@type": "Question",
-            name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
-          })),
-        }).replace(/</g, "\\u003c")}</script>`
-      );
+      const faqBlock = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: merged.map(item => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      };
+      if (frozenFaqOverlay) {
+        $("head").append(
+          `<script type="application/ld+json">${JSON.stringify(faqBlock).replace(/</g, "\\u003c")}</script>`
+        );
+      } else {
+        const existing = $('script[type="application/ld+json"]').filter((_i, element) => {
+          try {
+            const parsed = JSON.parse($(element).text());
+            const nodes = Array.isArray(parsed) ? parsed : [parsed];
+            return nodes.some(node => node && node["@type"] === "FAQPage");
+          } catch {
+            return false;
+          }
+        }).first();
+        if (existing.length) {
+          try {
+            const parsed = JSON.parse(existing.text());
+            const absorb = (node: any) => {
+              if (!node || node["@type"] !== "FAQPage" || !Array.isArray(node.mainEntity)) return node;
+              const seen = new Set(node.mainEntity.map((item: any) => normalizeQuestionKey(String(item?.name || ""))));
+              for (const item of faqBlock.mainEntity) {
+                const key = normalizeQuestionKey(item.name);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                node.mainEntity.push(item);
+              }
+              return node;
+            };
+            const next = Array.isArray(parsed) ? parsed.map(absorb) : absorb(parsed);
+            existing.text(JSON.stringify(next).replace(/</g, "\\u003c"));
+          } catch {
+            $("head").append(
+              `<script type="application/ld+json">${JSON.stringify(faqBlock).replace(/</g, "\\u003c")}</script>`
+            );
+          }
+        } else {
+          $("head").append(
+            `<script type="application/ld+json">${JSON.stringify(faqBlock).replace(/</g, "\\u003c")}</script>`
+          );
+        }
+      }
     }
   }
   if (contentLinks.length) {
