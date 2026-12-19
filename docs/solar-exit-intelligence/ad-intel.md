@@ -563,3 +563,24 @@ Raw relay: `sources/ad-library-sweep-2026-12-18-pm.md`. Clean public read-only s
 | Unquoted "cancel solar contract" | ~2,600 | **~1,700** | - | - | Sharp drop (-900); new persona page **Viviane Marshall** spotted |
 
 **Channel read (Dec 18 PM):** **Prevost Law Firm** ("solar company went bankrupt" hook) and **Solaryk / American Solar Claim** (4 new creatives) were the only two advertisers launching fresh Meta ads on Dec 18. **SCRC** rebounded above 100 on Meta (~98 -> ~130) while **Stonegate** (~83 -> ~50), **Solar Exits** (~25 -> ~6), and unquoted "cancel solar contract" (~2,600 -> ~1,700) pulled back. **Google Search 30-day counts** were completely flat across all 5 verified advertisers. **SEO / review-funnel layer** continues to expand: verified **Solar Exit Plan** (confirmed paid affiliate routing to Solar Equity Solutions), **FreeMySolar** (520 AZ area code, 5-question quiz), and **Credible Law** (15-state solar legal referral network), plus anti-exit-scam counter-site **SolarExitScams.org** directly rebutting Nov 2026 Meta ad claims. Still no public evidence of billboard, podcast, native, or attorney co-branded ad buys. Spend, impressions, and conversion rates remain non-public.
+
+## Dec 19, 2026 8 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 18 PM
+
+Clean read on both Meta Ad Library and Google Ads Transparency Center (Google reCAPTCHA cleared; no login, no clicks, no form submits).
+
+| Advertiser / Query | Meta Dec 18 PM | Meta Dec 19 AM | Google 30d Dec 18 PM | Google 30d Dec 19 AM | Read |
+|---|---|---|---|---|---|
+| Guaranteed Solar Contract Cancellation (phrase) | ~700 | **~1,200** | 0 | **0** | **Sharp jump (+~500)**; cluster includes *Solar Exit Support* & *Cancel Solar Payments* (`priorityjusticeassist.com`, root redirects to `google.com`) |
+| SCRC (phrase / `solarcancellationrc.com`) | ~130 | **~140** | 84 | **56** | Meta ticked up (newest Dec 16); **Google 30d dropped 84 -> 56 (-28)** |
+| The Stonegate Firm | ~50 | **~90** | ~200 | **~200** | Meta rebound, still mostly timeshare (solar ads Apr 2025–Jun 2026) |
+| Prevost Law Firm | ~22 | **~25** | 29 | **28** (22 + 6) | **3 Dec 18 Meta ads** ("solar company out of business / unpaid warranty" -> `solarpanelrelief.com`) + Dec TX **Everbright** ads (`prevostlawfirm.com`) |
+| Covar Law Group | ~14 | ~14 | 19 | not re-checked | Meta flat (newest Nov 24) |
+| "Solar Exits" (phrase) | ~6 | **~130** | - | - | **Rebound**; *Only Exits* (`onlyexits.com` + creator partnerships) & *National Contract Exits* (`go.safenestcollective.com`) active (newest Dec 16) |
+| Solaryk / American Solar Claim | ~28 | ~27 | 0 | **0** | 3 Dec 18 Meta ads ("Cancel Your Contract, Keep Your Panels" + 60-sec refund estimator); Meta-only |
+| Solar Relief Center (`solarreliefcenter.com`) | in unquoted | in unquoted | - | **3** | Verified Google advertiser entity: **Diverse Management, LLC** |
+| Solar Exit Hotline | 0 | **0 on-topic** | - | - | **5th consecutive run at 0** on Meta (~7 unrelated roofing/backup-power hits) |
+| Clouse Law Group | ~3 | ~3 | - | - | Flat (1 Spanish ad + 2 Dec 6 ads) |
+| Elite Solar Recovery | 0 | **0** | 0 | - | No active ads |
+| Unquoted `cancel solar contract` | ~1,700 | **~2,900** | - | - | Back to Dec 16–18 AM range; surfaces `go.cancelbadsolar.com`, `cancel-your-solar.com` (Launching Soon), `go.solarresolutiongroup.com` |
+
+**Channel read (Dec 19 AM):** Meta remains the high-velocity creative-volume battleground — GSCC surged to ~1,200 active results, Prevost is actively testing bankrupt-installer warranty and Texas Everbright angles, and Only Exits / creator-partnership funnels rebounded under "Solar Exits". On Google Search, SCRC pulled back 30-day active ads from 84 to 56 while Prevost held steady at 28 and Solar Relief Center surfaced 3 active ads under **Diverse Management, LLC**. `solarexitplan.com` and `freemysolar.com` confirmed 0 Google Ads (pure organic/SEO). Still no public evidence of billboard, podcast, native, or attorney co-branded ads; TV/radio remains one brand (Solar Exit Hotline). Full sweep: `sources/ad-library-sweep-2026-12-19-am.md`.
