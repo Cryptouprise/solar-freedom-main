@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 19, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 20, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -204,4 +204,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Players:** +2 verified on their own sites: **Solar Relief USA** (Glendale AZ; "keep 70% of recovered funds"; claims a law-firm network, none named) and **Solar Exit USA** (855-466-EXIT; site runs on GoHighLevel's CDN). +1 Meta persona (Melayna Frannie James -> smartconsumerhub). Routing unknown for all.
 - **Ads:** GSCC Meta ~710 -> **~760** (still #1); Stonegate ~66 -> ~84; Solar Exits ~31 -> ~50; SCRC ~130 -> ~110; Prevost ~26 -> ~21; **Solar Exit Hotline Meta ~11 -> 0**. Unquoted category ~2,900. ESR zero. Google 30-day counts unusable this run (filter + rate limit).
 - **Financial board:** +2 rows. Still no public revenue or funding for anyone.
+- Nobody contacted. No GHL changes.
+
+### Dec 20, 2026 8 AM MT refresh
+- **Firms:** Still **36** ranked (OpenRouter `deepseek/deepseek-v4.1-flash` leads checked; none met the individual homeowner solar-exit bar).
+- **New players:** Added **Solar Customer Help** (`solarcustomerhelp.com`, independent consumer guide + bankruptcy tracker + referral service; routing unknown) and noted adjacent real-estate closing-report player **SolarDisclosure** (`solardisclosure.io`). Spotted Meta persona **Jennifer Hall** running Dec 8–16 ads to `solarcancellation.com`.
+- **Ads:** **SCRC** up on Meta (~140 -> **~150**) with a new **Texas state page** ("Solar Cancellation Resource Center Texas", Nov 30–Dec 17) and fresh Dec 18 creative; **Prevost** launched **3 new Dec 18 Meta ads** across `solarpanelrelief.com` and `prevostlawfirm.com` (count ~24); **GSCC** flat at **~730**; **SolarTerminator** newly verified **0 Meta / 0 Google** ads. Google 30d flat across all tracked domains.
+- **Financial board:** +1 row (Solar Customer Help). No new public revenue, funding, or M&A signals.
 - Nobody contacted. No GHL changes.

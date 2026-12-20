@@ -596,3 +596,12 @@ See raw sweep in `sources/ad-library-sweep-2026-12-19-pm.md`.
 - **Prevost Law Firm (`solarpanelrelief.com` / `prevostlawfirm.com`):** Google flat at **28** (22 + 6); Meta ~24 keyword results featuring **Nov 30 multi-variant creatives targeting Mosaic bankruptcy and Everbright contracts**.
 - **SCRC (`solarcancellationrc.com`):** Google flat at **56** (still down 28 from Dec 18 PM's 84); Meta ~140 (Nov 30 ad discloses legal services via **Consumer Advocacy Law Group**).
 - **Stonegate (`stonegatefirm.com`):** Google flat at **~200** (mostly timeshare); **Solar Relief Center (`solarreliefcenter.com`):** Google flat at **3** (Diverse Management, LLC); **Solaryk (`solaryk.com`):** Google **0** (Meta-only).
+
+
+## Dec 20, 2026 8 AM MT sweep (Meta + Google, read-only browser) - change log vs Dec 19 PM
+Full table: `sources/ad-library-sweep-2026-12-20-am.md`.
+- **SCRC (`solarcancellationrc.com`):** Meta **~150** (up from ~140), launched dedicated state page **"Solar Cancellation Resource Center Texas"** (active Nov 30–Dec 17) + fresh Dec 18 creative (`ID 1203673645536757`). Google 30d flat at **56** (~600 all-time). Also matched **"Jennifer Hall"** ads to `solarcancellation.com` (Dec 8–16).
+- **Prevost Law Firm (`solarpanelrelief.com` & `prevostlawfirm.com`):** Meta flat at **~24** (18 loaded, all Prevost) with **3 fresh Dec 18 ads** (`2294271411134184`, `1200324449197519`, `1204191501959066`) and 2 Dec 14 ads alongside Nov 30 Mosaic Chapter 11 ads. Google 30d flat at **28** (22 + 6).
+- **GSCC (Page ID `348216108385114` -> confirmed Stonegate):** Meta flat at **~730** (CA/TX/FL/AZ state copy, Aug 6–Oct 13 starts).
+- **SolarTerminator (`solarterminator.com`):** Newly verified **0 active Meta ads** and **0 active Google ads**.
+- **Other Google 30d (all flat):** `stonegatefirm.com` **~200** (~300 all-time), `cancelyoursolar.com` **7** (CYS LLC), `solarreliefcenter.com` **3** (Diverse Management, LLC).
