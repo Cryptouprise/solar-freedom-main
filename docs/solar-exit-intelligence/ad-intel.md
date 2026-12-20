@@ -584,3 +584,15 @@ Clean read on both Meta Ad Library and Google Ads Transparency Center (Google re
 | Unquoted `cancel solar contract` | ~1,700 | **~2,900** | - | - | Back to Dec 16–18 AM range; surfaces `go.cancelbadsolar.com`, `cancel-your-solar.com` (Launching Soon), `go.solarresolutiongroup.com` |
 
 **Channel read (Dec 19 AM):** Meta remains the high-velocity creative-volume battleground — GSCC surged to ~1,200 active results, Prevost is actively testing bankrupt-installer warranty and Texas Everbright angles, and Only Exits / creator-partnership funnels rebounded under "Solar Exits". On Google Search, SCRC pulled back 30-day active ads from 84 to 56 while Prevost held steady at 28 and Solar Relief Center surfaced 3 active ads under **Diverse Management, LLC**. `solarexitplan.com` and `freemysolar.com` confirmed 0 Google Ads (pure organic/SEO). Still no public evidence of billboard, podcast, native, or attorney co-branded ads; TV/radio remains one brand (Solar Exit Hotline). Full sweep: `sources/ad-library-sweep-2026-12-19-am.md`.
+
+
+## Dec 19, 2026 6 PM MT ad-library sweep
+
+See raw sweep in `sources/ad-library-sweep-2026-12-19-pm.md`.
+
+- **GSCC (`legalsolarrefundusa.com`, Page ID `348216108385114`) -> Confirmed Stonegate Firm funnel:** Direct page sweep shows **~730 active Meta ads** (up from ~710 Dec 16 PM; 0 Google ads). Display domain `legalsolarrefundusa.com` is unregistered (NXDOMAIN / RDAP 404); ad clicks redirect via `tttrk.timesharecancellation.co` to `quiz.stonegateclaimcenter.com/stonegate-solar-relief` (`affid=12`), whose consent text names **The Stonegate Firm, LLC** (identical page/pixels to Stonegate's own `quiz.stonegatefirm.com`). Cluster pages (*Solar Exit Support*, *Cancel Solar Payments*, *Solar Exit Advocates*) route through `priorityjusticeassist.com` to the same Stonegate quiz (`affid=51`).
+- **Cancel Your Solar (`cancelyoursolar.com`):** Newly verified on Google Ads Transparency with **7 active Google ads** (US, 30d) under **CYS LLC**.
+- **Void My Solar (`voidmysolar.com`):** Newly verified **0 active Google ads** (0 Meta ads; organic/direct only).
+- **Prevost Law Firm (`solarpanelrelief.com` / `prevostlawfirm.com`):** Google flat at **28** (22 + 6); Meta ~24 keyword results featuring **Nov 30 multi-variant creatives targeting Mosaic bankruptcy and Everbright contracts**.
+- **SCRC (`solarcancellationrc.com`):** Google flat at **56** (still down 28 from Dec 18 PM's 84); Meta ~140 (Nov 30 ad discloses legal services via **Consumer Advocacy Law Group**).
+- **Stonegate (`stonegatefirm.com`):** Google flat at **~200** (mostly timeshare); **Solar Relief Center (`solarreliefcenter.com`):** Google flat at **3** (Diverse Management, LLC); **Solaryk (`solaryk.com`):** Google **0** (Meta-only).
