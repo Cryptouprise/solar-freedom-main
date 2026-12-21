@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 20, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 21, 2026 9 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -211,4 +211,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **New players:** Added **Solar Customer Help** (`solarcustomerhelp.com`, independent consumer guide + bankruptcy tracker + referral service; routing unknown) and noted adjacent real-estate closing-report player **SolarDisclosure** (`solardisclosure.io`). Spotted Meta persona **Jennifer Hall** running Dec 8–16 ads to `solarcancellation.com`.
 - **Ads:** **SCRC** up on Meta (~140 -> **~150**) with a new **Texas state page** ("Solar Cancellation Resource Center Texas", Nov 30–Dec 17) and fresh Dec 18 creative; **Prevost** launched **3 new Dec 18 Meta ads** across `solarpanelrelief.com` and `prevostlawfirm.com` (count ~24); **GSCC** flat at **~730**; **SolarTerminator** newly verified **0 Meta / 0 Google** ads. Google 30d flat across all tracked domains.
 - **Financial board:** +1 row (Solar Customer Help). No new public revenue, funding, or M&A signals.
+- Nobody contacted. No GHL changes.
+
+### Dec 21, 2026 9 AM MT refresh
+- **Firms:** Still **36** ranked (OpenRouter `deepseek/deepseek-v4.1-flash` returned empty content -> fell back to `deepseek/deepseek-v3.2`; 0/5 LLM law-firm leads verified; `ncalawyers.com` solar URL redirects to generic practice-areas page).
+- **Players & routing:** Uncovered operator behind **Solar Resolution Center** (`lp.solarresolutioncenter.com`, `(888) 849-1594`) — **The Marketing Dream LLC** (Scottsdale, AZ agency) with historical redirect to **Solar Equity Solutions** (`solarequitysolutions.com`), while **American Solar Claim** launched Dec 21 Meta ads explicitly naming **Solar Equity Solutions**. Verified **Unstuck Solar** (`unstucksolar.us`, Unstuck Solar Consulting LLC), SCRC feeder redirects (`getoutofsolar.com`, `solarpanelcancellation.com`), **Casavvy LLC** ownership, and active federal lawsuit **GoodLeap v. SCRC & Fonbuena Law Firm** (M.D. Fla. `6:26-cv-01072`).
+- **Ads:** Meta `"solar contract"` rebounded (~2,700 -> **~2,900**) on a Dec 20–21 entrant burst (**Solar Cancellation Help** 14, **Frank Brown / americanhomeownerhub** 7, **American Solar Claim / Solar Equity Solutions** 3 multi-version, **Howard Beckman / homeupgradetrends** 2); `solarresolutioncenter` keyword ~750; **GSCC** dipped slightly (~720 -> **~700**, no Dec launches); **SCRC** (~140) and **Prevost** (~24) flat; **Casavvy** dropped to 0. All 6 tracked Google Ads domains 100% flat (`solarterminator.com` and `casavvy.com` 0).
+- **Financial board:** +2 rows (Unstuck Solar Consulting LLC; Solar Resolution Center / The Marketing Dream LLC). Still no public revenue, funding, or M&A signals for any tracked player.
 - Nobody contacted. No GHL changes.

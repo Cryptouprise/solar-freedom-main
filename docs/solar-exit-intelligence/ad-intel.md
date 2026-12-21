@@ -613,3 +613,19 @@ Full table: `sources/ad-library-sweep-2026-12-20-pm.md`.
 - **GSCC (Page ID `348216108385114` -> confirmed Stonegate):** Meta **~720** (vs ~730 AM; newest start Nov 22, 2026; zero Dec launches).
 - **Prevost Law Firm (`solarpanelrelief.com` & `prevostlawfirm.com`):** Meta flat at **~24** (newest Dec 18 on `solarpanelrelief.com` for bankrupt installers; Dec 8 & 14 on `prevostlawfirm.com` for TX Everbright). Google 30d flat at **28** (22 + 6).
 - **Other Google 30d (all flat):** `stonegatefirm.com` **~200**, `cancelyoursolar.com` **7** (CYS LLC), `solarreliefcenter.com` **3** (Diverse Management, LLC).
+
+## Dec 21, 2026 9 AM MT sweep (Meta + Google, browser, no login) - change log vs Dec 20 PM
+
+Raw relay: `sources/ad-library-sweep-2026-12-21-am.md`. Clean public read-only sweep (no logins, no ad clicks, no form submits). Counts are approximate proxies for activity, **not spend, impressions, or conversion rates**.
+
+| Advertiser / Search | Meta (Dec 20 PM) | Meta (Dec 21 AM) | Google 30d (Dec 21 AM) | Read |
+|---|---|---|---|---|
+| GSCC USA (ID `348216108385114`) | ~720 | **~700** | — (Stonegate ~200) | Slight dip; newest start still Nov 22 (no Dec launches); tracker `tttrk.timesharecancellation.co` -> `legalsolarrefundusa.com` |
+| `"solar contract"` (exact phrase) | ~2,700 | **~2,900** | — | Rebound (+200) driven by Dec 20–21 entrant burst: **Solar Cancellation Help** (14), **Frank Brown / americanhomeownerhub** (7), **American Solar Claim / Solar Equity Solutions** (3 multi-version), **Howard Beckman / homeupgradetrends** (2) |
+| `solarresolutioncenter` (keyword) | — | **~750** | — | Persona **Lauren Mitchell** (Dec 20, 2–4 ads/creative); operated by **The Marketing Dream LLC** (Scottsdale, AZ) |
+| SCRC | ~140 | **~140** | **56** (flat) | Flat on both platforms; newest SCRC Meta start still Dec 18; feeder domains `getoutofsolar.com` & `solarpanelcancellation.com` redirect to `solarcancellationrc.com` |
+| Prevost Law Firm | ~24 | **~24** | **28** (22 `solarpanelrelief.com` + 6 `prevostlawfirm.com`, flat) | Flat; newest Meta start Dec 18 on `solarpanelrelief.com` |
+| Casavvy (`casavvy.com`) | 3 (Dec 20) | **0** | **0** | Dec 20 test ads dropped off Meta; 0 Google ads |
+| SolarTerminator (`solarterminator.com`) | 0 | **0** | **0** | Confirmed 0 paid ads on both platforms |
+
+**Channel read (Dec 21 AM):** Paid Meta remains the most volatile, persona-heavy acquisition channel — with **Solar Cancellation Help**, **Frank Brown (`americanhomeownerhub.com`)**, **Howard Beckman (`homeupgradetrends.com`)**, and **American Solar Claim (naming Solar Equity Solutions)** launching fresh Dec 20–21 creatives while **Casavvy**'s 3-ad Dec 20 test paused/disappeared. **Google Search 30d** remains completely flat across all 6 tracked domains (Stonegate ~200, SCRC 56, Prevost 28, CYS 7, Solar Relief Center 3). Organic YouTube remains lightly contested (single Nov 2026 educational video at 19 views). Adjacent real-estate closing reports (**SolarDisclosure**, `solardisclosure.io`) highlight real-estate transactions as an active trigger channel. Still no public evidence of TikTok, podcast, billboard, native, or attorney co-branded ad buys. Spend, impressions, and conversion rates remain non-public.
