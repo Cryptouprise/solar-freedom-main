@@ -54,7 +54,7 @@ export const batch26BlogPosts: BlogPost[] = [
     content: [
       {
         type: 'p',
-        content: "If you signed a solar contract at home and were never given a cancellation form, the seller did not follow the federal Cooling-Off Rule, which requires two copies of a completed form at signing. Whether your deadline moved depends on state law: in California, the statute says the buyer may cancel until the seller complies.",
+        content: "If you signed a solar contract at home and were never given a cancellation form, the seller did not follow the federal Cooling-Off Rule, which requires two copies of a completed form at signing. Whether your deadline moved depends on state law: in California, the statute says the buyer may cancel until the seller complies. Check your state in the [50-state cancellation table](/blog/solar-contract-cancellation-period-by-state).",
       },
       {
         type: 'p',

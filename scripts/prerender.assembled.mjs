@@ -445,6 +445,36 @@ function parseStringArray(content, prop) {
   return values;
 }
 
+function parseTableRows(content) {
+  const array = findArrayProp(content, "rows");
+  if (!array) return [];
+  const rows = [];
+  for (let index = 1; index < array.value.length - 1; index++) {
+    if (array.value[index] !== "[") continue;
+    const row = readBalanced(array.value, index, "[", "]");
+    if (!row) continue;
+    const cells = [];
+    for (let cellIndex = 1; cellIndex < row.value.length - 1; cellIndex++) {
+      if (!["'", '"', "`"].includes(row.value[cellIndex])) continue;
+      const literal = readStringLiteralAt(row.value, cellIndex);
+      if (!literal) continue;
+      cells.push(literal.value);
+      cellIndex = literal.end - 1;
+    }
+    rows.push(cells);
+    index = row.end - 1;
+  }
+  return rows;
+}
+
+function withVideoTimezone(value) {
+  const raw = String(value || "");
+  if (!raw) return "";
+  if (/[zZ]|[+-]\d{2}:\d{2}$/.test(raw)) return raw;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return `${raw}T00:00:00+00:00`;
+  return raw;
+}
+
 function parseContentSections(content) {
   const array = findArrayProp(content, "content");
   if (!array) return [];
@@ -453,6 +483,8 @@ function parseContentSections(content) {
       type: findStringProp(object, "type")?.value || "p",
       content: findStringProp(object, "content")?.value || "",
       items: parseStringArray(object, "items"),
+      headers: parseStringArray(object, "headers"),
+      rows: parseTableRows(object),
       stats: (findArrayProp(object, "stats")
         ? topLevelObjects(findArrayProp(object, "stats").value)
         : []
@@ -476,7 +508,7 @@ function parseContentSections(content) {
       width: findNumberProp(object, "width"),
       height: findNumberProp(object, "height"),
     }))
-    .filter(section => section.content || section.items.length || section.stats.length || section.src);
+    .filter(section => section.content || section.items.length || section.stats.length || section.src || section.rows.length || section.youtubeId);
 }
 
 // ─── FAQ + date extraction for richer structured data ────────────────────────
@@ -846,7 +878,11 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
   }
   const staticPages = [
     { path: "/blog", title: "All Solar Contract Guides & Articles | Solar Freedom", desc: "Browse every Solar Freedom guide by topic: cancellation, financing, complaints, liens, and selling a home with solar." },
-    { path: "/how-it-works", title: "How Solar Contract Cancellation Works | Solar Freedom", desc: "See how Solar Freedom reviews solar contracts, gathers records, and prepares an individual case review. Not a law firm. Outcomes depend on the documents and facts." },
+    { path: "/how-it-works", title: "How Solar Contract Cancellation Works | Solar Freedom", desc: "See how Solar Freedom reviews solar contracts, gathers records, and prepares an individual case review. Not a law firm. Outcomes depend on the documents and facts.", faq: [
+      { q: "How long does a solar contract review take?", a: "There is no universal timeline. Timing depends on the agreement, the parties, the documents, and any later professional engagement." },
+      { q: "Do I need my full solar contract before asking for help?", a: "No. You can start with what you have. Helpful documents include the contract, proposal, financing disclosures, utility bills, texts, emails, and screenshots of savings promises." },
+      { q: "Can a review still look at an installed system?", a: "Yes. Installation does not by itself create or remove an option. The documents still decide which questions apply." },
+    ] },
     { path: "/solar-contract-help", title: "Solar Contract Help | Legal Options to Cancel | Solar Freedom", desc: "Review solar contract terms, rescission information, financing disputes, UCC filings, and records to gather before requesting an individual review." },
     { path: "/solar-panel-scam", title: "Solar Panel Scam Warning Signs | Solar Freedom", desc: "Learn common solar-sales warning signs and which records to keep." },
     { path: "/solar-companies", title: "Worst Solar Companies & Complaints List (2026) | Solar Freedom", desc: "Which solar companies failed, which are in bankruptcy, and where to check complaints. Sourced status for Sunrun, Sunnova, Freedom Forever, Titan and Mosaic." },
@@ -865,7 +901,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     { path: "/compare", title: "Compare Solar Company Contract Issues | Solar Freedom", desc: "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review." },
   ];
   for (const p of staticPages) {
-    map[p.path] = { title: p.title, description: p.desc, canonical: `${BASE_URL}${p.path}`, noindex: p.noindex };
+    map[p.path] = { title: p.title, description: p.desc, canonical: `${BASE_URL}${p.path}`, noindex: p.noindex, faq: p.faq };
   }
   return map;
 }
@@ -1357,6 +1393,12 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         url: BASE_URL,
         logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.ico` },
         description: "Solar Freedom publishes educational solar-contract guides and provides intake for fact-specific document reviews.",
+        sameAs: [
+          "https://www.youtube.com/@breakyoursolarcontract",
+          "https://medium.com/@chasef1124",
+          "https://medium.com/@chase_12624",
+          "https://medium.com/@team_55075",
+        ],
       },
       {
         "@context": "https://schema.org",
@@ -1457,7 +1499,7 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         name: section.videoName || section.caption || "Solar Freedom video",
         description: section.videoDescription || section.caption || section.videoName || "Solar Freedom video",
         thumbnailUrl: [thumbnailUrl],
-        uploadDate: section.videoUploadDate || undefined,
+        uploadDate: withVideoTimezone(section.videoUploadDate) || undefined,
         duration: section.videoDuration || undefined,
         embedUrl: "https://www.youtube-nocookie.com/embed/" + section.youtubeId,
         contentUrl: "https://www.youtube.com/watch?v=" + section.youtubeId,
@@ -1620,6 +1662,18 @@ function renderContentSections(sections) {
       if (["p", "callout", "warning"].includes(section.type) && content) {
         return `<p${section.type !== "p" ? ` data-content-type="${section.type}"` : ""}>${linkifyMarkdownLinks(content)}</p>`;
       }
+      if (section.type === "table" && section.rows?.length) {
+        const headers = (section.headers || [])
+          .map(header => `<th>${escapeHtml(header)}</th>`)
+          .join("");
+        const body = section.rows
+          .map(row => `<tr>${row.map(cell => `<td>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(cell)))}</td>`).join("")}</tr>`)
+          .join("");
+        const caption = section.caption
+          ? `<caption>${escapeHtml(suppressUnverifiedFirstPartyClaims(section.caption))}</caption>`
+          : "";
+        return `<table>${caption}${headers ? `<thead><tr>${headers}</tr></thead>` : ""}<tbody>${body}</tbody></table>`;
+      }
       if (section.type === "list" && section.items?.length) {
         return `<ul>${section.items.map(item => `<li>${linkifyMarkdownLinks(escapeHtml(suppressUnverifiedFirstPartyClaims(item)))}</li>`).join("")}</ul>`;
       }
@@ -1714,7 +1768,18 @@ function buildHomeUniqueContent() {
   // 15 Dec 2026 (§C snippet sprint): answer-first line for "break solar contract",
   // the same sentence the hydrated hero renders under the H1.
   const answer = `<p>Breaking a solar contract usually runs through one of four routes: a written cancellation window, a payoff or buyout, a transfer when you sell, or a documented dispute. Which one is open depends on your signed agreement and its dates.</p>`;
-  return `${answer}<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
+  const review = `<section><h2>What a case review looks at</h2><ul><li>Your signed agreement and any cancellation notice</li><li>What you were told during the sale, compared with the documents</li><li>Loan disclosures, fees and payment changes</li><li>Service, production and complaint records</li></ul><p>A review explains which questions apply to your documents. It cannot promise cancellation, a lower balance or any other result.</p></section>`;
+  const guides = `<section><h2>Guides by company</h2><ul>
+    <li><a href="/blog/sunrun-solar-contract-cancellation-2026">Sunrun</a></li>
+    <li><a href="/blog/goodleap-solar-loan-cancellation-hidden-fees-2026">GoodLeap</a></li>
+    <li><a href="/blog/how-to-cancel-sunnova-solar-contract-2026">Sunnova</a></li>
+    <li><a href="/blog/cancel-freedom-forever-contract">Freedom Forever</a></li>
+    <li><a href="/blog/sunpower-bankruptcy-solar-contract">SunPower</a></li>
+    <li><a href="/blog/blue-raven-solar-complaints">Blue Raven</a></li>
+    <li><a href="/blog/adt-solar-complaints">ADT Solar</a></li>
+    <li><a href="/blog/tesla-solar-solarcity-complaints-cancel-2026">Tesla / SolarCity</a></li>
+  </ul></section>`;
+  return `${answer}${review}${guides}<section class="faq-section"><h2>Common solar contract questions</h2>${faq}</section>`;
 }
 
 function buildBlogUniqueContent(meta) {
@@ -1762,10 +1827,10 @@ function buildBlogUniqueContent(meta) {
 
 function buildServiceUniqueContent(urlPath) {
   const pages = {
-    "/how-it-works": `      <h2>How a Solar Freedom review actually proceeds</h2>
-      <p>Solar Freedom is not a law firm. The process is an intake and document review, not a promise that any agreement will end. After you request an individual review, a specialist collects the files that identify the seller, installer, lender, servicer, and any UCC or title filing. Those names are often different companies, and mixing them up is one of the most common reasons a homeowner spends weeks on the wrong phone tree.</p>
-      <p>Intake is a structured questionnaire: contract type (lease, loan, or PPA), install status, billing problems, sales statements, and whether a home sale or refinance is pending. Document collection comes next. Issue spotting is limited to what the papers actually say compared with what was represented. Referral or further review, if it happens, depends on those facts and the jurisdiction. No step predicts cancellation, loan reduction, or lien release.</p>
-      <h2>Records to gather before intake</h2>
+    "/how-it-works": `      <p>Direct answer: a Solar Freedom case review reads the solar agreement, notices, loan papers, bills, and messages you provide, then explains which questions those documents raise. Solar Freedom is not a law firm. A review cannot promise cancellation, a lower balance, or any other result.</p>
+      <h2>What are the steps in a case review?</h2>
+      <p>The review starts with the company name, payment, signing date, installation status, and what the salesperson said. A specialist then collects the files that identify the seller, installer, lender, servicer, and any UCC or title filing. Those names are often different companies.</p>
+      <h2>What records should I gather first?</h2>
       <ul>
         <li>The signed agreement, every addendum, and any Notice of Cancellation.</li>
         <li>Loan, lease, or PPA disclosures, current statements, and payoff or buyout quotes in writing.</li>
@@ -1774,11 +1839,16 @@ function buildServiceUniqueContent(urlPath) {
         <li>Emails, texts, ads, and notes describing what was said before signing.</li>
         <li>Service tickets, warranty claims, and any UCC-1 or title documents.</li>
       </ul>
-      <p>How-it-works is the map, not the destination. Related topics on this site include solar contract help, exit options, loan questions, lien filings, and selling a house with solar. Company-specific complaint themes live in the blog, including Sunrun, GoodLeap, Sunnova, Freedom Forever, ADT, and Tesla guides. City pages cover only the published allowlist; Florida and Nevada state-law pages are not currently published as indexable resources.</p>
-      <p>Outcomes depend on the agreement, the documents, the facts, and current law. Request an individual review if you want a specialist to organize the file with you. Keep your payments current, and do not remove equipment or sign a release based only on this page.</p>
-
-      <h2>What intake is not</h2>
-      <p>Intake does not create an attorney-client relationship and does not start a lawsuit. It is a records conversation. A specialist may flag missing pages, mismatched legal names, or a deadline that appears on a notice you already have. Those flags are questions for you and, if you choose, for a qualified professional you retain separately. Solar Freedom can prepare an individual case review from the documents you provide. It cannot promise how a company, lender, or court will respond. If a referral is discussed, it is because the file appears to need a type of review this site does not perform, not because a result has been predicted.</p>`,
+      <h2>What can a review not promise?</h2>
+      <p>A review can flag missing pages, mismatched legal names, or a deadline that appears on a notice you already have. It cannot promise how a company, lender, or court will respond. Outcomes depend on the agreement, the documents, the facts, and current law. Keep payments current, and do not remove equipment or sign a release based only on this page.</p>
+      <h2>What questions come up most often?</h2>
+      <h3>How long does a solar contract review take?</h3>
+      <p>There is no universal timeline. Timing depends on the agreement, the parties, the documents, and any later professional engagement.</p>
+      <h3>Do I need my full solar contract before asking for help?</h3>
+      <p>No. You can start with what you have. Helpful documents include the contract, proposal, financing disclosures, utility bills, texts, emails, and screenshots of savings promises.</p>
+      <h3>Can a review still look at an installed system?</h3>
+      <p>Yes. Installation does not by itself create or remove an option. The documents still decide which questions apply.</p>
+      <p>Related guides: <a href="/blog/solar-contract-cancellation-period-by-state">50-state cancellation table</a>, <a href="/blog/how-to-cancel-sunnova-solar-contract-2026">Sunnova</a>, <a href="/blog/sunrun-solar-contract-cancellation-2026">Sunrun</a>, and <a href="/blog/goodleap-solar-loan-cancellation-hidden-fees-2026">GoodLeap</a>.</p>`,
     "/solar-contract-help": `      <h2>Lease, loan, and PPA are different problems</h2>
       <p>Solar contract help starts by naming the product. A lease or PPA usually means a third party owns the equipment. A loan usually means you own the system and owe a lender. Mixing those structures leads people to demand the wrong remedy from the wrong company. Solar Freedom is not a law firm; this page explains records and consumer resources, not a predetermined legal theory.</p>
       <p>Cooling-off rules, if they apply at all, typically concern how and where the sale occurred and whether a required notice was delivered. They are short and fact-specific. Post-install questions look different: performance, billing, transfer on sale, UCC fixture filings, and written termination clauses. None of those automatically unwind an agreement. Whether any path is available depends on the contract, the facts, and the jurisdiction.</p>

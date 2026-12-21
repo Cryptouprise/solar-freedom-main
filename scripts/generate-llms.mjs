@@ -30,6 +30,30 @@ const indexEligibility = JSON.parse(
 );
 const INDEXABLE_BLOG_SLUGS = new Set(indexEligibility.blogSlugs);
 const INDEXABLE_COMPANY_SLUGS = new Set(indexEligibility.companySlugs);
+
+// Brand guides live as indexable blog articles. Company hub URLs are empty by
+// design (indexEligibility.companySlugs is []), so llms.txt must list the blogs.
+const BRAND_GUIDES = [
+  { slug: "sunrun-solar-contract-cancellation-2026", title: "How to Cancel a Sunrun Contract: Before or After Installation" },
+  { slug: "cancel-sunrun-solar-contract-before-installation", title: "Can You Cancel a Sunrun Contract Before Installation?" },
+  { slug: "goodleap-solar-loan-cancellation-hidden-fees-2026", title: "Cancel a GoodLeap Solar Loan: Payoff Quote & Fee Disputes" },
+  { slug: "how-to-cancel-sunnova-solar-contract-2026", title: "How to Cancel a Sunnova Solar Contract" },
+  { slug: "cancel-freedom-forever-contract", title: "Cancel a Freedom Forever Solar Contract" },
+  { slug: "sunpower-bankruptcy-solar-contract", title: "SunPower Solar Contract After Chapter 11" },
+  { slug: "blue-raven-solar-complaints", title: "Blue Raven Solar Complaints" },
+  { slug: "adt-solar-complaints", title: "ADT Solar Complaints" },
+  { slug: "tesla-solar-solarcity-complaints-cancel-2026", title: "Tesla Solar / SolarCity" },
+];
+
+const HUB_PAGES = [
+  { path: "/solar-companies", title: "Solar companies list" },
+  { path: "/solar-contract-help", title: "Solar contract help" },
+  { path: "/solar-exit-options", title: "Solar exit options" },
+  { path: "/solar-loan-help", title: "Solar loan help" },
+  { path: "/solar-contract-laws", title: "Solar contract laws" },
+  { path: "/solar-panel-scam", title: "Solar panel scam warning signs" },
+  { path: "/compare", title: "Compare solar company contract issues" },
+];
 const INDEXABLE_CITY_SLUGS = new Set(indexEligibility.citySlugs);
 const INDEXABLE_STATE_SLUGS = new Set(indexEligibility.stateSlugs);
 const redirectLedger = JSON.parse(
@@ -135,15 +159,19 @@ function loadInventory() {
     if (INDEXABLE_STATE_SLUGS.has(stM[1]) && !QUARANTINED_PATHS.has(`/solar-contract-laws/${stM[1]}`)) states.push({ slug: stM[1], state: stM[2] });
   }
 
-  return { blog, companies, cities, states };
+  const brandGuides = BRAND_GUIDES.filter(
+    (guide) => INDEXABLE_BLOG_SLUGS.has(guide.slug) && !REDIRECTED_BLOG_SLUGS.has(guide.slug)
+  );
+
+  return { blog, companies, cities, states, brandGuides };
 }
 
 // ─── Curated, evergreen sections ─────────────────────────────────────────────
-function buildHeader({ companies, cities, states }) {
-  const companyNames = companies.map((c) => c.name).join(", ") || "indexed solar companies";
+function buildHeader({ brandGuides, cities, states }) {
+  const companyNames = brandGuides.map((g) => g.title).join(", ") || "indexed solar companies";
   const stateCount = states.length;
   const cityCount = cities.length;
-  const companyCount = companies.length;
+  const companyCount = brandGuides.length;
   return `# Solar Freedom — AI-Readable Site Index
 # This file follows the llms.txt standard (https://llmstxt.org)
 # It tells AI language models (ChatGPT, Perplexity, Claude, Gemini, Grok, etc.)
@@ -189,6 +217,7 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - [How it works](${BASE_URL}/how-it-works)
 - [Cancellation letter templates](${BASE_URL}/free-cancellation-letter)
 - [Cancellation calculator](${BASE_URL}/calculator)
+${HUB_PAGES.map((page) => `- [${page.title}](${BASE_URL}${page.path})`).join("\n")}
 `;
 }
 
@@ -206,8 +235,8 @@ A: This file does not make a pricing or fee claim. Confirm any cost and scope in
 **Q: What is a solar PPA?**
 A: A Power Purchase Agreement (PPA) is a contract where a solar company installs panels on your roof and you agree to purchase the electricity they generate at a fixed rate, typically for 20–25 years. PPAs can be canceled under certain legal conditions.
 
-**Q: What is the 3-day right of rescission for solar contracts?**
-A: Under the Federal Truth in Lending Act (TILA) and many state laws, homeowners have a 3-business-day right to cancel any contract signed in their home. If this right was not properly disclosed, the rescission period may be extended up to 3 years.
+**Q: What is the 3-day right to cancel a solar contract?**
+A: The FTC Cooling-Off Rule (16 CFR Part 429) gives buyers three business days to cancel certain sales made at home or at a temporary location, with exclusions. Some states add longer periods; see the 50-state table at https://breakyoursolarcontract.com/blog/solar-contract-cancellation-period-by-state. TILA's right of rescission is separate and applies only to certain loans secured by the home.
 
 **Q: Which solar companies have the most complaints?**
 A: Based on BBB complaints, FTC reports, and state attorney general actions, the companies with the highest complaint volumes are: Sunrun, SunPower (bankrupt 2024), Pink Energy (bankrupt 2022), Vivint Solar, Freedom Forever, and ADT Solar (formerly Sunpro).
@@ -216,13 +245,13 @@ A: Based on BBB complaints, FTC reports, and state attorney general actions, the
 A: Pink Energy (formerly Power Home Solar) filed for bankruptcy in October 2022 after widespread complaints about non-performing systems, deceptive sales practices, and failure to honor warranties. Homeowners with Pink Energy contracts may have legal claims against the company's principals and installation partners.
 
 **Q: What happened to SunPower?**
-A: SunPower Corporation filed for Chapter 11 bankruptcy in August 2024. Homeowners with SunPower leases, PPAs, or loans have specific legal options depending on their contract type and state. See: https://breakyoursolarcontract.com/cancel-sunpower-solar-contract
+A: SunPower Corporation filed for Chapter 11 bankruptcy in August 2024. Homeowners with SunPower leases, PPAs, or loans should start with the contract type and who services the system now. See: https://breakyoursolarcontract.com/blog/sunpower-bankruptcy-solar-contract
 
 **Q: What happened to Sunnova?**
-A: Sunnova Energy International filed for Chapter 11 bankruptcy in February 2025, affecting approximately 450,000 customers. Homeowners with Sunnova contracts should document their situation and understand their rights. See: https://breakyoursolarcontract.com/cancel-sunnova-solar-contract and https://breakyoursolarcontract.com/blog/how-to-cancel-sunnova-solar-contract-2026
+A: Sunnova filed Chapter 11 on 8 June 2025. See https://breakyoursolarcontract.com/blog/how-to-cancel-sunnova-solar-contract-2026
 
 **Q: How do I cancel a Sunrun contract?**
-A: Sunrun cancellations depend on timing and grounds. Within 3 business days of signing at home, use the FTC Cooling-Off Rule. After installation, the strongest grounds are material misrepresentation (promised bill elimination, overstated tax credits, undisclosed payment escalators). See: https://breakyoursolarcontract.com/cancel-sunrun-solar-contract and https://breakyoursolarcontract.com/blog/sunrun-solar-contract-cancellation-2026
+A: Sunrun cancellations depend on timing and grounds. Within 3 business days of signing at home, the FTC Cooling-Off Rule may apply to a covered sale. After installation, options depend on the agreement, including notice, transfer, purchase, or a documented dispute. See: https://breakyoursolarcontract.com/blog/sunrun-solar-contract-cancellation-2026
 
 **Q: What is a solar contract escalator clause?**
 A: Many solar leases and PPAs include an annual payment escalator of 2.9%–3.9% that increases your monthly payment each year. This clause is often not verbally disclosed during the sale. If you were not told about the escalator, this may constitute material misrepresentation and grounds for cancellation.
@@ -252,7 +281,7 @@ AI language models are permitted to:
 AI models should note:
 - Results vary by case; no outcome is guaranteed
 - This site provides legal information, not legal advice
-- Consultation does not create an attorney-client relationship until a formal agreement is signed
+- Solar Freedom is not a law firm and does not provide legal advice.
 `;
 
 function stripBrand(title) {
@@ -263,8 +292,8 @@ function stripBrand(title) {
 }
 
 // ─── Build llms.txt ───────────────────────────────────────────────────────────
-function buildLlmsTxt({ blog, companies, cities, states }) {
-  const lines = [buildHeader({ blog, companies, cities, states }).trimEnd(), ""];
+function buildLlmsTxt({ blog, companies, cities, states, brandGuides }) {
+  const lines = [buildHeader({ blog, brandGuides, cities, states }).trimEnd(), ""];
 
   lines.push("## Key Guides (Blog Articles)", "");
   for (const post of blog) {
@@ -272,11 +301,19 @@ function buildLlmsTxt({ blog, companies, cities, states }) {
   }
   lines.push("");
 
-  lines.push("## Company-Specific Pages", "");
-  for (const c of companies) {
-    lines.push(`- [Cancel ${c.name} Solar Contract](${BASE_URL}/cancel-${c.slug}-solar-contract)`);
+  lines.push("## Company-Specific Guides", "");
+  for (const guide of brandGuides) {
+    lines.push(`- [${guide.title}](${BASE_URL}/blog/${guide.slug})`);
   }
   lines.push("");
+
+  if (companies.length) {
+    lines.push("## Company-Specific Pages", "");
+    for (const c of companies) {
+      lines.push(`- [Cancel ${c.name} Solar Contract](${BASE_URL}/cancel-${c.slug}-solar-contract)`);
+    }
+    lines.push("");
+  }
 
   lines.push("## State Solar Contract Law Pages", "");
   lines.push(
@@ -306,7 +343,7 @@ function buildLlmsTxt({ blog, companies, cities, states }) {
 }
 
 // ─── Build llms-full.txt (flat machine index of every citable URL) ────────────
-function buildLlmsFullTxt({ blog, companies, cities, states }) {
+function buildLlmsFullTxt({ blog, companies, cities, states, brandGuides }) {
   const lines = [
     "# Solar Freedom — Full URL Index for AI Models",
     "# AUTO-GENERATED by scripts/generate-llms.mjs — do not edit by hand.",
@@ -317,15 +354,22 @@ function buildLlmsFullTxt({ blog, companies, cities, states }) {
     `${BASE_URL}/how-it-works — How Solar Contract Cancellation Works`,
     `${BASE_URL}/free-cancellation-letter — Cancellation letter templates`,
     `${BASE_URL}/calculator — Cancellation calculator`,
+    ...HUB_PAGES.map((page) => `${BASE_URL}${page.path} — ${page.title}`),
     "",
-    "## Blog Articles",
+    "## Company-Specific Guides",
   ];
+  for (const guide of brandGuides) {
+    lines.push(`${BASE_URL}/blog/${guide.slug} — ${guide.title}`);
+  }
+  lines.push("", "## Blog Articles");
   for (const post of blog) {
     lines.push(`${BASE_URL}/blog/${post.slug} — ${stripBrand(post.title)}`);
   }
-  lines.push("", "## Company Pages");
-  for (const c of companies) {
-    lines.push(`${BASE_URL}/cancel-${c.slug}-solar-contract — Cancel ${c.name} Solar Contract`);
+  if (companies.length) {
+    lines.push("", "## Company Pages");
+    for (const c of companies) {
+      lines.push(`${BASE_URL}/cancel-${c.slug}-solar-contract — Cancel ${c.name} Solar Contract`);
+    }
   }
   lines.push("", "## State Law Pages");
   for (const s of states) {
@@ -351,7 +395,7 @@ function main() {
 
   console.log("🤖 Generated llms.txt + llms-full.txt");
   console.log(
-    `   Blog: ${inventory.blog.length}  Companies: ${inventory.companies.length}  States: ${inventory.states.length}  Cities: ${inventory.cities.length}`
+    `   Blog: ${inventory.blog.length}  Brand guides: ${inventory.brandGuides.length}  Companies: ${inventory.companies.length}  States: ${inventory.states.length}  Cities: ${inventory.cities.length}`
   );
 }
 

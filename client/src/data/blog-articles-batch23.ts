@@ -71,7 +71,7 @@ export const batch23BlogPosts: BlogPost[] = [
         youtubeId: 'mESB--kGdtc',
         videoName: 'Can You Cancel a Solar Contract After the 3-Day Window?',
         videoDescription: 'A 5-minute explainer on what the FTC Cooling-Off Rule covers, when the 3-business-day window ends, and what can still matter after day three: the contract clause, the loan rescission right, how the sale was made, and state rules.',
-        videoUploadDate: '2026-12-16',
+        videoUploadDate: '2026-12-17T04:02:34+00:00',
         videoDuration: 'PT5M24S',
         caption: 'Prefer video? Watch the 5-minute breakdown of what can still apply after the 3-day window.',
       },
@@ -86,7 +86,7 @@ export const batch23BlogPosts: BlogPost[] = [
       { type: 'h2', content: 'When exactly does the 3-day window end?' },
       {
         type: 'p',
-        content: 'Under 16 CFR 429.1, a covered buyer may cancel at any time before midnight of the third business day after the sale. The rule defines a business day as any calendar day except Sunday or a federal holiday, so a Saturday counts and a Sunday does not. A contract signed on a Friday evening therefore runs through midnight on the following Tuesday, unless a federal holiday falls in between.',
+        content: 'Under [16 CFR 429.1](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429/section-429.1), a covered buyer may cancel at any time before midnight of the third business day after the sale. The rule defines a business day as any calendar day except Sunday or a federal holiday, so a Saturday counts and a Sunday does not. A contract signed on a Friday evening therefore runs through midnight on the following Tuesday, unless a federal holiday falls in between. State windows can be longer; see the [50-state cancellation table](/blog/solar-contract-cancellation-period-by-state).',
       },
       {
         type: 'p',
@@ -99,7 +99,7 @@ export const batch23BlogPosts: BlogPost[] = [
           'The contract\'s own cancellation or termination clause. Read the section on cancellation, termination and fees. Some contracts allow cancellation before work starts, sometimes with a stated charge. Know the exact wording and any deadline before you act.',
           'The loan\'s separate rescission right. Under Regulation Z (12 CFR 1026.23), a consumer has a right to rescind a credit transaction that places a security interest in their principal dwelling. The period is until midnight of the third business day after the later of consummation, delivery of the notice of the right to rescind, or delivery of the material disclosures. If the required notice or disclosures were never delivered, the right expires three years after consummation instead. Many solar loans are unsecured, so this applies only where the paperwork shows a security interest in your home.',
           'Claims based on how the sale was made. A seller may not misrepresent your right to cancel (16 CFR 429.1(f)). Other statements made to sell the system, such as savings or incentives, may raise state consumer-protection questions that a state attorney general or a lawyer can assess.',
-          'State rules. A state can give a longer or different cancellation right than the federal rule. The federal rule says it does not exempt a seller from complying with state law (16 CFR 429.2).',
+          'State rules. A state can give a longer or different cancellation right than the federal rule. The federal rule says it does not exempt a seller from complying with state law ([16 CFR 429.2](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429/section-429.2)). The [50-state table](/blog/solar-contract-cancellation-period-by-state) lists each state.',
         ],
       },
       {
@@ -138,7 +138,7 @@ export const batch23BlogPosts: BlogPost[] = [
         'Sometimes the window never really closed, because the required notices or disclosures were never delivered.',
         'The contract itself, the loan paperwork and the way the sale was made can each open or close other options, so your documents decide.',
       ] },
-      { type: 'p', content: 'If you\'re in this situation and want to know if you have real grounds to cancel, the easiest next step is a free 15-minute case review. It costs nothing, with a solar advocate firm we recommend, Elite Solar Recovery. You can book by tapping any of the buttons on this page, or [book here](#case-review). Or [call](tel:9049214971) or [text](sms:9049214971) our AI assistant at (904) 921-4971 for a very short conversation. She\'ll gather the basics and book you with one of our solar advocates. She doesn\'t give legal advice, but she\'s informative and easy to talk to. Give her a try; we\'d love your feedback.' },
+      { type: 'p', content: 'If you want to know whether you have real grounds to cancel, the next step is a free 15-minute case review. Solar Freedom is not a law firm. You can book by tapping any of the buttons on this page, or [book here](#case-review). Or [call](tel:9049214971) or [text](sms:9049214971) our AI assistant at (904) 921-4971 for a very short conversation. She\'ll gather the basics and book you with one of our solar advocates. She doesn\'t give legal advice, but she\'s informative and easy to talk to. Give her a try; we\'d love your feedback.' },
     ],
     relatedSlugs: [
       'solar-contract-rescission-rights',
