@@ -19,6 +19,79 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-21 — Fresno first impressions verified; January baseline saved; template-filter lesson; freshness pilot launched
+
+**Fresno verification (item 1).** GSC Search Analytics, property
+`sc-domain:breakyoursolarcontract.com`, page filter on
+`/blog/solar-negotiators-closed-fresno-central-valley-homeowners`, window 15–20 Dec 2026,
+pulled 21 Dec: **2 impressions, 0 clicks, weighted avg position 5.5** (Dec 17: 1 imp pos 4.0;
+Dec 18: 1 imp pos 7.0; Dec 19–20: 0). Matches Chief's numbers exactly. First impressions
+arrived ahead of the expected 22–24 Dec window, 1–2 days after the 17 Dec crawl. Internal
+links (warranty + who-services) kept as-is. Fresno video + Facebook post still pending Chase.
+
+**January baseline snapshot (item 2).** Saved to
+`docs/gsc-baseline-snapshot-2026-12-21.json` before the January core update (pre-announced
+16 Dec) starts. Site totals (Search Analytics, no filters): Nov 3–9 = 27 clicks / 3,970
+impressions; Dec 1–14 = 38 / 6,322; Dec 15–20 = 7 / 2,108. Per-template rows (money pages,
+articles, city-page sample) captured per page with per-page equality filters.
+
+**Lesson: GSC API multi-filter page groups returned zeros.** Two runs with an array of
+`equals` filters on full URLs inside one dimensionFilterGroup returned 0 rows even though
+site totals were nonzero, while the same window returned rows unfiltered and a single
+equality filter on one URL returned its row. The reliable pattern on this API version is
+**one filter per dimensionFilterGroup**, or pull `dimensions=["page"]` unfiltered and match
+locally. The Fresno single-filter pull and the template multi-filter pull were both "correct"
+by the docs; only the first returned data. Source: API runs of 21 Dec 2026.
+
+**Sunrun appointment cluster (window 15–21 Dec 2026, Search Analytics, query dimension).**
+"cancel sunrun appointment" 11 imp pos 9.6 (was 11.8 in Chief's prior window); "how to
+cancel sunrun appointment online" 5 imp pos 7.8; new query **"cancellations@sunrun.com"
+3 imp pos 9.0, 0 clicks** — confirmed with an exact `contains` filter (it did not surface in
+the unfiltered top-30 pull, a sampling reminder). "sunrun complaints" remains the cluster's
+big row: 240 imp pos 6.7.
+
+**Sourcing note for the email query.** Sunrun's website Terms of Service
+(my.sunrun.com/terms-of-service, read 21 Dec 2026) publish exactly one account email,
+**customercare@sunrun.com** — named for cancelling a recurring payment, reporting
+unauthorized account use, and closing the online account — and state: "You may not terminate
+your written Solar Power Purchase Agreement or Lease Agreement by emailing Sunrun." No
+published "cancellations@sunrun.com" address exists. The Sunrun article now answers the
+query honestly with the verified address and the email-does-not-reach-the-contract caveat.
+
+**Freshness pilot launched (item 3, partial).** Substantive updates + dated editor's notes
+shipped 21 Dec for the CSLB bond-claim page (editor's note re-checking $25,000 bond,
+B&P §7071.11 two-year window, surety route against CSLB's current publications + new
+practical paragraphs on saving a dated screenshot of the licence/bond record before year-end
+licence expiries) and the Sunnova page (editor's note re-checking Sunnova's own closure page
+21 Dec: ceased independent operations, SunStrong servicing, GoodLeap in-progress route and
+contacts reconfirmed). ADT is skipped this round — it is frozen to 26 Dec per the Dec 2
+guardrails, so the trio starts as a pair + ADT to follow after the Dec 26 read if Chief
+unfreezes it. Controls untouched: new-jersey-solar-contract-rights,
+tesla-solar-solarcity-complaints-cancel-2026, cancel-solar-contract-boston-ma. KPI by 8 Jan:
+trio +10% relative impressions or pos ≥1.0 better vs controls; interim indexing check 29 Dec.
+
+**Page-4 push shipped (item 4).** rescission-rights gained a proprietary callout (3-day vs
+3-business-day clock: Saturdays count, Sundays/federal holidays generally do not; dated
+contract vs Notice of Cancellation discrepancy as reviewer evidence) near the top. The
+GoodLeap article (top-3 traffic page, 264 imp in Dec 15–20) gained one contextual paragraph
+linking to both rescission-rights and how-to-get-out. Measure 8 Jan against the 21 Dec
+baselines: "cancelling a solar panel contract" rescission pos 29.4 (10 imp, Nov 20–Dec 20);
+"can you get out of a solar lease" how-to-get-out pos 35.9 (8 imp); "cancel solar contract"
+rescission pos 28.4 (12 imp) / how-to-get-out pos 48.1 (37 imp).
+
+**Protocol recorded for the 26 Dec readout** (from the 21 Dec briefing): multi-week
+averages, not single days; exclude Christmas week (19–25 Dec) and Black Friday week; no YoY
+(last year's window sat inside the 2025 core update); 3-stories rule (impressions steady +
+clicks fell = SERP look; impressions + position fell together = relevance re-judged;
+moved-and-came-back = rollout noise); the dashboard "23 days" duration is a counting bug
+from the Nov 24 preannouncement, not signal.
+
+**Not done this session, by design.** No llms.txt/markdown mirrors (Chief's standing
+instruction; they do nothing). No change-log entries for the four Dec merges — still
+awaiting Chase's confirmation. GSC UI settings (Search generative AI = Include) need a human
+login; Fresno video/Facebook post pending Chase; Advantage File publishability decision
+pending Chase.
+
 ## 2026-12-18 — Fresno indexed: the Request Indexing recommendation was the trigger, and the December core update's real dates
 
 **Finding.** URL Inspection on 18 Dec 2026 returns **Submitted and indexed** for
