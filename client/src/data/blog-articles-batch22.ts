@@ -44,6 +44,10 @@ export const batch22BlogPosts: BlogPost[] = [
         content: "A California contractor's licence is backed by a bond, and the bond exists for one purpose: to pay a consumer who was harmed when the contractor broke licence law. Most homeowners never hear about it until after a company has closed, which is usually the worst possible moment to be learning the rules, because the claim has a deadline that starts from a date most people would never think to check.",
       },
       {
+        type: 'callout',
+        content: "Editor's note, 21 December 2026: we re-checked every figure on this page against CSLB's current consumer publications today. The $25,000 bond amount, the two-year window under Business and Professions Code Section 7071.11, and the rule that the claim goes to the surety rather than the CSLB are all unchanged. What this page cannot tell you is whether your own contractor's licence was valid on the day your problem happened -- that is a two-minute lookup on the CSLB licence search, and it decides whether this route is open to you at all.",
+      },
+      {
         type: 'p',
         content: 'This page sets out what the bond is, who the claim actually goes to, what the deadline is measured from, and what a licence that expires or lapses does and does not mean for a homeowner with an unfinished system. Every figure and rule below comes from CSLB publications or California statute, and each is linked so you can check it yourself. If your question is about backing out of a contract you signed only recently, [California\'s three-day right to cancel](/blog/cancel-solar-contract-sacramento-ca) is covered in our Sacramento guide.',
       },
@@ -109,6 +113,14 @@ export const batch22BlogPosts: BlogPost[] = [
       {
         type: 'p',
         content: 'For an installer whose licence expires on 31 December 2026, that puts a problem that occurred while the licence was valid inside a window running to roughly 31 December 2028. Two years is a long time, but it is not unlimited, and it is running whether or not anyone tells you it exists. Dates, statutes and circumstances differ between cases; the statute is the general rule and your own situation needs its own review.',
+      },
+      {
+        type: 'p',
+        content: "A practical wrinkle worth acting on now: for any installer whose licence shows a 31 December 2026 expiry, the licence record is about to change on its own. Renewals and lapses show up on the CSLB lookup, but the bond claim window still runs from the original expiration date, so what the record looks like in February tells you nothing about what it said in June. If your system is unfinished or the work was defective, save a dated screenshot of the licence and bond page today, while it shows the status that existed when your problem occurred.",
+      },
+      {
+        type: 'p',
+        content: 'The screenshot matters for a second reason. A claim file built months later has to reconstruct what the record showed at the time, and a contemporaneous capture of the licence status, the bond company name, and the bond number is the cheapest evidence you will ever gather. Pair it with the signed contract and your payment records and you have the core of a claim file.',
       },
       {
         type: 'image',
