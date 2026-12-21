@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 20, 2026 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 20, 2026 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 

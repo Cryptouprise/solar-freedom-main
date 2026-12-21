@@ -605,3 +605,11 @@ Full table: `sources/ad-library-sweep-2026-12-20-am.md`.
 - **GSCC (Page ID `348216108385114` -> confirmed Stonegate):** Meta flat at **~730** (CA/TX/FL/AZ state copy, Aug 6–Oct 13 starts).
 - **SolarTerminator (`solarterminator.com`):** Newly verified **0 active Meta ads** and **0 active Google ads**.
 - **Other Google 30d (all flat):** `stonegatefirm.com` **~200** (~300 all-time), `cancelyoursolar.com` **7** (CYS LLC), `solarreliefcenter.com` **3** (Diverse Management, LLC).
+
+## Dec 20, 2026 6 PM MT sweep (Meta + Google, read-only browser) - change log vs Dec 20 AM
+Full table: `sources/ad-library-sweep-2026-12-20-pm.md`.
+- **`"solar contract"` (Meta exact phrase):** **~2,700** active (down from ~3,000 AM), with heavy **Dec 20** fresh launches on page 1 led by **American Solar Claim (15)**, new persona **"Lauren Mitchell" -> `solarresolutioncenter.com` (6)** (confirming persona-page rotation after "Emily Dawson"), and **NEW finance-affiliate entrant Casavvy (`casavvy.com`, 3)**.
+- **SCRC (`solarcancellationrc.com`):** Meta **~140** (vs ~150 AM; newest start Dec 18; no Dec 19–20 launches); page-1 ads explicitly display **Consumer Advocacy Law Group intake phone `(480) 992-6195`**. Exact-phrase **"Solar Cancellation Resource Center Texas"** quantified at **~26** active ads (Nov 30–Dec 2, linking to `FB.ME`). Google 30d flat at **56**.
+- **GSCC (Page ID `348216108385114` -> confirmed Stonegate):** Meta **~720** (vs ~730 AM; newest start Nov 22, 2026; zero Dec launches).
+- **Prevost Law Firm (`solarpanelrelief.com` & `prevostlawfirm.com`):** Meta flat at **~24** (newest Dec 18 on `solarpanelrelief.com` for bankrupt installers; Dec 8 & 14 on `prevostlawfirm.com` for TX Everbright). Google 30d flat at **28** (22 + 6).
+- **Other Google 30d (all flat):** `stonegatefirm.com` **~200**, `cancelyoursolar.com` **7** (CYS LLC), `solarreliefcenter.com` **3** (Diverse Management, LLC).
