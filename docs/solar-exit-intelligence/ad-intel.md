@@ -629,3 +629,34 @@ Raw relay: `sources/ad-library-sweep-2026-12-21-am.md`. Clean public read-only s
 | SolarTerminator (`solarterminator.com`) | 0 | **0** | **0** | Confirmed 0 paid ads on both platforms |
 
 **Channel read (Dec 21 AM):** Paid Meta remains the most volatile, persona-heavy acquisition channel — with **Solar Cancellation Help**, **Frank Brown (`americanhomeownerhub.com`)**, **Howard Beckman (`homeupgradetrends.com`)**, and **American Solar Claim (naming Solar Equity Solutions)** launching fresh Dec 20–21 creatives while **Casavvy**'s 3-ad Dec 20 test paused/disappeared. **Google Search 30d** remains completely flat across all 6 tracked domains (Stonegate ~200, SCRC 56, Prevost 28, CYS 7, Solar Relief Center 3). Organic YouTube remains lightly contested (single Nov 2026 educational video at 19 views). Adjacent real-estate closing reports (**SolarDisclosure**, `solardisclosure.io`) highlight real-estate transactions as an active trigger channel. Still no public evidence of TikTok, podcast, billboard, native, or attorney co-branded ad buys. Spend, impressions, and conversion rates remain non-public.
+
+## Dec 21, 2026 6 PM MT (7 PM CT) sweep (Meta + Google, read-only browser) - change log vs Dec 21 AM
+
+Raw relay: `sources/ad-library-sweep-2026-12-21-pm.md`. Research log: `sources/run-2026-12-21-pm.md`. Counts are approximate proxies for activity, **not spend, impressions, or conversion rates**. Google figures this run are advertiser **summary-page** counts, so they are not directly comparable with the 30-day-filtered counts logged Dec 21 AM.
+
+| Advertiser / Search | Meta (Dec 21 AM) | Meta (Dec 21 PM) | Google (Dec 21 PM, summary page) | Read |
+|---|---|---|---|---|
+| GSCC USA (ID `348216108385114`) | ~700 | **~630** | — | Down ~70; newest start still Nov 22, 2026 (no Dec starts); `legalsolarrefundusa.com` ("cancel permanently and legally" / "Refund + Cancellation"), state-specific, images + 12-40s videos |
+| `"solar contract"` (exact phrase) | ~2,900 | **~4,900** | — | **Surged +~2,000** on Dec 21 launches (first 19 cards): Solar Resolution Center personas Lauren Mitchell / Ashley Walker / Emily Dawson -> `solarresolutioncenter.com` (~11 cards); Solar Exit Now -> `go.exitsolardirect.com` (3 videos 30-52s, "3 contract loopholes", "check eligibility in under 60 seconds"); National Contract Exits (1 card / 5 ads, 1:02 video citing CFPB + "massive cash payout"); Dynamic Resource Group -> `fb.me` (0:41 video, "free, confidential solar contract review"); The Money Informer -> `click.consumerawarenesscenter.org`; Sol Choice (CT "I don't trust solar salespeople"); Frank Brown -> `solarcancellationusa.com` / `t.americanhomeownerhub.com` (6 ads, Sunrun/GoodLeap humor); Howard Beckman -> `homeupgradetrends.com` (3 Dec 21 image cards, "free preliminary intake review") |
+| `solarresolutioncenter` (keyword) | ~750 | **~720** | — | Slight dip, but newest start moved to **Dec 21, 2026** (3-6 hrs old); 3 personas (Lauren Mitchell, Ashley Walker, Emily Dawson); new "🎄 CHRISTMAS SOLAR CONTRACT REVIEW EVENT!" video push (~6 cards x 3-4 ads each) + Emily Dawson budget-squeeze angle |
+| SCRC | ~140 | **~140** | **~600** (verified Solar Cancellation Resource Center LLC, several accounts) | Flat on Meta; newest SCRC start Dec 18 (no Dec 19-21 launches); previews note "connects homeowners with partner attorneys" and Consumer Advocacy Law Group, (480) 992-6195. Google ~600 matches the advertiser total logged since Dec 12; AM's 56 was 30-day filtered |
+| Prevost Law Firm | ~24 | **~27** | **42** combined (11 `prevostlawfirm.com` + 31 `solarpanelrelief.com` incl. video; verified Prevost Law Firm, PC) | Up ~3; 3 new Dec 21 ads to `prevostlawfirm.com` and `solarpanelrelief.com`. AM Google 28 was 30-day filtered |
+| `Solar Equity Solutions` (keyword) | — | ~62 keyword results; **American Solar Claim 10** multi-version image ads started Dec 20, 2026 | **38** (`solarequitysolutions.com`, verified advertiser **Solar World, LLC**) | American Solar Claim SES-named ads ("Cancel Your Contract, Keep Your Panels... eligibility for free with Solar Equity Solutions", Apply Now) grew from 3 (AM) to 10 |
+| Unstuck Solar (`unstucksolar.us`) | — | — | **0 / not found** | No Google advertiser |
+
+### Channel map update (Dec 21 PM)
+| Channel | Status (Dec 21 PM) | Evidence |
+|---|---|---|
+| **Radio** | **FIRST station-hosted radio show page found for a named solar-exit brand:** KDOW-AM San Francisco — **"Solar/Timeshare Cancellation Resource Center Radio"** -> "Call the show at **888-918-2083**"; Website link -> **https://solarcancellationrc.com/** | https://kdow.biz/radioshow/solartimeshare-cancellation-resource-center-radio. Air dates/spend not shown; linked Omny feed 404. A Phoenix listing (familyvaluesradio1010.com "Solar Cancellation Resource Center Show") returns HTTP 410, not verified. Prior TV/radio evidence was the Solar Exit Hotline pay-per-call broker claim (Dec 15 PM), not a station page. |
+| YouTube | Low activity: "Tesla Solar: Cancelling or Getting Out of Your Contract \| Ep 9", channel **Solar Panel Exit**, uploaded Nov 4, 2026, **31 views**; "The hosts are AI voices." | youtube.com/watch?v=YpHh6Lux-ro (known affiliate solarpanelexit.com) |
+| Meta | Category surge to ~4,900 on `"solar contract"`; persona pages + seasonal (Christmas) creative | Dec 21 PM sweep |
+| Google Search | SCRC ~600 (largest), Prevost 42, Solar Equity Solutions / Solar World, LLC 38 | Google Ads Transparency summary pages |
+| TikTok, billboards, podcasts, native, attorney co-branding | Nothing new verified | Web searches Dec 21 PM |
+
+### Creative / channel shift log (Dec 21 PM)
+- **Category surge:** `"solar contract"` ~2,900 -> ~4,900 in one day, led by Solar Resolution Center's three persona pages and a wave of smaller Dec 21 entrants (Solar Exit Now, National Contract Exits, Dynamic Resource Group, The Money Informer, Sol Choice).
+- **Seasonal push:** Solar Resolution Center personas launched a "🎄 Christmas Solar Contract Review Event" video campaign on Dec 21; Emily Dawson adds a budget-squeeze angle.
+- **GSCC** continues to ease (~700 -> ~630) with no new December creative.
+- **Prevost** resumed launches (3 new Dec 21 ads).
+- **SCRC** quiet on Meta since Dec 18, but is the first named brand with a station-hosted radio show page (KDOW-AM), using the same 888-918-2083 number seen on SCRC and Texas Solar Cancellation.
+- **Solar Equity Solutions** confirmed on Google under **Solar World, LLC** (38 ads) while American Solar Claim runs 10 SES-named Meta image ads.
