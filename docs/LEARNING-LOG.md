@@ -19,6 +19,64 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-23 — Agent-booking readiness built; /contact shipped; heardAbout intake; CPUC V4 verified; llms.txt fix; city local questions
+
+**Agent-booking readiness (Dec 23 briefing item 1, KPI Dec 30).** The audit finding stood:
+raw HTML had no phone, email or booking path (only the JS chat widget), and /contact, /book,
+/case-review, /free-case-review, /consult, /schedule all 404ed. Root cause: the prerender
+shell (buildSemanticShellContent) never emitted footer/contact markup; the React footer only
+hydrates after JS. Fix (commit 3f75007): a CONTACT_BLOCK — phone (904) 921-4971,
+mailto:info@breakyoursolarcontract.com, GHL booking URL, Mon–Fri 8am–8pm ET — is now baked
+into every prerendered shell including article footers, and a real /contact page shipped
+(route, Contact.tsx, prerender staticPage 0.8/monthly, sitemap entry, dev meta-map entry).
+Verified in build output: homepage/how-it-works/sunrun-article/contact shells each contain
+tel:+mailto:+booking links; sitemap went 124->125 URLs. A "How did you hear about us?" select
+(ai_assistant / google_search / youtube_video / facebook_social / friend_family /
+news_article / other) was added to BOTH intakes (DoIQualifyQuiz and LeadCaptureForm); the
+leads.heardAbout varchar(200) column was ALTERed into prod TiDB directly (drizzle_migrations
+does not exist in prod - migrations applied manually), recorded as
+drizzle/migrations/0033_heard_about.sql, and accepted by both router procedures. AI
+assistants usually show as Direct in analytics, so the visitor's own answer is the reliable
+agent-referral signal; the GHL webhook payload passes heard_about for quickCallback.
+
+**CPUC Solar Consumer Protection Guide V4 (item 2).** Verified directly on cpuc.ca.gov's
+Solar Consumer Protection Guide page: "Interconnection applications containing solar
+installation contracts signed on December 15, 2026, or after, must include Version 4 of the
+Guide." Added a dated editor's note (23 Dec) + FAQ to the California state-law page and the
+rescission article, and an editor's note to /calculator in both the raw shell and the React
+page (crawlers see the shell; users see React - both now carry it). Freshness-pilot rule
+held: substantive facts with an honest dated note, no date-only bump.
+
+**llms.txt "Company-specific guides - 0 published" was real and was fixed (item 3).** Root
+cause: shared/index-eligibility.json has companySlugs: [] because company URLs 301 to blog
+articles, so the generator legitimately counted zero - but the line misled agents into
+thinking there was no Sunrun coverage. generate-llms.mjs now names the real article URLs
+(Sunrun, Sunnova, GoodLeap, Pink Energy, Freedom Forever, Titan, Mosaic, ADT) and the Contact
+section carries phone/email/booking. The fix was committed intentionally (the standing
+"restore regenerated files" guardrail was about unintentional regeneration, not this
+Chief-requested correction); llms-full.txt was still restored per guardrail.
+
+**City-page local questions (item 6).** Added one sourced localQuestions entry each to Las
+Vegas, Cincinnati, Dallas, Hartford and Denver via the existing localQuestions mechanism
+(official sources: ag.nv.gov, nvenergy.com, puco.ohio.gov, duke-energy.com, puc.texas.gov,
+oncor.com, portal.ct.gov/pura, xcelenergy.com, coag.gov). Existing per-file tests caught two
+things worth recording: localQuestions are capped at 3 per city (three cities already had 3,
+so my addition was reduced to the one non-duplicative question) and answers are capped at 90
+words (Denver/Dallas/Cincinnati answers trimmed to <=72 words). The tests did their job -
+content shipped inside the site's own guardrails.
+
+**Sunrun best week confirmed (item 8).** GSC window 16-22 Dec, sunrun article page:
+9 clicks / 523 impressions / avg pos 7.6 - up from 3 / 397 / 8.0 the prior week. Appointment
+cluster still ~47 impressions / 0 clicks; Jan 8 KPI stands. AI-visibility kit plan: 20-prompt
+portfolio run 3-5x/month tracking citation vs recommendation rate, GA4 AI-referral segments
+noted (AI referrals often land as Direct; GA4 property existence still unconfirmed), branded
+search tracking through Jan 8. Dec 26 settled-readout protocol and Dec 29 interim indexing
+check unchanged. Chase still owes 4 change-log entries for the Dec merges - waiting on his
+confirmation before writing them.
+
+---
+
+
 ## 2026-12-21 — Fresno first impressions verified; January baseline saved; template-filter lesson; freshness pilot launched
 
 **Fresno verification (item 1).** GSC Search Analytics, property
