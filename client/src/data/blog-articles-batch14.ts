@@ -273,6 +273,7 @@ export const batch14BlogPosts: BlogPost[] = [
     ],
     content: [
       { type: 'p', content: 'If you want out of a solar lease, your realistic routes are a cooling-off cancellation if you only just signed, a buyout or purchase option, a transfer to a home buyer, prepaying the remaining term, or a dispute if you were misled. Which one fits depends on your contract and your dates.' },
+      { type: 'p', content: 'The conditions that pick the route for you: your state sets the statutory window (three business days in most states, five for California seniors), so check whether it is still open and whether a defect like a missing cancellation notice extends it; your buyout formula lives in the contract and generally shrinks as the term runs, so the same exit gets cheaper every year you wait; a home sale pushes the buyer-transfer or assumption route ahead of a buyout, but only if the company approves the buyer; and because the lessor files a UCC-1 against the equipment, any exit should end with a confirmed UCC-3 termination so the lien does not outlive the lease.' },
       { type: 'stat-block', stats: [
         { value: '3 business days', label: 'FTC Cooling-Off Rule window, where it applies' },
         { value: '$73,400', label: '2026 ceiling for Consumer Leasing Act (Regulation M) coverage' },

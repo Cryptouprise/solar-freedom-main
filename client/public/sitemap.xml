@@ -71,6 +71,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://breakyoursolarcontract.com/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://breakyoursolarcontract.com/cancel-solar-contract/dallas-tx</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

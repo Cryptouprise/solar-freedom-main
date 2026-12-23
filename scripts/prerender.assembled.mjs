@@ -855,6 +855,10 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     { path: "/selling-house-with-solar", title: "Selling a House With Solar Panels & a Loan | Solar Freedom", desc: "Review transfer, payoff, financing, and UCC-filing questions that may arise when selling a home with solar equipment." },
     { path: "/solar-exit-options", title: "Solar Exit Options | How to Get Out of a Solar Contract", desc: "Compare possible solar-contract paths and the documents, limits, and risks to review before deciding what to do next." },
     { path: "/solar-contract-laws", title: "Solar Contract Laws by State | Your Legal Rights | Solar Freedom", desc: "Every state has different solar contract laws. Find your state's cooling-off period, consumer protection statutes, and cancellation rights." },
+    // 23 Dec 2026 — agent-booking readiness (Dec 23 briefing item 1). Every
+    // /contact-style alias previously 404'd and the raw HTML carried no contact
+    // channels. One canonical contact page, additive, no existing URL touched.
+    { path: "/contact", title: "Contact Solar Freedom | Free 15-Minute Case Review", desc: "Call or text (904) 921-4971, email info@breakyoursolarcontract.com, or book a free 15-minute solar contract case review online. Mon-Fri 8am-8pm ET." },
     { path: "/sitemap", title: "Site Directory | Solar Freedom", desc: "Browse Solar Freedom resources by topic, solar company, and location.", noindex: true },
     // 2 Dec 2026 — owner directive: "we don't give out free cancellation letters."
     // The templates are free starting points; done-for-you letters are attorney-
@@ -988,6 +992,7 @@ const HUB_LINKS = [
   ["/free-cancellation-letter", "Cancellation letter templates"],
   ["/calculator", "Cancellation calculator"],
   ["/compare", "Compare solar companies"],
+  ["/contact", "Contact us: phone, email, or book a case review"],
 ];
 
 function rotate(items, urlPath, count) {
@@ -1762,6 +1767,18 @@ function buildBlogUniqueContent(meta) {
 
 function buildServiceUniqueContent(urlPath) {
   const pages = {
+    // 23 Dec 2026 — agent-booking readiness (Dec 23 briefing item 1). The raw
+    // HTML needs a complete, consistent statement of the phone, email, hours and
+    // booking path; the Duane Forrester 7-step agent test fails if an AI agent
+    // finds contradictions between pages.
+    "/contact": `      <h2>How to reach Solar Freedom</h2>
+      <p>Call or text our AI assistant, Grace Silver, at <a href="tel:+19049214971">(904) 921-4971</a>. Hours: Mon–Fri, 8am–8pm ET. She gathers the basics and books you with a solar advocate; she does not give legal advice.</p>
+      <p>Email: <a href="mailto:info@breakyoursolarcontract.com">info@breakyoursolarcontract.com</a>. We reply during business hours.</p>
+      <p>Book online: <a href="https://link.myinfinite.ai/widget/booking/Glvb9OZtDFHDMiwvHpli" rel="noopener noreferrer">pick a time for your free 15-minute case review</a>. The calendar shows real availability in your time zone.</p>
+      <h2>What happens in a case review</h2>
+      <p>A specialist reviews your agreement, financing documents, proposal, bills, and communications, and tells you plainly what the papers say. It is a document review, not legal advice, and no outcome is guaranteed. Bring the file; you keep every original.</p>
+      <h2>What we are not</h2>
+      <p>Solar Freedom is not a law firm and does not promise cancellations, loan reductions, or lien releases. Where a file needs a type of review this site does not perform, we say so and explain the options we know of.</p>`,
     "/how-it-works": `      <h2>How a Solar Freedom review actually proceeds</h2>
       <p>Solar Freedom is not a law firm. The process is an intake and document review, not a promise that any agreement will end. After you request an individual review, a specialist collects the files that identify the seller, installer, lender, servicer, and any UCC or title filing. Those names are often different companies, and mixing them up is one of the most common reasons a homeowner spends weeks on the wrong phone tree.</p>
       <p>Intake is a structured questionnaire: contract type (lease, loan, or PPA), install status, billing problems, sales statements, and whether a home sale or refinance is pending. Document collection comes next. Issue spotting is limited to what the papers actually say compared with what was represented. Referral or further review, if it happens, depends on those facts and the jurisdiction. No step predicts cancellation, loan reduction, or lien release.</p>
@@ -1980,6 +1997,7 @@ function buildServiceUniqueContent(urlPath) {
       <h2>Delivery proof is part of the letter</h2>
       <p>Keep a complete copy of what you sent, including attachments, and a receipt, tracking record, email header, or portal confirmation. A phone call that is not followed by writing is usually a weak record. If the contract names a specific address or method, follow that method even if a generic template suggests email. If more than one company is on the file, send the correctly addressed version to each named notice party rather than one blended letter. Request an individual review if you cannot tell which notice clause controls. Sending a letter is a documentation step; it does not by itself end billing or a UCC filing.</p>`,
     "/calculator": `      <h2>What the calculator estimates and what it does not</h2>
+      <p>Editor's note, 23 December 2026: CPUC's Solar Consumer Protection Guide page states that interconnection applications containing solar installation contracts signed on December 15, 2026 or after must include Version 4 of the Guide. If your California contract is dated on or after that day, check which Guide version your paperwork names before you rely on any estimate — the disclosures that were required at signing are part of the record a reviewer will look at (source: cpuc.ca.gov, read 23 December 2026).</p>
       <p>The cancellation calculator is an arithmetic helper. It can illustrate remaining payments, how an escalator grows a lease or PPA over time, and how a stated buyout compares with the payment stream. It is not a quote, not an appraisal, and not legal advice. Inputs that are wrong (term, escalator, current payment, buyout schedule) produce numbers that are merely tidy. Solar Freedom is not a law firm, and a calculated figure does not mean a company will accept it.</p>
       <p>Use the tool after you have the actual statement and the contract schedule in hand. Then compare the output with a written payoff or buyout from the named party. If those numbers diverge, that gap is a records issue for an individual review, not a reason to assume the contract is unenforceable.</p>
       <h2>Records that make an estimate honest</h2>
@@ -2065,6 +2083,7 @@ function buildSemanticShellContent(meta, urlPath) { meta = qualifyTrustTree(meta
       </nav>
       ${conversionLinksBlock(urlPath)}
       ${SOCIAL_LINKS_BLOCK}
+      ${CONTACT_BLOCK(urlPath)}
     </main>
   </div>`;
 }
@@ -2093,6 +2112,7 @@ const CONVERSION_LINKS = [
   ["/calculator", "Cancellation cost calculator"],
   ["/compare", "Compare solar company issues"],
   ["/how-it-works", "How the review process works"],
+  ["/contact", "Contact us: phone, email, or book a case review"],
 ];
 function conversionLinksBlock(urlPath) {
   // The blog hub already lists every article and every hub link, and it is the
@@ -2124,6 +2144,29 @@ const SOCIAL_LINKS_BLOCK = `<nav aria-label="Solar Freedom on social media">
           <li><a href="https://www.facebook.com/135182103005083" rel="me">Facebook: Elite Recovery</a></li>
         </ul>
       </nav>`;
+
+// 23 Dec 2026 — agent-booking readiness (Dec 23 weekly briefing item 1). Audit
+// finding: the React footer renders phone/email only after hydration, so the
+// raw HTML of every page had NO tel:, NO mailto: and NO booking URL. Crawlers,
+// AI agents and plain fetches saw no contact path except the JS chat widget.
+// This block bakes the real contact channels into the served HTML of every
+// pre-rendered page. Numbers and hours come from SITE_CONFIG_DEFAULTS in
+// shared/const.ts and the live GHL calendar, the same sources the React footer
+// and BookingButton use, so hydrated and raw HTML cannot disagree.
+const CONTACT_PHONE_DISPLAY = "(904) 921-4971";
+const CONTACT_PHONE_E164 = "+19049214971";
+const CONTACT_EMAIL = "info@breakyoursolarcontract.com";
+const CONTACT_BOOKING_URL = "https://link.myinfinite.ai/widget/booking/Glvb9OZtDFHDMiwvHpli";
+function CONTACT_BLOCK(urlPath) {
+  if (urlPath === "/contact") return ""; // the dedicated page carries the same details in full
+  return `<section aria-label="Contact Solar Freedom">
+        <h2>Contact Solar Freedom</h2>
+        <p>Call or text our AI assistant, Grace Silver, at <a href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> (Mon–Fri, 8am–8pm ET). She gathers the basics and books you with a solar advocate; she does not give legal advice.</p>
+        <p>Prefer email? Write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+        <p>Ready to book? <a href="${CONTACT_BOOKING_URL}" rel="noopener noreferrer">Pick a time for your free 15-minute case review</a> (opens our live calendar), or start at <a href="/contact">the contact page</a>.</p>
+        <p>A case review is a document review, not legal advice, and no outcome is guaranteed.</p>
+      </section>`;
+}
 
 // The chat and voice AI widget lives in index.html. Shell pages are generated
 // from scratch, so carry the same loader into them or guide pages ship without it.

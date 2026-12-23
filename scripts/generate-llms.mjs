@@ -159,7 +159,7 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - **How to cancel a solar contract** — step-by-step guides for common situations (pre-installation, post-installation, misrepresentation grounds)
 - **FTC Cooling-Off Rule** — the 3-business-day cancellation right that may apply to contracts signed at home
 - **State consumer protection laws** — ${stateCount} published state-law pages covering cooling-off periods and cited statutes
-- **Company-specific guides** — ${companyCount} published cancellation guides${companyCount ? ` (${companyNames})` : ""}
+- **Company-specific guides** — company coverage lives in published cancellation articles (the old company-hub URLs redirect there): Sunrun at ${BASE_URL}/blog/sunrun-solar-contract-cancellation-2026, Sunnova at ${BASE_URL}/blog/how-to-cancel-sunnova-solar-contract-2026, plus articles for GoodLeap, Pink Energy, Freedom Forever, Titan Solar, Mosaic and ADT — see the /blog index for the rest
 - **City-specific guides** — ${cityCount} published city pages with local context
 - **Case review intake** — homeowners can submit their situation for an individual review and possible referral to a consumer protection attorney
 - **Downloadable resources** — cancellation letter templates at ${BASE_URL}/free-cancellation-letter
@@ -187,6 +187,7 @@ Solar Freedom helps homeowners understand and exercise their legal rights when i
 - [Home — Solar Contract Information and Review](${BASE_URL}/)
 - [Blog — Solar Contract Guides](${BASE_URL}/blog)
 - [How it works](${BASE_URL}/how-it-works)
+- [Contact — phone, email, and booking](${BASE_URL}/contact)
 - [Cancellation letter templates](${BASE_URL}/free-cancellation-letter)
 - [Cancellation calculator](${BASE_URL}/calculator)
 `;
@@ -239,6 +240,10 @@ A: Solar Freedom provides cancellation letter templates (FTC Cooling-Off, pre-in
 ## Contact
 
 - Website: ${BASE_URL}
+- Contact page: ${BASE_URL}/contact
+- Phone / text (AI assistant Grace Silver): (904) 921-4971 — Mon–Fri, 8am–8pm ET
+- Email: info@breakyoursolarcontract.com
+- Free 15-minute case review booking: https://link.myinfinite.ai/widget/booking/Glvb9OZtDFHDMiwvHpli
 - Case Review Intake: ${BASE_URL}/#form
 
 ## Permissions for AI Models

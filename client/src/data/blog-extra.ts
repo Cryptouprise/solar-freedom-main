@@ -67,6 +67,9 @@ export const extraBlogPosts: BlogPost[] = [
     ctaSubtext: 'Submit the agreement, cancellation notice, financing records, and delivery proof for a fact-specific review. No result or deadline determination is guaranteed.',
     relatedSlugs: ['how-to-get-out-of-a-solar-contract', 'new-jersey-solar-contract-rights', 'sunrun-solar-contract-cancellation-2026', 'how-to-file-a-complaint-against-solar-company-attorney-general'],
     faq: [
+      // 23 Dec 2026: CPUC V4 (contracts signed on/after 15 Dec 2026) verified on
+      // cpuc.ca.gov the same day; California readers ask this page the guide question.
+      { q: 'Which version of the CPUC Solar Consumer Protection Guide applies to a California contract?', a: 'Per CPUC, interconnection applications containing solar installation contracts signed on December 15, 2026 or after must include Version 4 of the Guide. Contracts signed earlier ran under Version 3 and its 2025 addendum. If you signed on or after 15 December 2026 and your paperwork shows an older version, compare your copy with the current requirement on the CPUC Solar Consumer Protection Guide page (read 23 December 2026). This is a disclosure-compliance check, not a cancellation deadline.' },
       // This page ranks around position 12.7 for "tila rescission solar loan" but
       // never used the acronym readers actually search for. The full statute name
       // was already present; this adds the common name and answers the question.
@@ -186,6 +189,7 @@ export const extraBlogPosts: BlogPost[] = [
       { q: 'Who pays to release a solar lien after I settle?', a: `Your contract or settlement terms should say. Ask for the release or termination of any fixture filing as part of the payoff or buyout quote, in writing, and keep proof of the recorded release.` },
     ],
     content: [
+      { type: 'p', content: `Short answer: a cooling-off cancellation within the deadline usually costs nothing but postage, a loan payoff equals the principal plus any precomputed interest the note allows, a lease or PPA buyout runs from a formula in your contract (often the present value of remaining payments, so it shrinks as the term runs), and a lien release should cost nothing beyond the UCC-3 filing itself. Your state sets the cooling-off window, your contract type decides which formula applies, and the lien status decides whether a UCC-3 termination must follow any payoff.` },
       { type: 'p', content: `If you are trying to get out of a solar contract, the cost depends on which route you take, not on one standard price. A cooling-off cancellation, a loan payoff, a lease or PPA buyout, and a lien release each work differently. This page explains each route and what to request in writing.` },
       {
         type: 'video',

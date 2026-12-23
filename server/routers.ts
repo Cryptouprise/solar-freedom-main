@@ -124,6 +124,10 @@ export const appRouter = router({
           sourcePage: z.string().max(500).optional(),
           sourceUrl: z.string().max(2_000).optional(),
           sessionId: z.string().max(100).optional(), // journey tracking session
+          /** "How did you hear about us?" (23 Dec 2026). Self-reported; AI
+           * assistants often show as Direct in analytics, so the visitor's own
+           * answer is the reliable agent-referral signal. */
+          heardAbout: z.string().max(200).optional(),
         })
       )
       .mutation(async ({ ctx, input }) => {
@@ -216,6 +220,8 @@ export const appRouter = router({
           sourcePage: z.string().max(500).optional(),
           sourceUrl: z.string().max(2_000).optional(),
           formName: z.string().max(200).optional(),
+          /** Same "How did you hear about us?" field as the full intake (23 Dec 2026). */
+          heardAbout: z.string().max(200).optional(),
         })
       )
       .mutation(async ({ ctx, input }) => {
@@ -233,6 +239,7 @@ export const appRouter = router({
           intent: input.intent,
           sourcePage: input.sourcePage ?? "unknown",
           sourceUrl: input.sourceUrl,
+          heardAbout: input.heardAbout ?? null,
           status: "new",
           ghlWebhookSent: 0,
           ...attribution,
@@ -260,6 +267,7 @@ export const appRouter = router({
           source: input.sourcePage ?? "solar-freedom",
           form_name: input.formName ?? "quick_callback_request",
           intent: input.intent,
+          heard_about: input.heardAbout,
           callback_request: "1",
           callback_priority: "high",
           callback_follow_up_required: "1",

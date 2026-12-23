@@ -174,6 +174,10 @@ export function LeadCaptureForm({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  /** "How did you hear about us?" (23 Dec 2026). Same question as the quiz
+   * intake. Self-reported referral beats analytics here because AI-assistant
+   * referrals usually land as Direct traffic. */
+  const [heardAbout, setHeardAbout] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const callbackMutation = trpc.leads.quickCallback.useMutation();
@@ -198,6 +202,7 @@ export function LeadCaptureForm({
         email: emailIsUsable ? trimmedEmail : undefined,
         intent,
         formName,
+        heardAbout: heardAbout.trim() || undefined,
         sourcePage: path,
         sourceUrl: typeof window !== "undefined" ? window.location.href : undefined,
       });
@@ -294,6 +299,22 @@ export function LeadCaptureForm({
             style={{ background: "oklch(0.18 0.012 265)", border: "1px solid oklch(0.3 0.01 265)" }}
           />
         </div>
+        <select
+          value={heardAbout}
+          onChange={(event) => setHeardAbout(event.target.value)}
+          aria-label="How did you hear about us?"
+          className="w-full rounded-lg px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-amber-500/40"
+          style={{ background: "oklch(0.18 0.012 265)", border: "1px solid oklch(0.3 0.01 265)" }}
+        >
+          <option value="">How did you hear about us? (optional)</option>
+          <option value="ai_assistant">AI assistant recommended you (ChatGPT, Perplexity, Gemini…)</option>
+          <option value="google_search">Google or another search engine</option>
+          <option value="youtube_video">YouTube video</option>
+          <option value="facebook_social">Facebook or social media</option>
+          <option value="friend_family">Friend or family member</option>
+          <option value="news_article">News article or press story</option>
+          <option value="other">Other</option>
+        </select>
         <button
           type="submit"
           disabled={callbackMutation.isPending || !phone.trim()}

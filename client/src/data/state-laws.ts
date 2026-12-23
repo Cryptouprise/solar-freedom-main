@@ -52,6 +52,10 @@ export const stateLaws: StateLaw[] = [
     aggressivenessRating: 5,
     content: [
       {
+        type: 'callout',
+        content: "Editor's note, 23 December 2026: CPUC's own Solar Consumer Protection Guide page states that Version 4 of the Guide was published in 2025 and that interconnection applications containing solar installation contracts signed on December 15, 2026 or after must include Version 4. If you signed on or after that date and your paperwork shows an older Guide version, that mismatch is worth checking against your contract and the CPUC page (cpuc.ca.gov, Solar Consumer Protection Guide Overview & FAQ, read 23 December 2026).",
+      },
+      {
         type: 'p',
         content: 'Let\'s be clear about something: solar energy is one of the best things to happen to California homeowners in decades. The technology is real. The savings potential is real. The environmental benefit is real. What is not okay — what has never been okay — is the way thousands of California families were sold these systems. Rushed signatures at kitchen tables. Savings projections that assumed utility rates would triple. Tax credit "refund checks" that never existed. That is not solar. That is fraud. And California law has very specific tools to address it.',
       },
@@ -145,6 +149,7 @@ export const stateLaws: StateLaw[] = [
     ],
     faq: [
       { q: 'Can I cancel my California solar contract after installation?', a: 'Yes, in many cases. If the contract is missing required disclosures under § 7159, if the system was sold under false pretenses, or if the NEM 3.0 transition was misrepresented, you may have grounds for a post-install rescission.' },
+      { q: 'Which version of the CPUC Solar Consumer Protection Guide applies to my contract?', a: 'Per CPUC, contracts signed on December 15, 2026 or after must include Version 4 of the Guide in the interconnection application. If you signed before that date, Version 3 and its 2025 addendum were the operative documents. Check the CPUC Solar Consumer Protection Guide page for the current requirement (read 23 December 2026).' },
       { q: 'What is the Solar Energy System Disclosure Document?', a: 'It is a standardized form required by California law that must be provided before you sign any solar contract. It outlines the total cost, expected production, and key terms in plain language. If you never received it, your contract may be voidable.' },
       { q: 'My solar company went bankrupt. What are my rights in California?', a: 'If your installer is gone, the focus shifts to the lender. You should not be obligated to pay a 25-year loan for a system with no active warranty. California law provides specific remedies for this situation.' },
       { q: 'The rep said I\'d get a $15,000 check. I got nothing. Is that fraud?', a: 'Almost certainly. Misrepresenting the federal tax credit as a cash refund is one of the most common forms of solar fraud in California. It is a primary basis for contract rescission.' },
