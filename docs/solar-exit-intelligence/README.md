@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 21, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 23, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -228,3 +228,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Ads:** Meta `"solar contract"` surged ~2,900 -> **~4,900** on Dec 21 launches (Solar Resolution Center personas Lauren Mitchell / Ashley Walker / Emily Dawson with a Christmas event push, Solar Exit Now, National Contract Exits, Dynamic Resource Group, The Money Informer, Sol Choice, Frank Brown, Howard Beckman). GSCC ~700 -> **~630**; `solarresolutioncenter` ~750 -> **~720**; SCRC **~140** flat; Prevost ~24 -> **~27** (3 new Dec 21 ads). Google summary pages: SCRC ~600, Prevost 42 combined (11 + 31), Solar Equity Solutions 38.
 - **Financial board:** +3 rows (Solar Home Advocate, Modern Financial updated, AmeriVanta). Still no public revenue, funding, or M&A signals.
 - Nobody contacted. No GHL changes.
+
+### Dec 23, 2026 6 PM MT (7 PM CT) refresh
+- **Gap:** no runs landed on the branch for Dec 22 AM, Dec 22 PM, or Dec 23 AM (last commit `3e3a6bef`, Dec 21 PM). This refresh compares against Dec 21 PM.
+- **Firms:** still **36** ranked; all 36 source URLs returned HTTP 200. No new verified homeowner-side firm.
+- **Litigation:** GoodLeap v. SCRC **Doc 49 (Dec 22, 2026)**: motion to dismiss/transfer granted in part - Counts VI and VII dismissed without prejudice; GoodLeap may amend Count VI by Jan 4, 2027; denied otherwise. EnFin v. SCRC unchanged (Docs 45-46, Dec 11).
+- **Ads:** Meta `"solar contract"` ~4,900 -> **~2,800**; GSCC Meta ~630 -> **~770**; `solarresolutioncenter` ~720 -> ~680 (Dec 23 Ashley Walker launches); SCRC ~140 flat; Prevost ~26 flat. Google: SCRC ~600, Prevost 42, Stonegate ~300 flat; `solarresolutioncenter.com` 8 ads under advertiser "DBA US Funding Direct"; SES / Void My Solar / Solaryk Google pages could not be read.
+- **Financial board:** no new revenue, funding, or M&A data. Compact board added to financial-board.md.
+- Cheap model returned no usable leads. Nobody contacted. No GHL changes.

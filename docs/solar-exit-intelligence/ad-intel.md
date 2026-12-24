@@ -660,3 +660,39 @@ Raw relay: `sources/ad-library-sweep-2026-12-21-pm.md`. Research log: `sources/r
 - **Prevost** resumed launches (3 new Dec 21 ads).
 - **SCRC** quiet on Meta since Dec 18, but is the first named brand with a station-hosted radio show page (KDOW-AM), using the same 888-918-2083 number seen on SCRC and Texas Solar Cancellation.
 - **Solar Equity Solutions** confirmed on Google under **Solar World, LLC** (38 ads) while American Solar Claim runs 10 SES-named Meta image ads.
+
+## Dec 23, 2026 6 PM MT (7 PM CT) sweep (Meta + Google, headless public reads, no login) - change log vs Dec 21 PM
+
+Raw log: `sources/ad-library-sweep-2026-12-23-pm.md`. Research log: `sources/run-2026-12-23-pm.md`. **Baseline is Dec 21 PM** - no runs landed on the branch for Dec 22 AM/PM or Dec 23 AM. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**. Google counts are advertiser summary-page ("any time") counts.
+
+| Advertiser / Search | Dec 21 PM | **Dec 23 PM** | Read |
+|---|---|---|---|
+| Meta `"solar contract"` (exact phrase) | ~4,900 | **~2,800** | **Down ~2,100 (~43%)** from the Dec 21 launch surge. Newest launches still same-day: persona **Ashley Walker** -> `solarresolutioncenter.com` (many cards started **Dec 23, 2026**, 1-5 hrs active, "Low impression count"), **Casavvy** (started Dec 23, `casavvy.com`, "Were You Misled During Your Solar Sales Process?", solar contract review) |
+| Meta page: Guaranteed Solar Contract Cancellation USA (ID `348216108385114`) | ~630 | **~770** | **Up ~140**, reversing the Dec 19-21 easing. Visible cards still Aug 2026 starts, "cancel permanently and legally" / "Refund + Cancellation" / state maps (CA, TX), -> `legalsolarrefundusa.com`. legalsolarrefundusa.com Meta count (~710 historically) is this same GSCC page funnel |
+| Meta keyword: `solarresolutioncenter` | ~720 | **~680** | Slight dip; personas still live (Ashley Walker, Emily Dawson; plus "Solar Dispute Resource" -> solarresolutioncenter.com, "Get Sponsored by Solar?" angle). Fresh Dec 23 Ashley Walker creatives |
+| Meta keyword: `Solar Cancellation Resource Center` | ~140 | **~140** | Flat. Solar Exit Advocate (Jul 31, 2026 video) also appears in results |
+| Meta keyword: `Prevost Law Firm` | ~27 | **~26** | Flat; Mosaic bankruptcy / "scammed by your solar company" video creative still running |
+| Meta keyword: `void my solar` | — | ~2,400 keyword results, **not usable** | Results are unrelated advertisers (Prevost, casino, etc.); no Void My Solar / INSOLAR ad identified. Not a VMS count |
+| Meta keyword: `American Solar Claim` | — | ~430 keyword results, **not usable** | Visible cards unrelated (retail/product ads); American Solar Claim not identified on page 1 |
+| Google `solarcancellationrc.com` | ~600 | **~600** (verified Solar Cancellation Resource Center LLC) | Flat (read early in run; later Google requests hit an "unusual traffic" page) |
+| Google `prevostlawfirm.com` + `solarpanelrelief.com` | 11 + 31 = 42 | **11 + 31 = 42** | Flat |
+| Google `stonegatefirm.com` | ~300 all-time | **~300** (The Stonegate Firm LLC) | Flat |
+| Google `cancelyoursolar.com` | 7 | **7** (CYS LLC) | Flat |
+| Google `solarreliefcenter.com` | 3 (30-day filter, Dec 20) | **5** (Diverse Management, LLC) | Summary-page count; not comparable to the 30-day figure |
+| Google `solarresolutioncenter.com` | not logged | **8**, verified advertiser **"DBA US Funding Direct"** | New advertiser-identity observation; link to operator The Marketing Dream LLC unknown |
+| Google `legalsolarrefundusa.com` | — | **0 ads** | GSCC advertises on Meta, not Google |
+| Google `solarequitysolutions.com`, `voidmysolar.com`, `solaryk.com` | SES 38 (Dec 21 PM); VMS 0 (Dec 19) | **Could not be read** (page stuck loading / blocked) | Last known values stay dated Dec 21 PM / Dec 19; not re-confirmed |
+
+### Channel map update (Dec 23 PM)
+| Channel | Status (Dec 23 PM) | Evidence |
+|---|---|---|
+| Meta | Still the volume channel; category count fell back after the Dec 21 surge, while GSCC rose to ~770 and Solar Resolution Center personas kept launching same-day creatives | Meta Ad Library screenshots, Dec 23 PM |
+| Google Search | SCRC ~600 remains the largest Google advertiser; Prevost 42, Stonegate ~300 (mostly timeshare) | Google Ads Transparency |
+| Radio | KDOW-AM SCRC radio show page still live (HTTP 200); no new radio evidence | kdow.biz page |
+| TikTok, YouTube, billboards, native, podcasts, attorney co-branding, Solar Exit Hotline TV | Not re-checked in depth this run; nothing new surfaced in web searches | Web searches Dec 23 PM |
+
+### Creative / channel shift log (Dec 23 PM)
+- **Category pullback:** Meta `"solar contract"` ~4,900 (Dec 21 PM) -> ~2,800. The Dec 21 entrant burst appears to have been pared back, though same-day launches continue.
+- **GSCC rebound:** ~630 -> ~770 active Meta ads, again the largest single solar-exit Meta page seen.
+- **Solar Resolution Center** keeps rotating persona creatives (Ashley Walker launched multiple new videos on Dec 23) and now shows a Google advertiser identity, "DBA US Funding Direct" (8 ads).
+- **Casavvy** is still testing solar creative on Dec 23 (affiliate publisher).
