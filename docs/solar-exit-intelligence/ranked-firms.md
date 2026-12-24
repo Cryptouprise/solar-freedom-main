@@ -113,6 +113,3 @@ No dedicated homeowner-side solar-exit firm was found in MI, IL, WI, MN, IA, ND,
 Dec 10 PM update: Oregon now has a ranked firm (Elemental Law, #32). Illinois has one thin watchlist lead (Blake Law Group). Michigan still has no firm, but the Michigan AG sued Climax Solar (Orbit Marketing LLC) and eight finance companies on Jul 15, 2026 (W.D. Mich. 1:26-cv-02084; ~1,700 residents, ~$81M per news coverage) - a demand signal for Michigan firms. No Utah-based homeowner-side solar firm found yet (Counxel in Mesa AZ still covers UT).
 
 Dec 11 AM update: Minnesota now has a ranked firm (The Kuhn Law Firm, #36). Illinois still has only the thin Blake Law Group watchlist lead. Still no homeowner-side solar firm found in MI, WI, IA, ND, SD, NE, KS, AR, AL, TN or KY (searches this run returned only guide/lead-gen pages such as solarpanelexit.com, solaraccountability.com, unstucksolar.us and catalog.lawyer). A cheap-model brainstorm returned mostly big class-action firms with no verified solar page; none were kept.
-
-
-Dec 23, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP 200. Count stays **36**; no new verified firm added.

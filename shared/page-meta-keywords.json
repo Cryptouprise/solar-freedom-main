@@ -1,0 +1,338 @@
+{
+  "/cancel-solar-contract/houston-tx": [
+    "cancel solar contract Houston",
+    "Houston solar contract cancellation",
+    "Texas solar contract rights",
+    "Houston solar lease cancellation",
+    "Houston solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/dallas-tx": [
+    "cancel solar contract Dallas",
+    "Dallas solar contract cancellation",
+    "Texas solar contract rights",
+    "Dallas solar lease cancellation",
+    "Dallas solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/phoenix-az": [
+    "cancel solar contract Phoenix",
+    "Phoenix solar contract cancellation",
+    "Arizona solar contract rights",
+    "Phoenix solar lease cancellation",
+    "Phoenix solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/austin-tx": [
+    "cancel solar contract Austin",
+    "Austin solar contract cancellation",
+    "Texas solar contract rights",
+    "Austin solar lease cancellation",
+    "Austin solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/las-vegas-nv": [
+    "cancel solar contract Las Vegas",
+    "Las Vegas solar contract cancellation",
+    "Nevada solar contract rights",
+    "Las Vegas solar lease cancellation",
+    "Las Vegas solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/hartford-ct": [
+    "cancel solar contract Hartford",
+    "Hartford solar contract cancellation",
+    "Connecticut solar contract rights",
+    "Hartford solar lease cancellation",
+    "Hartford solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/denver-co": [
+    "cancel solar contract Denver",
+    "Denver solar contract cancellation",
+    "Colorado solar contract rights",
+    "Denver solar lease cancellation",
+    "Denver solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/los-angeles-ca": [
+    "cancel solar contract Los Angeles",
+    "Los Angeles solar contract cancellation",
+    "California solar contract rights",
+    "Los Angeles solar lease cancellation",
+    "Los Angeles solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/north-las-vegas-nv": [
+    "cancel solar contract North Las Vegas",
+    "North Las Vegas solar contract cancellation",
+    "Nevada solar contract rights",
+    "North Las Vegas solar lease cancellation",
+    "North Las Vegas solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/greenville-sc": [
+    "cancel solar contract Greenville",
+    "Greenville solar contract cancellation",
+    "South Carolina solar contract rights",
+    "Greenville solar lease cancellation",
+    "Greenville solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/little-rock-ar": [
+    "cancel solar contract Little Rock",
+    "Little Rock solar contract cancellation",
+    "Arkansas solar contract rights",
+    "Little Rock solar lease cancellation",
+    "Little Rock solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/san-antonio-tx": [
+    "cancel solar contract San Antonio",
+    "San Antonio solar contract cancellation",
+    "Texas solar contract rights",
+    "San Antonio solar lease cancellation",
+    "San Antonio solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/shreveport-la": [
+    "cancel solar contract Shreveport",
+    "Shreveport solar contract cancellation",
+    "Louisiana solar contract rights",
+    "Shreveport solar lease cancellation",
+    "Shreveport solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/new-haven-ct": [
+    "cancel solar contract New Haven",
+    "New Haven solar contract cancellation",
+    "Connecticut solar contract rights",
+    "New Haven solar lease cancellation",
+    "New Haven solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/cincinnati-oh": [
+    "cancel solar contract Cincinnati",
+    "Cincinnati solar contract cancellation",
+    "Ohio solar contract rights",
+    "Cincinnati solar lease cancellation",
+    "Cincinnati solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/miami-fl": [
+    "cancel solar contract Miami",
+    "Miami solar contract cancellation",
+    "Florida solar contract rights",
+    "Miami solar lease cancellation",
+    "Miami solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/san-diego-ca": [
+    "cancel solar contract San Diego",
+    "San Diego solar contract cancellation",
+    "California solar contract rights",
+    "San Diego solar lease cancellation",
+    "San Diego solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/west-valley-city-ut": [
+    "cancel solar contract West Valley City",
+    "West Valley City solar contract cancellation",
+    "Utah solar contract rights",
+    "West Valley City solar lease cancellation",
+    "West Valley City solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/nashville-tn": [
+    "cancel solar contract Nashville",
+    "Nashville solar contract cancellation",
+    "Tennessee solar contract rights",
+    "Nashville solar lease cancellation",
+    "Nashville solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/savannah-ga": [
+    "cancel solar contract Savannah",
+    "Savannah solar contract cancellation",
+    "Georgia solar contract rights",
+    "Savannah solar lease cancellation",
+    "Savannah solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/henderson-nv": [
+    "cancel solar contract Henderson NV",
+    "Henderson Nevada solar contract cancellation",
+    "Nevada solar contract rights",
+    "Henderson solar lease cancellation",
+    "Henderson solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/summerlin-nv": [
+    "cancel solar contract Summerlin NV",
+    "Summerlin Nevada solar contract cancellation",
+    "Nevada solar contract rights",
+    "Summerlin solar lease cancellation",
+    "Summerlin solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/murfreesboro-tn": [
+    "cancel solar contract Murfreesboro",
+    "Murfreesboro solar contract cancellation",
+    "Tennessee solar contract rights",
+    "Murfreesboro solar lease cancellation",
+    "Murfreesboro solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/san-francisco-ca": [
+    "cancel solar contract San Francisco",
+    "San Francisco solar contract cancellation",
+    "California solar contract rights",
+    "San Francisco solar lease cancellation",
+    "San Francisco solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/san-jose-ca": [
+    "cancel solar contract San Jose",
+    "San Jose solar contract cancellation",
+    "California solar contract rights",
+    "San Jose solar lease cancellation",
+    "San Jose solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/santa-ana-ca": [
+    "cancel solar contract Santa Ana",
+    "Santa Ana solar contract cancellation",
+    "California solar contract rights",
+    "Santa Ana solar lease cancellation",
+    "Santa Ana solar PPA cancellation"
+  ],
+  "/cancel-solar-contract/youngstown-oh": [
+    "cancel solar contract Youngstown",
+    "Youngstown solar contract cancellation",
+    "Ohio solar contract rights",
+    "Youngstown solar lease cancellation",
+    "Youngstown solar PPA cancellation"
+  ],
+  "/solar-contract-laws/arizona": [
+    "Arizona solar contract cancellation",
+    "cancel solar contract Arizona",
+    "Arizona solar contract rights",
+    "Arizona solar lease cancellation",
+    "Arizona solar PPA cancellation"
+  ],
+  "/solar-contract-laws/california": [
+    "California solar contract cancellation",
+    "cancel solar contract California",
+    "California solar contract rights",
+    "California solar lease cancellation",
+    "California solar PPA cancellation"
+  ],
+  "/solar-contract-laws/texas": [
+    "Texas solar contract cancellation",
+    "cancel solar contract Texas",
+    "Texas solar contract rights",
+    "Texas solar lease cancellation",
+    "Texas solar PPA cancellation"
+  ],
+  "/blog": [
+    "solar contract guides",
+    "cancel solar contract",
+    "solar contract cancellation",
+    "solar contract help",
+    "solar contract review"
+  ],
+  "/blog/sunrun-solar-contract-cancellation-2026": [
+    "cancel Sunrun contract",
+    "get out of Sunrun contract",
+    "Sunrun contract cancellation",
+    "Sunrun cancellation",
+    "how to cancel Sunrun contract"
+  ],
+  "/blog/how-to-get-out-of-a-solar-contract": [
+    "how to get out of a solar contract",
+    "get out of solar lease",
+    "cancel solar loan",
+    "cancel solar PPA",
+    "solar contract termination"
+  ],
+  "/blog/goodleap-solar-loan-cancellation-hidden-fees-2026": [
+    "cancel GoodLeap solar loan",
+    "GoodLeap loan cancellation",
+    "GoodLeap hidden fees",
+    "GoodLeap payoff quote",
+    "GoodLeap solar loan"
+  ],
+  "/blog/blue-raven-solar-complaints": [
+    "Blue Raven Solar complaints",
+    "Blue Raven Solar",
+    "Blue Raven Solar reviews",
+    "is Blue Raven Solar still in business",
+    "Blue Raven Solar customer service"
+  ],
+  "/blog/adt-solar-complaints": [
+    "ADT Solar complaints",
+    "ADT Solar reviews",
+    "ADT Solar customer service",
+    "Sunpro Solar lawsuit",
+    "is Sunpro Solar legit"
+  ],
+  "/blog/cancel-sunrun-solar-contract-before-installation": [
+    "cancel Sunrun contract before installation",
+    "how to cancel Sunrun contract",
+    "Sunrun contract cancellation",
+    "cancel Sunrun contract California"
+  ],
+  "/blog/sunrun-complaints-california": [
+    "Sunrun complaints",
+    "Sunrun complaints California",
+    "cancel Sunrun contract California",
+    "Sunrun solar lease buyout",
+    "Sunrun vs ADT Solar"
+  ],
+  "/blog/sunlight-financial-solar-loan-complaints": [
+    "Sunlight Financial complaints",
+    "Sunlight Financial reviews",
+    "is Sunlight Financial legit",
+    "Sunlight Financial lawyer"
+  ],
+  "/blog/solar-contract-rescission-rights": [
+    "three day right to cancel solar contract",
+    "TILA rescission solar loan",
+    "rescind solar contract",
+    "solar contract cancellation law",
+    "solar contract termination"
+  ],
+  "/blog/tesla-solar-solarcity-complaints-cancel-2026": [
+    "Tesla solar complaints",
+    "SolarCity complaints",
+    "Tesla solar power purchase agreement",
+    "Tesla UCC termination"
+  ],
+  "/blog/freedom-forever-solar-bankruptcy-what-homeowners-can-do-2026": [
+    "Freedom Forever bankruptcy",
+    "Freedom Forever out of business",
+    "Freedom Forever solar customers",
+    "Freedom Forever claims"
+  ],
+  "/blog/titan-solar-nevada-out-of-business-contract-help": [
+    "Titan Solar out of business",
+    "Titan Solar Nevada",
+    "Titan Solar contract options",
+    "Titan Solar Power complaints"
+  ],
+  "/blog/how-to-cancel-sunnova-solar-contract-2026": [
+    "Sunnova cancellation",
+    "cancel Sunnova solar contract",
+    "Sunnova solar contract",
+    "Sunstrong management"
+  ],
+  "/blog/solar-installer-out-of-business": [
+    "solar installer out of business",
+    "solar company went bankrupt",
+    "solar warranty after bankruptcy",
+    "solar loan still owed"
+  ],
+  "/blog/loanpal-solar-loan-complaints": [
+    "Loanpal solar loan",
+    "Loanpal complaints",
+    "Loanpal GoodLeap",
+    "Loanpal loan payoff",
+    "Loanpal solar loan cancellation"
+  ],
+  "/blog/freedom-forever-warranty-problems": [
+    "Freedom Forever warranty",
+    "Freedom Forever Chapter 7",
+    "Freedom Forever production guarantee",
+    "Freedom Forever out of business",
+    "Freedom Forever solar panel warranty"
+  ],
+  "/blog/palmetto-solar-complaints": [
+    "Palmetto Solar complaints",
+    "Palmetto LightReach",
+    "Palmetto solar contract",
+    "Palmetto solar cancellation",
+    "cancel Palmetto solar"
+  ],
+  "/blog/solar-negotiators-closed-fresno-central-valley-homeowners": [
+    "Solar Negotiators closed",
+    "Solar Negotiators bankruptcy",
+    "Solar Maintenance Pros bankruptcy",
+    "Fresno solar company closed",
+    "Central Valley solar contract help"
+  ]
+}
