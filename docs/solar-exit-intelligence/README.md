@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 23, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 24, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -235,4 +235,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Litigation:** GoodLeap v. SCRC **Doc 49 (Dec 22, 2026)**: motion to dismiss/transfer granted in part - Counts VI and VII dismissed without prejudice; GoodLeap may amend Count VI by Jan 4, 2027; denied otherwise. EnFin v. SCRC unchanged (Docs 45-46, Dec 11).
 - **Ads:** Meta `"solar contract"` ~4,900 -> **~2,800**; GSCC Meta ~630 -> **~770**; `solarresolutioncenter` ~720 -> ~680 (Dec 23 Ashley Walker launches); SCRC ~140 flat; Prevost ~26 flat. Google: SCRC ~600, Prevost 42, Stonegate ~300 flat; `solarresolutioncenter.com` 8 ads under advertiser "DBA US Funding Direct"; SES / Void My Solar / Solaryk Google pages could not be read.
 - **Financial board:** no new revenue, funding, or M&A data. Compact board added to financial-board.md.
+- Cheap model returned no usable leads. Nobody contacted. No GHL changes.
+
+### Dec 24, 2026 8 AM MT (9 AM CT) refresh
+- **Firms:** still **36** ranked; 35/36 source URLs HTTP 200; Covar Law Group site failed to connect from the box (status unknown). No new verified firm.
+- **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). No change.
+- **Ads:** Meta `"solar contract"` ~2,800 -> ~2,700; GSCC ~770 -> ~750; SCRC ~140 -> ~120; Solar Resolution Center ~690 flat. **New Meta page "Solar Contract Clarity"** launched Dec 24 (-> go.alnypt.com, operator unknown); Savvy American new Dec 24 ads. Prevost Meta exact-phrase search showed no ads (unconfirmed). Google: SCRC ~600 flat; Stonegate ~300 -> ~400; SES 39; Void My Solar 0.
+- **Financial board:** no new revenue, funding, or M&A data.
 - Cheap model returned no usable leads. Nobody contacted. No GHL changes.

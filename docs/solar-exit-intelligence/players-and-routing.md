@@ -254,3 +254,9 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 23, 2026 6 PM MT (7 PM CT) additions
 - **Solar Resolution Center Google advertiser identity:** Google Ads Transparency lists verified advertiser **"DBA US Funding Direct"** (8 ads) for `solarresolutioncenter.com`. Site still says "operated by The Marketing Dream LLC" and that qualifying homeowners are "connected with attorneys who handle solar disputes" (unnamed). Link between US Funding Direct and The Marketing Dream LLC, and downstream law firm: **unknown**.
 - **Litigation:** GoodLeap v. SCRC **Doc 49, Dec 22, 2026** - Defendants' motion to dismiss and transfer venue granted in part: Counts VI and VII of the Second Amended Complaint dismissed without prejudice; GoodLeap may amend Count VI by Jan 4, 2027; denied in all other respects. EnFin v. SCRC: no new entries after Docs 45-46 (Dec 11).
+
+### Dec 24, 2026 AM update
+- **New Meta advertiser (Dec 24, 2026):** "Solar Contract Clarity" -> click tracker go.alnypt.com (root returns 404). Operator, business model and law-firm routing **unknown**. Not a law firm as far as can be seen.
+- Savvy American (americanhomeownerhub.com) launched new Dec 24 ads; routing still unknown.
+- Solar Resolution Center landing page still says "operated by The Marketing Dream LLC" (text unchanged since Dec 23 PM). Attorneys still unnamed.
+- Void My Solar homepage unchanged since Dec 23 PM (title still "Free VoidCheck + $4,995 Cancellation Service").

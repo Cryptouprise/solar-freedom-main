@@ -52,3 +52,6 @@ Model 4/5 updates: CALG (the firm behind SCRC) now runs its own paid social (Met
 - **Law-firm-backed front (model: law-firm-owned intake brand):** SolarDefenseGroup names a Florida PI firm (The Sackman Trial Group) and says "no upfront legal fees in qualifying cases" - a contingency-style variant. Site was down (HTTP 500) on Dec 11.
 - **Marketing/intake company with an attorney network (model: lead-gen/affiliate):** CancelMySolar.ai (OLP.com Inc.) says it is "not a law firm," labels pages "ATTORNEY ADVERTISING," and refers to "an independent attorney"; service fees are "clearly disclosed prior to engagement" (amount unknown).
 - **Regulator-run exits:** the Connecticut AG / Sunrun settlement (Oct 2026) forces a free complaint, removal and cancellation process for some CT customers - a substitute for paid exit services in that state.
+
+### Dec 24, 2026 AM update
+No business-model changes found. New Meta advertiser "Solar Contract Clarity" (go.alnypt.com tracker) looks like a lead-gen/eligibility-check funnel, but operator and model are **unknown**.

@@ -220,3 +220,28 @@ Compact board of the most relevant players (full board = the tables above plus d
 - **Litigation:** GoodLeap v. SCRC Doc 49 (Dec 22, 2026) partial dismissal as above. EnFin v. SCRC unchanged since Docs 45-46 (Dec 11).
 - **Law-firm caveat unchanged:** paying or receiving per-case referral fees with a law firm is restricted in most states; get ethics counsel before any law-firm referral deal.
 - No new acquisition signals for ESR this run.
+
+### Dec 24, 2026 8 AM MT (9 AM CT) update
+Baseline is Dec 23 PM. Still **no public revenue, funding round, valuation, or M&A for any player.**
+
+Compact board of the most relevant players (full board = the tables above plus dated updates):
+
+| Player | Revenue | Deal volume | Pricing | Funding | Growth / ad signal (Dec 24 AM) | ESR could offer | Why they'd say yes |
+|---|---|---|---|---|---|---|---|
+| SCRC (+ CALG / Fonbuena Law Firm) | Unknown | Unknown | Flat fee unpublished; ALLEGED upfront from ~$4,500 | Unknown | Google ~600 ads (confirmed count, flat); Meta ~120 (vs ~140); KDOW-AM radio page live; GoodLeap suit latest still Doc 49 (Dec 22) | Marketing, phone agents, intake portal (caution: open lender suits) | Lead defendant in two lender suits; may want diversified intake - low fit now |
+| GSCC USA (legalsolarrefundusa.com; -> Stonegate, confirmed earlier) | Unknown | Unknown | Unpublished | Unknown | Meta ~750 (vs ~770); Google 0 | Appointment flow, phone follow-up, intake portal | High ad volume needs fast intake and follow-up |
+| The Stonegate Firm | Unknown | Unknown (BBB 170+ reviews, mostly timeshare) | One unverified ~$7,000 report | Unknown | Google ~400 (vs ~300; mostly timeshare) | D2D permit-app leads, phone agents | Timeshare-exit operator in solar needs solar-specific intake |
+| Solar Resolution Center (The Marketing Dream LLC) | Unknown | Unknown | Lead-gen, unpublished | Unknown | Meta ~690 (flat); Google 8, advertiser "DBA US Funding Direct" (relationship unknown) | Buy qualified leads / appointments; phone advocacy | Agency earns on lead volume; wants reliable buyers |
+| Prevost Law Firm | Unknown | SELF claims (see row) | Unpublished | Unknown | Google 42 (flat); Meta exact-phrase search showed no ads this AM (unconfirmed) | Intake portal, software/dev, marketing | Established firm; bar rules limit per-case referral fees |
+| Solar Equity Solutions (Solar World, LLC) | Unknown | Unknown | Unpublished | Unknown | Google 39 (vs 38 Dec 21 PM) | Lead/appointment supply, intake portal | Paid-partner network (Solar Exit Plan) suggests it buys leads |
+| Void My Solar (INSOLAR Inc.) | Unknown; SELF "$50M/yr voided" | Unknown | CONFIRMED $4,995 flat | Unknown | Google 0; no VMS/INSOLAR Meta page identified | Phone closing, D2D flow | Checkout funnel may benefit from phone follow-up |
+| Solar Relief Center (Diverse Management, LLC) | Unknown | Unknown | SELF: customer keeps 70% of recovery | Unknown | Google 5 (flat) | Compete on service quality | Complaint history; not a clean partner |
+| CYS LLC (cancelyoursolar.com) | Unknown | Unknown | Unpublished | Unknown | Google 8 (vs 7) | Intake portal, phone agents | Small Google advertiser may need intake capacity |
+| Savvy American (americanhomeownerhub.com) | Unknown | Unknown | Affiliate, unpublished | Unknown | New Dec 24 Meta ads | Direct lead buyer | Affiliate publisher wants payout |
+| **NEW** Solar Contract Clarity (-> go.alnypt.com) | Unknown | Unknown | Unpublished | Unknown | New Meta batch launched Dec 24 AM | Buy qualified leads / appointments | New entrant needs downstream buyers - operator unknown |
+| Covar Law Group (Cancel My Solar) | Unknown | Unknown | Unpublished | Unknown | Site unreachable from box this AM (status unknown) | Software/dev, intake portal | Bar-rule caveat applies |
+| Solar Home Advocate (e5 Agency) -> Modern Financial Partners LLC | Unknown | Unknown | Paid for connections (confirmed disclosure) | Unknown | Not re-checked | 60-second follow-up, phone agents | Compensated connector wants leads worked fast |
+
+- **Litigation:** GoodLeap v. SCRC latest entry still Doc 49 (Dec 22, 2026). EnFin v. SCRC not re-checked.
+- **Law-firm caveat unchanged:** paying or receiving per-case referral fees with a law firm is restricted in most states; get ethics counsel before any law-firm referral deal.
+- No new acquisition signals for ESR this run.

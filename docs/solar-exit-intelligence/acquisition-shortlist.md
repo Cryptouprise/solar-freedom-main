@@ -74,3 +74,6 @@ Non-lawyers can't own or split fees with law firms in most states (Rule 5.4-type
 | CT AG / Sunrun settlement | Lowers paid-exit demand for some CT Sunrun customers; not an acquisition factor. | insideinvestigator.org |
 
 Buy order unchanged (Solar Exit Group, Solar Exit by PropAdvisor, End My Solar first; diligence and lawyer review before any approach).
+
+### Dec 24, 2026 AM update
+No new acquisition-target signals. No public M&A, funding or sale listings found for tracked players.

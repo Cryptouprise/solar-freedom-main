@@ -696,3 +696,37 @@ Raw log: `sources/ad-library-sweep-2026-12-23-pm.md`. Research log: `sources/run
 - **GSCC rebound:** ~630 -> ~770 active Meta ads, again the largest single solar-exit Meta page seen.
 - **Solar Resolution Center** keeps rotating persona creatives (Ashley Walker launched multiple new videos on Dec 23) and now shows a Google advertiser identity, "DBA US Funding Direct" (8 ads).
 - **Casavvy** is still testing solar creative on Dec 23 (affiliate publisher).
+
+## Dec 24, 2026 8 AM MT (9 AM CT) sweep (Meta + Google, public reads, no login) - change log vs Dec 23 PM
+
+Raw log: `sources/ad-library-sweep-2026-12-24-am.md`. Research log: `sources/run-2026-12-24-am.md`. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**.
+
+| Advertiser / Search | Dec 23 PM | **Dec 24 AM** | Read |
+|---|---|---|---|
+| Meta `"solar contract"` (exact phrase) | ~2,800 | **~2,700** | Flat. New same-day launches: **Solar Contract Clarity** (page not seen in earlier runs; batch started **Dec 24, 2026**, ~3 hrs active, impressions mostly <100; "Stuck in the contract? Don't just keep paying and hope it goes away. Check eligibility"; landing via tracker **go.alnypt.com**, operator **unknown**) and **Savvy American** (known since Nov 21; Dec 24 ads, "Count how many of these 4 solar red flags apply to you" / "Check If You Qualify To Cancel"; -> t.americanhomeownerhub.com) |
+| Meta page: Guaranteed Solar Contract Cancellation USA | ~770 | **~750** | Slight dip |
+| Meta keyword: `solarresolutioncenter` | ~680 | **~690** | Flat; persona pages Solar Dispute Resource, Emily Dawson, Ashley Walker, Lauren Mitchell -> lp.solarresolutioncenter.com; quiz-step creative ("STEP 2 SELECT YOUR SOLAR LOAN PROVIDER", "STEP 5 SELECT YOUR STATE") |
+| Meta keyword: `"Solar Cancellation Resource Center"` | ~140 | **~120** | Slight dip |
+| Meta keyword: `"Prevost Law Firm"` | ~26 | **"No ads match your search"** | Prevost Meta ads not visible this morning. Could be a holiday pause or a library quirk; **not confirmed**. Google still shows Prevost ads (11 + 31) |
+| Meta keyword: `"void my solar"` | ~2,400 mixed | ~2,300 mixed | Not a VMS count. Persona pages "Erika Williams" (-> go.cancelbadsolar.com) and "Brittany Jackson" appear, plus unrelated ads. No page named Void My Solar / INSOLAR identified |
+| Meta keyword: `INSOLAR` | - | ~21, all unrelated | Hoymiles, Spanish-language water-filter/insulation ads |
+| Google `solarcancellationrc.com` | ~600 | **~600** | Flat |
+| Google `prevostlawfirm.com` + `solarpanelrelief.com` | 11 + 31 | **11 + 31** | Flat |
+| Google `stonegatefirm.com` | ~300 | **~400** | Up ~100 on the any-time summary count (multiple advertiser accounts; mostly timeshare historically). Reason unknown |
+| Google `cancelyoursolar.com` | 7 | **8** | +1 |
+| Google `solarequitysolutions.com` | 38 (Dec 21 PM) | **39** (Solar World, LLC) | Flat vs last read |
+| Google `solarreliefcenter.com` / `solarresolutioncenter.com` / `legalsolarrefundusa.com` | 5 / 8 / 0 | **5 / 8 / 0** | Flat; solarresolutioncenter.com still advertiser "DBA US Funding Direct" |
+| Google `voidmysolar.com` / `solaryk.com` | not read / 0 (Dec 19) | **0 / 0** | VMS not advertising on Google |
+
+### Channel map update (Dec 24 AM)
+| Channel | Status (Dec 24 AM) | Evidence |
+|---|---|---|
+| Meta | Still the volume channel. Category flat (~2,700). New persona/brand page "Solar Contract Clarity" entered Dec 24; affiliate-style pages (Savvy American) keep launching | Meta Ad Library, Dec 24 AM |
+| Google Search | SCRC ~600 still largest; Stonegate summary count ~300 -> ~400 | Google Ads Transparency |
+| Radio | KDOW-AM SCRC radio show page still live (HTTP 200) | kdow.biz |
+| TikTok, YouTube, billboards, native, podcasts, attorney co-branding | Not re-checked in depth; nothing new surfaced in web searches | Web searches Dec 24 AM |
+
+### Creative / channel shift log (Dec 24 AM)
+- **New entrant:** "Solar Contract Clarity" launched a multi-ad batch on the morning of Dec 24 through a click tracker (go.alnypt.com). Operator and law-firm routing **unknown**.
+- **Persona pattern continues:** Solar Resolution Center personas (Solar Dispute Resource, Emily/Ashley/Lauren) and cancelbadsolar personas (Erika Williams, Brittany Jackson) keep the personal-name page format.
+- **Prevost** Meta ads not found this morning (unconfirmed change); Google unchanged.
