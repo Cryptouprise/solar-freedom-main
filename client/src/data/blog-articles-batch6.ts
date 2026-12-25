@@ -1792,8 +1792,9 @@ You Have the Power to Fight Back` },
   {
     slug: `sunrun-complaints-california`,
     title: `Sunrun Complaints in California: Common Issues & Your Legal Rights`,
-    metaTitle: `Sunrun Complaints California 2026: NEM 3.0 and Your Options`,
-    metaDescription: `The most common Sunrun complaints in California, what NEM 3.0 changed on 15 April 2023, how to file with the CSLB, and what to check in your agreement.`,
+    // 25 Dec 2026 CTR-rescue variant C (complaint-desk framing + named payoff). Worst gap: 0/290/pos 7.0.
+    metaTitle: `Sunrun Complaints in California (2026): Where to File Yours`,
+    metaDescription: `Sunrun complaints in California go to different agencies by problem — CSLB for installation, the AG for deceptive sales. Match yours in minutes. Free review.`,
     excerpt: "Where you complain about Sunrun in California depends on the problem. Installation, workmanship and how the system was sold go to the Contractors State License Board, which has a dedicated solar complaint form and a four-year window. Deceptive sales practices can also go to the Attorney General. The CPUC handles utility issues, not the solar contract.",
     category: `State Specific`,
     heroImage: `https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80`,
