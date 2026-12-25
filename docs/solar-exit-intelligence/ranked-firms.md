@@ -117,3 +117,5 @@ Dec 11 AM update: Minnesota now has a ranked firm (The Kuhn Law Firm, #36). Illi
 Dec 24, 2026 AM re-check: 35 of 36 ranked firms' primary source URLs returned HTTP 200. Rank 3 Covar Law Group (covarlaw.com) failed to connect from the research box (curl status 000, 3 tries); status unknown, not treated as a change. Count stays **36**; no new verified firm added.
 
 Dec 24, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 (Covar Law Group, rank 3, is reachable again after failing to connect this morning). Count stays **36**; no new verified firm added. Region gaps unchanged.
+
+Dec 25, 2026 AM re-check: 35 of 36 ranked firms' primary source URLs returned HTTP 200. Rivers Law Firm (rank 12, riverslaw.net) returned HTTP 403 with a "Checking Your Request" bot-check page to curl on 3 tries, but the same page loaded in a browser (title "Jury Verdict in Favor of Consumer Defrauded by Trinity Solar, Inc."), so it is still live. Count stays **36**; no new verified firm added. Region gaps unchanged.

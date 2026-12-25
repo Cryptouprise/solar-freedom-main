@@ -58,3 +58,6 @@ No business-model changes found. New Meta advertiser "Solar Contract Clarity" (g
 
 ### Dec 24, 2026 PM update
 No business-model changes found. "Shieldreps United Recovery" is a persona/brand-style Meta page that sends clicks through shared trackers (go.safenestcollective.com, go.amlex.co) also used by National Contract Exits - consistent with the lead-gen/affiliate model using rotating page names. Operator **unknown**.
+
+### Dec 25, 2026 AM update
+No business-model changes found. My Solar Claim's Dec 24 Meta ad sells a **$1.97 guide** ("How to challenge misleading solar contracts"), a low-price DIY/info product. Savvy American's Dec 24 ads use lender-specific hooks (GoodLeap, Sunnova) and "No lawyer's office" framing.

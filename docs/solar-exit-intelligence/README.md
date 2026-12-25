@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 24, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 25, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -249,4 +249,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Ads:** **GSCC USA Meta page (ID 348216108385114) shows no ads** tonight ("This advertiser isn't running ads in the selected country and ad category at this time", checked active / inactive / all countries) vs ~750 this morning. Related pages in the GSCC cluster (Cancel Solar Payments, Solar Exit Support -> priorityjusticeassist.com) are still active. Meta `"solar contract"` ~2,700 -> **~2,000**. **Meta page "Shieldreps United Recovery"** (ads started Dec 22-24, ~77 exact-phrase results) -> go.safenestcollective.com and go.amlex.co, the same trackers used by National Contract Exits (same operator likely, unconfirmed). Prevost Meta still shows no ads (second run). Google counts flat vs AM.
 - **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). EnFin v. SCRC latest still Doc 46 (Dec 11). No change.
 - **Financial board:** no new public revenue, funding, pricing or M&A data. One compact-board row added (Shieldreps United Recovery).
+- Cheap model returned no usable leads. Nobody contacted. No GHL changes.
+
+### Dec 25, 2026 8 AM MT (9 AM CT) refresh (Christmas Day)
+- **Firms:** still **36** ranked. 35 of 36 primary source URLs returned HTTP 200 to curl; Rivers Law Firm (rank 12) returned HTTP 403 "Checking Your Request" (bot check) to curl but loaded normally in a browser, so it is still live. No new verified homeowner-side firm.
+- **Ads:** **GSCC USA Meta page (ID 348216108385114) is back: ~760 active results** (active and all-status views; visible cards are the same Aug-Oct 2026 starts), vs "no ads" last night. Last night's zero looks like a temporary gap (holiday pause or library glitch), not a confirmed stop. Meta `"solar contract"` ~2,000 -> **~2,600**, consistent with GSCC returning. Keyword `Guaranteed Solar Contract Cancellation` ~310 -> ~1,100. Shieldreps United Recovery ~77 -> ~72 (visible cards start as early as Dec 12, earlier than the Dec 22 logged last night); National Contract Exits ~18 -> ~19. New Dec 25 Meta launches: Solar Resolution Center personas Ashley Walker / Emily Dawson (~2 hrs active) and American Solar Claim (~3 hrs, "Cancel Your Contract, Keep Your Panels... Check your eligibility for free with Solar Equity Solutions"). SCRC ~120, Covar ~8 flat; Prevost Meta still no ads (third run). Google counts flat on every tracked domain.
+- **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). EnFin v. SCRC latest still Doc 46 (Dec 11). No change.
+- **Financial board:** no new public revenue, funding, pricing or M&A data. **Shieldreps United Recovery added to the full companies table** (it was only in the compact board).
 - Cheap model returned no usable leads. Nobody contacted. No GHL changes.

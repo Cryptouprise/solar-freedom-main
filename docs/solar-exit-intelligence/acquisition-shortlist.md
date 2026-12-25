@@ -80,3 +80,6 @@ No new acquisition-target signals. No public M&A, funding or sale listings found
 
 ### Dec 24, 2026 PM update
 No new acquisition-target signals. No public M&A, funding or sale listings found for tracked players. Watch: GSCC USA's Meta page showed no ads tonight (was ~750 this morning); if the pause lasts, it matters for Stonegate-linked lead flow, but one evening read is not a trend. Buy order unchanged.
+
+### Dec 25, 2026 AM update
+No new acquisition or partnership signals. GSCC USA's Meta ads are back (~760) after showing none on Dec 24 PM, so its ad-volume signal is unchanged from Dec 24 AM.

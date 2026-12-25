@@ -266,3 +266,8 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 - **Solar Contract Clarity** still running Dec 24 ads -> go.alnypt.com (root 404). One card shows GOOGLE.COM as the display domain. Operator and routing still **unknown**.
 - **GSCC USA**: its Meta page shows no ads tonight (see ad-intel.md). Cluster pages Cancel Solar Payments and Solar Exit Support still run ads to priorityjusticeassist.com (root redirects to google.com). Whether GSCC paused for the holiday or stopped is **unknown**.
 - **Litigation:** GoodLeap v. SCRC (PacerMonitor public docket) latest still **Doc 49, Dec 22, 2026**. EnFin v. SCRC (CourtListener RECAP search) latest still **Doc 46, Dec 11, 2026**. Allegations, not findings.
+
+### Dec 25, 2026 AM update
+- No new routing evidence. **Shieldreps United Recovery** still sends clicks to go.safenestcollective.com (roots still HTTP 403); Meta ~72 (vs ~77). Visible cards started as early as Dec 12, 2026. **National Contract Exits** Meta ~19 (vs ~18), same trackers. Common operator still likely, not confirmed; law-firm routing unknown.
+- **American Solar Claim** new Dec 25 Meta ads say "Check your eligibility for free with Solar Equity Solutions" - consistent with earlier notes that American Solar Claim names Solar Equity Solutions.
+- SCRC, Void My Solar and Covar Law Group home pages unchanged vs Dec 24 PM. legalsolarrefundusa.com still fails to connect from the box (curl 000), as on Dec 24 PM.

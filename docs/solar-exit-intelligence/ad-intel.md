@@ -761,3 +761,37 @@ Raw log: `sources/ad-library-sweep-2026-12-24-pm.md`. Research log: `sources/run
 - **GSCC USA dark on Meta:** from ~750 active ads this morning to none tonight. Its cluster pages (Cancel Solar Payments, Solar Exit Support) keep running.
 - **Rotating page names on shared trackers:** Shieldreps United Recovery joins National Contract Exits on go.safenestcollective.com / go.amlex.co. Compensation framing ("extreme compensation", CFPB fee claim), 1:19 video.
 - **Solar Contract Clarity** still live with the "no upfront fees, no need to go to court" compensation framing.
+
+## Dec 25, 2026 8 AM MT (9 AM CT) sweep (Meta + Google, public reads, no login) - change log vs Dec 24 PM
+
+Raw log: `sources/ad-library-sweep-2026-12-25-am.md`. Research log: `sources/run-2026-12-25-am.md`. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**.
+
+| Advertiser / Search | Dec 24 PM | **Dec 25 AM** | Read |
+|---|---|---|---|
+| Meta page: Guaranteed Solar Contract Cancellation USA (348216108385114) | No ads | **~760** | **Back.** Active and all-status views both ~760; visible cards are the same Aug 6 - Oct 26, 2026 starts seen before. Last night's zero was a temporary gap (pause or library glitch), not a confirmed stop |
+| Meta `"solar contract"` (exact phrase) | ~2,000 | **~2,600** | Up ~600, consistent with GSCC returning. Newest launches Dec 25: Ashley Walker / Emily Dawson (Solar Resolution Center, ~2 hrs), American Solar Claim (~3 hrs). Dec 24 batches still running: Savvy American, My Solar Claim |
+| Meta keyword: `Guaranteed Solar Contract Cancellation` (unordered) | ~310 | **~1,100** | GSCC USA cards dominate again; Solar Exit Support, Cancel Solar Payments, SCRC, Only Exits also present |
+| Meta keyword: `solarresolutioncenter` | ~700 | **~670** | Roughly flat; Dec 25 persona launches |
+| Meta keyword: `"Solar Cancellation Resource Center"` | ~120 | **~120** | Flat |
+| Meta keyword: `"Prevost Law Firm"` | No ads match | **No ads match** | Third run in a row; Google still shows Prevost (11 + 31) |
+| Meta keyword: `"Covar Law Group"` | ~8 | **~8** | Flat; Nov 24 and Dec 22 starts |
+| Meta keyword: `"Shieldreps United Recovery"` | ~77 | **~72** | Slight dip; visible cards started Dec 12-24 (earlier than the Dec 22 first logged Dec 24 PM) |
+| Meta keyword: `"National Contract Exits"` | ~18 | **~19** | Flat |
+| Meta keyword: `"My Solar Claim"` | not logged | **~77** | Known player; Dec 8-22 starts plus Dec 24 ads; $1.97 guide offer |
+| Meta keyword: `"American Solar Claim"` | not logged | **~43** | New Dec 25 ads naming Solar Equity Solutions |
+| Google: all tracked domains | see PM | **All flat vs PM** | SCRC ~600; Stonegate ~400; Prevost 11 + 31; Covar 41; SES 39; CYS 8; Solar Relief Center 5; Solar Resolution Center 8; legalsolarrefundusa.com 0; voidmysolar.com 0; solaryk.com 0 |
+
+### Channel map update (Dec 25 AM)
+| Channel | Status (Dec 25 AM) | Evidence |
+|---|---|---|
+| Meta | Strongest visible paid channel by ad count and creative turnover. GSCC USA back at ~760; Solar Resolution Center persona network ~670; category ~2,600 | Meta Ad Library, Dec 25 AM |
+| Google Search | Second: steady, SCRC ~600 largest; Stonegate ~400; no change | Google Ads Transparency |
+| Radio | Not re-checked (holiday); KDOW-AM SCRC show was live Dec 24 PM | prior run |
+| TikTok, YouTube, billboards, native, podcasts, attorney co-branding | Nothing new surfaced in web searches; no public evidence found | Web searches Dec 25 AM |
+
+Limits: ad counts are library result counts, not spend; landing-page trackers (go.safenestcollective.com, go.amlex.co) return 403 so downstream buyers/routing stay unknown; TikTok Ad Library not directly queried this run.
+
+### Creative / channel shift log (Dec 25 AM)
+- **GSCC USA back on Meta** at ~760 after a one-evening gap.
+- **Holiday launches continue:** Solar Resolution Center personas (Ashley Walker, Emily Dawson) "Homeowners across the U.S. are having their solar contracts reviewed..." and American Solar Claim "Cancel Your Contract, Keep Your Panels" on Christmas morning.
+- **Lender-specific hooks:** Savvy American "GoodLeap solar? That government check the rep talked about? It's a tax credit..." and "Sunnova solar?"; "No lawyer's office".
