@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 24, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 24, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -242,4 +242,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). No change.
 - **Ads:** Meta `"solar contract"` ~2,800 -> ~2,700; GSCC ~770 -> ~750; SCRC ~140 -> ~120; Solar Resolution Center ~690 flat. **New Meta page "Solar Contract Clarity"** launched Dec 24 (-> go.alnypt.com, operator unknown); Savvy American new Dec 24 ads. Prevost Meta exact-phrase search showed no ads (unconfirmed). Google: SCRC ~600 flat; Stonegate ~300 -> ~400; SES 39; Void My Solar 0.
 - **Financial board:** no new revenue, funding, or M&A data.
+- Cheap model returned no usable leads. Nobody contacted. No GHL changes.
+
+### Dec 24, 2026 6 PM MT (7 PM CT) refresh
+- **Firms:** still **36** ranked; all 36 primary source URLs returned HTTP 200, including Covar Law Group (unreachable from the box this morning). No new verified homeowner-side firm.
+- **Ads:** **GSCC USA Meta page (ID 348216108385114) shows no ads** tonight ("This advertiser isn't running ads in the selected country and ad category at this time", checked active / inactive / all countries) vs ~750 this morning. Related pages in the GSCC cluster (Cancel Solar Payments, Solar Exit Support -> priorityjusticeassist.com) are still active. Meta `"solar contract"` ~2,700 -> **~2,000**. **Meta page "Shieldreps United Recovery"** (ads started Dec 22-24, ~77 exact-phrase results) -> go.safenestcollective.com and go.amlex.co, the same trackers used by National Contract Exits (same operator likely, unconfirmed). Prevost Meta still shows no ads (second run). Google counts flat vs AM.
+- **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). EnFin v. SCRC latest still Doc 46 (Dec 11). No change.
+- **Financial board:** no new public revenue, funding, pricing or M&A data. One compact-board row added (Shieldreps United Recovery).
 - Cheap model returned no usable leads. Nobody contacted. No GHL changes.

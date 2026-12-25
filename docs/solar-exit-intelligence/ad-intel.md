@@ -730,3 +730,34 @@ Raw log: `sources/ad-library-sweep-2026-12-24-am.md`. Research log: `sources/run
 - **New entrant:** "Solar Contract Clarity" launched a multi-ad batch on the morning of Dec 24 through a click tracker (go.alnypt.com). Operator and law-firm routing **unknown**.
 - **Persona pattern continues:** Solar Resolution Center personas (Solar Dispute Resource, Emily/Ashley/Lauren) and cancelbadsolar personas (Erika Williams, Brittany Jackson) keep the personal-name page format.
 - **Prevost** Meta ads not found this morning (unconfirmed change); Google unchanged.
+
+## Dec 24, 2026 6 PM MT (7 PM CT) sweep (Meta + Google, public reads, no login) - change log vs Dec 24 AM
+
+Raw log: `sources/ad-library-sweep-2026-12-24-pm.md`. Research log: `sources/run-2026-12-24-pm.md`. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**.
+
+| Advertiser / Search | Dec 24 AM | **Dec 24 PM** | Read |
+|---|---|---|---|
+| Meta `"solar contract"` (exact phrase) | ~2,700 | **~2,000** | Down ~700, partly because GSCC USA cards are gone. Newest launches still Dec 24: Savvy American, Solar Contract Clarity, Emily Dawson (Solar Resolution Center), and **Shieldreps United Recovery** |
+| Meta page: Guaranteed Solar Contract Cancellation USA | ~750 | **No ads** | Page exists but says it "isn't running ads in the selected country and ad category at this time" (active, inactive and all-country views). Biggest single change of the day. Could be a holiday pause, a page restriction, or a stop - **unknown**; recheck next run |
+| Meta keyword: `Guaranteed Solar Contract Cancellation` (unordered) | - | ~310 | Cluster pages Cancel Solar Payments and Solar Exit Support still active -> priorityjusticeassist.com |
+| Meta keyword: `solarresolutioncenter` | ~690 | **~700** | Flat; Dec 24 Emily Dawson launches |
+| Meta keyword: `"Solar Cancellation Resource Center"` | ~120 | **~120** | Flat |
+| Meta keyword: `"Prevost Law Firm"` | No ads match | **No ads match** | Second run in a row; Google still shows Prevost (11 + 31) |
+| Meta keyword: `"Covar Law Group"` | not logged | **~8** | Covar Meta ads live |
+| Meta keyword: `"Shieldreps United Recovery"` | not logged | **~77** | New to the tracker. Ads started Dec 22-24. -> go.safenestcollective.com and go.amlex.co (same trackers as National Contract Exits, ~18) |
+| Meta keyword: `"void my solar"` | ~2,300 mixed | No ads match | Still no VMS/INSOLAR page identified |
+| Google: all tracked domains | see AM | **All flat vs AM** | SCRC ~600; Stonegate ~400; Prevost 11 + 31; CYS 8; Solar Relief Center 5; Solar Resolution Center 8; SES 39; legalsolarrefundusa.com 0; voidmysolar.com 0; solaryk.com 0 |
+| Google `covarlaw.com` | not logged AM | **41** (Covar Law Group, P.A.) | Baseline for next run |
+
+### Channel map update (Dec 24 PM)
+| Channel | Status (Dec 24 PM) | Evidence |
+|---|---|---|
+| Meta | Still the volume channel, but the largest Meta page (GSCC USA, ~750 this morning) shows no ads tonight. Category count ~2,700 -> ~2,000 | Meta Ad Library, Dec 24 PM |
+| Google Search | Unchanged; SCRC ~600 still largest; Stonegate ~400; Covar 41 | Google Ads Transparency |
+| Radio | KDOW-AM SCRC radio show page still live (HTTP 200); only the schedule clock changed | kdow.biz |
+| TikTok, YouTube, billboards, native, podcasts, attorney co-branding | Nothing new surfaced in web searches | Web searches Dec 24 PM |
+
+### Creative / channel shift log (Dec 24 PM)
+- **GSCC USA dark on Meta:** from ~750 active ads this morning to none tonight. Its cluster pages (Cancel Solar Payments, Solar Exit Support) keep running.
+- **Rotating page names on shared trackers:** Shieldreps United Recovery joins National Contract Exits on go.safenestcollective.com / go.amlex.co. Compensation framing ("extreme compensation", CFPB fee claim), 1:19 video.
+- **Solar Contract Clarity** still live with the "no upfront fees, no need to go to court" compensation framing.

@@ -115,3 +115,5 @@ Dec 10 PM update: Oregon now has a ranked firm (Elemental Law, #32). Illinois ha
 Dec 11 AM update: Minnesota now has a ranked firm (The Kuhn Law Firm, #36). Illinois still has only the thin Blake Law Group watchlist lead. Still no homeowner-side solar firm found in MI, WI, IA, ND, SD, NE, KS, AR, AL, TN or KY (searches this run returned only guide/lead-gen pages such as solarpanelexit.com, solaraccountability.com, unstucksolar.us and catalog.lawyer). A cheap-model brainstorm returned mostly big class-action firms with no verified solar page; none were kept.
 
 Dec 24, 2026 AM re-check: 35 of 36 ranked firms' primary source URLs returned HTTP 200. Rank 3 Covar Law Group (covarlaw.com) failed to connect from the research box (curl status 000, 3 tries); status unknown, not treated as a change. Count stays **36**; no new verified firm added.
+
+Dec 24, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 (Covar Law Group, rank 3, is reachable again after failing to connect this morning). Count stays **36**; no new verified firm added. Region gaps unchanged.

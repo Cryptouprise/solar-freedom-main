@@ -260,3 +260,9 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 - Savvy American (americanhomeownerhub.com) launched new Dec 24 ads; routing still unknown.
 - Solar Resolution Center landing page still says "operated by The Marketing Dream LLC" (text unchanged since Dec 23 PM). Attorneys still unnamed.
 - Void My Solar homepage unchanged since Dec 23 PM (title still "Free VoidCheck + $4,995 Cancellation Service").
+
+### Dec 24, 2026 PM update
+- **Meta page "Shieldreps United Recovery"** (not logged in earlier runs; ads started Dec 22, Dec 23 and Dec 24, 2026; ~77 results for the exact-phrase search) -> click trackers **go.safenestcollective.com** and **go.amlex.co**. Both roots return HTTP 403. **National Contract Exits** (Meta, ~18 results) uses the same two trackers (go.safenestcollective.com, go.amlex.co) plus scjfn.ttrk.io. Shared trackers make a common operator **likely, not confirmed**. Creative: "Misled into signing a solar contract? The CFPB says some solar loan fees can push the cost 30% or more above the cash price... See if you qualify for extreme compensation" (1:19 video). The page's public Facebook posts in Oct 2026 were about job loss / employment, so it looks like a multi-topic lead-gen page. Operator and law-firm routing **unknown**.
+- **Solar Contract Clarity** still running Dec 24 ads -> go.alnypt.com (root 404). One card shows GOOGLE.COM as the display domain. Operator and routing still **unknown**.
+- **GSCC USA**: its Meta page shows no ads tonight (see ad-intel.md). Cluster pages Cancel Solar Payments and Solar Exit Support still run ads to priorityjusticeassist.com (root redirects to google.com). Whether GSCC paused for the holiday or stopped is **unknown**.
+- **Litigation:** GoodLeap v. SCRC (PacerMonitor public docket) latest still **Doc 49, Dec 22, 2026**. EnFin v. SCRC (CourtListener RECAP search) latest still **Doc 46, Dec 11, 2026**. Allegations, not findings.

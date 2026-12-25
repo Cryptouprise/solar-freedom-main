@@ -55,3 +55,6 @@ Model 4/5 updates: CALG (the firm behind SCRC) now runs its own paid social (Met
 
 ### Dec 24, 2026 AM update
 No business-model changes found. New Meta advertiser "Solar Contract Clarity" (go.alnypt.com tracker) looks like a lead-gen/eligibility-check funnel, but operator and model are **unknown**.
+
+### Dec 24, 2026 PM update
+No business-model changes found. "Shieldreps United Recovery" is a persona/brand-style Meta page that sends clicks through shared trackers (go.safenestcollective.com, go.amlex.co) also used by National Contract Exits - consistent with the lead-gen/affiliate model using rotating page names. Operator **unknown**.
