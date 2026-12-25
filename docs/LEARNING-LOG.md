@@ -19,6 +19,55 @@ came from something that actually went wrong.
 
 ---
 
+## 2026-12-25 — Sunrun-cluster CTR rescue launched; Spanish Q&A; rescission scenarios; date-policy finding
+
+**Sunrun-cluster CTR rescue (item 1, KPI Jan 15).** Titles+metas rewritten on the four
+Sunrun-cluster pages, nothing else touched on them (test isolation). Variants: A
+(problem-in-searcher-words + year + payoff) on sunrun-solar-contract-cancellation-2026 and
+cancel-sunrun-solar-contract-before-installation; C (complaint-desk framing) on
+sunrun-complaints-california (worst gap, 0/290/7.0); B (missed-deadline framing) on
+can-you-cancel-after-the-3-day-window. Baselines Dec 18-24: 10/532/7.7, 2/96/13.8, 0/290/7.0,
+1/199/15.4; aggregate 13 clicks/1,117 impr = 1.16% CTR. Read: like-for-like week Jan 8-15,
+per-page winner reported, position-held-within-1 check. Experiment doc:
+docs/experiments/sunrun-ctr-rescue-2026-12-25.md. Note: site quality gate
+(server/firstPartyClaims.test.ts) caps source metaDescriptions over 160 chars at 34 total;
+my first drafts pushed it to 36 and two descriptions were tightened to <=157 chars. Lesson:
+the 160-char fitter rule is enforced as a fleet-wide counter, not per-page — write new metas
+<=158 chars from the start.
+
+**Date-policy finding (item 3).** The site renders exactly one date per article (the
+hero date string from publishDate) and emits datePublished AND dateModified in JSON-LD
+(both from publishDate unless updatedDate is set; the prerender parser already reads an
+optional updatedDate field, but BlogPost's static schema hardcodes
+dateModified=published). Deciding honestly which of the five candidate pages had a
+genuine quarter-content update: how-to-get-out substantive Dec 23 answer block + prior Dec
+edits (yes); lease guide Dec 23 answer block (yes); cost article Dec 16 media upgrade +
+Dec 23 answer block (yes); rescission-rights Dec 21 callout + Dec 23 CPUC FAQ (yes);
+escalator-clause — no substantive edit since April (NO, excluded under the never-fake
+rule). Wait-and-see on implementation: dropping publish-date display removes the only
+visible date readers see; without a real 'Updated' date to replace it, doing nothing may
+be the more honest option. Not changed today; recorded for the Jan 8 decision with Chief.
+
+**Spanish Q&A (item 4).** Six native-quality Q&A blocks each on
+how-to-get-out-of-a-solar-contract and solar-contract-rescission-rights, on-page only (no
+/es/ pages before the Jan baseline), targeting como-cancelar (11 impr pos 26.8), abogado-
+para-cancelar (5/47.6) and cancelar-contrato-de-paneles queries. Rendered through existing
+h3/p section types in both React and prerender shell, so the raw HTML carries it. Content
+governance held: no outcome promises, no stop-payment advice, Texas 5-business-day fact
+stated with its September 2025 effective date.
+
+**Multi-part mini-scenarios (item 2).** rescission-rights got three 'If your situation is
+X' blocks (in-home signer with notice in hand; solar loan after window closed; home sale
+with a UCC-1 filing). The other three pages already carried 4-condition openings from Dec
+23. Cannibalization check clean: rescission owns the 3-day/TILA intent, how-to-get-out the
+general exit intent, lease guide the lease-only intent, cost the price intent.
+
+**Wins observed this week (not yet claimed as experiment results):** site clicks 17 vs 9
+the prior week; sunrun 10/532/7.6; Fresno first click appeared; 'solar negotiators'
+branded query appeared. Milestones ahead: Dec 26 freshness readout, Dec 29 indexing check,
+Dec 30 agent-test report, Jan 8 KPIs, Jan 15 CTR-rescue read.
+
+
 ## 2026-12-23 — Agent-booking readiness built; /contact shipped; heardAbout intake; CPUC V4 verified; llms.txt fix; city local questions
 
 **Agent-booking readiness (Dec 23 briefing item 1, KPI Dec 30).** The audit finding stood:
