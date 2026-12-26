@@ -83,3 +83,6 @@ No new acquisition-target signals. No public M&A, funding or sale listings found
 
 ### Dec 25, 2026 AM update
 No new acquisition or partnership signals. GSCC USA's Meta ads are back (~760) after showing none on Dec 24 PM, so its ad-volume signal is unchanged from Dec 24 AM.
+
+### Dec 25, 2026 PM update
+No new acquisition or partnership signals. Ad activity not rechecked this run (see ad-intel.md).

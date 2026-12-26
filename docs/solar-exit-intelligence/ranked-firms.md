@@ -119,3 +119,5 @@ Dec 24, 2026 AM re-check: 35 of 36 ranked firms' primary source URLs returned HT
 Dec 24, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 (Covar Law Group, rank 3, is reachable again after failing to connect this morning). Count stays **36**; no new verified firm added. Region gaps unchanged.
 
 Dec 25, 2026 AM re-check: 35 of 36 ranked firms' primary source URLs returned HTTP 200. Rivers Law Firm (rank 12, riverslaw.net) returned HTTP 403 with a "Checking Your Request" bot-check page to curl on 3 tries, but the same page loaded in a browser (title "Jury Verdict in Favor of Consumer Defrauded by Trinity Solar, Inc."), so it is still live. Count stays **36**; no new verified firm added. Region gaps unchanged.
+
+Dec 25, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 to curl, including Rivers Law Firm (rank 12), which returned a bot-check page this morning. Page text unchanged vs Dec 25 AM apart from Rivers loading. Count stays **36**; no new verified firm added. Solar Debt Pro (watchlist) home page still says "attorney-led" but names no attorney or firm. Region gaps unchanged.

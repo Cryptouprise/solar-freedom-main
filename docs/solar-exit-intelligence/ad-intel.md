@@ -795,3 +795,34 @@ Limits: ad counts are library result counts, not spend; landing-page trackers (g
 - **GSCC USA back on Meta** at ~760 after a one-evening gap.
 - **Holiday launches continue:** Solar Resolution Center personas (Ashley Walker, Emily Dawson) "Homeowners across the U.S. are having their solar contracts reviewed..." and American Solar Claim "Cancel Your Contract, Keep Your Panels" on Christmas morning.
 - **Lender-specific hooks:** Savvy American "GoodLeap solar? That government check the rep talked about? It's a tax credit..." and "Sunnova solar?"; "No lawyer's office".
+
+## Dec 25, 2026 6 PM MT (7 PM CT) sweep - change log vs Dec 25 AM
+
+Raw log: sources/ad-library-sweep-2026-12-25-pm.md. Research log: sources/run-2026-12-25-pm.md. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**.
+
+**Ad libraries not rechecked this run.** Meta Ad Library returned HTTP 403 (JavaScript challenge) to curl and to plain fetch. Google Ads Transparency pages loaded through fetch but rendered no ad counts without JavaScript. TikTok Ad Library returned an empty JavaScript shell. No browser was available to this run, and no paid scraping was started. All values below are carried forward from Dec 25 AM.
+
+| Advertiser / Search | Dec 24 PM | Dec 25 AM | **Dec 25 PM** | Read |
+|---|---|---|---|---|
+| Meta page: Guaranteed Solar Contract Cancellation USA (348216108385114) | No ads | ~760 | **not rechecked this run; last ~760 (Dec 25 AM)** | Cannot say tonight whether it is still running. Last confirmed state: back at ~760 this morning after the Dec 24 PM gap |
+| Meta "solar contract" (exact phrase) | ~2,000 | ~2,600 | **not rechecked; last ~2,600 (Dec 25 AM)** | - |
+| Meta keyword: Guaranteed Solar Contract Cancellation | ~310 | ~1,100 | **not rechecked; last ~1,100 (Dec 25 AM)** | - |
+| Meta keyword: solarresolutioncenter | ~700 | ~670 | **not rechecked; last ~670 (Dec 25 AM)** | - |
+| Meta keyword: "Solar Cancellation Resource Center" | ~120 | ~120 | **not rechecked; last ~120 (Dec 25 AM)** | - |
+| Meta keyword: "Prevost Law Firm" | No ads match | No ads match | **not rechecked; last no ads (Dec 25 AM)** | - |
+| Meta keyword: "Covar Law Group" | ~8 | ~8 | **not rechecked; last ~8 (Dec 25 AM)** | - |
+| Meta keyword: "Shieldreps United Recovery" | ~77 | ~72 | **not rechecked; last ~72 (Dec 25 AM)** | - |
+| Meta keyword: "National Contract Exits" | ~18 | ~19 | **not rechecked; last ~19 (Dec 25 AM)** | - |
+| Meta keyword: "My Solar Claim" / "American Solar Claim" | - | ~77 / ~43 | **not rechecked; last ~77 / ~43 (Dec 25 AM)** | - |
+| Google: all tracked domains | flat | all flat | **counts not rechecked; last values Dec 25 AM** | Advertiser names still shown tonight for SCRC (Solar Cancellation Resource Center LLC), Stonegate (The Stonegate Firm LLC) and Covar (Covar Law Group, P.A.); presence only, no count |
+
+### Channel map update (Dec 25 PM)
+| Channel | Status (Dec 25 PM) | Evidence |
+|---|---|---|
+| Meta | Not rechecked this run; last: strongest visible paid channel, GSCC USA ~760, category ~2,600 (Dec 25 AM) | Meta Ad Library, Dec 25 AM |
+| Google Search | Counts not rechecked; known advertisers still listed | Google Ads Transparency, Dec 25 PM (names only) |
+| Radio | KDOW-AM "Solar/Timeshare Cancellation Resource Center Radio" page still live tonight, call-in 888-918-2083 (SCRC number) | kdow.biz page, Dec 25 PM |
+| TikTok, YouTube, billboards, native, podcasts, attorney co-branding | Not rechecked / nothing new surfaced in web searches | Dec 25 PM |
+
+### Creative / channel shift log (Dec 25 PM)
+- No shift can be confirmed or ruled out tonight because the ad libraries were not rechecked. The GSCC USA question (no ads Dec 24 PM, back ~760 Dec 25 AM) stays at its Dec 25 AM answer until the next library read.
