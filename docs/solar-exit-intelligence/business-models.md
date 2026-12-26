@@ -64,3 +64,6 @@ No business-model changes found. My Solar Claim's Dec 24 Meta ad sells a **$1.97
 
 ### Dec 25, 2026 PM update
 No business-model changes found.
+
+### Dec 26, 2026 AM update
+No business-model changes found. Savvy American and American Solar Claim scaled Meta creative on Dec 26 (affiliate / lead-gen style funnels), consistent with the existing lead-gen/affiliate model.

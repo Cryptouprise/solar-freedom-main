@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 25, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 26, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -264,4 +264,12 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). EnFin v. SCRC latest still Doc 46 (Dec 11). No change.
 - **Pages:** SCRC, Void My Solar, Covar unchanged vs AM. legalsolarrefundusa.com still fails to connect from the box; go.safenestcollective.com / go.amlex.co 403; t.americanhomeownerhub.com and priorityjusticeassist.com still redirect to google.com; go.alnypt.com 404; solaryk.com 403 (Cloudflare "DNS points to prohibited IP").
 - **Financial board:** no new public revenue, funding, pricing or M&A data. Web searches found only older items already logged (SES Nov 12 press release) or unrelated solar-industry news.
+- Cheap model returned no usable leads. Nobody contacted. No GHL changes.
+
+### Dec 26, 2026 8 AM MT (9 AM CT) refresh
+- **Firms:** still **36** ranked. 35 of 36 primary source URLs returned HTTP 200 to curl; Rivers Law Firm (rank 12) returned HTTP 403 "Checking Your Request" (bot check) to curl, the same as Dec 25 AM. Firm page text is unchanged vs Dec 25 PM for every page that loaded. No new verified homeowner-side firm. Solar Debt Pro (watchlist) still says "attorney-led" but names no attorney or firm.
+- **Ads (rechecked; Dec 25 PM could not read the libraries, so the comparison is vs Dec 25 AM):** Meta Ad Library loaded in headless Chrome this morning. GSCC USA page (348216108385114) **~790** active (and ~790 all statuses / all countries), vs ~760. Meta "solar contract" **~2,900** vs ~2,600. Keyword Guaranteed Solar Contract Cancellation ~1,100 flat. solarresolutioncenter ~690 vs ~670. "Solar Cancellation Resource Center" **~110** vs ~120. Covar ~8 flat. Prevost Meta still no ads (fourth read). Shieldreps United Recovery ~76 vs ~72. National Contract Exits ~20 vs ~19. My Solar Claim ~70 vs ~77. American Solar Claim ~46 vs ~43. **New Dec 26 Meta batches:** Savvy American (~22 visible cards started Dec 26, new hook "Paying for solar and still paying a power bill?"; exact-phrase search ~130, not logged before) and American Solar Claim (~19 visible cards started Dec 26, same "Cancel Your Contract, Keep Your Panels" copy naming Solar Equity Solutions, -> solaryk.com). Solar Resolution Center personas Ashley Walker and Emily Dawson each launched a Dec 26 ad. Google Ads Transparency: all 12 tracked domains flat vs Dec 25 AM (SCRC ~600, Stonegate ~400, Prevost 11 + 31, Covar 41, SES 39, CYS 8, Solar Relief Center 5, Solar Resolution Center 8, three zeros).
+- **Litigation:** GoodLeap v. SCRC latest still Doc 49 (Dec 22). EnFin v. SCRC latest still Doc 46 (Dec 11). No change.
+- **Pages:** SCRC, Void My Solar, Covar unchanged. legalsolarrefundusa.com still fails to connect; go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com 403; solaryk.com 403; t.americanhomeownerhub.com and priorityjusticeassist.com redirect to google.com; solarexit.americanhomeownerhub.com 404 (LanderLab page); go.alnypt.com and go.mysolarclaim.com 404. KDOW-AM SCRC radio show still listed.
+- **Financial board:** no new public revenue, funding, pricing or M&A data.
 - Cheap model returned no usable leads. Nobody contacted. No GHL changes.

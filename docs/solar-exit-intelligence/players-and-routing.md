@@ -275,3 +275,8 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 25, 2026 PM update
 - No new routing evidence. Tracker roots go.safenestcollective.com and go.amlex.co still HTTP 403; t.americanhomeownerhub.com and priorityjusticeassist.com still redirect to google.com; go.alnypt.com and go.mysolarclaim.com 404; solaryk.com 403. Downstream buyers and law-firm routing for Shieldreps United Recovery / National Contract Exits stay unknown.
 - SCRC, Void My Solar and Covar Law Group home pages unchanged vs Dec 25 AM. legalsolarrefundusa.com still fails to connect from the box.
+
+### Dec 26, 2026 AM update
+- No new routing evidence. American Solar Claim's new Dec 26 Meta ads still name Solar Equity Solutions and link to solaryk.com (403 from the box). Savvy American's Dec 26 ads link to t.americanhomeownerhub.com (redirects to google.com) and solarexit.americanhomeownerhub.com (404 LanderLab page); operator and routing still unknown.
+- Tracker roots go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com still 403; priorityjusticeassist.com redirects to google.com; go.alnypt.com and go.mysolarclaim.com 404. Shieldreps United Recovery / National Contract Exits still share go.safenestcollective.com; routing unknown.
+- SCRC, Void My Solar and Covar Law Group home pages unchanged vs Dec 25 PM.

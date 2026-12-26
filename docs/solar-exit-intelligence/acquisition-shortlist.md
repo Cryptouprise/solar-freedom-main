@@ -86,3 +86,6 @@ No new acquisition or partnership signals. GSCC USA's Meta ads are back (~760) a
 
 ### Dec 25, 2026 PM update
 No new acquisition or partnership signals. Ad activity not rechecked this run (see ad-intel.md).
+
+### Dec 26, 2026 AM update
+No new acquisition or partnership signals. The Dec 26 Meta creative surge is from affiliate/lead-gen pages (Savvy American, American Solar Claim), which are lead-supply partners at most, not acquisition targets.
