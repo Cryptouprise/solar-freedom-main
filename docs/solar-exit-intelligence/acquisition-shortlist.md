@@ -89,3 +89,6 @@ No new acquisition or partnership signals. Ad activity not rechecked this run (s
 
 ### Dec 26, 2026 AM update
 No new acquisition or partnership signals. The Dec 26 Meta creative surge is from affiliate/lead-gen pages (Savvy American, American Solar Claim), which are lead-supply partners at most, not acquisition targets.
+
+### Dec 26, 2026 PM update
+No new acquisition or partnership signals. Prevost Law Firm starting/returning to Meta ads shows continued marketing investment by an established firm; it remains a partnership-type firm, not a buy target, and the bar-rule caveat on referral fees applies.

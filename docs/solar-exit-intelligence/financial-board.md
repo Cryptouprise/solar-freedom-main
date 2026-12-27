@@ -346,3 +346,29 @@ Baseline is Dec 25 PM (ads last read Dec 25 AM). Still **no public revenue, fund
 - **Litigation:** GoodLeap v. SCRC latest entry still Doc 49 (Dec 22, 2026). EnFin v. SCRC latest still Doc 46 (Dec 11, 2026).
 - **Law-firm caveat unchanged:** paying or receiving per-case referral fees with a law firm is restricted in most states; get ethics counsel before any law-firm referral deal.
 - No new acquisition signals for ESR this run.
+
+### Dec 26, 2026 6 PM MT (7 PM CT) update
+Baseline is Dec 26 AM. Still **no public revenue, funding round, valuation, or M&A for any player.** Ad counts are library result counts, not spend.
+
+| Player | Revenue | Deal volume | Pricing | Funding | Growth / ad signal (Dec 26 PM) | ESR could offer | Why they'd say yes |
+|---|---|---|---|---|---|---|---|
+| SCRC (+ CALG / Fonbuena Law Firm) | Unknown | Unknown | Flat fee unpublished; ALLEGED upfront from ~$4,500 | Unknown | Google ~600 (flat); Meta ~110 (flat); GoodLeap suit latest still Doc 49 (Dec 22); KDOW-AM radio show still listed | Marketing, phone agents, intake portal (caution: open lender suits) | Lead defendant in two lender suits; may want diversified intake - low fit now |
+| GSCC USA (legalsolarrefundusa.com; -> Stonegate, confirmed earlier) | Unknown | Unknown | Unpublished | Unknown | Meta ~760 active (vs ~790 AM); Google 0; site still fails to connect from box | Appointment flow, phone follow-up, intake portal | High ad volume needs fast intake and follow-up |
+| The Stonegate Firm | Unknown | Unknown (BBB 170+ reviews, mostly timeshare) | One unverified ~$7,000 report | Unknown | Google ~400 (flat) | D2D permit-app leads, phone agents | Timeshare-exit operator in solar needs solar-specific intake |
+| Solar Resolution Center (The Marketing Dream LLC) | Unknown | Unknown | Lead-gen, unpublished | Unknown | Meta ~640 (vs ~690 AM); Google 8 (flat) | Buy qualified leads / appointments; phone advocacy | Agency earns on lead volume; wants reliable buyers |
+| Prevost Law Firm | Unknown | SELF claims (see row) | Unpublished | Unknown | **Meta now ~19 active (was "no ads" on four prior reads); 5 visible cards started Dec 26**, bankruptcy/warranty hook -> solarpanelrelief.com; Google 42 (11 + 31, flat) | Intake portal, software/dev, marketing | Now running Meta alongside Google; more inbound needs intake capacity - bar rules limit per-case referral fees |
+| Covar Law Group (Cancel My Solar) | Unknown | Unknown | Unpublished | Unknown | Meta ~8 (flat); Google 41 (flat); site unchanged | Software/dev, intake portal | Bar-rule caveat applies |
+| Solar Equity Solutions (Solar World, LLC) | Unknown | Unknown | Unpublished | Unknown | Google 39 (flat); site returned a captcha page tonight | Lead/appointment supply, intake portal | Paid-partner network (Solar Exit Plan) suggests it buys leads |
+| Void My Solar (INSOLAR Inc.) | Unknown; SELF "$50M/yr voided" | Unknown | CONFIRMED $4,995 flat | Unknown | Google 0; site unchanged | Phone closing, D2D flow | Checkout funnel may benefit from phone follow-up |
+| Solar Relief Center (Diverse Management, LLC) | Unknown | Unknown | SELF: customer keeps 70% of recovery | Unknown | Google 5 (flat) | Compete on service quality | Complaint history; not a clean partner |
+| CYS LLC (cancelyoursolar.com) | Unknown | Unknown | Unpublished | Unknown | Google 8 (flat) | Intake portal, phone agents | Small Google advertiser may need intake capacity |
+| Savvy American (americanhomeownerhub.com) | Unknown | Unknown | Affiliate, unpublished | Unknown | Meta ~130 (flat); one visible card links solarcancellationusa.com (known since Dec 21) | Direct lead buyer | Affiliate publisher scaling creative wants payout |
+| American Solar Claim (-> solaryk.com; names Solar Equity Solutions) | Unknown | Unknown | Unpublished | Unknown | Meta ~46 (flat); 6 visible cards started Dec 26 | Lead/appointment supply | Fresh creative volume needs intake |
+| Solar Contract Clarity (-> go.alnypt.com) | Unknown | Unknown | "No upfront fees" (ad copy) | Unknown | **Meta ~7 (vs ~3 AM); all 7 visible cards started Dec 26** | Buy qualified leads / appointments | Small new lead-gen page needs downstream buyers - operator unknown |
+| Shieldreps United Recovery (-> go.safenestcollective.com / go.amlex.co) | Unknown | Unknown | Unpublished | Unknown | Meta ~57 (vs ~76 AM, confirmed on second read); starts Dec 12-25 | Buy qualified leads / appointments | Lead-gen page needs downstream buyers - operator unknown |
+| National Contract Exits (-> go.safenestcollective.com / go.amlex.co / scjfn.ttrk.io) | Unknown | Unknown | Unpublished | Unknown | Meta ~20 (flat) | Buy qualified leads / appointments | Lead-gen page needs downstream buyers - operator unknown |
+| My Solar Claim (go.mysolarclaim.com) | Unknown | SELF "tens of thousands" helped | Sells a $1.97 guide (seen in Dec 24 ad) | Unknown | Meta ~70 (flat) | Attorney/homeowner report referrals | Low-price guide funnel may upsell to services |
+
+- **Litigation:** GoodLeap v. SCRC latest entry still Doc 49 (Dec 22, 2026). EnFin v. SCRC latest still Doc 46 (Dec 11, 2026).
+- **Law-firm caveat unchanged:** paying or receiving per-case referral fees with a law firm is restricted in most states; get ethics counsel before any law-firm referral deal.
+- No new acquisition signals for ESR this run.

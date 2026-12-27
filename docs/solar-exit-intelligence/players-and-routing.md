@@ -280,3 +280,9 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 - No new routing evidence. American Solar Claim's new Dec 26 Meta ads still name Solar Equity Solutions and link to solaryk.com (403 from the box). Savvy American's Dec 26 ads link to t.americanhomeownerhub.com (redirects to google.com) and solarexit.americanhomeownerhub.com (404 LanderLab page); operator and routing still unknown.
 - Tracker roots go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com still 403; priorityjusticeassist.com redirects to google.com; go.alnypt.com and go.mysolarclaim.com 404. Shieldreps United Recovery / National Contract Exits still share go.safenestcollective.com; routing unknown.
 - SCRC, Void My Solar and Covar Law Group home pages unchanged vs Dec 25 PM.
+
+### Dec 26, 2026 PM update
+- No new routing evidence. Prevost Law Firm's Meta ads route to solarpanelrelief.com, solarmosaicrelief.com and prevostlawfirm.com (Prevost's own intake sites, consistent with earlier Google ads). Solar Contract Clarity's Dec 26 ads show go.alnypt.com (404) or a google.com display URL; operator unknown.
+- One Savvy American card links solarcancellationusa.com (HTTP, title "Solar Cancellation USA"; previously tied to americanhomeownerhub pages on Dec 21).
+- Tracker roots go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com still 403; priorityjusticeassist.com and t.americanhomeownerhub.com redirect to google.com; go.alnypt.com and go.mysolarclaim.com 404. solarequitysolutions.com returned a SiteGround captcha page.
+- SCRC, Void My Solar and Covar Law Group home pages unchanged vs Dec 26 AM.

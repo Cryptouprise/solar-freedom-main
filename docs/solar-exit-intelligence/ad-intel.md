@@ -864,3 +864,43 @@ Limits: ad counts are library result counts, not spend; visible-card counts are 
 - **Savvy American scaled on Dec 26:** ~22 visible new cards with a new hook, "Paying for solar and still paying a power bill? You could qualify to cancel your solar contract. Tap below for a free contract check." Earlier hooks were lender-specific (GoodLeap / Sunnova) and "sold on promises that didn't hold up".
 - **American Solar Claim new Dec 26 batch** (~19 visible cards), same "Cancel Your Contract, Keep Your Panels" copy naming Solar Equity Solutions.
 - **Category up ~300** on Meta "solar contract" (~2,600 -> ~2,900) and GSCC USA up ~30 (~760 -> ~790). Google unchanged. No channel shift.
+
+## Dec 26, 2026 6 PM MT (7 PM CT) sweep (Meta + Google, headless Chrome public reads, no login) - change log vs Dec 26 AM
+
+Raw log: sources/ad-library-sweep-2026-12-26-pm.md. Research log: sources/run-2026-12-26-pm.md. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**.
+
+| Advertiser / Search | Dec 26 AM | **Dec 26 PM** | Read |
+|---|---|---|---|
+| Meta keyword: "Prevost Law Firm" | No ads match (fourth read) | **~19** | **Change.** Second read also ~19. 5 visible cards started Dec 26 (~9 hrs active); others Nov 5 - Dec 23 |
+| Meta keyword: "Solar Contract Clarity" | ~3 | **~7** | All 7 visible cards started Dec 26 (~7 hrs); the 3 Dec 24 cards from AM not shown |
+| Meta page: Guaranteed Solar Contract Cancellation USA (348216108385114), active | ~790 | **~760** | Dip back to Dec 25 AM level. All-status / all-countries view also ~760. Visible starts Aug 6 - Nov 9, 2026 |
+| Meta "solar contract" (exact phrase) | ~2,900 | **~2,800** | Down ~100; second read ~2,800. First page unchanged vs AM (same 29 cards) |
+| Meta keyword: Guaranteed Solar Contract Cancellation (unordered) | ~1,100 | **~1,100** | Flat |
+| Meta keyword: solarresolutioncenter | ~690 | **~640** | Down ~50; second read ~640 |
+| Meta keyword: "Solar Cancellation Resource Center" | ~110 | **~110** | Flat |
+| Meta keyword: "Covar Law Group" | ~8 | **~8** | Flat; same 8 cards, Nov 24 and Dec 22 starts |
+| Meta keyword: "Shieldreps United Recovery" | ~76 | **~57** | Down ~19; second read ~57; starts Dec 12-25 |
+| Meta keyword: "National Contract Exits" | ~20 | **~20** | Flat |
+| Meta keyword: "My Solar Claim" | ~70 | **~70** | Flat; same 28 visible cards |
+| Meta keyword: "American Solar Claim" | ~46 | **~46** | Flat; 6 visible cards started Dec 26 |
+| Meta keyword: "Savvy American" | ~130 | **~130** | Flat |
+| Meta keyword: "cancel solar" (exact phrase) | ~160 | **~160** | Flat |
+| Meta keyword: "solar exit" (exact phrase) | ~170 | **~170** | Flat |
+| Google: all 12 tracked domains | see AM | **All flat vs Dec 26 AM** | SCRC ~600; Stonegate ~400; Prevost 11 + 31; Covar 41; SES 39; CYS 8; Solar Relief Center 5; Solar Resolution Center 8; legalsolarrefundusa.com 0; voidmysolar.com 0; solaryk.com 0 |
+
+### Channel map update (Dec 26 PM)
+| Channel | Status (Dec 26 PM) | Evidence |
+|---|---|---|
+| Meta | Still the strongest visible paid channel by ad count. GSCC USA ~760 largest single page; category ~2,800. New: Prevost Law Firm visible on Meta (~19); Solar Contract Clarity refreshed (7 Dec 26 cards) | Meta Ad Library, Dec 26 PM |
+| Google Search | Second: steady, SCRC ~600 largest; Stonegate ~400; no change | Google Ads Transparency, Dec 26 PM |
+| Radio | KDOW-AM "Solar/Timeshare Cancellation Resource Center Radio" still listed on kdow.biz/radioshow | kdow.biz, Dec 26 PM |
+| TikTok | TikTok Ad Library (keyword "solar contract", all countries) rendered "Total ads: 0" in headless Chrome. Inconclusive: may be a real zero or a search that did not execute | TikTok Ad Library, Dec 26 PM |
+| YouTube | Google Ads Transparency YouTube platform filter for solarcancellationrc.com rendered no count | Google Ads Transparency, Dec 26 PM |
+| Billboards, native, podcasts, attorney co-branding | Nothing new surfaced in web searches; no public evidence found | Web searches Dec 26 PM |
+
+Limits: ad counts are library result counts, not spend; visible-card counts are only the first page of results and the ordering shifts between reads; landing trackers (go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com, solaryk.com) return 403 so downstream buyers/routing stay unknown.
+
+### Creative / channel shift log (Dec 26 PM)
+- **Prevost Law Firm on Meta:** ~19 active results where the morning and three earlier reads showed none. New Dec 26 creative: "You were promised a 10 to 25-year warranty when you got your solar panels. But now your solar company is out of business..." -> SolarPanelRelief.com free consultation, 855-584-3576; plus a video "Scammed by Your Solar Company?". Older visible cards use Everbright non-compliance and Mosaic bankruptcy angles.
+- **Solar Contract Clarity relaunched Dec 26:** 7 cards, ~7 hrs active; new copy "A solar contract can run 20-25 years - and most people never read what they signed" and a 2:57 video "He did everything right. Then the solar contract took everything."; offer free review, no upfront fees, no court.
+- Category eased slightly on Meta ("solar contract" ~2,900 -> ~2,800; GSCC USA ~790 -> ~760). Google unchanged. No channel shift.
