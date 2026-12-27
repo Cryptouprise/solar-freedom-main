@@ -286,3 +286,7 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 - One Savvy American card links solarcancellationusa.com (HTTP, title "Solar Cancellation USA"; previously tied to americanhomeownerhub pages on Dec 21).
 - Tracker roots go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com still 403; priorityjusticeassist.com and t.americanhomeownerhub.com redirect to google.com; go.alnypt.com and go.mysolarclaim.com 404. solarequitysolutions.com returned a SiteGround captcha page.
 - SCRC, Void My Solar and Covar Law Group home pages unchanged vs Dec 26 AM.
+
+### Dec 27, 2026 AM update
+- No new routing evidence. All 19 tracked player/tracker URLs returned the same status as Dec 26 PM (go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com, solaryk.com 403; go.alnypt.com, go.mysolarclaim.com, solarexit.americanhomeownerhub.com 404; priorityjusticeassist.com and t.americanhomeownerhub.com redirect to google.com; legalsolarrefundusa.com and americanhomeownerhub.com fail to connect; solarequitysolutions.com captcha page).
+- American Solar Claim (solaryk.com; previously named Solar Equity Solutions in ad copy) and Solar Contract Clarity (go.alnypt.com) show no active Meta ads this morning. Routing for both stays unknown.

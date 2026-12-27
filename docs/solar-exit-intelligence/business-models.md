@@ -70,3 +70,6 @@ No business-model changes found. Savvy American and American Solar Claim scaled 
 
 ### Dec 26, 2026 PM update
 No business-model changes found. Prevost Law Firm (direct law firm, free/no-cost case review offer) appearing on Meta adds a channel for an existing direct-firm model, not a new model.
+
+### Dec 27, 2026 AM update
+No business-model changes found.

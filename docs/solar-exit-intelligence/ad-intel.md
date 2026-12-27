@@ -904,3 +904,34 @@ Limits: ad counts are library result counts, not spend; visible-card counts are 
 - **Prevost Law Firm on Meta:** ~19 active results where the morning and three earlier reads showed none. New Dec 26 creative: "You were promised a 10 to 25-year warranty when you got your solar panels. But now your solar company is out of business..." -> SolarPanelRelief.com free consultation, 855-584-3576; plus a video "Scammed by Your Solar Company?". Older visible cards use Everbright non-compliance and Mosaic bankruptcy angles.
 - **Solar Contract Clarity relaunched Dec 26:** 7 cards, ~7 hrs active; new copy "A solar contract can run 20-25 years - and most people never read what they signed" and a 2:57 video "He did everything right. Then the solar contract took everything."; offer free review, no upfront fees, no court.
 - Category eased slightly on Meta ("solar contract" ~2,900 -> ~2,800; GSCC USA ~790 -> ~760). Google unchanged. No channel shift.
+
+## Dec 27, 2026 8 AM MT (9 AM CT) sweep (Meta + Google, headless Chrome public reads, no login) - change log vs Dec 26 PM
+
+Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-2026-12-27-am.md. Counts are approximate activity proxies, **not spend, impressions, or conversion rates**.
+
+| Advertiser / Search | Dec 26 PM | **Dec 27 AM** | Read |
+|---|---|---|---|
+| Meta keyword: "Solar Contract Clarity" | ~7 | **No ads match** | **Change.** Three reads incl. all-statuses search; cause unknown |
+| Meta keyword: "American Solar Claim" | ~46 | **No ads match** | **Change.** Two reads; cause unknown |
+| Meta "solar contract" (exact phrase) | ~2,800 | **~3,000** | Up ~200; same on two reads. First page led by Solar Exit Advocate, Stonegate, Solar Relief Center, GSCC USA |
+| Meta "cancel solar" (exact phrase) | ~160 | **~210** | Up ~50; first page mostly Cancel Solar Payments (17 of 24 cards) |
+| Meta keyword: "Savvy American" | ~130 | **~170** | Up ~40; 23 of 29 visible cards started Dec 22 |
+| Meta keyword: "My Solar Claim" | ~70 | **~58** | Down ~12; newest cards Dec 24 |
+| Meta keyword: "Shieldreps United Recovery" | ~57 | **~51** | Down ~6; starts Dec 12-25 |
+| Meta page: GSCC USA (348216108385114) | ~760 | **~750** | All-status view also ~750 |
+| Meta: Prevost ~19, SCRC ~110, Covar ~8, solarresolutioncenter ~640, NCE ~20, GSCC keyword ~1,100, "solar exit" ~170 | - | **Flat** | - |
+| Google: Solar Relief Center | 5 | **4** | Only Google change |
+| Google: SCRC ~600, Stonegate ~400, solarpanelrelief.com 31, Covar 41, SES 39, CYS 8, Solar Resolution Center 8, voidmysolar 0, solaryk 0 | - | **Flat** | prevostlawfirm.com and legalsolarrefundusa.com rendered no count (not captured) |
+
+### Channel map update (Dec 27 AM)
+| Channel | Status | Evidence |
+|---|---|---|
+| Meta | Still the strongest visible paid channel; category count up (~3,000 "solar contract"), while two small lead-gen pages went dark | Meta Ad Library, Dec 27 AM |
+| Google Search | Steady; SCRC ~600 largest | Google Ads Transparency, Dec 27 AM |
+| Radio | KDOW-AM SCRC show still listed | kdow.biz, Dec 27 AM |
+| TikTok / YouTube | Not re-checked this run | - |
+| Billboards, native, podcasts, attorney co-branding | No public evidence found | - |
+
+### Creative / channel shift log (Dec 27 AM)
+- Small-funnel churn: Solar Contract Clarity relaunched Dec 26 and was gone by the next morning; American Solar Claim (active since Dec 1) also dark. Affiliate publisher Savvy American kept scaling (+~40).
+- Category count rose (~2,800 -> ~3,000) on the same first-page mix of long-running advertisers; no new brand surfaced.

@@ -125,3 +125,5 @@ Dec 25, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP
 Dec 26, 2026 AM re-check: 35 of 36 ranked firms' primary source URLs returned HTTP 200 to curl. Rivers Law Firm (rank 12) returned HTTP 403 bot-check page to curl, as on Dec 25 AM (it loaded Dec 25 PM). Loaded firm pages' text is unchanged vs Dec 25 PM. Count stays **36**; no new verified firm added. Solar Debt Pro (watchlist) still names no attorney or firm.
 
 Dec 26, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 to curl, including Rivers Law Firm (rank 12), which was bot-checked this morning; its text matches Dec 25 PM. All other firm pages' text is unchanged vs Dec 26 AM. Count stays **36**; no new verified firm added. Solar Debt Pro (watchlist) still names no attorney or firm.
+
+Dec 27, 2026 AM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 to curl; page text unchanged vs Dec 26 PM. Count stays **36**; no new verified firm added.

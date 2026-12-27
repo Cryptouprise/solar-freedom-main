@@ -92,3 +92,6 @@ No new acquisition or partnership signals. The Dec 26 Meta creative surge is fro
 
 ### Dec 26, 2026 PM update
 No new acquisition or partnership signals. Prevost Law Firm starting/returning to Meta ads shows continued marketing investment by an established firm; it remains a partnership-type firm, not a buy target, and the bar-rule caveat on referral fees applies.
+
+### Dec 27, 2026 AM update
+No new acquisition or partnership signals. Two small lead-gen Meta pages (American Solar Claim, Solar Contract Clarity) went dark; operators unknown, so not actionable.
