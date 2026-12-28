@@ -300,7 +300,7 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - Nobody contacted. No GHL changes.
 
 ### Dec 28, 2026 8 AM MT (9 AM CT) refresh
-- **Firms:** still **36** ranked. 31 of 35 primary firm URLs returned real pages (HTTP 200); Counxel and Salcines showed a bot-verification page (text not re-read) and Rivers Law, Texas Solar Panel Fraud and Moster Law returned 403 (not captured, not treated as a change). No new verified homeowner-side firm.
+- **Firms:** still **36** ranked. 29 of 35 primary firm URLs returned real pages (HTTP 200); Counxel, Salcines and Consumers Law showed a bot-check page (text not re-read) and Rivers Law, Texas Solar Panel Fraud and Moster Law returned HTTP 403 (not captured, not treated as a change). No new verified homeowner-side firm.
 - **Meta vs Dec 27 PM:** **Solar Contract Clarity dark again** (~23 ads Dec 27 PM -> "No ads match"), a second stop/start cycle. GSCC USA page ~750 -> **~710**; solarresolutioncenter ~610 -> **~620**; Savvy American ~170 -> **~180**; My Solar Claim ~58 -> **~54**; "American Solar Claim" ~30 -> **~32** with new Dec 28 starts. GSCC keyword search rendered (~1,000; last render ~1,100 Dec 27 AM). Flat: "solar contract" ~2,900, SCRC ~110, Prevost ~19, Covar ~8, Shieldreps ~49, National Contract Exits ~21, "cancel solar" ~210, "solar exit" ~170.
 - **Google Ads Transparency:** rendered for Prevost (12 ads, last read 11), Covar (41, flat), Solar Equity Solutions (39, flat), Solar Relief Center (4, flat), voidmysolar.com (0, flat). Solar Resolution Center, Stonegate and Cancel Your Solar showed no count (not captured).
 - **News/web:** no new players, routing evidence, lawsuits/enforcement, or ESR acquisition signals found in public search this run.
