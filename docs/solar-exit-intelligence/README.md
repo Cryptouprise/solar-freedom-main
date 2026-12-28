@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 27, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 27, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -290,3 +290,11 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Pages:** all 19 tracked player/tracker URLs returned the same HTTP status as Dec 26 PM; SCRC, Void My Solar, Covar, Solar Debt Pro, Solar Exit Team, Break Your Solar Contract text unchanged. KDOW radio-show page only changed its on-air schedule block.
 - **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every category; no leads used.
 - TikTok Ad Library not re-checked this run. Nobody contacted. No GHL changes.
+
+### Dec 27, 2026 6 PM MT (7 PM CT) refresh
+- **Firms:** still **36** ranked. 35 primary firm URLs returned HTTP 200; 4 (Counxel, Salcines, Top Solar Lawyers, Consumers Law) served a bot-verification page, so their text was not re-read (not treated as a change). Bennett Legal added a "Sunrun loans, leases and PPAs" line. No new verified homeowner-side firm.
+- **Meta vs Dec 27 AM:** **Solar Contract Clarity relaunched**: "no ads match" -> **~23 results, all started Dec 27**, "Low impression count", link shown as GOOGLE.COM; new copy leads with payment math ("$212/month over 25 years adds up to $63,600") and "Cancel the Contract. Keep Your Panels." **"American Solar Claim"** keyword: no ads -> **~30 results, all Dec 27 starts** (advertiser not re-confirmed). "solar contract" ~3,000 -> **~2,900**; solarresolutioncenter ~640 -> **~610**; Shieldreps ~51 -> **~49**; National Contract Exits ~20 -> **~21**. Flat: GSCC USA ~750, SCRC ~110, Prevost ~19, Covar ~8, My Solar Claim ~58, Savvy American ~170, "cancel solar" ~210, "solar exit" ~170. GSCC keyword search did not render (two tries).
+- **Google Ads Transparency:** only Solar Relief Center (4, flat) and voidmysolar.com (0, flat) rendered; the other 10 domains showed no count on two tries (not captured; not read as a change).
+- **Litigation / enforcement newly logged (not new this week):** Texas AG v. CAM Solar Inc. (San Antonio), DTPA suit, press release May 21, 2026, after 100+ complaints. Cruz v. Solar Mosaic LLC, E.D.N.Y. 1:26-cv-02494 (filed Apr 27, 2026), proposed class action over Attyx LLC solar financing. Both are seller/lender-side defendants: demand signal for TX and NY homeowners, not new players.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every category; no leads used.
+- Nobody contacted. No GHL changes.

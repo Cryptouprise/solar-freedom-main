@@ -290,3 +290,7 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 27, 2026 AM update
 - No new routing evidence. All 19 tracked player/tracker URLs returned the same status as Dec 26 PM (go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com, solaryk.com 403; go.alnypt.com, go.mysolarclaim.com, solarexit.americanhomeownerhub.com 404; priorityjusticeassist.com and t.americanhomeownerhub.com redirect to google.com; legalsolarrefundusa.com and americanhomeownerhub.com fail to connect; solarequitysolutions.com captcha page).
 - American Solar Claim (solaryk.com; previously named Solar Equity Solutions in ad copy) and Solar Contract Clarity (go.alnypt.com) show no active Meta ads this morning. Routing for both stays unknown.
+
+### Dec 27, 2026 PM update
+- Solar Contract Clarity: back live on Meta (~23 ads, Dec 27 starts); destination displayed as GOOGLE.COM, so routing/operator still unknown.
+- Newly logged enforcement: Texas AG v. CAM Solar Inc. (May 21, 2026); Cruz v. Solar Mosaic LLC / Attyx LLC (E.D.N.Y., Apr 27, 2026). No routing evidence to any exit company or firm.

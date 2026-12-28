@@ -935,3 +935,14 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 ### Creative / channel shift log (Dec 27 AM)
 - Small-funnel churn: Solar Contract Clarity relaunched Dec 26 and was gone by the next morning; American Solar Claim (active since Dec 1) also dark. Affiliate publisher Savvy American kept scaling (+~40).
 - Category count rose (~2,800 -> ~3,000) on the same first-page mix of long-running advertisers; no new brand surfaced.
+
+## Dec 27, 2026 6 PM MT (7 PM CT) sweep - change log vs Dec 27 AM
+- **Firms:** still **36** ranked. 35 primary firm URLs returned HTTP 200; 4 (Counxel, Salcines, Top Solar Lawyers, Consumers Law) served a bot-verification page, so their text was not re-read (not treated as a change). Bennett Legal added a "Sunrun loans, leases and PPAs" line. No new verified homeowner-side firm.
+- **Meta vs Dec 27 AM:** **Solar Contract Clarity relaunched**: "no ads match" -> **~23 results, all started Dec 27**, "Low impression count", link shown as GOOGLE.COM; new copy leads with payment math ("$212/month over 25 years adds up to $63,600") and "Cancel the Contract. Keep Your Panels." **"American Solar Claim"** keyword: no ads -> **~30 results, all Dec 27 starts** (advertiser not re-confirmed). "solar contract" ~3,000 -> **~2,900**; solarresolutioncenter ~640 -> **~610**; Shieldreps ~51 -> **~49**; National Contract Exits ~20 -> **~21**. Flat: GSCC USA ~750, SCRC ~110, Prevost ~19, Covar ~8, My Solar Claim ~58, Savvy American ~170, "cancel solar" ~210, "solar exit" ~170. GSCC keyword search did not render (two tries).
+- **Google Ads Transparency:** only Solar Relief Center (4, flat) and voidmysolar.com (0, flat) rendered; the other 10 domains showed no count on two tries (not captured; not read as a change).
+- **Litigation / enforcement newly logged (not new this week):** Texas AG v. CAM Solar Inc. (San Antonio), DTPA suit, press release May 21, 2026, after 100+ complaints. Cruz v. Solar Mosaic LLC, E.D.N.Y. 1:26-cv-02494 (filed Apr 27, 2026), proposed class action over Attyx LLC solar financing. Both are seller/lender-side defendants: demand signal for TX and NY homeowners, not new players.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every category; no leads used.
+- Nobody contacted. No GHL changes.
+
+- **Creative pattern:** both relaunched funnels (Solar Contract Clarity, "American Solar Claim") pushed ~23-30 same-day creatives at once, a burst-test pattern seen before with Savvy American. Solar Contract Clarity now frames the offer as "keep your panels, cancel the contract" plus lifetime-cost math, answering the fear of losing the system.
+- **Channel read:** Meta remains the only channel with rising fresh creative volume today; Google read was mostly blocked this run, so no Google trend call.
