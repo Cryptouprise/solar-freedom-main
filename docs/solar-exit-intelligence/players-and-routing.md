@@ -294,3 +294,7 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 27, 2026 PM update
 - Solar Contract Clarity: back live on Meta (~23 ads, Dec 27 starts); destination displayed as GOOGLE.COM, so routing/operator still unknown.
 - Newly logged enforcement: Texas AG v. CAM Solar Inc. (May 21, 2026); Cruz v. Solar Mosaic LLC / Attyx LLC (E.D.N.Y., Apr 27, 2026). No routing evidence to any exit company or firm.
+
+### Dec 28, 2026 AM update
+- Solar Contract Clarity: dark again on Meta; operator/routing still unknown.
+- No new routing evidence to any exit company or firm.

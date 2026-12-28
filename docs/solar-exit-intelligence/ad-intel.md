@@ -946,3 +946,13 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 
 - **Creative pattern:** both relaunched funnels (Solar Contract Clarity, "American Solar Claim") pushed ~23-30 same-day creatives at once, a burst-test pattern seen before with Savvy American. Solar Contract Clarity now frames the offer as "keep your panels, cancel the contract" plus lifetime-cost math, answering the fear of losing the system.
 - **Channel read:** Meta remains the only channel with rising fresh creative volume today; Google read was mostly blocked this run, so no Google trend call.
+
+## Dec 28, 2026 8 AM MT (9 AM CT) sweep - change log vs Dec 27 PM
+- **Firms:** still **36** ranked. 31 of 35 primary firm URLs returned real pages (HTTP 200); Counxel and Salcines showed a bot-verification page (text not re-read) and Rivers Law, Texas Solar Panel Fraud and Moster Law returned 403 (not captured, not treated as a change). No new verified homeowner-side firm.
+- **Meta vs Dec 27 PM:** **Solar Contract Clarity dark again** (~23 ads Dec 27 PM -> "No ads match"), a second stop/start cycle. GSCC USA page ~750 -> **~710**; solarresolutioncenter ~610 -> **~620**; Savvy American ~170 -> **~180**; My Solar Claim ~58 -> **~54**; "American Solar Claim" ~30 -> **~32** with new Dec 28 starts. GSCC keyword search rendered (~1,000; last render ~1,100 Dec 27 AM). Flat: "solar contract" ~2,900, SCRC ~110, Prevost ~19, Covar ~8, Shieldreps ~49, National Contract Exits ~21, "cancel solar" ~210, "solar exit" ~170.
+- **Google Ads Transparency:** rendered for Prevost (12 ads, last read 11), Covar (41, flat), Solar Equity Solutions (39, flat), Solar Relief Center (4, flat), voidmysolar.com (0, flat). Solar Resolution Center, Stonegate and Cancel Your Solar showed no count (not captured).
+- **News/web:** no new players, routing evidence, lawsuits/enforcement, or ESR acquisition signals found in public search this run.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every item; no leads used.
+- Nobody contacted. No GHL changes.
+- **Pattern:** Solar Contract Clarity runs short same-day bursts then goes dark (off -> ~23 -> off within ~24h); treat as test budget. "American Solar Claim" keeps adding fresh creatives daily. GSCC's page count slipped ~5%, the first drop in several runs.
+- **Channel read:** Meta still the only channel with fresh creative growth; Google counts flat where captured.

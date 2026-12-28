@@ -129,3 +129,5 @@ Dec 26, 2026 PM re-check: all 36 ranked firms' primary source URLs returned HTTP
 Dec 27, 2026 AM re-check: all 36 ranked firms' primary source URLs returned HTTP 200 to curl; page text unchanged vs Dec 26 PM. Count stays **36**; no new verified firm added.
 
 Dec 27, 2026 PM re-check: 35 firm source URLs HTTP 200; 4 returned bot-verification pages (text not re-read); count stays **36**; no new verified firm.
+
+Dec 28, 2026 AM re-check: 31 firm source URLs returned pages; 2 bot-verification pages and 3 HTTP 403s (not re-read); count stays **36**; no new verified firm.
