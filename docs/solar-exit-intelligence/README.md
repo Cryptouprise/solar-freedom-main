@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 28, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 29, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -313,4 +313,13 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Google Ads Transparency:** rendered for Stonegate (~400, same as Dec 27 AM), CYS LLC (8, flat), Solar Equity Solutions (39, flat), voidmysolar.com (0, flat). Solar Resolution Center, Prevost, Covar and Solar Relief Center showed no count (not captured, not treated as change).
 - **News/web:** no new players, routing evidence, lawsuits/enforcement, or ESR acquisition signals found in public search this run (CT AG Sunrun/Elevate settlement resurfaced; already logged).
 - **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every item; no leads used.
+- Nobody contacted. No GHL changes.
+
+### Dec 29, 2026 8 AM MT (9 AM CT) refresh
+- **Firms:** 35 firm source URLs re-fetched; 33 returned real pages, 2 bot-check pages (Counxel, Salcines), no HTTP errors. Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** GSCC page ~680 -> ~720 (rebound); GSCC keyword ~950 -> ~920; Solar Resolution Center ~580 -> ~570; Savvy American ~180 -> ~220; American Solar Claim ~27 -> ~32 (all visible cards started Dec 29; links to contractcancellation.solarequitysolutions.com); Shieldreps ~65 -> ~70; My Solar Claim ~54 -> ~58; Solar Contract Clarity ~14 -> ~2; Covar ~8 -> ~7; Prevost 19, National Contract Exits 23 flat; SCRC not captured. Keyword "solar contract" ~2,900 -> ~3,200; "cancel solar" ~210 -> ~150; "solar exit" ~170 -> ~180.
+- **Google Ads Transparency:** only Solar Equity Solutions rendered (39, flat); the other 7 domains did not render this run (not a real zero).
+- **Player URLs:** go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com, solaryk.com return 403 to direct load; go.alnypt.com, go.mysolarclaim.com, solarexit.americanhomeownerhub.com 404 on direct load; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data.
+- **Cheap model:** OpenRouter returned 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free fallbacks (glm-5.3:free, gemma-4-31b-it:free) were rate-limited (429). No model leads this run.
 - Nobody contacted. No GHL changes.

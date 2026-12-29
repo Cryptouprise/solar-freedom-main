@@ -966,3 +966,14 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 - Nobody contacted. No GHL changes.
 - **Pattern:** Solar Contract Clarity keeps launching same-day bursts and going dark (off -> ~23 -> off -> ~14 in ~48h), now with long-form story ads and a "compensation" angle that reads like claims/mass-tort lead gen; treat as test budget. Shieldreps is the only mid-size page clearly adding volume (+~16) and now borrows regulator authority (CFPB). The two biggest Meta pages (GSCC, Solar Resolution Center) both shrank again, about 5-6% each.
 - **Channel read:** Meta still the only channel with fresh creative growth; Google counts flat where captured.
+
+## Dec 29, 2026 8 AM MT (9 AM CT) sweep - change log vs Dec 28 PM
+- **Firms:** 35 firm source URLs re-fetched; 33 returned real pages, 2 bot-check pages (Counxel, Salcines), no HTTP errors. Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** GSCC page ~680 -> ~720 (rebound); GSCC keyword ~950 -> ~920; Solar Resolution Center ~580 -> ~570; Savvy American ~180 -> ~220; American Solar Claim ~27 -> ~32 (all visible cards started Dec 29; links to contractcancellation.solarequitysolutions.com); Shieldreps ~65 -> ~70; My Solar Claim ~54 -> ~58; Solar Contract Clarity ~14 -> ~2; Covar ~8 -> ~7; Prevost 19, National Contract Exits 23 flat; SCRC not captured. Keyword "solar contract" ~2,900 -> ~3,200; "cancel solar" ~210 -> ~150; "solar exit" ~170 -> ~180.
+- **Google Ads Transparency:** only Solar Equity Solutions rendered (39, flat); the other 7 domains did not render this run (not a real zero).
+- **Player URLs:** go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com, solaryk.com return 403 to direct load; go.alnypt.com, go.mysolarclaim.com, solarexit.americanhomeownerhub.com 404 on direct load; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data.
+- **Cheap model:** OpenRouter returned 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free fallbacks (glm-5.3:free, gemma-4-31b-it:free) were rate-limited (429). No model leads this run.
+- Nobody contacted. No GHL changes.
+- **Pattern:** Affiliate/lead-gen pages are adding volume overnight (Savvy American +~40, American Solar Claim full creative swap to Dec 29 starts, Shieldreps +~5, My Solar Claim +~4). GSCC rebounded after two straight drops, so its swings look like rotation, not a pullback. Solar Contract Clarity pulled back to 2 ads again (fourth on/off swing in ~3 days).
+- **Channel read:** Meta still the only channel with visible creative growth; Google could not be read for 7 of 8 domains this run.
