@@ -131,3 +131,5 @@ Dec 27, 2026 AM re-check: all 36 ranked firms' primary source URLs returned HTTP
 Dec 27, 2026 PM re-check: 35 firm source URLs HTTP 200; 4 returned bot-verification pages (text not re-read); count stays **36**; no new verified firm.
 
 Dec 28, 2026 AM re-check: 29 firm source URLs returned pages; 3 bot-check pages (Counxel, Salcines, Consumers Law) and 3 HTTP 403s (Rivers Law, Texas Solar Panel Fraud, Moster Law) (not re-read); count stays **36**; no new verified firm.
+
+Dec 28, 2026 PM re-check: 32 firm source URLs returned real pages; 3 bot-check pages (Top Solar Lawyers, Salcines, Counxel) (not re-read); no HTTP 403s; count stays **36**; no new verified firm.

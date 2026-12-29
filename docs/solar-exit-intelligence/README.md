@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 28, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 28, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -304,5 +304,13 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Meta vs Dec 27 PM:** **Solar Contract Clarity dark again** (~23 ads Dec 27 PM -> "No ads match"), a second stop/start cycle. GSCC USA page ~750 -> **~710**; solarresolutioncenter ~610 -> **~620**; Savvy American ~170 -> **~180**; My Solar Claim ~58 -> **~54**; "American Solar Claim" ~30 -> **~32** with new Dec 28 starts. GSCC keyword search rendered (~1,000; last render ~1,100 Dec 27 AM). Flat: "solar contract" ~2,900, SCRC ~110, Prevost ~19, Covar ~8, Shieldreps ~49, National Contract Exits ~21, "cancel solar" ~210, "solar exit" ~170.
 - **Google Ads Transparency:** rendered for Prevost (12 ads, last read 11), Covar (41, flat), Solar Equity Solutions (39, flat), Solar Relief Center (4, flat), voidmysolar.com (0, flat). Solar Resolution Center, Stonegate and Cancel Your Solar showed no count (not captured).
 - **News/web:** no new players, routing evidence, lawsuits/enforcement, or ESR acquisition signals found in public search this run.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every item; no leads used.
+- Nobody contacted. No GHL changes.
+
+### Dec 28, 2026 6 PM MT (7 PM CT) refresh
+- **Firms:** still **36** ranked. 32 of 35 primary firm URLs returned real pages (HTTP 200); Top Solar Lawyers, Salcines and Counxel showed a bot-check page (text not re-read, not treated as a change). Rivers Law, Texas Solar Panel Fraud and Moster Law, which returned HTTP 403 this morning, loaded normally tonight. No new verified homeowner-side firm.
+- **Meta vs Dec 28 AM:** **Solar Contract Clarity back on** ("No ads match" -> ~14, all started Dec 28; third stop/start cycle in ~2 days). New creatives are long emotional family stories (insurance money "on the roof", a marriage ending over a porch-signed solar loan) with "free review, no upfront fees, never set foot in court, may qualify for compensation"; most link via google.com redirect, two via go.alnypt.com (404 on direct load; operator still unknown). **Shieldreps ~49 -> ~65**, new Dec 28 card cites the CFPB "30% above cash price" loan-fee point and links scjfn.ttrk.io. GSCC USA page ~710 -> **~680** (second straight drop); GSCC keyword ~1,000 -> ~950; solarresolutioncenter ~620 -> **~580**; National Contract Exits ~21 -> ~23; "American Solar Claim" ~32 -> ~27. Flat: "solar contract" ~2,900, SCRC ~110, Prevost ~19, Covar ~8, Savvy American ~180, My Solar Claim ~54, "cancel solar" ~210, "solar exit" ~170.
+- **Google Ads Transparency:** rendered for Stonegate (~400, same as Dec 27 AM), CYS LLC (8, flat), Solar Equity Solutions (39, flat), voidmysolar.com (0, flat). Solar Resolution Center, Prevost, Covar and Solar Relief Center showed no count (not captured, not treated as change).
+- **News/web:** no new players, routing evidence, lawsuits/enforcement, or ESR acquisition signals found in public search this run (CT AG Sunrun/Elevate settlement resurfaced; already logged).
 - **Financial:** no new public revenue, funding, pricing or M&A data. Cheap model (OpenRouter deepseek/deepseek-v4.1-flash) returned "unknown" for every item; no leads used.
 - Nobody contacted. No GHL changes.

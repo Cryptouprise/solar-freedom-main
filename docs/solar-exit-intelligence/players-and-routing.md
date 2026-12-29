@@ -298,3 +298,8 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 28, 2026 AM update
 - Solar Contract Clarity: dark again on Meta; operator/routing still unknown.
 - No new routing evidence to any exit company or firm.
+
+### Dec 28, 2026 PM update
+- Solar Contract Clarity: back on Meta (~14); new link domain go.alnypt.com (404 on direct load); operator/routing still unknown.
+- Shieldreps United Recovery: new tracker link scjfn.ttrk.io alongside go.amlex.co and go.safenestcollective.com; end buyer still unknown.
+- No new routing evidence to any exit company or firm.
