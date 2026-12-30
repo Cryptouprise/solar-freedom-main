@@ -362,6 +362,12 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         url: BASE_URL,
         logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.ico` },
         description: "Solar Freedom publishes educational solar-contract guides and provides intake for fact-specific document reviews.",
+        sameAs: [
+          "https://www.youtube.com/@breakyoursolarcontract",
+          "https://medium.com/@chasef1124",
+          "https://medium.com/@chase_12624",
+          "https://medium.com/@team_55075",
+        ],
       },
       {
         "@context": "https://schema.org",
@@ -462,7 +468,7 @@ function buildSchemaBlocks(meta, urlPath, pageType) {
         name: section.videoName || section.caption || "Solar Freedom video",
         description: section.videoDescription || section.caption || section.videoName || "Solar Freedom video",
         thumbnailUrl: [thumbnailUrl],
-        uploadDate: section.videoUploadDate || undefined,
+        uploadDate: withVideoTimezone(section.videoUploadDate) || undefined,
         duration: section.videoDuration || undefined,
         embedUrl: "https://www.youtube-nocookie.com/embed/" + section.youtubeId,
         contentUrl: "https://www.youtube.com/watch?v=" + section.youtubeId,

@@ -183,7 +183,11 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
   }
   const staticPages = [
     { path: "/blog", title: "All Solar Contract Guides & Articles | Solar Freedom", desc: "Browse every Solar Freedom guide by topic: cancellation, financing, complaints, liens, and selling a home with solar." },
-    { path: "/how-it-works", title: "How Solar Contract Cancellation Works | Solar Freedom", desc: "See how Solar Freedom reviews solar contracts, gathers records, and prepares an individual case review. Not a law firm. Outcomes depend on the documents and facts." },
+    { path: "/how-it-works", title: "How Solar Contract Cancellation Works | Solar Freedom", desc: "See how Solar Freedom reviews solar contracts, gathers records, and prepares an individual case review. Not a law firm. Outcomes depend on the documents and facts.", faq: [
+      { q: "How long does a solar contract review take?", a: "There is no universal timeline. Timing depends on the agreement, the parties, the documents, and any later professional engagement." },
+      { q: "Do I need my full solar contract before asking for help?", a: "No. You can start with what you have. Helpful documents include the contract, proposal, financing disclosures, utility bills, texts, emails, and screenshots of savings promises." },
+      { q: "Can a review still look at an installed system?", a: "Yes. Installation does not by itself create or remove an option. The documents still decide which questions apply." },
+    ] },
     { path: "/solar-contract-help", title: "Solar Contract Help | Legal Options to Cancel | Solar Freedom", desc: "Review solar contract terms, rescission information, financing disputes, UCC filings, and records to gather before requesting an individual review." },
     { path: "/solar-panel-scam", title: "Solar Panel Scam Warning Signs | Solar Freedom", desc: "Learn common solar-sales warning signs and which records to keep." },
     { path: "/solar-companies", title: "Worst Solar Companies & Complaints List (2026) | Solar Freedom", desc: "Which solar companies failed, which are in bankruptcy, and where to check complaints. Sourced status for Sunrun, Sunnova, Freedom Forever, Titan and Mosaic." },
@@ -192,6 +196,10 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     { path: "/selling-house-with-solar", title: "Selling a House With Solar Panels & a Loan | Solar Freedom", desc: "Review transfer, payoff, financing, and UCC-filing questions that may arise when selling a home with solar equipment." },
     { path: "/solar-exit-options", title: "Solar Exit Options | How to Get Out of a Solar Contract", desc: "Compare possible solar-contract paths and the documents, limits, and risks to review before deciding what to do next." },
     { path: "/solar-contract-laws", title: "Solar Contract Laws by State | Your Legal Rights | Solar Freedom", desc: "Every state has different solar contract laws. Find your state's cooling-off period, consumer protection statutes, and cancellation rights." },
+    // 23 Dec 2026 — agent-booking readiness (Dec 23 briefing item 1). Every
+    // /contact-style alias previously 404'd and the raw HTML carried no contact
+    // channels. One canonical contact page, additive, no existing URL touched.
+    { path: "/contact", title: "Contact Solar Freedom | Free 15-Minute Case Review", desc: "Call or text (904) 921-4971, email info@breakyoursolarcontract.com, or book a free 15-minute solar contract case review online. Mon-Fri 8am-8pm ET." },
     { path: "/sitemap", title: "Site Directory | Solar Freedom", desc: "Browse Solar Freedom resources by topic, solar company, and location.", noindex: true },
     // 2 Dec 2026 — owner directive: "we don't give out free cancellation letters."
     // The templates are free starting points; done-for-you letters are attorney-
@@ -202,7 +210,7 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     { path: "/compare", title: "Compare Solar Company Contract Issues | Solar Freedom", desc: "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review." },
   ];
   for (const p of staticPages) {
-    map[p.path] = { title: p.title, description: p.desc, canonical: `${BASE_URL}${p.path}`, noindex: p.noindex };
+    map[p.path] = { title: p.title, description: p.desc, canonical: `${BASE_URL}${p.path}`, noindex: p.noindex, faq: p.faq };
   }
   return map;
 }
@@ -325,6 +333,7 @@ const HUB_LINKS = [
   ["/free-cancellation-letter", "Cancellation letter templates"],
   ["/calculator", "Cancellation calculator"],
   ["/compare", "Compare solar companies"],
+  ["/contact", "Contact us: phone, email, or book a case review"],
 ];
 
 function rotate(items, urlPath, count) {

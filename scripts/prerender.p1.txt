@@ -445,6 +445,36 @@ function parseStringArray(content, prop) {
   return values;
 }
 
+function parseTableRows(content) {
+  const array = findArrayProp(content, "rows");
+  if (!array) return [];
+  const rows = [];
+  for (let index = 1; index < array.value.length - 1; index++) {
+    if (array.value[index] !== "[") continue;
+    const row = readBalanced(array.value, index, "[", "]");
+    if (!row) continue;
+    const cells = [];
+    for (let cellIndex = 1; cellIndex < row.value.length - 1; cellIndex++) {
+      if (!["'", '"', "`"].includes(row.value[cellIndex])) continue;
+      const literal = readStringLiteralAt(row.value, cellIndex);
+      if (!literal) continue;
+      cells.push(literal.value);
+      cellIndex = literal.end - 1;
+    }
+    rows.push(cells);
+    index = row.end - 1;
+  }
+  return rows;
+}
+
+function withVideoTimezone(value) {
+  const raw = String(value || "");
+  if (!raw) return "";
+  if (/[zZ]|[+-]\d{2}:\d{2}$/.test(raw)) return raw;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return `${raw}T00:00:00+00:00`;
+  return raw;
+}
+
 function parseContentSections(content) {
   const array = findArrayProp(content, "content");
   if (!array) return [];
@@ -453,6 +483,8 @@ function parseContentSections(content) {
       type: findStringProp(object, "type")?.value || "p",
       content: findStringProp(object, "content")?.value || "",
       items: parseStringArray(object, "items"),
+      headers: parseStringArray(object, "headers"),
+      rows: parseTableRows(object),
       stats: (findArrayProp(object, "stats")
         ? topLevelObjects(findArrayProp(object, "stats").value)
         : []
@@ -476,7 +508,7 @@ function parseContentSections(content) {
       width: findNumberProp(object, "width"),
       height: findNumberProp(object, "height"),
     }))
-    .filter(section => section.content || section.items.length || section.stats.length || section.src);
+    .filter(section => section.content || section.items.length || section.stats.length || section.src || section.rows.length || section.youtubeId);
 }
 
 // ─── FAQ + date extraction for richer structured data ────────────────────────

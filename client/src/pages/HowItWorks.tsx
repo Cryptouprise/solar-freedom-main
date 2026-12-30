@@ -18,25 +18,25 @@ const processSteps = [
     step: "01",
     icon: <ClipboardCheck className="h-6 w-6" />,
     title: "Tell Us What Happened",
-    body: "Start with the basics: company name, payment amount, signing date, installation status, and what the salesperson promised. This helps us identify the strongest legal path quickly.",
+    body: "Start with the basics: company name, payment amount, signing date, installation status, and what the salesperson promised. That tells a reviewer which documents to read first.",
   },
   {
     step: "02",
     icon: <FileSearch className="h-6 w-6" />,
     title: "We Review the Contract Trail",
-    body: "Our team looks for missing cancellation notices, Truth in Lending Act disclosure problems, inflated savings claims, undisclosed liens, and state consumer protection violations.",
+    body: "The review compares the signed agreement with notices, loan disclosures, savings claims, lien or fixture filings, and the records you provide.",
   },
   {
     step: "03",
     icon: <Scale className="h-6 w-6" />,
-    title: "You Get an Exit Strategy",
-    body: "You receive a plain-English explanation of your options: cancellation, rescission, lender dispute, negotiated reduction, lien removal, or transfer support if you are selling.",
+    title: "You Get a Document Summary",
+    body: "You receive a plain-English explanation of the questions the documents raise: a cancellation window, a payoff or buyout, a transfer, a dispute, or a lien record. No result is promised.",
   },
   {
     step: "04",
     icon: <CalendarCheck className="h-6 w-6" />,
     title: "We Move the Case Forward",
-    body: "If you qualify, we help organize the evidence, contact the right parties, and pursue the best outcome: total cancellation, reduced loan balance, lien release, or credit repair support.",
+    body: "If you want to continue, the next step is organizing the evidence and deciding who to contact. Solar Freedom is not a law firm, and no outcome is guaranteed.",
   },
 ];
 
@@ -51,23 +51,23 @@ const qualifyingSignals = [
 
 const outcomes = [
   {
-    title: "Contract Cancellation",
-    body: "The goal is to unwind a contract based on misrepresentation, missing disclosures, fraud, or state consumer protection law.",
+    title: "Cancellation",
+    body: "A review can check whether a written cancellation window or notice issue appears in the documents. It cannot promise that a contract will end.",
   },
   {
-    title: "Loan or Buyout Reduction",
-    body: "When full cancellation is not the best fit, a negotiated reduction can lower the payoff or monthly damage.",
+    title: "Payoff or buyout",
+    body: "The reliable figure is a written quote from the lender or solar company. A review does not negotiate a promised reduction.",
   },
   {
-    title: "Lien and Sale Support",
-    body: "If solar is blocking your home sale, the strategy focuses on title issues, transfer problems, and lien release pressure.",
+    title: "Liens and a home sale",
+    body: "If a fixture filing or transfer clause may affect a sale, the review lists the records a title company is likely to ask for.",
   },
 ];
 
 const faq = [
   {
     q: "How long does solar contract cancellation take?",
-    a: "Most reviews start within days. Actual cancellation or settlement timing depends on the company, lender, evidence, and state law, but many cases move in a 30 to 90 day window.",
+    a: "There is no universal timeline. Timing depends on the agreement, the parties, the documents, and any later professional engagement.",
   },
   {
     q: "Do I need my full solar contract before asking for help?",
@@ -75,7 +75,7 @@ const faq = [
   },
   {
     q: "Can Solar Freedom help if the panels are already installed?",
-    a: "Yes. Installed systems are more complicated, but misrepresentation, disclosure violations, underperformance, and lien problems can still create legal options.",
+    a: "A review can still look at the documents after installation. Installation does not by itself create or remove an option.",
   },
 ];
 
@@ -170,16 +170,15 @@ export default function HowItWorks() {
                 className="mb-6 text-5xl font-black leading-none text-white md:text-7xl"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                HOW WE HELP YOU
+                HOW SOLAR CONTRACT
                 <br />
-                <span className="text-amber-400">BREAK FREE</span>
+                <span className="text-amber-400">CANCELLATION WORKS</span>
               </h1>
               <p className="mb-8 max-w-3xl text-xl leading-relaxed text-gray-300">
-                Solar Freedom turns a confusing solar contract problem into a
-                clear action plan. We review what you signed, compare it to the
-                promises you were sold, and identify the fastest legal route
-                toward cancellation, loan reduction, lien release, or transfer
-                support.
+                A Solar Freedom review reads the agreement, notices, loan papers,
+                bills, and messages you provide, then explains which questions
+                those documents raise. Solar Freedom is not a law firm, and a
+                review cannot promise cancellation, a lower balance, or any other result.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/#form">
@@ -219,12 +218,12 @@ export default function HowItWorks() {
                 className="mb-3 text-3xl font-black text-white md:text-5xl"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                THE 4-STEP REVIEW
+                WHAT ARE THE STEPS IN A CASE REVIEW?
               </h2>
               <p className="text-gray-400">
-                The process is built to be simple for homeowners and specific
-                enough for attorneys, lenders, and solar companies to take the
-                dispute seriously.
+                The process is a document review. It organizes the papers so you
+                can see which questions apply. It is not a lawsuit and not a
+                promised result.
               </p>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
@@ -258,7 +257,7 @@ export default function HowItWorks() {
                 className="mb-3 text-3xl font-black text-white md:text-5xl"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                WHAT WE LOOK FOR
+                WHAT DOES A REVIEW LOOK AT?
               </h2>
               <p className="text-gray-400">
                 You do not need to know the law before you ask for help. The
@@ -286,7 +285,7 @@ export default function HowItWorks() {
               className="mb-10 text-3xl font-black text-white md:text-5xl"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              POSSIBLE OUTCOMES
+                WHAT CAN A REVIEW NOT PROMISE?
             </h2>
             <div className="grid gap-5 md:grid-cols-3">
               {outcomes.map((outcome) => (
@@ -312,7 +311,7 @@ export default function HowItWorks() {
               className="mb-8 text-3xl font-black text-white md:text-5xl"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              COMMON QUESTIONS
+              WHAT QUESTIONS COME UP MOST OFTEN?
             </h2>
             <div className="space-y-4">
               {faq.map((item) => (

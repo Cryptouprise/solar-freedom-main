@@ -69,6 +69,19 @@ function Reveal({ children, delay = 0, className = "" }: { children: React.React
 }
 
 // ─── Multi-Step Form ───────────────────────────────────────────────────────────
+const BRAND_GUIDE_HREF: Record<string, string> = {
+  sunrun: "/blog/sunrun-solar-contract-cancellation-2026",
+  goodleap: "/blog/goodleap-solar-loan-cancellation-hidden-fees-2026",
+  sunnova: "/blog/how-to-cancel-sunnova-solar-contract-2026",
+  "freedom-forever": "/blog/cancel-freedom-forever-contract",
+  sunpower: "/blog/sunpower-bankruptcy-solar-contract",
+  "blue-raven": "/blog/blue-raven-solar-complaints",
+  adt: "/blog/adt-solar-complaints",
+  "adt-solar": "/blog/adt-solar-complaints",
+  tesla: "/blog/tesla-solar-solarcity-complaints-cancel-2026",
+  "tesla-solar": "/blog/tesla-solar-solarcity-complaints-cancel-2026",
+};
+
 const SOLAR_COMPANIES = [
   "Sunrun", "SunPower", "Tesla Solar", "Vivint Solar", "ADT Solar",
   "Freedom Forever", "Sunnova", "GoodLeap", "Mosaic", "Loanpal",
@@ -432,7 +445,7 @@ function MultiStepForm() {
         <div className="grid grid-cols-1 gap-2 text-sm">
           <div className="text-gray-200"><span className="text-amber-400 font-bold">✓</span> Review of the agreement and supporting records you provide</div>
           <div className="text-gray-200"><span className="text-amber-400 font-bold">✓</span> Fact-specific next steps, not a guaranteed result or timeline</div>
-          <div className="text-gray-200"><span className="text-amber-400 font-bold">✓</span> No attorney-client relationship is created by submitting this form</div>
+          <div className="text-gray-200"><span className="text-amber-400 font-bold">✓</span> Solar Freedom is not a law firm and does not provide legal advice</div>
           <div className="text-gray-400 text-xs pt-1">Available options depend on your agreement, facts, jurisdiction, and the professionals who agree to handle the matter.</div>
         </div>
       </div>
@@ -526,7 +539,7 @@ const AI_RESPONSES: Record<string, string> = {
   default: "Every solar contract is different. Gather the signed agreement, financing documents, disclosures, proposals, bills, installation records, and communications before requesting an individual review.",
   cancel: "Cancellation or another remedy may be available, but that cannot be determined from a general question. The agreement, disclosures, sales representations, performance records, applicable law, and parties involved all matter.",
   long: "Timing varies with the agreement, facts, parties, process, and jurisdiction. No responsible review can promise a result or timeline before examining the documents.",
-  cost: "Fees and engagement terms must be disclosed and agreed before any paid service begins. Submitting this intake form does not create an attorney-client relationship or guarantee representation.",
+  cost: "Fees and engagement terms must be disclosed and agreed before any paid service begins. Submitting this intake form does not make Solar Freedom your law firm or guarantee representation.",
   bankrupt: "A company's bankruptcy does not automatically cancel every related agreement. The installer, seller, lender, servicer, completion status, and contract terms must be reviewed individually.",
 };
 
@@ -762,6 +775,12 @@ export default function Home() {
         url: 'https://breakyoursolarcontract.com/favicon.ico',
       },
       description: 'Solar Freedom publishes educational solar-contract guides and provides intake for fact-specific document reviews.',
+      sameAs: [
+        'https://www.youtube.com/@breakyoursolarcontract',
+        'https://medium.com/@chasef1124',
+        'https://medium.com/@chase_12624',
+        'https://medium.com/@team_55075',
+      ],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',
@@ -875,13 +894,9 @@ export default function Home() {
               className="font-display leading-none mb-6"
               style={{ fontSize: "clamp(3.5rem, 9vw, 7rem)" }}
             >
-              <span className="text-white">REVIEW YOUR</span>
+              <span className="text-white">CANCEL YOUR</span>
               <br />
-              <span className="text-amber-gradient">SOLAR</span>
-              <br />
-              <span className="text-white">CONTRACT.</span>
-              <br />
-              <span className="text-amber-gradient">KNOW YOUR OPTIONS.</span>
+              <span className="text-amber-gradient">SOLAR CONTRACT</span>
             </motion.h1>
 
             {/* Sub-headline */}
@@ -1056,7 +1071,7 @@ export default function Home() {
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-lg border border-red-500/30" style={{ background: "oklch(0.12 0.015 265 / 90%)", backdropFilter: "blur(8px)" }}>
                   <div className="badge-danger mb-2">THE REALITY</div>
                   <p className="text-gray-300 text-sm leading-relaxed">
-                    The average trapped solar homeowner pays <span className="text-red-400 font-semibold">$180/month</span> for a system that underperforms — that's <span className="text-red-400 font-semibold">$43,200 over 20 years</span> for something they were deceived into buying.
+                    Payment amounts, production, and sales promises vary by contract. A review starts with the agreement, bills, and records you actually have.
                   </p>
                 </div>
               </div>
@@ -1332,7 +1347,7 @@ export default function Home() {
               const statusColor = company.status === 'Bankrupt' ? '#ef4444' : company.status === 'Acquired' ? '#f59e0b' : '#22c55e';
               return (
                 <Reveal key={company.slug} delay={(i % 4) * 0.05}>
-                  <Link href={`/cancel-${company.slug}-solar-contract`}>
+                  <Link href={BRAND_GUIDE_HREF[company.slug] || `/cancel-${company.slug}-solar-contract`}>
                     <div className="p-5 rounded-lg border cursor-pointer transition-all hover:border-amber-500/40 group h-full" style={{ background: "oklch(0.13 0.012 265)", borderColor: "oklch(0.22 0.01 265)" }}>
                       <div className="flex items-start justify-between mb-2">
                         <div className="text-white font-semibold group-hover:text-amber-400 transition-colors">{company.name}</div>
@@ -1638,7 +1653,7 @@ export default function Home() {
           </div>
           <div className="border-t border-white/6 pt-8">
             <p className="text-gray-600 text-xs leading-relaxed font-mono max-w-4xl">
-              <strong className="text-gray-500">DISCLAIMER:</strong> Results vary by case. Information on this website is general and is not legal advice. A case-review submission does not create an attorney-client relationship. Confirm any professional relationship, scope of work, and applicable jurisdiction in a written engagement agreement. © {new Date().getFullYear()} Solar Freedom. All rights reserved.
+              <strong className="text-gray-500">DISCLAIMER:</strong> Results vary by case. Information on this website is general and is not legal advice. Solar Freedom is not a law firm. Confirm any professional relationship, scope of work, and applicable jurisdiction in a written engagement agreement. © {new Date().getFullYear()} Solar Freedom. All rights reserved.
             </p>
           </div>
         </div>

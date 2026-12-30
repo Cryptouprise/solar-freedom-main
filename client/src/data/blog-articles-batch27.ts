@@ -51,7 +51,7 @@ export const batch27BlogPosts: BlogPost[] = [
     content: [
       {
         type: 'p',
-        content: 'Start with your most recent statement: the company named there is your servicer, which may not be the owner. Ask the servicer in writing for the owner\'s name, address and phone number. If your solar loan is secured by your home, federal law requires a new owner to notify you in writing within 30 days of a transfer.',
+        content: 'Start with your most recent statement: the company named there is your servicer, which may not be the owner. Ask the servicer in writing for the owner\'s name, address and phone number. If your solar loan is secured by your home, federal law requires a new owner to notify you in writing within 30 days of a transfer. If the loan is with GoodLeap or followed a Sunnova account, see the [GoodLeap](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026) and [Sunnova](/blog/how-to-cancel-sunnova-solar-contract-2026) guides.',
       },
       {
         type: 'p',

@@ -519,7 +519,7 @@ export const batch25BlogPosts: BlogPost[] = [
     content: [
       {
         type: 'p',
-        content: 'To file a CFPB complaint about a solar loan, go to consumerfinance.gov/complaint and start a new complaint, or call (855) 411-2372 (9 a.m. to 6 p.m. ET, Monday through Friday). The CFPB says submitting online "usually takes less than 10 minutes." The bureau sends your complaint to the lender, and it says most companies respond within 15 days.',
+        content: 'To file a CFPB complaint about a solar loan, go to [consumerfinance.gov/complaint](https://www.consumerfinance.gov/complaint/) and start a new complaint, or call (855) 411-2372 (9 a.m. to 6 p.m. ET, Monday through Friday). The CFPB says submitting online "usually takes less than 10 minutes." The bureau sends your complaint to the lender, and it says most companies respond within 15 days. The [CFPB solar financing spotlight](https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-solar-financing/) describes dealer-fee and disclosure issues consumers have reported.',
       },
       {
         type: 'p',
@@ -534,13 +534,13 @@ export const batch25BlogPosts: BlogPost[] = [
           { value: '50 pages', label: 'Supporting documents you can attach' },
         ],
       },
-      { type: 'h2', content: 'Step by step: filing a CFPB complaint about a solar loan' },
+      { type: 'h2', content: 'How do I file a CFPB complaint about a solar loan?' },
       {
         type: 'list',
         items: [
           'Contact the lender first, in writing, and keep a copy. The CFPB asks that you try to resolve the problem with the company.',
           'Gather the loan agreement, statements, the solar contract, and any messages that show what you were told. Attach statements and documents, up to 50 pages.',
-          'Go to consumerfinance.gov/complaint and start a new complaint, or call (855) 411-2372. TTY/TDD users can call (855) 729-2372.',
+          'Go to [consumerfinance.gov/complaint](https://www.consumerfinance.gov/complaint/) and start a new complaint, or call (855) 411-2372. TTY/TDD users can call (855) 729-2372.',
           'Choose the product type the form offers for your loan. The CFPB\'s 2025 annual report discusses solar-loan complaints in its personal loan section, so look for the personal or installment loan option. The form will guide you, and you can describe the solar context in your own words.',
           'Describe the problem concisely, with the most important dates, amounts and communications. Give your address, because the company cannot respond without it.',
           'Save the confirmation and the company\'s response when it arrives.',
@@ -550,10 +550,10 @@ export const batch25BlogPosts: BlogPost[] = [
         type: 'callout',
         content: 'The CFPB says you generally cannot submit a second complaint about the same problem. Put everything in the first one: the facts, the dates, the documents and what you want the lender to do.',
       },
-      { type: 'h2', content: 'What kinds of solar loan problems does the CFPB discuss?' },
+      { type: 'h2', content: 'What should I include in a CFPB complaint?' },
       {
         type: 'p',
-        content: 'In its August 2024 solar financing report, the CFPB said some lenders include markups and fees, often called dealer fees, that "can increase the loan principal by 30 percent or more" above the cash price, and that these are typically not clearly shown as markups. In its 2025 annual report (March 2026), the bureau recorded consumers who said installers did not complete their installations or went out of business, but they were still expected to pay the loan. Lenders responded in different ways, from refunding past payments in some cases to concluding the consumer remained responsible in others.',
+        content: 'Include the company name, account number, dates, amounts, what you asked the lender to do, and copies of the loan papers and messages. The CFPB complaint page lists what the form asks for. In its [August 2024 solar financing report](https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-solar-financing/), the CFPB said some lenders include markups and fees, often called dealer fees, that "can increase the loan principal by 30 percent or more" above the cash price, and that these are typically not clearly shown as markups. In its 2025 annual report (March 2026), the bureau recorded consumers who said installers did not complete their installations or went out of business, but they were still expected to pay the loan. Lenders responded in different ways, from refunding past payments in some cases to concluding the consumer remained responsible in others.',
       },
       {
         type: 'p',
@@ -563,7 +563,17 @@ export const batch25BlogPosts: BlogPost[] = [
         type: 'warning',
         content: 'For wrong credit report information, the CFPB says you must first dispute it directly with the credit reporting agency. Separately, before you change how you handle any payment, read [what happens if you fall behind on a solar loan](/blog/what-happens-if-i-stop-paying-solar-loan).',
       },
-      { type: 'h2', content: 'Where else to take a solar problem' },
+      { type: 'h2', content: 'What happens after I file a CFPB complaint?' },
+      {
+        type: 'p',
+        content: 'The CFPB forwards the complaint to the company. Most companies respond within 15 days, and some take up to 60 days for a final answer. Save the confirmation and the response. A complaint does not pause the loan by itself.',
+      },
+      { type: 'h2', content: 'Does a CFPB complaint cancel my solar loan?' },
+      {
+        type: 'p',
+        content: 'No. A complaint creates a record and asks the lender to respond. It does not cancel the loan, change the balance, or decide a dispute. Keep paying unless a qualified review of your documents says otherwise. Related guides: [who owns my solar loan](/blog/who-owns-my-solar-loan-how-to-find-out), [GoodLeap](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026), and [Sunnova](/blog/how-to-cancel-sunnova-solar-contract-2026).',
+      },
+      { type: 'h2', content: 'Where else can I take a solar problem?' },
       {
         type: 'p',
         content: 'The CFPB covers the loan. For the sales conduct, the FTC and your attorney general are the places the FTC names, and [the attorney general complaint guide](/blog/how-to-file-a-complaint-against-solar-company-attorney-general) walks through that. If the installer has closed, what happens to your warranty covers what survives, and [the CSLB bond claim](/blog/cslb-bond-claim-solar-contractor-california) is the California route, with its own deadline.',
