@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 29, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 30, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -331,4 +331,13 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Player URLs:** solarequitysolutions.com loads again (200; it returned 202/empty in the AM run); go.* tracking domains still 403/404; no new routing evidence.
 - **Financial:** no new public revenue, funding, pricing or M&A data.
 - **Cheap model:** OpenRouter still returns 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free router fallback (nvidia/nemotron-3.5-super-vl:free) answered "unknown" for everything. No model leads.
+- Nobody contacted. No GHL changes.
+
+### Dec 30, 2026 8 AM MT (9 AM CT) refresh
+- **Firms:** 35 firm source URLs re-fetched; all 35 returned real pages (mso.law back from 403). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** GSCC page ~660 -> ~720; GSCC keyword ~850 -> ~930; Savvy American ~160 -> ~120; My Solar Claim ~60 -> ~72; American Solar Claim ~33 -> ~21 (all visible cards still Dec 29 starts); Solar Resolution Center ~560 -> ~570; Shieldreps ~70 -> ~67; SCRC ~120, National Contract Exits ~23, Prevost ~19, Covar ~7 flat; Solar Contract Clarity ~1 (fresh Dec 30 card via go.alnypt.com). Keyword pools: "solar contract" ~2,600, "solar exit" ~180, "cancel solar" ~64 (recaptured).
+- **Google Ads Transparency:** rendered for 3 of 4 domains: solarequitysolutions.com 39 (flat), solarresolutioncenter.com 10 (8 last read; advertiser "DBA US Funding Direct"), voidmysolar.com 0. Stonegate not captured.
+- **Players/routing:** priorityjusticeassist.com and t.americanhomeownerhub.com still redirect to google.com; solarequitysolutions.com root returned an empty 202 to curl; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data.
+- **Cheap model:** OpenRouter still 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free fallback (z-ai GLM free) rate-limited (429). No model leads.
 - Nobody contacted. No GHL changes.

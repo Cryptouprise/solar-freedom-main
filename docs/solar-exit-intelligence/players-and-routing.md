@@ -312,3 +312,7 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 29, 2026 PM update
 - American Solar Claim: 30 visible cards, all started Dec 29; card links still contractcancellation.solarequitysolutions.com.
 - No new routing evidence to any law firm.
+
+### Dec 30, 2026 AM update
+- Solar Contract Clarity: one new card started Dec 30, still through go.alnypt.com (tracker root 404s). Operator and routing unknown.
+- No new routing evidence to any law firm.
