@@ -29,6 +29,9 @@
  *   POST   /api/admin/automation/apply   - Validate and hash a dry-run change plan
  * 
  *   GET    /api/admin/status             - Health check + site stats
+ *
+ *   GET    /api/admin/esr-dashboard/state    - ESR AI Agent Dashboard state (esr:read)
+ *   POST   /api/admin/esr-dashboard/activity - Post an agent intel line (esr:write)
  */
 
 import { Router, Response } from "express";
@@ -920,5 +923,31 @@ async function writeAutomationAuditLog(db: NonNullable<Awaited<ReturnType<typeof
   });
   return auditKey;
 }
+
+// ─── ESR AI Agent Dashboard (internal intel only; never sends email or touches GHL) ───
+router.get("/esr-dashboard/state", requirePermission("esr:read"), async (_req: AdminRequest, res) => {
+  try {
+    const { getEsrDashboardState } = await import("./esrDashboard");
+    res.json(await getEsrDashboardState());
+  } catch (error) {
+    return sendInternalError(res, error);
+  }
+});
+
+router.post("/esr-dashboard/activity", requirePermission("esr:write"), async (req: AdminRequest, res) => {
+  const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+  if (message.length < 3 || message.length > 600) {
+    return res.status(400).json({ error: "message must be 3-600 characters" });
+  }
+  const kind = ["intel", "note", "status"].includes(req.body?.kind) ? req.body.kind : "intel";
+  const contactId = typeof req.body?.contactId === "string" ? req.body.contactId.slice(0, 80) : null;
+  try {
+    const { appendEsrActivity } = await import("./esrDashboard");
+    const entry = await appendEsrActivity({ actor: "agent", kind, message, contactId });
+    res.status(201).json({ success: true, entry });
+  } catch (error) {
+    return sendInternalError(res, error);
+  }
+});
 
 export default router;

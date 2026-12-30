@@ -29,6 +29,7 @@ import { ghlRouter } from "./ghlRouter";
 import { journeyRouter } from "./journeyRouter";
 import { revenueIntelRouter } from "./revenueIntelRouter";
 import { cityRecoveryRouter } from "./cityRecoveryRouter";
+import { esrDashboardRouter } from "./esrDashboardRouter";
 import { getGA4Report } from "./ga4";
 import { runSeoScorecard } from "./scheduled/seoScorecard";
 import { decodeBase64Image, safeImageStem } from "./security/imageUpload";
@@ -92,6 +93,7 @@ export const appRouter = router({
   journey: journeyRouter,
   revenueIntel: revenueIntelRouter,
   cityRecovery: cityRecoveryRouter,
+  esrDashboard: esrDashboardRouter,
   autopilot: autopilotRouter,
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
