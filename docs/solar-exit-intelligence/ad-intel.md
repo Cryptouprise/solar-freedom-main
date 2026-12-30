@@ -977,3 +977,14 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 - Nobody contacted. No GHL changes.
 - **Pattern:** Affiliate/lead-gen pages are adding volume overnight (Savvy American +~40, American Solar Claim full creative swap to Dec 29 starts, Shieldreps +~5, My Solar Claim +~4). GSCC rebounded after two straight drops, so its swings look like rotation, not a pullback. Solar Contract Clarity pulled back to 2 ads again (fourth on/off swing in ~3 days).
 - **Channel read:** Meta still the only channel with visible creative growth; Google could not be read for 7 of 8 domains this run.
+
+## Dec 29, 2026 6 PM MT (7 PM CT) sweep - change log vs Dec 29 AM
+- **Firms:** 35 firm source URLs re-fetched; 34 returned real pages (Counxel and Salcines no longer show bot-check pages); 1 HTTP 403 (mso.law). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** GSCC page ~720 -> ~660; GSCC keyword ~920 -> ~850; Savvy American ~220 -> ~160; Solar Resolution Center ~570 -> ~560; SCRC ~120 (recaptured); My Solar Claim ~58 -> ~60; American Solar Claim ~32 -> ~33 (all visible cards Dec 29 starts); Solar Contract Clarity ~2 -> ~1; Shieldreps ~70, National Contract Exits ~23, Prevost ~19, Covar ~7 flat. Keyword "solar contract" ~3,200 -> ~2,600; "cancel solar" ~150 -> ~110; "solar exit" ~180 flat. GSCC all-time page view did not render.
+- **Google Ads Transparency:** no domain rendered this run (8 tried, 2 retried with longer wait). Not a real zero.
+- **Player URLs:** solarequitysolutions.com loads again (200; it returned 202/empty in the AM run); go.* tracking domains still 403/404; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data.
+- **Cheap model:** OpenRouter still returns 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free router fallback (nvidia/nemotron-3.5-super-vl:free) answered "unknown" for everything. No model leads.
+- Nobody contacted. No GHL changes.
+- **Pattern:** Daytime pullback across the biggest advertisers: GSCC -~60 (page) / -~70 (keyword), Savvy American -~60, "solar contract" keyword pool -~600. GSCC has now swung down-up-down over three runs, consistent with creative rotation rather than a budget exit. American Solar Claim (Solar Equity Solutions funnel) holds its full Dec 29 creative refresh. Smaller pages (Shieldreps, NCE, Prevost, Covar) flat.
+- **Channel read:** Meta still the only channel with readable creative volume; Google Transparency unreadable this run.

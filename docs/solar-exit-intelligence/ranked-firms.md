@@ -135,3 +135,5 @@ Dec 28, 2026 AM re-check: 29 firm source URLs returned pages; 3 bot-check pages 
 Dec 28, 2026 PM re-check: 32 firm source URLs returned real pages; 3 bot-check pages (Top Solar Lawyers, Salcines, Counxel) (not re-read); no HTTP 403s; count stays **36**; no new verified firm.
 
 Dec 29, 2026 AM re-check: 33 firm source URLs returned real pages; 2 bot-check pages (Counxel, Salcines); no HTTP errors; count stays **36**; no new verified firm.
+
+Dec 29, 2026 PM re-check: 34 firm source URLs returned real pages; 1 HTTP 403 (mso.law); Counxel and Salcines resolved normally; count stays **36**; no new verified firm.

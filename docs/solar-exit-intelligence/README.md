@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 29, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 29, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -322,4 +322,13 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Player URLs:** go.safenestcollective.com, go.amlex.co, go.eligiblesavings.com, solaryk.com return 403 to direct load; go.alnypt.com, go.mysolarclaim.com, solarexit.americanhomeownerhub.com 404 on direct load; no new routing evidence.
 - **Financial:** no new public revenue, funding, pricing or M&A data.
 - **Cheap model:** OpenRouter returned 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free fallbacks (glm-5.3:free, gemma-4-31b-it:free) were rate-limited (429). No model leads this run.
+- Nobody contacted. No GHL changes.
+
+### Dec 29, 2026 6 PM MT (7 PM CT) refresh
+- **Firms:** 35 firm source URLs re-fetched; 34 returned real pages (Counxel and Salcines no longer show bot-check pages); 1 HTTP 403 (mso.law). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** GSCC page ~720 -> ~660; GSCC keyword ~920 -> ~850; Savvy American ~220 -> ~160; Solar Resolution Center ~570 -> ~560; SCRC ~120 (recaptured); My Solar Claim ~58 -> ~60; American Solar Claim ~32 -> ~33 (all visible cards Dec 29 starts); Solar Contract Clarity ~2 -> ~1; Shieldreps ~70, National Contract Exits ~23, Prevost ~19, Covar ~7 flat. Keyword "solar contract" ~3,200 -> ~2,600; "cancel solar" ~150 -> ~110; "solar exit" ~180 flat. GSCC all-time page view did not render.
+- **Google Ads Transparency:** no domain rendered this run (8 tried, 2 retried with longer wait). Not a real zero.
+- **Player URLs:** solarequitysolutions.com loads again (200; it returned 202/empty in the AM run); go.* tracking domains still 403/404; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data.
+- **Cheap model:** OpenRouter still returns 402 "Insufficient credits" for deepseek/deepseek-v4.1-flash; free router fallback (nvidia/nemotron-3.5-super-vl:free) answered "unknown" for everything. No model leads.
 - Nobody contacted. No GHL changes.
