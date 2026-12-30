@@ -144,6 +144,9 @@ function buildEntries(cityEntries, companyEntries, stateEntries, blogSlugs) {
     { path: "/compare", priority: "0.7", changefreq: "monthly" },
     { path: "/sunrun", priority: "0.9", changefreq: "monthly" },
     { path: "/media", priority: "0.9", changefreq: "weekly" },
+    // 23 Dec 2026 — agent-booking readiness (Dec 23 briefing item 1): the new
+    // canonical contact page, so agents and crawlers can discover it.
+    { path: "/contact", priority: "0.8", changefreq: "monthly" },
   ];
   for (const p of staticPages) {
     if (RETIRED_PUBLIC_PATHS.has(p.path) || PUBLIC_REDIRECT_PATHS.has(p.path)) continue;

@@ -7,8 +7,9 @@ export const batch9BlogPosts: BlogPost[] = [
   {
     slug: "sunrun-solar-contract-cancellation-2026",
     title: "How to Cancel a Sunrun Contract: Before or After Installation",
-    metaTitle: "How to Get Out of a Sunrun Contract: Notice & Exit Options",
-    metaDescription: "How to get out of a Sunrun contract, cancel an appointment, or send written notice: what to check in your agreement first. Free review.",
+    // 25 Dec 2026 CTR-rescue variant A (problem in searcher words + year + payoff).
+    metaTitle: "Cancel a Sunrun Contract in 2026: Notice + Next Steps",
+    metaDescription: "You can send Sunrun a written cancellation notice anytime — whether you can exit depends on your contract type and stage. What to check first. Free 15-min review.",
     category: "Contract Help",
     readTime: "9 min read",
     publishDate: "August 16, 2026",
@@ -99,8 +100,9 @@ export const batch9BlogPosts: BlogPost[] = [
   {
     slug: 'cancel-sunrun-solar-contract-before-installation',
     title: 'Can You Cancel a Sunrun Contract Before Installation? Steps to Review',
-    metaTitle: "Cancel Sunrun Before Installation: Deadlines & Fees (2026)",
-    metaDescription: `Signed with Sunrun but installation has not started? Review your agreement, any cancellation notice, and the documented steps to preserve your options.`,
+    // 25 Dec 2026 CTR-rescue variant A (pre-install problem in searcher words + payoff).
+    metaTitle: "Cancel Sunrun Before Installation: What Works in 2026",
+    metaDescription: "Panels not installed yet? Pre-install Sunrun contracts often have different cancellation terms than active leases. What to check and send. Free 15-min review.",
     category: 'Contract Help',
     readTime: '7 min read',
     publishDate: 'April 19, 2026',

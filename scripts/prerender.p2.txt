@@ -196,6 +196,10 @@ function buildMetaMap(cityEntries, companyEntries, stateEntries, blogEntries) {
     { path: "/selling-house-with-solar", title: "Selling a House With Solar Panels & a Loan | Solar Freedom", desc: "Review transfer, payoff, financing, and UCC-filing questions that may arise when selling a home with solar equipment." },
     { path: "/solar-exit-options", title: "Solar Exit Options | How to Get Out of a Solar Contract", desc: "Compare possible solar-contract paths and the documents, limits, and risks to review before deciding what to do next." },
     { path: "/solar-contract-laws", title: "Solar Contract Laws by State | Your Legal Rights | Solar Freedom", desc: "Every state has different solar contract laws. Find your state's cooling-off period, consumer protection statutes, and cancellation rights." },
+    // 23 Dec 2026 — agent-booking readiness (Dec 23 briefing item 1). Every
+    // /contact-style alias previously 404'd and the raw HTML carried no contact
+    // channels. One canonical contact page, additive, no existing URL touched.
+    { path: "/contact", title: "Contact Solar Freedom | Free 15-Minute Case Review", desc: "Call or text (904) 921-4971, email info@breakyoursolarcontract.com, or book a free 15-minute solar contract case review online. Mon-Fri 8am-8pm ET." },
     { path: "/sitemap", title: "Site Directory | Solar Freedom", desc: "Browse Solar Freedom resources by topic, solar company, and location.", noindex: true },
     // 2 Dec 2026 — owner directive: "we don't give out free cancellation letters."
     // The templates are free starting points; done-for-you letters are attorney-
@@ -329,6 +333,7 @@ const HUB_LINKS = [
   ["/free-cancellation-letter", "Cancellation letter templates"],
   ["/calculator", "Cancellation calculator"],
   ["/compare", "Compare solar companies"],
+  ["/contact", "Contact us: phone, email, or book a case review"],
 ];
 
 function rotate(items, urlPath, count) {

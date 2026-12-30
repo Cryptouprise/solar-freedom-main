@@ -198,7 +198,23 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestions": [
+      {
+        "q": "Which utility and export rules affect the value of my Las Vegas solar contract?",
+        "a": "NV Energy serves Las Vegas and Nevada sets export credit tiers, so the savings a salesperson projected depend on which customer tier and rate class your agreement assumed. Pull your NV Energy interconnection approval and current rate class before any dispute: if the proposal's savings math assumed a tier or credit that does not match your account, that gap belongs in your records. Nevada's Attorney General Bureau of Consumer Protection accepts solar complaints from Clark County homeowners.",
+        "sources": [
+          {
+            "label": "Nevada Attorney General — Bureau of Consumer Protection: Solar Systems",
+            "url": "https://ag.nv.gov/Consumer/Consumer_Protection/Solar_Systems/"
+          },
+          {
+            "label": "NV Energy — Residential",
+            "url": "https://www.nvenergy.com/residential"
+          }
+        ]
+      }
+    ]
   },
   "/cancel-solar-contract/hartford-ct": {
     "slug": "hartford-ct",
@@ -273,7 +289,23 @@
       }
     ],
     "ctaHeading": "Start with a no-obligation case review",
-    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance."
+    "ctaCopy": "Tell us what was promised, what is happening now and which documents you have. The initial review helps identify questions and missing records; it does not guarantee cancellation, savings or attorney acceptance.",
+    "localQuestions": [
+      {
+        "q": "How do Connecticut's Eversource and UI rules change a Hartford solar exit?",
+        "a": "Eversource and United Illuminating are the two utilities in Connecticut, and since January 1, 2022 new residential solar customers are compensated through the Residential Renewable Energy Solutions program rather than classic net metering. That matters for a dispute because a sales proposal written around old net-metering math no longer matches how your account is actually credited. The Public Utilities Regulatory Authority (PURA) regulates the utilities, and the Department of Consumer Protection handles marketplace complaints; neither cancels a contract, but both create dated records.",
+        "sources": [
+          {
+            "label": "PURA — Residential Renewable Energy Solutions",
+            "url": "https://portal.ct.gov/pura"
+          },
+          {
+            "label": "Connecticut Department of Consumer Protection — Complaint Center",
+            "url": "https://portal.ct.gov/dcp"
+          }
+        ]
+      }
+    ]
   },
   "/cancel-solar-contract/denver-co": {
     "slug": "denver-co",
@@ -381,16 +413,16 @@
         ]
       },
       {
-        "q": "How does Xcel Energy grant permission to operate in Colorado?",
-        "a": "Xcel's Colorado portal guide (2022) says the final electrical inspection is uploaded to the application portal, Xcel then requests solar meters, and meter installation can take up to 20 business days. A meter technician leaves a door hanger giving permission to operate, followed by an automated email. Xcel's FAQ says it does not authorize turning the system on before the net meter is installed.",
+        "q": "Does my Denver solar contract follow me if I sell the house?",
+        "a": "If Xcel Energy interconnects your system, the interconnection agreement is tied to the account holder, and under Solar*Rewards rules a new homeowner signs a new agreement to receive the net-metered rate. Add that step to any home-sale plan, and expect your buyer's lender and title company to find the UCC-1 fixture filing if your lease or loan recorded one. Gather the interconnection agreement, your current enrollment, and financing documents before you list.",
         "sources": [
           {
-            "label": "Xcel Energy (Colorado) — DER Interconnection Portal Process Guide (2022, PDF)",
-            "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Working%20With%20Us/Renewable%20Developers/CO_DER%20Interconnection%20Portal_Process%20Guide_2022-05.pdf"
+            "label": "Xcel Energy — Solar*Rewards Colorado FAQ",
+            "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Programs%20and%20Rebates/Residential/CO-SR-Existing-Customer-FAQ.pdf"
           },
           {
-            "label": "Xcel Energy — Colorado Solar*Rewards new customer FAQ (PDF)",
-            "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Programs%20and%20Rebates/Residential/CO-SR-New-Customer-FAQ.pdf"
+            "label": "Colorado Attorney General — File a complaint",
+            "url": "https://coag.gov/complaint/"
           }
         ]
       }
@@ -753,12 +785,16 @@
         ]
       },
       {
-        "q": "My Dallas panels are installed. What is Oncor's part before they can run?",
-        "a": "Oncor says the process starts with an application, which Oncor reviews before the parties sign an interconnection agreement. Oncor then programs your meter to measure surplus power, and its installer portal tracks the job through final permission to operate. Oncor also says customers negotiate any surplus-energy agreement with the retail electric provider of their choice, so a buyback rate is not set by Oncor.",
+        "q": "Who do I complain to about solar in Dallas — Oncor or someone else?",
+        "a": "Oncor is the wires company: it delivers power and processes interconnection, but it does not sell you electricity, so your retail electric provider (REP) sets what surplus solar is worth. Texas has no statewide net-metering mandate, so the savings in a Dallas sales pitch depend on which REP plan was assumed. For service disputes, the Public Utility Commission of Texas takes complaints at 1-888-782-8477.",
         "sources": [
           {
-            "label": "Oncor — Distributed generation information for installers",
-            "url": "https://www.oncor.com/us/en/home/smart-energy/renewables-solar-and-more/for-installers.html"
+            "label": "Public Utility Commission of Texas — Electric complaints",
+            "url": "https://www.puc.texas.gov/consumer-help/electricity/electric-complaints/Default.aspx"
+          },
+          {
+            "label": "Oncor — Residential",
+            "url": "https://www.oncor.com/residential"
           }
         ]
       }
@@ -1355,16 +1391,16 @@
         ]
       },
       {
-        "q": "How long can the utility take to review a small Cincinnati rooftop system?",
-        "a": "PUCO's rule 4901:1-22-06 sets a Level 1 review for certified inverter-based systems exporting 25 kW or less. The utility must review within 21 calendar days after telling the applicant the short-form application is complete, and must send a standard interconnection agreement within 10 calendar days of approval. Under rule 4901:1-10-28, each Ohio electric utility must also offer a standard net metering tariff.",
+        "q": "Which utility and regulator matter for a Cincinnati solar contract dispute?",
+        "a": "Duke Energy Ohio processes your interconnection, and the Public Utilities Commission of Ohio (PUCO) takes consumer complaints about electric service. Your solar agreement itself is a contract with the installer or financier, so a PUCO complaint does not cancel it — but the interconnection and permission-to-operate records Duke holds are the factual backbone of any dispute about whether your system was ever properly activated.",
         "sources": [
           {
-            "label": "Ohio Adm. Code 4901:1-22-06 — Level 1 interconnection review (PUCO)",
-            "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-22-06"
+            "label": "PUCO — File a consumer complaint",
+            "url": "https://puco.ohio.gov/consumer"
           },
           {
-            "label": "Ohio Adm. Code 4901:1-10-28 — Net metering (PUCO)",
-            "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-10-28"
+            "label": "Duke Energy — Generate Your Own (interconnection)",
+            "url": "https://www.duke-energy.com/home/products/renewable-energy-generation"
           }
         ]
       }

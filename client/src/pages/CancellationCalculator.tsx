@@ -346,6 +346,9 @@ export default function CancellationCalculator() {
             <p className="text-gray-300 text-lg max-w-xl mx-auto">
               Answer 10 questions about your solar agreement and see which documents to gather. This is not a cancellation finding and not legal advice.
             </p>
+            <p className="mt-4 text-sm text-amber-300/90 max-w-xl mx-auto border border-amber-500/20 bg-amber-500/5 rounded-lg px-4 py-3 text-left">
+              <strong>Editor's note (December 23, 2026):</strong> California update — under the CPUC's Solar Consumer Protection Guide rule, interconnection applications containing solar installation contracts signed on December 15, 2026 or after must include Version 4 of the Guide. If you signed on or after that date and were never given Version 4, save that fact with your documents before using this calculator.
+            </p>
           </div>
         )}
 

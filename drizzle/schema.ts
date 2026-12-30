@@ -61,6 +61,14 @@ export const leads = mysqlTable("leads", {
   utmContent: varchar("utmContent", { length: 100 }),
   citySlug: varchar("citySlug", { length: 120 }),
   channel: varchar("channel", { length: 40 }),
+  /**
+   * Optional self-reported referral channel captured by the "How did you hear
+   * about us?" field (added 23 Dec 2026, agent-booking readiness work). AI
+   * assistants (ChatGPT, Perplexity and similar) often surface as Direct
+   * traffic in analytics, so the visitor's own answer is the dependable signal
+   * for that segment. Left null when the visitor skips the field.
+   */
+  heardAbout: varchar("heardAbout", { length: 200 }),
 
   status: mysqlEnum("status", ["new", "contacted", "qualified", "closed_won", "closed_lost"])
     .default("new")

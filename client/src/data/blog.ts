@@ -181,6 +181,7 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
           "Company guides: [Sunrun](/blog/sunrun-solar-contract-cancellation-2026), [GoodLeap](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026), [Sunnova](/blog/how-to-cancel-sunnova-solar-contract-2026), and [Tesla / SolarCity](/blog/tesla-solar-solarcity-complaints-cancel-2026).",
         ],
       },
+      { type: "p", content: "The conditions that decide your answer, in order: your state sets the statutory cooling-off window (three business days in many states, five for seniors in California, five in Texas for solar since September 2025); your contract type decides the exit mechanics (a lease or PPA exits through buyout, prepayment, or transfer, while a loan exits through payoff, assumption, or a documented dispute); your timeline matters because windows run from the signing or notice date, not the installation; and if a UCC-1 fixture filing exists, any payoff must end with a UCC-3 termination or the lien survives the exit." },
       { type: "callout", content: "This guide is a document-review framework, not a determination that a contract is cancelable or that a legal violation occurred. A qualified attorney should review any consequential legal step." },
       { type: "h2", content: "How do I get out of a solar lease, a solar loan, or a PPA?" },
       { type: "p", content: "Most people searching this question are trying to get out of one specific type of agreement. The mechanics differ enough that the distinction is worth stating plainly before the steps below." },
@@ -238,7 +239,19 @@ export const blogPosts: BlogPost[] = dedupeBlogPosts([
         content:
           "One structural detail changes the exit path for a large number of homeowners, and it is worth checking before you follow any of the steps above: [Palmetto Solar complaints](/blog/palmetto-solar-complaints) explains how a LightReach subscription differs from a financed purchase and why the two are not interchangeable.",
       },
-    ],
+      { type: 'h3', content: '¿Puedo cancelar un contrato de energía solar?' },
+      { type: 'p', content: 'Depende del contrato y de las leyes de tu estado. Revisa primero cuándo y dónde firmaste, qué tipo de contrato tienes (arrendamiento, préstamo o PPA) y si el período de cancelación sigue vigente. Nada reemplaza la lectura de tu contrato firmado.' },
+      { type: 'h3', content: '¿Cuánto tiempo tengo para cancelar sin penalización?' },
+      { type: 'p', content: 'En muchos estados, la regla federal de cancelación (FTC Cooling-Off Rule) da tres días hábiles para ciertas ventas hechas en tu casa, con excepciones importantes. Algunos estados dan más tiempo; en Texas son cinco días hábiles para paneles solares desde septiembre de 2025. El plazo corre desde la fecha de firma o de la notificación, no desde la instalación.' },
+      { type: 'h3', content: '¿Qué pasa si ya instalaron los paneles?' },
+      { type: 'p', content: 'Después de la instalación, las opciones suelen ser las que el propio contrato permite: compra anticipada (buyout), transferencia si vendes la casa, prepago del resto del plazo o una disputa documentada si te engañaron o el sistema no rinde como prometieron. No existe un derecho automático de cancelación después de instalar.' },
+      { type: 'h3', content: '¿Necesito un abogado para cancelar un contrato solar?' },
+      { type: 'p', content: 'No es obligatorio, pero un abogado de protección al consumidor puede revisar tu contrato y decirte si tu situación es defendible. Si quieres una revisión gratuita de 15 minutos de tus documentos, puedes agendarla en esta página.' },
+      { type: 'h3', content: '¿Puedo vender mi casa si tengo paneles en arrendamiento?' },
+      { type: 'p', content: 'Generalmente sí, pero el contrato debe resolverse antes del cierre: el comprador lo asume, tú lo compras por anticipado o se liquida con lo que queda de la venta. Pide por escrito los requisitos de transferencia con anticipación y confirma si existe un gravamen UCC-1 sobre el equipo.' },
+      { type: 'h3', content: '¿Cómo demuestro que me engañaron en la venta?' },
+      { type: 'p', content: 'Guarda la propuesta de ventas, folletos, mensajes de texto y correos; compara las promesas con el contrato firmado y con tus facturas reales de luz; y arma una línea del tiempo con fechas (firma, instalación, activación, servicio). La documentación es lo que sostiene una disputa.' },
+],
   },
 
   {

@@ -56,6 +56,10 @@ const SunrunPage = lazy(() => import('@/pages/SunrunPage'));
 const LeadMagnet = lazy(() => import('@/pages/LeadMagnet'));
 const CancellationCalculator = lazy(() => import('@/pages/CancellationCalculator'));
 const CompanyComparison = lazy(() => import('@/pages/CompanyComparison'));
+// 23 Dec 2026 — agent-booking readiness (Dec 23 briefing item 1): a real
+// contact page so /contact stops 404ing and agents have one canonical URL that
+// states phone, email, hours and the booking path.
+const Contact = lazy(() => import("@/pages/Contact"));
 
 // Normalize trailing slashes: redirect /foo/ to /foo so wouter routes always match.
 function TrailingSlashRedirect() {
@@ -127,6 +131,7 @@ function Router() {
             }}
           </Route>
           <Route path={"/how-it-works"} component={HowItWorks} />
+          <Route path={"/contact"} component={Contact} />
           <Route path={"/seo-command-center"} component={SeoCommandCenter} />
           <Route path={"/solar-panel-scam"} component={SolarPanelScam} />
           <Route path={"/solar-contract-help"} component={SolarContractHelp} />

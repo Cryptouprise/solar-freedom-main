@@ -31,8 +31,9 @@ export const batch23BlogPosts: BlogPost[] = [
   {
     slug: 'can-you-cancel-a-solar-contract-after-the-3-day-window',
     title: 'Can You Cancel a Solar Contract After the 3-Day Window Has Passed?',
-    metaTitle: 'Cancel a Solar Contract After the 3-Day Window?',
-    metaDescription: 'The 3-day right ends at midnight of the third business day, but it is not the only route. See what can still apply to a solar contract after day three.',
+    // 25 Dec 2026 CTR-rescue variant B (missed-deadline scenario + year + payoff).
+    metaTitle: 'Missed the 3-Day Solar Cancellation Window? 2026 Options',
+    metaDescription: "Past day three, cooling-off is closed — but rescission defects, seller mistakes and contract terms can still apply. Which route fits which fact. Free review.",
     category: 'Legal Rights',
     readTime: '8 min read',
     // Narration (16 Dec 2026): same player, voice and method as solar-contract-cancellation-cost; served from client/public/blog-audio.

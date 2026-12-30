@@ -67,6 +67,9 @@ export const extraBlogPosts: BlogPost[] = [
     ctaSubtext: 'Submit the agreement, cancellation notice, financing records, and delivery proof for a fact-specific review. No result or deadline determination is guaranteed.',
     relatedSlugs: ['how-to-get-out-of-a-solar-contract', 'new-jersey-solar-contract-rights', 'sunrun-solar-contract-cancellation-2026', 'how-to-file-a-complaint-against-solar-company-attorney-general'],
     faq: [
+      // 23 Dec 2026: CPUC V4 (contracts signed on/after 15 Dec 2026) verified on
+      // cpuc.ca.gov the same day; California readers ask this page the guide question.
+      { q: 'Which version of the CPUC Solar Consumer Protection Guide applies to a California contract?', a: 'Per CPUC, interconnection applications containing solar installation contracts signed on December 15, 2026 or after must include Version 4 of the Guide. Contracts signed earlier ran under Version 3 and its 2025 addendum. If you signed on or after 15 December 2026 and your paperwork shows an older version, compare your copy with the current requirement on the CPUC Solar Consumer Protection Guide page (read 23 December 2026). This is a disclosure-compliance check, not a cancellation deadline.' },
       // This page ranks around position 12.7 for "tila rescission solar loan" but
       // never used the acronym readers actually search for. The full statute name
       // was already present; this adds the common name and answers the question.
@@ -80,6 +83,13 @@ export const extraBlogPosts: BlogPost[] = [
     content: [
       { type: 'p', content: 'Direct answer: the FTC Cooling-Off Rule gives most covered buyers three business days — commonly called the three day right to cancel — to cancel certain sales made away from a seller’s permanent place of business, including some in-home sales. It does not apply to every solar contract, loan, online transaction, or completed service. Start with the [FTC consumer guide](https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help) and the current [federal rule in 16 CFR Part 429](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429).' },
       { type: 'callout', content: 'The detail most people miss: the 3-day clock and the 3-business-day clock are not the same thing. A solar contract you signed on a Friday can give you until Wednesday under the federal rule, because Saturdays count as business days while Sundays and federal holidays generally do not. Before you count anything, find the date on the contract itself and on any Notice of Cancellation -- if the two documents disagree, preserve both dated copies, because which date controls is exactly what a reviewer will want to see.' },
+      { type: 'h3', content: 'If your situation is: you signed at home two days ago and found the notice' },
+      { type: 'p', content: 'Count business days, not calendar days: Saturdays usually count, Sundays and federal holidays generally do not. Send the written cancellation exactly the way the notice says, keep proof of delivery, and do not rely on a phone call alone.' },
+      { type: 'h3', content: 'If your situation is: a solar loan and the window has closed' },
+      { type: 'p', content: "The loan is a separate contract from the installation, so the TILA-style rescission question and the loan payoff question are different documents. Compare the seller's promises with the signed terms (a marked-up dealer fee is the common gap) and keep every record before raising a dispute." },
+      { type: 'h3', content: 'If your situation is: selling the house with a UCC-1 filing' },
+      { type: 'p', content: 'A recorded UCC-1 fixture filing follows the equipment, not the sale. Any payoff or buyout should end with a confirmed UCC-3 termination; pull the filing from the state registry early so closing is not the first place you learn its exact wording.' },
+
       { type: 'h2', content: 'First Check Whether the Rule Covers the Transaction' },
       { type: 'p', content: 'Record where the sales presentation occurred, where and how the agreement was signed, the seller’s permanent business location, the transaction amount, whether work was requested as an emergency, and whether any exclusion appears relevant. A door-to-door presentation followed by electronic signatures still requires a fact-specific coverage review.' },
       { type: 'list', items: [
@@ -112,7 +122,19 @@ export const extraBlogPosts: BlogPost[] = [
       { type: 'h2', content: 'Use Official Complaint Channels for Documented Issues' },
       { type: 'p', content: 'A complaint is not an automatic cancellation. It can create a dated record and request a response. Financing issues can be submitted through the [Consumer Financial Protection Bureau](https://www.consumerfinance.gov/complaint/). Deceptive sales concerns can be reported through [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/). State attorney general, contractor, utility, and licensing channels vary by jurisdiction.' },
       { type: 'warning', content: 'This guide is educational information, not legal advice. Keep your payments current, and do not remove equipment, sign a release, or transfer property based only on this page.' },
-    ],
+      { type: 'h3', content: '¿Puedo cancelar un contrato de energía solar?' },
+      { type: 'p', content: 'Depende del contrato y de las leyes de tu estado. Revisa primero cuándo y dónde firmaste, qué tipo de contrato tienes (arrendamiento, préstamo o PPA) y si el período de cancelación sigue vigente. Nada reemplaza la lectura de tu contrato firmado.' },
+      { type: 'h3', content: '¿Cuánto tiempo tengo para cancelar sin penalización?' },
+      { type: 'p', content: 'En muchos estados, la regla federal de cancelación (FTC Cooling-Off Rule) da tres días hábiles para ciertas ventas hechas en tu casa, con excepciones importantes. Algunos estados dan más tiempo; en Texas son cinco días hábiles para paneles solares desde septiembre de 2025. El plazo corre desde la fecha de firma o de la notificación, no desde la instalación.' },
+      { type: 'h3', content: '¿Qué pasa si ya instalaron los paneles?' },
+      { type: 'p', content: 'Después de la instalación, las opciones suelen ser las que el propio contrato permite: compra anticipada (buyout), transferencia si vendes la casa, prepago del resto del plazo o una disputa documentada si te engañaron o el sistema no rinde como prometieron. No existe un derecho automático de cancelación después de instalar.' },
+      { type: 'h3', content: '¿Necesito un abogado para cancelar un contrato solar?' },
+      { type: 'p', content: 'No es obligatorio, pero un abogado de protección al consumidor puede revisar tu contrato y decirte si tu situación es defendible. Si quieres una revisión gratuita de 15 minutos de tus documentos, puedes agendarla en esta página.' },
+      { type: 'h3', content: '¿Puedo vender mi casa si tengo paneles en arrendamiento?' },
+      { type: 'p', content: 'Generalmente sí, pero el contrato debe resolverse antes del cierre: el comprador lo asume, tú lo compras por anticipado o se liquida con lo que queda de la venta. Pide por escrito los requisitos de transferencia con anticipación y confirma si existe un gravamen UCC-1 sobre el equipo.' },
+      { type: 'h3', content: '¿Cómo demuestro que me engañaron en la venta?' },
+      { type: 'p', content: 'Guarda la propuesta de ventas, folletos, mensajes de texto y correos; compara las promesas con el contrato firmado y con tus facturas reales de luz; y arma una línea del tiempo con fechas (firma, instalación, activación, servicio). La documentación es lo que sostiene una disputa.' },
+],
   },
 
   {
@@ -199,6 +221,8 @@ export const extraBlogPosts: BlogPost[] = [
         ],
       },
       { type: 'p', content: `State cancellation windows differ. See the [50-state cancellation table](/blog/solar-contract-cancellation-period-by-state). Company-specific records are in the [Sunrun](/blog/sunrun-solar-contract-cancellation-2026), [GoodLeap](/blog/goodleap-solar-loan-cancellation-hidden-fees-2026), [Sunnova](/blog/how-to-cancel-sunnova-solar-contract-2026) and [Tesla / SolarCity](/blog/tesla-solar-solarcity-complaints-cancel-2026) guides.` },
+      { type: 'p', content: `Short answer: a cooling-off cancellation within the deadline usually costs nothing but postage, a loan payoff equals the principal plus any precomputed interest the note allows, a lease or PPA buyout runs from a formula in your contract (often the present value of remaining payments, so it shrinks as the term runs), and a lien release should cost nothing beyond the UCC-3 filing itself. Your state sets the cooling-off window, your contract type decides which formula applies, and the lien status decides whether a UCC-3 termination must follow any payoff.` },
+      { type: 'p', content: `If you are trying to get out of a solar contract, the cost depends on which route you take, not on one standard price. A cooling-off cancellation, a loan payoff, a lease or PPA buyout, and a lien release each work differently. This page explains each route and what to request in writing.` },
       {
         type: 'video',
         src: '/blog-videos/solar-contract-cancellation-cost.mp4',

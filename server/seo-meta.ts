@@ -143,6 +143,11 @@ export function buildMetaMap(): Record<string, MetaEntry> {
       description:
         "Compare cancellation issues, complaint themes, and documents to gather for major solar companies before requesting an individual case review.",
     },
+    "/contact": {
+      title: "Contact Solar Freedom — Phone, Email & Case Review Booking",
+      description:
+        "Reach Solar Freedom by phone or email, or book a free 15-minute solar contract case review. Mon–Fri, 8am–8pm ET.",
+    },
   };
 
   for (const [path, meta] of Object.entries(staticPages)) {

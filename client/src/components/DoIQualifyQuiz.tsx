@@ -86,6 +86,10 @@ export default function DoIQualifyQuiz({ compact = false }: QuizProps) {
   const [loading, setLoading] = useState(false);
   const [showBooking, setShowBooking] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
+  // "How did you hear about us?" (23 Dec 2026, agent-booking readiness work).
+  // AI assistants often surface as Direct traffic in analytics, so the
+  // visitor's own answer is the dependable agent-referral signal. Optional.
+  const [heardAbout, setHeardAbout] = useState("");
 
   const currentQ = QUESTIONS[step];
   const progress = ((step) / QUESTIONS.length) * 100;
@@ -118,6 +122,7 @@ export default function DoIQualifyQuiz({ compact = false }: QuizProps) {
         email,
         problemType: answers.problem_type,
         contractType: answers.contract_type,
+        heardAbout: heardAbout.trim() || undefined,
         formName: "Do I Qualify Quiz — Solar Freedom",
         sourcePage: window.location.pathname,
         sourceUrl: window.location.href,
@@ -294,6 +299,22 @@ export default function DoIQualifyQuiz({ compact = false }: QuizProps) {
                   className="w-full px-4 py-3 rounded-lg text-white text-sm outline-none focus:ring-2 focus:ring-amber-500/50"
                   style={{ background: "oklch(0.18 0.012 265)", border: "1px solid oklch(0.3 0.01 265)" }}
                 />
+                <select
+                  value={heardAbout}
+                  onChange={e => setHeardAbout(e.target.value)}
+                  aria-label="How did you hear about us?"
+                  className="w-full px-4 py-3 rounded-lg text-white text-sm outline-none focus:ring-2 focus:ring-amber-500/50"
+                  style={{ background: "oklch(0.18 0.012 265)", border: "1px solid oklch(0.3 0.01 265)" }}
+                >
+                  <option value="">How did you hear about us? (optional)</option>
+                  <option value="ai_assistant">AI assistant recommended you (ChatGPT, Perplexity, Gemini…)</option>
+                  <option value="google_search">Google or another search engine</option>
+                  <option value="youtube_video">YouTube video</option>
+                  <option value="facebook_social">Facebook or social media</option>
+                  <option value="friend_family">Friend or family member</option>
+                  <option value="news_article">News article or press story</option>
+                  <option value="other">Other</option>
+                </select>
                 <button
                   type="submit"
                   disabled={loading || !name || !phone || !email}
