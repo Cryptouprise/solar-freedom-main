@@ -311,5 +311,4 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 
 ### Dec 29, 2026 PM update
 - American Solar Claim: 30 visible cards, all started Dec 29; card links still contractcancellation.solarequitysolutions.com.
-- priorityjusticeassist.com now redirects to google.com on direct load (was a live page earlier; see deep-dive). Watch, not concluded.
 - No new routing evidence to any law firm.
