@@ -1010,3 +1010,14 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 - Nobody contacted. No GHL changes.
 - **Pattern:** GSCC dipped again in the daytime (page -~40, keyword -~50) after the overnight rebound; five straight swings, consistent with creative rotation rather than a budget exit. American Solar Claim (Solar Equity Solutions) started adding fresh creative again (3 Dec 30 starts) after trimming. Solar Contract Clarity pulled its lone card again. Stonegate's Google volume holds at ~400.
 - **Channel read:** Meta remains the dominant readable channel; Google Search secondary (Stonegate ~400, SES 39, SRC 10, Solar Relief 4). No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.
+
+## Dec 31, 2026 8 AM MT (9 AM CT) sweep - change log vs Dec 30 PM
+- **Firms:** all 35 firm source URLs re-fetched and returned real pages. Count stays **36**; no new verified firm. Search surfaced only already-tracked players (Solar Exit Group, Solar Exit Plan).
+- **Meta (library result counts, not spend):** GSCC page ~680 -> ~720, GSCC keyword ~880 -> ~820; Solar Resolution Center ~550 -> ~520; **American Solar Claim ~26 -> 0** (pulled; confirmed on a second pull); **My Solar Claim ~72 -> ~95**; Savvy American ~130 (recaptured, ~120 last read; new Dec 29-30 cards); Shieldreps ~63 -> ~56; SCRC ~120, National Contract Exits ~23, Prevost ~19, Covar ~7 flat; Solar Contract Clarity still 0. Keyword pools: "solar contract" ~2,600 (flat); **"solar exit" ~180 -> ~110; "cancel solar" ~67 -> ~27** (both confirmed on a second pull).
+- **Google Ads Transparency:** solarequitysolutions.com 39, stonegatefirm.com ~400, solarresolutioncenter.com 10, solarreliefcenter.com 4 (all flat); cancelyoursolar.com 8 (recaptured); voidmysolar.com 0.
+- **Players/routing:** priorityjusticeassist.com and t.americanhomeownerhub.com still redirect to google.com; go.alnypt.com and go.mysolarclaim.com roots 404; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
+- **Cheap model:** deepseek/deepseek-v4.1-flash answered but spent all 1,500 tokens deliberating and returned no content. Nothing kept.
+- Nobody contacted. No GHL changes.
+- **Pattern:** Small affiliate/lead-gen pages are pulling back after the holiday stretch: American Solar Claim (Solar Equity Solutions' Meta front) went dark, and the "solar exit" and "cancel solar" phrase pools shrank by roughly 40% and 60%. The big operators held: GSCC stays in its ~680-930 swing band, SRC eased slightly, Stonegate's Google volume holds at ~400. My Solar Claim ($1.97 guide funnel) and Savvy American are the two growing.
+- **Channel read:** Meta remains the dominant readable channel; Google Search secondary. No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.

@@ -141,3 +141,5 @@ Dec 29, 2026 PM re-check: 34 firm source URLs returned real pages; 1 HTTP 403 (m
 Dec 30, 2026 AM re-check: all 35 firm source URLs returned real pages (mso.law back); count stays **36**; no new verified firm.
 
 Dec 30, 2026 PM re-check: all 35 firm source URLs returned real pages; count stays **36**; no new verified firm.
+
+Dec 31, 2026 AM re-check: all 35 firm source URLs returned real pages; count stays **36**; no new verified firm.

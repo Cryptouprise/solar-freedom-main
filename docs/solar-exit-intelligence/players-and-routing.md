@@ -320,3 +320,7 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 ### Dec 30, 2026 PM update
 - Solar Contract Clarity: Meta shows no active ads this evening (one Dec 30 card seen in the morning). Operator and routing unknown.
 - No new routing evidence to any law firm.
+
+### Dec 31, 2026 AM update
+- American Solar Claim (whose ads named Solar Equity Solutions): no active Meta ads this morning (~26 last night). Solar Equity Solutions' own Google ads (39) unchanged.
+- No new routing evidence to any law firm.
