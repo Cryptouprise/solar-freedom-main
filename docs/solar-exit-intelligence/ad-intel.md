@@ -999,3 +999,14 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 - Nobody contacted. No GHL changes.
 - **Pattern:** Overnight rebound for GSCC (+~60 page / +~80 keyword) after the Dec 29 daytime pullback; its counts have now swung up-down-up-down-up, consistent with heavy creative rotation, not a budget exit. Savvy American keeps shedding (~220 -> ~160 -> ~120). My Solar Claim is the quiet grower (~58 -> ~72 over two runs). American Solar Claim is trimming its Dec 29 batch (~33 -> ~21) with no new starts. Solar Resolution Center adds Google volume (8 -> 10).
 - **Channel read:** Meta remains the dominant readable channel; Google Search is a secondary channel for SES (39) and SRC (10). No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.
+
+## Dec 30, 2026 6 PM MT (7 PM CT) sweep - change log vs Dec 30 AM
+- **Firms:** all 35 firm source URLs re-fetched and returned real pages. Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** GSCC page ~720 -> ~680; GSCC keyword ~930 -> ~880; Solar Resolution Center ~570 -> ~550; American Solar Claim ~21 -> ~26 (3 new Dec 30 starts); Shieldreps ~67 -> ~63; Solar Contract Clarity ~1 -> 0 ("No ads match"); SCRC ~120, My Solar Claim ~72, National Contract Exits ~23, Prevost ~19, Covar ~7 flat; Savvy American not captured (3 attempts). Keyword pools: "solar contract" ~2,600, "solar exit" ~180 (flat), "cancel solar" ~64 -> ~67.
+- **Google Ads Transparency:** solarequitysolutions.com 39 (flat), stonegatefirm.com ~400 (recaptured, flat), solarresolutioncenter.com 10 (flat), solarreliefcenter.com 4 (recaptured, flat); voidmysolar.com and cancelyoursolar.com did not render.
+- **Players/routing:** priorityjusticeassist.com and t.americanhomeownerhub.com still redirect to google.com; go.alnypt.com and go.mysolarclaim.com roots 404; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
+- **Cheap model:** OpenRouter credits work again; deepseek/deepseek-v4.1-flash answered but spent its tokens deliberating and produced only guessed generic names. Nothing kept.
+- Nobody contacted. No GHL changes.
+- **Pattern:** GSCC dipped again in the daytime (page -~40, keyword -~50) after the overnight rebound; five straight swings, consistent with creative rotation rather than a budget exit. American Solar Claim (Solar Equity Solutions) started adding fresh creative again (3 Dec 30 starts) after trimming. Solar Contract Clarity pulled its lone card again. Stonegate's Google volume holds at ~400.
+- **Channel read:** Meta remains the dominant readable channel; Google Search secondary (Stonegate ~400, SES 39, SRC 10, Solar Relief 4). No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.
