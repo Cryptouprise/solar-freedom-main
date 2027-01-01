@@ -1021,3 +1021,14 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 - Nobody contacted. No GHL changes.
 - **Pattern:** Small affiliate/lead-gen pages are pulling back after the holiday stretch: American Solar Claim (Solar Equity Solutions' Meta front) went dark, and the "solar exit" and "cancel solar" phrase pools shrank by roughly 40% and 60%. The big operators held: GSCC stays in its ~680-930 swing band, SRC eased slightly, Stonegate's Google volume holds at ~400. My Solar Claim ($1.97 guide funnel) and Savvy American are the two growing.
 - **Channel read:** Meta remains the dominant readable channel; Google Search secondary. No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.
+
+## Dec 31, 2026 6 PM MT (7 PM CT) sweep - change log vs Dec 31 AM
+- **Firms:** all 35 firm source URLs re-fetched and returned real pages (35/35 HTTP 200). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** **Solar Resolution Center ~520 -> ~410** (biggest move, about -20%); GSCC page ~720 -> ~680, GSCC keyword ~820 -> ~790; Savvy American ~130 -> ~110; My Solar Claim ~95 -> ~100 (third straight rise); National Contract Exits ~23 -> ~29 (new creative started Dec 31); Shieldreps ~56 -> ~62; SCRC ~120, Prevost ~19, Covar ~7 flat; American Solar Claim and Solar Contract Clarity still 0. Keyword pools: "solar contract" ~2,600 -> ~2,400; "solar exit" ~110 (flat); "cancel solar" ~27 -> ~31.
+- **Google Ads Transparency:** solarequitysolutions.com 39, stonegatefirm.com ~400, solarresolutioncenter.com 10, solarreliefcenter.com 4, cancelyoursolar.com 8, voidmysolar.com 0 (all flat).
+- **Players/routing:** priorityjusticeassist.com and t.americanhomeownerhub.com still redirect to google.com; go.alnypt.com and go.mysolarclaim.com roots 404; legalsolarrefundusa.com and americanhomeownerhub.com did not respond; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
+- **Cheap model:** deepseek/deepseek-v4.1-flash again used its whole budget (4,000 tokens) on reasoning and returned no content. Names in its reasoning (Lemberg, Kazerouni, Morgan & Morgan, Gibbs, Todd Friedman) were already screened in earlier runs or showed no solar practice on their live homepages. Nothing kept.
+- Nobody contacted. No GHL changes.
+- **Pattern:** The two biggest Meta advertisers both trimmed on New Year's Eve: Solar Resolution Center (~-20%) and GSCC (back to the low end of its ~680-930 band). The smaller funnels kept adding: My Solar Claim, National Contract Exits and Shieldreps all up. The broad "solar contract" pool eased ~8%.
+- **Channel read:** Meta remains the dominant readable channel; Google Search secondary and flat. No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.

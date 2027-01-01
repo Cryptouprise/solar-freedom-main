@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Dec 31, 2026 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Dec 31, 2026 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -358,4 +358,13 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Players/routing:** priorityjusticeassist.com and t.americanhomeownerhub.com still redirect to google.com; go.alnypt.com and go.mysolarclaim.com roots 404; no new routing evidence.
 - **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
 - **Cheap model:** deepseek/deepseek-v4.1-flash answered but spent all 1,500 tokens deliberating and returned no content. Nothing kept.
+- Nobody contacted. No GHL changes.
+
+### Dec 31, 2026 6 PM MT (7 PM CT) refresh
+- **Firms:** all 35 firm source URLs re-fetched and returned real pages (35/35 HTTP 200). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** **Solar Resolution Center ~520 -> ~410** (biggest move, about -20%); GSCC page ~720 -> ~680, GSCC keyword ~820 -> ~790; Savvy American ~130 -> ~110; My Solar Claim ~95 -> ~100 (third straight rise); National Contract Exits ~23 -> ~29 (new creative started Dec 31); Shieldreps ~56 -> ~62; SCRC ~120, Prevost ~19, Covar ~7 flat; American Solar Claim and Solar Contract Clarity still 0. Keyword pools: "solar contract" ~2,600 -> ~2,400; "solar exit" ~110 (flat); "cancel solar" ~27 -> ~31.
+- **Google Ads Transparency:** solarequitysolutions.com 39, stonegatefirm.com ~400, solarresolutioncenter.com 10, solarreliefcenter.com 4, cancelyoursolar.com 8, voidmysolar.com 0 (all flat).
+- **Players/routing:** priorityjusticeassist.com and t.americanhomeownerhub.com still redirect to google.com; go.alnypt.com and go.mysolarclaim.com roots 404; legalsolarrefundusa.com and americanhomeownerhub.com did not respond; no new routing evidence.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
+- **Cheap model:** deepseek/deepseek-v4.1-flash again used its whole budget (4,000 tokens) on reasoning and returned no content. Names in its reasoning (Lemberg, Kazerouni, Morgan & Morgan, Gibbs, Todd Friedman) were already screened in earlier runs or showed no solar practice on their live homepages. Nothing kept.
 - Nobody contacted. No GHL changes.
