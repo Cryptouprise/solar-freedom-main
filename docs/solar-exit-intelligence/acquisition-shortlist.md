@@ -95,3 +95,5 @@ No new acquisition or partnership signals. Prevost Law Firm starting/returning t
 
 ### Dec 27, 2026 AM update
 No new acquisition or partnership signals. Two small lead-gen Meta pages (American Solar Claim, Solar Contract Clarity) went dark; operators unknown, so not actionable.
+
+Jan 1, 2027 AM: Solar Equity Solutions (Solar World, LLC) shows a second Meta feeder brand (Solar Contract Clarity -> cancelsolar.solarequitysolutions.com). It is buying traffic through several brands, so it is a plausible buyer of ESR-qualified exits. Ownership link unconfirmed.

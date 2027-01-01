@@ -327,3 +327,6 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 
 ### Dec 31, 2026 PM update
 - No new routing evidence to any law firm. Tracker/redirect domains unchanged (google.com redirects, 404 roots).
+
+### Jan 1, 2027 AM update
+- **Solar Contract Clarity -> Solar Equity Solutions (likely, ad-link evidence):** Meta ad 1493236283008184 (started Jan 1, 2027) shows display link cancelsolar.solarequitysolutions.com, with an "independent editorial review ... #1 pick" framing. Four sibling ads use go.alnypt.com. The subdomain did not load from the box, so the final landing page is unverified. American Solar Claim used contractcancellation.solarequitysolutions.com on Dec 29. Law-firm routing beyond Solar Equity is still unknown.
