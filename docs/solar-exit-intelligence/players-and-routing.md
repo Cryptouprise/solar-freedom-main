@@ -330,3 +330,6 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 
 ### Jan 1, 2027 AM update
 - **Solar Contract Clarity -> Solar Equity Solutions (likely, ad-link evidence):** Meta ad 1493236283008184 (started Jan 1, 2027) shows display link cancelsolar.solarequitysolutions.com, with an "independent editorial review ... #1 pick" framing. Four sibling ads use go.alnypt.com. The subdomain did not load from the box, so the final landing page is unverified. American Solar Claim used contractcancellation.solarequitysolutions.com on Dec 29. Law-firm routing beyond Solar Equity is still unknown.
+
+### Jan 1, 2027 PM update
+- **American Solar Claim -> Solar Equity Solutions (named in ad copy):** Meta ad 3019748678404777 (started Jan 1, 2027): "Check your eligibility for free with Solar Equity Solutions." Stronger than the Dec 29 display-link evidence; ownership still unconfirmed. Solar Contract Clarity ads pulled again the same day.

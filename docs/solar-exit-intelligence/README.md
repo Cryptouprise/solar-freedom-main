@@ -1,6 +1,6 @@
 # Solar Exit Intelligence tracker
 
-**Date:** Dec 10, 2026 (first compile); last refreshed Jan 1, 2027 9 AM CT / 8 AM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
+**Date:** Dec 10, 2026 (first compile); last refreshed Jan 1, 2027 7 PM CT / 6 PM MT. Updated by the twice-daily Solar Exit Intelligence runs (about 8 AM and 6 PM Mountain) on branch research/solar-exit-intelligence. Never merged automatically.
 
 ## What this is (plain English)
 
@@ -376,4 +376,13 @@ A browser check of Meta Ad Library and Google Ads Transparency (public, no login
 - **Players/routing:** New evidence tying **Solar Contract Clarity to Solar Equity Solutions (Solar World, LLC)**: a Jan 1 Clarity ad links to a solarequitysolutions.com subdomain, the same pattern American Solar Claim used (contractcancellation.solarequitysolutions.com, Dec 29). This is an ad display link; the subdomain did not load from the box, so the final landing page is unverified. Treat as likely affiliate/feeder, not confirmed ownership. Other tracker domains unchanged (google.com redirects, 404 roots, 403s).
 - **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
 - **Cheap model:** deepseek/deepseek-v4.1-flash with default reasoning again spent its whole 4,000-token budget and returned nothing; with reasoning turned off it declined to name firms it could not verify. Nothing kept.
+- Nobody contacted. No GHL changes.
+
+### Jan 1, 2027 6 PM MT (7 PM CT) refresh
+- **Firms:** all 35 firm source URLs re-fetched and returned real pages (35/35 HTTP 200). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** **GSCC USA cut hard: page ~670 -> ~500 (-25%), keyword ~780 -> ~620.** **Solar Contract Clarity pulled again (~5 -> 0)** the same day it relaunched (5th stop/start since Dec 24). **American Solar Claim back with 1 ad** (ID 3019748678404777, started Jan 1, <100 impressions): "Cancel Your Contract, Keep Your Panels ... Check your eligibility for free with Solar Equity Solutions." Solar Resolution Center ~400 -> ~380; Savvy American ~140 -> ~130; Shieldreps ~54 -> ~52; National Contract Exits ~27 -> ~29; My Solar Claim ~100, SCRC ~120, Prevost ~19, Covar ~7 flat. Keyword pools: "solar contract" ~2,400 -> ~2,300; "solar exit" ~110 flat; "cancel solar" ~33 -> ~31.
+- **Google Ads Transparency:** solarequitysolutions.com 39, stonegatefirm.com ~400, solarresolutioncenter.com 10, solarreliefcenter.com 4, cancelyoursolar.com 8, voidmysolar.com 0 (all flat).
+- **Players/routing:** American Solar Claim's ad copy now names Solar Equity Solutions outright, which upgrades ASC -> Solar Equity Solutions from "display-link evidence" to "named in ad copy" (still not proof of common ownership). Other tracker domains unchanged (google.com redirects, 404 roots, 403s).
+- **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still shows $4,995 flat.
+- **Cheap model:** deepseek/deepseek-v4.1-flash (reasoning off) again declined to name firms it could not verify. Nothing kept.
 - Nobody contacted. No GHL changes.
