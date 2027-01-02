@@ -1056,3 +1056,15 @@ Raw log: sources/ad-library-sweep-2026-12-27-am.md. Research log: sources/run-20
 - **Pattern:** New Year's Day evening shows the first real pullback of the holiday week: GSCC (the biggest Meta advertiser) dropped ~25% of its active library results in one day, and the overall "solar contract" pool slipped ~4%. Could be a year-start budget reset; the next two runs will show whether it recovers.
 - **Creative pattern:** Solar Equity feeder brands keep rotating (Clarity off, American Solar Claim on) with "keep your panels / free eligibility check" framing and low-impression tests.
 - **Channel read:** Meta still dominant; Google Search flat. No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.
+
+## Jan 2, 2027 8 AM MT (9 AM CT) sweep - change log vs Jan 1 PM
+- **Firms:** all 35 firm source URLs re-fetched (35/35 HTTP 200). Count stays **36**; no new verified firm.
+- **Meta (library result counts, not spend):** **American Solar Claim (Solar Equity Solutions feeder) went from ~1 to ~80 results overnight**; all 23 visible cards started Jan 1-2, copy "Cancel Your Contract, Keep Your Panels ... Check your eligibility for free with Solar Equity Solutions"; one links contractcancellation.solarequitysolutions.com. **GSCC USA recovered: page ~500 -> ~650, keyword ~620 -> ~760** (the Jan 1 dip looks like a one-day pause). Savvy American ~130 -> ~160 (5 new Jan 1 starts). Shieldreps ~52 -> ~54; National Contract Exits ~29 -> ~26; SCRC ~120, My Solar Claim ~100, Prevost ~19, Covar ~7 flat; Solar Contract Clarity still 0. Solar Resolution Center keyword page returned empty (unknown, not zero). Keyword pools: "solar contract" ~2,300 -> ~2,400; "solar exit" ~110 -> ~130; "cancel solar" ~31 -> ~36 (Frank Brown -> solarcancellationusa.com ads back with 2 Jan 1 starts; that domain did not resolve from the box).
+- **Google Ads Transparency:** solarequitysolutions.com 39, stonegatefirm.com ~400, solarresolutioncenter.com 10, solarreliefcenter.com 4, cancelyoursolar.com 8, voidmysolar.com 0 (all flat).
+- **Players/routing:** no new player. Solar Equity Solutions is now the fastest-scaling Meta buyer via its feeder brand. Ownership still unconfirmed.
+- **Financial:** no new public revenue, funding, pricing or M&A data. Void My Solar still $4,995 flat.
+- **Cheap model:** deepseek/deepseek-v4.1-flash (reasoning off) declined to name players it could not verify. Nothing kept.
+- Nobody contacted. No GHL changes.
+- **Pattern:** Year-start budgets are back on. GSCC recovered, the overall "solar contract" pool is back to ~2,400, and Solar Equity Solutions is launching many low-impression variants at once (classic creative-testing burst).
+- **Creative pattern:** "Keep your panels / free eligibility check / 60 seconds / no obligation" framing dominates new starts (ASC, Savvy American, Frank Brown).
+- **Channel read:** Meta still dominant; Google Search flat. No new public evidence of TV, radio, billboard, podcast, or TikTok buys this run.

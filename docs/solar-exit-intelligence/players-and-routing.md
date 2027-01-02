@@ -333,3 +333,6 @@ Dockets: EnFin v. SCRC (newest entries still Dec 11) and GoodLeap v. SCRC (newes
 
 ### Jan 1, 2027 PM update
 - **American Solar Claim -> Solar Equity Solutions (named in ad copy):** Meta ad 3019748678404777 (started Jan 1, 2027): "Check your eligibility for free with Solar Equity Solutions." Stronger than the Dec 29 display-link evidence; ownership still unconfirmed. Solar Contract Clarity ads pulled again the same day.
+
+### Jan 2, 2027 AM update
+- **American Solar Claim -> Solar Equity Solutions:** now ~80 active Meta results (from ~1); at least one card links contractcancellation.solarequitysolutions.com and the copy names SES. Ownership still unconfirmed.

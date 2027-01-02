@@ -673,3 +673,29 @@ Baseline is Jan 1 AM. Still **no public revenue, funding round, valuation, or M&
 
 - Law-firm caveat unchanged: per-case referral fees with law firms are restricted in most states; get ethics counsel first.
 - Acquisition/partner note: Solar Equity Solutions now has two small Meta feeder pages pointing at its subdomains (American Solar Claim, Solar Contract Clarity). It buys traffic through several brands, which makes it a stronger candidate buyer for ESR door-to-door and phone-qualified exits.
+
+## Jan 2, 2027 8 AM MT (9 AM CT) compact board
+Baseline is Jan 1 PM. Still **no public revenue, funding round, valuation, or M&A for any player.** Ad counts are library result counts, not spend. ESR offer menu: referrals (~$1-2k/deal where lawful), marketing, software/dev, appointment flow; complementary capabilities: door-to-door permit app, phone advocacy agents, intake portal, recruiting teams.
+
+| Player | Revenue | Deal volume | Pricing | Funding | Growth / ad signal (Jan 2 AM) | ESR could offer | Why they'd say yes | Partner vs compete |
+|---|---|---|---|---|---|---|---|---|
+| SCRC (+ CALG / Fonbuena Law Firm) | Unknown | Unknown | Flat fee unpublished; ALLEGED upfront from ~$4,500 | Unknown | Meta ~120 (flat); lender suits unchanged | Marketing, phone agents, intake portal (caution: open lender suits) | Lead defendant in two lender suits; low fit now | Avoid for now (lender suits) |
+| GSCC USA (-> Stonegate, confirmed earlier) | Unknown | Unknown | Unpublished | Unknown | **Meta page ~500 -> ~650 (back up; Jan 1 dip was temporary); keyword ~620 -> ~760** | Appointment flow, phone follow-up, intake portal | High ad volume needs fast intake and follow-up | Partner (intake/appointments) |
+| The Stonegate Firm | Unknown | Unknown (BBB 170+ reviews, mostly timeshare) | One unverified ~$7,000 report | Unknown | Google ~400 (flat) | D2D permit-app leads, phone agents | Timeshare-exit operator in solar needs solar-specific intake | Partner (intake) |
+| Solar Resolution Center (The Marketing Dream LLC) | Unknown | Unknown | Lead-gen, unpublished | Unknown | Meta keyword search returned no page this run (unknown); Google 10 (flat) | Buy qualified leads / appointments; phone advocacy | Agency earns on lead volume; wants reliable buyers | Partner (sell leads) |
+| Prevost Law Firm | Unknown | SELF claims only | Unpublished | Unknown | Meta ~19 (flat) | Intake portal, software/dev, marketing | More inbound needs intake; bar rules limit per-case referral fees | Partner via non-referral services (ethics) |
+| Covar Law Group (Cancel My Solar) | Unknown | Unknown | Unpublished | Unknown | Meta ~7 (flat) | Software/dev, intake portal | Bar-rule caveat applies | Partner via non-referral services (ethics) |
+| Solar Equity Solutions (Solar World, LLC) | Unknown | SELF 1,000+ (unverified) | Unpublished | Unknown | Google 39 (flat); **feeder American Solar Claim scaled Meta ~1 -> ~80 results overnight (23 cards seen, all started Jan 1-2; one links contractcancellation.solarequitysolutions.com)** | Lead/appointment supply, intake portal | Buys leads through paid partners | Partner or compete |
+| Void My Solar (INSOLAR Inc.) | Unknown; SELF "$50M/yr voided" | Unknown | CONFIRMED $4,995 flat | Unknown | Google 0; $4,995 flat still on homepage | Phone closing, D2D flow | Checkout funnel may benefit from phone follow-up | Compete |
+| Solar Relief Center (Diverse Management, LLC) | Unknown | Unknown | SELF: customer keeps 70% | Unknown | Google 4 (flat) | Compete on service quality | Complaint history; not a clean partner | Compete |
+| CYS LLC (cancelyoursolar.com) | Unknown | Unknown | Unpublished | Unknown | Google 8 (flat) | Intake portal, phone agents | Small advertiser may need intake capacity | Partner |
+| Savvy American (americanhomeownerhub.com) | Unknown | Unknown | Affiliate, unpublished | Unknown | **Meta ~130 -> ~160**; 5 new Jan 1 starts to solarexit./t.americanhomeownerhub.com | Direct lead buyer | Affiliate publisher scaling creative wants payout | Partner (lead buyer/seller) |
+| Solar Contract Clarity (likely Solar Equity Solutions affiliate; ad link evidence Jan 1) | Unknown | Unknown | "No upfront fees" (ad copy) | Unknown | Meta 0 (still off) | Buy qualified leads | Operator unknown; fresh test budget | Partner via Solar Equity Solutions, or watch
+| Shieldreps United Recovery | Unknown | Unknown | Unpublished | Unknown | Meta ~52 -> ~54 | Buy qualified leads / appointments | Operator unknown | Partner |
+| National Contract Exits | Unknown | Unknown | Unpublished | Unknown | Meta ~29 -> ~26 (new Jan 2 start) | Buy qualified leads / appointments | Operator unknown | Partner |
+| My Solar Claim (go.mysolarclaim.com) | Unknown | SELF "tens of thousands" helped | $1.97 guide (Dec 24 ad) | Unknown | Meta ~100 (flat) | Attorney/homeowner report referrals | Low-price guide funnel may upsell | Partner |
+| American Solar Claim (Solar Equity Solutions feeder; ad copy names SES, Jan 1) | Unknown | Unknown | "Check your eligibility for free" (ad copy) | Unknown | **Meta ~1 -> ~80 (started Jan 1-2, low-impression tests)** | Sell qualified exits via Solar Equity Solutions | Feeder brand exists to buy traffic for SES | Partner via Solar Equity Solutions
+
+
+- Law-firm caveat unchanged: per-case referral fees with law firms are restricted in most states; get ethics counsel first.
+- Acquisition/partner note: Solar Equity Solutions now has two small Meta feeder pages pointing at its subdomains (American Solar Claim, Solar Contract Clarity). It buys traffic through several brands, which makes it a stronger candidate buyer for ESR door-to-door and phone-qualified exits.

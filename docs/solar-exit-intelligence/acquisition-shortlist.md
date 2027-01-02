@@ -99,3 +99,5 @@ No new acquisition or partnership signals. Two small lead-gen Meta pages (Americ
 Jan 1, 2027 AM: Solar Equity Solutions (Solar World, LLC) shows a second Meta feeder brand (Solar Contract Clarity -> cancelsolar.solarequitysolutions.com). It is buying traffic through several brands, so it is a plausible buyer of ESR-qualified exits. Ownership link unconfirmed.
 
 Jan 1, 2027 PM: American Solar Claim ad copy now names Solar Equity Solutions directly. SES runs at least two feeder brands on Meta, which keeps it the most likely buyer of ESR-qualified exits. GSCC cut Meta volume ~25% today; watch whether that is a budget pause or a capacity problem (a capacity problem would make intake/appointment help more attractive to them).
+
+Jan 2, 2027 AM: Solar Equity Solutions scaled its American Solar Claim feeder from ~1 to ~80 Meta results in one day. It is actively buying volume, which keeps it the most likely buyer of ESR-qualified exits or appointment flow. GSCC recovered to ~650, so the Jan 1 cut was a pause, not a capacity signal.
